@@ -22,6 +22,9 @@ export default function SiteFooter() {
             <Link href="/about" className="inline-block py-2 text-sage-300 hover:text-gold-300">
               About
             </Link>
+            <Link href="/devotionals" className="inline-block py-2 text-sage-300 hover:text-gold-300">
+              Devotionals
+            </Link>
             <Link
               href="/accessibility"
               className="inline-block py-2 text-sage-300 hover:text-gold-300"
