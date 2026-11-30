@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import type { Verse } from "@/lib/verses";
 import { getBook } from "@/lib/bible-client";
 import { beatListenStart, beatListenComplete, beatListenEnded, notePlayedSpan } from "@/lib/heartbeat";
 import { useProgress } from "@/components/ProgressProvider";
+import { narrationStart, narrationStop } from "@/lib/narration-bus";
 import { ARROW_TOUR_KEY, askTeddyStartArrowTour } from "@/lib/arrow-tour";
 
 interface Props {
@@ -127,6 +128,18 @@ export default function ListenButton({
   useEffect(() => {
     endedRef.current = onEndedChange;
   }, [onEndedChange]);
+  // House Sound ducking (dispatch only, Nov 30, 2026): while this
+  // chapter is sounding — MP3 or device voice alike — announce it on
+  // the narration bus so the house bed sits low under the Word, and
+  // rises again when the reading pauses, stops, or ends. Every path
+  // through this player funnels through `status`, so one effect
+  // covers them all. This changes no audio behavior here.
+  const listenBusId = useId();
+  useEffect(() => {
+    if (status === "playing") narrationStart(listenBusId);
+    else narrationStop(listenBusId);
+    return () => narrationStop(listenBusId);
+  }, [status, listenBusId]);
   // The reader's own "heard today" activity (their device only):
   // the once-attached audio handlers read the touch through a ref,
   // and each chapter is touched at most once per mount — genuinely

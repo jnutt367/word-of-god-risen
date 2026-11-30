@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
+import HouseSound from "@/components/HouseSound";
 import SiteFooter from "@/components/SiteFooter";
 import AskTeddy from "@/components/AskTeddy";
 import AppOpenBeat from "@/components/AppOpenBeat";
@@ -126,6 +127,7 @@ export default function RootLayout({
         <ProgressProvider>
           <PlanProvider>
             <SiteHeader />
+            <HouseSound />
             <main className="flex-1">{children}</main>
             <SiteFooter />
             <AskTeddy />
