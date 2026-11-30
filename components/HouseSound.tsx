@@ -405,6 +405,12 @@ export default function HouseSound() {
     } catch {
       /* the choice lives for this visit only */
     }
+    // Let the chapter player's own ambient bed step aside (ListenButton).
+    try {
+      window.dispatchEvent(new Event("wogr:house-sound"));
+    } catch {
+      /* ignore */
+    }
     if (next) startAudio();
     else stopAudio();
   };

@@ -405,6 +405,21 @@ export default function ListenButton({
     if (ambientRef.current) ambientRef.current.volume = AMBIENT_VOL * volume;
   }, [volume]);
 
+  // If House Sound is switched on mid-chapter, this player's ambient
+  // bed steps aside at once (House Sound announces on this event).
+  useEffect(() => {
+    const onHouse = () => {
+      try {
+        if (localStorage.getItem("wogr:house-sound") === "on") ambientPause();
+      } catch {
+        /* ignore */
+      }
+    };
+    window.addEventListener("wogr:house-sound", onHouse);
+    return () => window.removeEventListener("wogr:house-sound", onHouse);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const chooseVolume = (v: number) => {
     const clamped = Math.min(1, Math.max(0, v));
     setVolume(clamped);
@@ -478,6 +493,13 @@ export default function ListenButton({
 
   const ambientPlay = () => {
     if (!ambientOn) return;
+    // House Sound is the one bed when a listener has it on — this
+    // player's own ambient steps aside so the two never double up.
+    try {
+      if (localStorage.getItem("wogr:house-sound") === "on") return;
+    } catch {
+      /* ignore */
+    }
     try {
       const m = getAmbient();
       if (m.paused) m.play().catch(() => {});
