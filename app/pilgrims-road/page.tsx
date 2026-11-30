@@ -21,6 +21,9 @@ export default function PilgrimsRoadPage() {
         controller; pray anywhere; rest at fires. Some parts of the road are walked by standing
         still.
       </p>
+      <p className="mx-auto mt-4 w-fit rounded-full border border-gold-500/40 px-4 py-1 text-center text-sm text-gold-300">
+        A work in progress — two roads stand open, and more of the road is being built.
+      </p>
       <div className="mt-6">
         <PilgrimsRoadGame />
       </div>
