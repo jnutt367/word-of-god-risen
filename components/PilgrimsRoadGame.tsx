@@ -97,6 +97,7 @@ export default function PilgrimsRoadGame() {
               <button className="hbtn" id="btn-case">Scroll Case</button>
               <button className="hbtn" id="btn-map">Map</button>
               <button className="hbtn" id="btn-sound">Sound: On</button>
+              <button className="hbtn" id="btn-pulse">Pulse: On</button>
             </div>
             <div id="status"></div>
           </div>
@@ -222,6 +223,11 @@ export default function PilgrimsRoadGame() {
             traveler &mdash; by name, and not one missing.&rdquo;
           </div>
           <div className="note dim">Tap to return to the fire.</div>
+        </div>
+
+        <div id="glory" className="overlay">
+          <canvas id="glorycanvas" width={480} height={360}></canvas>
+          <div className="note dim">The scene plays whole &mdash; tap to return to the road.</div>
         </div>
 
         <div id="end" className="overlay">

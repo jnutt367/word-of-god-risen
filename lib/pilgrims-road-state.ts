@@ -15,6 +15,9 @@ export interface PilgrimsRoadSave {
   markCompleted?: boolean;
   litCapernaum?: boolean;
   markRecallDone?: boolean;
+  /** Listener preferences (Road Joys + the Pulse refinement, Nov 30, 2026). */
+  soundOff?: boolean;
+  pulseOff?: boolean;
 }
 
 const KEY = "pilgrims-road-save-v1";
