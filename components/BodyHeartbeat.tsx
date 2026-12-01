@@ -511,7 +511,17 @@ interface WorldCentroid {
  *  against the vendored geography (lib/map-head-lift.json — every
  *  head wholly over water with its halo, inside the disc, and clear
  *  of every other head; screen-north preferred, the nearest water
- *  otherwise), so no head can cover another place's land or light. */
+ *  otherwise), so no head can cover another place's land or light.
+ *  RE-SCOPED THE SAME DAY (Dec 1, 2026, later — Jason's ruling:
+ *  "Negative on both. ONLY the heads that have the big giant
+ *  light for the ones we had prayed for and then after prayer
+ *  they read — ONLY those — and they go into the ocean so we
+ *  can clearly see who they belong to."): the lift now belongs
+ *  to the answered places alone — the places wearing the raised
+ *  answered sun that day (see answeredHeadCodes in the
+ *  component). Every other head rests at its true point again,
+ *  exactly as the map stood before the lift; the table keeps
+ *  every place's seat, so any place's answered day can lift it. */
 const HEAD_LIFT = headLift as Record<string, { x: number; y: number }>;
 function headFor(
   code: string,
@@ -2964,6 +2974,29 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
   const chosenAnsweredTitle =
     "Sudan — a wide, radiant light: prayer answered — the Word was opened here today, after prayer";
 
+  // THE LIFT, RE-SCOPED (Dec 1, 2026, later — Jason's ruling,
+  // at the lift's note above): only an answered place's head
+  // goes into the ocean. The answered set is the map's own —
+  // the places wearing the raised answered sun today:
+  // answeredPlaces, the Philippines on its answered day, and
+  // the chosen place on its day. headForPlace is the one door
+  // every head, stem, and head-riding badge passes through:
+  // an answered place takes its vendored seat over the water;
+  // any other place gets its own true point back, untouched.
+  const answeredHeadCodes = new Set<string>(
+    answeredPlaces.map((p) => p.code)
+  );
+  if (prayerAnsweredToday) answeredHeadCodes.add("PH");
+  if (chosenAnsweredToday) answeredHeadCodes.add(CHOSEN_PRAYER_CODE);
+  const headForPlace = (
+    code: string,
+    ax: number,
+    ay: number
+  ): { cx: number; cy: number } =>
+    answeredHeadCodes.has(code)
+      ? headFor(code, ax, ay)
+      : { cx: ax, cy: ay };
+
   // THE GOLD RING (Oct 28, 2026) — decided against the SHOWN
   // set, but the sign belongs to TODAY: haloDate is today's date
   // only at the live default, so while day browsing no ring is
@@ -3895,10 +3928,12 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                     strokeWidth="0.7"
                     strokeOpacity="0.55"
                   />
-                  {/* the subdivision's heart no longer sits
-                      here — it rides the lifted heads layer
-                      below, over the ocean, tied to this center
-                      by its stem (Dec 1, 2026) */}
+                  {/* the subdivision's heart does not sit
+                      here — it rides the heads layer below:
+                      over the ocean on its stem for an answered
+                      place, at this very center for every other
+                      (Dec 1, 2026; the lift re-scoped the same
+                      day) */}
                 </g>
                 ) : (
                   // OPENS-ONLY subdivision (Oct 27, 2026): the
@@ -3969,10 +4004,15 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                 the heads and over the fills, in the lights' own
                 cream at a whisper of strength. Only full lights
                 wear heads — an ember or opens-only place has no
-                heart to lift and keeps its resting disc. */}
+                heart to lift and keeps its resting disc. (Re-scoped
+                the same day: only an answered place's head lifts,
+                so only answered places wear stems — a head resting
+                at its true point needs no tether.) */}
             {mapRows.map((c) => {
               if (!c.centroid || tierOf(c) !== "full") return null;
-              const hd = headFor(c.code, c.centroid.cx, c.centroid.cy);
+              const hd = headForPlace(c.code, c.centroid.cx, c.centroid.cy);
+              if (hd.cx === c.centroid.cx && hd.cy === c.centroid.cy)
+                return null;
               return (
                 <g key={`stem-${c.code}`} aria-hidden="true">
                   <line x1={c.centroid.cx} y1={c.centroid.cy} x2={hd.cx} y2={hd.cy} stroke="#ffe1a1" strokeWidth="0.7" strokeOpacity="0.38" />
@@ -3984,7 +4024,8 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               if (!s.geo || s.total <= 0) return null;
               const ax = s.heart?.cx ?? s.geo.cx;
               const ay = s.heart?.cy ?? s.geo.cy;
-              const hd = headFor(s.code, ax, ay);
+              const hd = headForPlace(s.code, ax, ay);
+              if (hd.cx === ax && hd.cy === ay) return null;
               return (
                 <g key={`stem-${s.code}`} aria-hidden="true">
                   <line x1={ax} y1={ay} x2={hd.cx} y2={hd.cy} stroke="#ffe9b0" strokeWidth="0.7" strokeOpacity="0.38" />
@@ -3995,11 +4036,13 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
             {/* THE LIFTED SUBDIVISION HEADS (Dec 1, 2026) — each
                 lit subdivision's heart (halo and core, breathing
                 on the same delay as its silhouette) drawn at its
-                lifted seat over the water; the silhouette group
-                above keeps the place's title and its fill. */}
+                seat — over the water only for an answered place
+                since the re-scope, at its true point otherwise;
+                the silhouette group above keeps the place's title
+                and its fill. */}
             {shownSubdivisions.map((s, i) => {
               if (!s.geo || s.total <= 0) return null;
-              const hd = headFor(s.code, s.heart?.cx ?? s.geo.cx, s.heart?.cy ?? s.geo.cy);
+              const hd = headForPlace(s.code, s.heart?.cx ?? s.geo.cx, s.heart?.cy ?? s.geo.cy);
               return (
                 <g
                   key={`head-${s.code}`}
@@ -4079,7 +4122,7 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                 );
               }
               const r = lightRadius(c.total);
-              const hd = headFor(c.code, c.centroid.cx, c.centroid.cy);
+              const hd = headForPlace(c.code, c.centroid.cx, c.centroid.cy);
               return (
                 <g
                   key={`heart-${c.code}`}
@@ -4331,8 +4374,8 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               watchHonorOn(c.code) && c.centroid ? (
                 <WatchHonorMark
                   key={`watch-honor-${c.code}`}
-                  cx={headFor(c.code, c.centroid.cx, c.centroid.cy).cx}
-                  cy={headFor(c.code, c.centroid.cx, c.centroid.cy).cy}
+                  cx={headForPlace(c.code, c.centroid.cx, c.centroid.cy).cx}
+                  cy={headForPlace(c.code, c.centroid.cx, c.centroid.cy).cy}
                   label={watchHonorTitle(c.name)}
                 />
               ) : null
@@ -4341,8 +4384,8 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               watchHonorOn(s.code) && s.geo ? (
                 <WatchHonorMark
                   key={`watch-honor-${s.code}`}
-                  cx={headFor(s.code, s.heart?.cx ?? s.geo.cx, s.heart?.cy ?? s.geo.cy).cx}
-                  cy={headFor(s.code, s.heart?.cx ?? s.geo.cx, s.heart?.cy ?? s.geo.cy).cy}
+                  cx={headForPlace(s.code, s.heart?.cx ?? s.geo.cx, s.heart?.cy ?? s.geo.cy).cx}
+                  cy={headForPlace(s.code, s.heart?.cx ?? s.geo.cx, s.heart?.cy ?? s.geo.cy).cy}
                   label={watchHonorTitle(s.name)}
                 />
               ) : null

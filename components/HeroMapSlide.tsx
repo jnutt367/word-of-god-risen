@@ -330,7 +330,17 @@ const world = worldMap as {
  *  against the vendored geography (lib/map-head-lift.json — every
  *  head wholly over water with its halo, inside the disc, and clear
  *  of every other head; screen-north preferred, the nearest water
- *  otherwise), so no head can cover another place's land or light. */
+ *  otherwise), so no head can cover another place's land or light.
+ *  RE-SCOPED THE SAME DAY (Dec 1, 2026, later — Jason's ruling:
+ *  "Negative on both. ONLY the heads that have the big giant
+ *  light for the ones we had prayed for and then after prayer
+ *  they read — ONLY those — and they go into the ocean so we
+ *  can clearly see who they belong to."): the lift now belongs
+ *  to each day's answered places alone — the places that earned
+ *  the raised answered sun on that day, decided by the caller
+ *  under the real map's own answered rule (see answeredByDate
+ *  below). Every other head rests at its true point again,
+ *  exactly as the portrait stood before the lift. */
 const HEAD_LIFT = headLift as Record<string, { x: number; y: number }>;
 function headFor(
   code: string,
@@ -340,6 +350,8 @@ function headFor(
   const h = HEAD_LIFT[code];
   return h ? { cx: h.x, cy: h.y } : { cx: ax, cy: ay };
 }
+/** The empty answered set, for a day no prayer was answered on. */
+const NO_ANSWERED_CODES: ReadonlySet<string> = new Set();
 
 
 /* The render treatment — copied verbatim from BodyHeartbeat.tsx
@@ -983,6 +995,70 @@ export default function HeroMapSlide({
     }
   }
 
+  // THE ANSWERED DAYS (Dec 1, 2026, later — the lift's
+  // re-scope, Jason's ruling): for each day in the record, the
+  // places whose head may lift on that day's portrait — the
+  // map's own answered rule, read off the whole record exactly
+  // as BodyHeartbeat decides it for today: a place records its
+  // FIRST chapters that day, having OPENED on an earlier day
+  // (the prayer stood before the answer came). The two chosen
+  // places — the Philippines and Sudan — keep their own law
+  // from the real map: their prayer stood by Jason's choosing,
+  // not by an open, so their first chapter day is their
+  // answered day with no open required. The record is walked
+  // in ascending order so "before that day" is exact; today's
+  // rows are the payload's own, as rankedHeroMapDays takes
+  // them, and a history row dated today never double-counts.
+  const answeredByDate = new Map<string, Set<string>>();
+  {
+    const chaptersOfRow = (r: {
+      read?: number;
+      heard?: number;
+      total?: number;
+    }): number => (r.read ?? 0) + (r.heard ?? 0) || (r.total ?? 0);
+    const recordDays: HeroMapDay[] = [
+      ...(data.history ?? []).filter(
+        (d) => d.date && d.date !== todayDate
+      ),
+      {
+        date: todayDate,
+        countries: data.countries ?? [],
+        subdivisions: data.subdivisions ?? [],
+      },
+    ].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+    const chaptersSeen = new Set<string>();
+    const opensSeen = new Set<string>();
+    for (const d of recordDays) {
+      const set = new Set<string>();
+      for (const r of d.countries ?? []) {
+        const code = (r.code || "").toUpperCase();
+        if (!code || chaptersOfRow(r) <= 0) continue;
+        if (chaptersSeen.has(code)) continue;
+        if (code === "PH" || code === "SD" || opensSeen.has(code))
+          set.add(code);
+      }
+      for (const r of d.subdivisions ?? []) {
+        const code = (r.code || "").toUpperCase();
+        if (!code || chaptersOfRow(r) <= 0) continue;
+        if (chaptersSeen.has(code)) continue;
+        if (opensSeen.has(code)) set.add(code);
+      }
+      if (set.size) answeredByDate.set(d.date, set);
+      for (const r of d.countries ?? []) {
+        const code = (r.code || "").toUpperCase();
+        if (!code) continue;
+        if (chaptersOfRow(r) > 0) chaptersSeen.add(code);
+        if ((r.opens ?? 0) > 0) opensSeen.add(code);
+      }
+      for (const r of d.subdivisions ?? []) {
+        const code = (r.code || "").toUpperCase();
+        if (!code) continue;
+        if (chaptersOfRow(r) > 0) chaptersSeen.add(code);
+        if ((r.opens ?? 0) > 0) opensSeen.add(code);
+      }
+    }
+  }
+
   // THE BEST FIVE DAYS (Jason, Nov 2, 2026): the days this slide
   // walks, strongest first — most legend marks lit, the measure
   // of Jason's re-ruling. When no day on record wears a single
@@ -1054,6 +1130,7 @@ export default function HeroMapSlide({
           key={day.date}
           day={day}
           haloDate={day.date === todayDate ? todayDate : null}
+          answeredCodes={answeredByDate.get(day.date) ?? NO_ANSWERED_CODES}
           lifetimeOpensByCountry={lifetimeOpensByCountry}
           lifetimeOpensBySubdivision={lifetimeOpensBySubdivision}
           caption={multiDay}
@@ -1075,6 +1152,7 @@ export default function HeroMapSlide({
 function HeroMapDayLayer({
   day,
   haloDate,
+  answeredCodes,
   lifetimeOpensByCountry,
   lifetimeOpensBySubdivision,
   caption,
@@ -1082,6 +1160,7 @@ function HeroMapDayLayer({
 }: {
   day: HeroMapRankedDay;
   haloDate: string | null;
+  answeredCodes: ReadonlySet<string>;
   lifetimeOpensByCountry: Map<string, number>;
   lifetimeOpensBySubdivision: Map<string, number>;
   caption: boolean;
@@ -1141,6 +1220,19 @@ function HeroMapDayLayer({
     Math.max(c.opens, lifetimeOpensByCountry.get(c.code) ?? 0);
   const allTimeOpensOfSubdivision = (s: PlaceRow): number =>
     Math.max(s.opens, lifetimeOpensBySubdivision.get(s.code) ?? 0);
+
+  // THE LIFT, RE-SCOPED (Dec 1, 2026, later): this day's
+  // answered places alone lift — the caller's set, decided by
+  // the map's own answered rule for this day. headForPlace is
+  // the one door every head, stem, and head-riding badge
+  // passes through: an answered place takes its vendored seat
+  // over the water; any other place gets its true point back.
+  const headForPlace = (
+    code: string,
+    ax: number,
+    ay: number
+  ): { cx: number; cy: number } =>
+    answeredCodes.has(code) ? headFor(code, ax, ay) : { cx: ax, cy: ay };
 
   // The decisions — every one an imported pure function, read off
   // today's rows, in BodyHeartbeat's own arrangement (v3.1.1:
@@ -1463,10 +1555,14 @@ function HeroMapDayLayer({
               2026) — as on the real map: each full light's heart
               floats over the nearest ocean on a thin stem tied
               to its true point (lib/map-head-lift.json), so the
-              portrait can never disagree with the map below. */}
+              portrait can never disagree with the map below.
+              (Re-scoped the same day: only this day's answered
+              places lift, so only they wear stems.) */}
           {countries.map((c) => {
             if (!c.centroid || tierOf(c) !== "full") return null;
-            const hd = headFor(c.code, c.centroid.cx, c.centroid.cy);
+            const hd = headForPlace(c.code, c.centroid.cx, c.centroid.cy);
+            if (hd.cx === c.centroid.cx && hd.cy === c.centroid.cy)
+              return null;
             return (
               <g key={`stem-${c.code}`} aria-hidden="true">
                 <line x1={c.centroid.cx} y1={c.centroid.cy} x2={hd.cx} y2={hd.cy} stroke="#ffe1a1" strokeWidth="0.7" strokeOpacity="0.38" />
@@ -1476,7 +1572,8 @@ function HeroMapDayLayer({
           })}
           {subdivisions.map((s) => {
             if (!s.geo || s.total <= 0) return null;
-            const hd = headFor(s.code, s.geo.cx, s.geo.cy);
+            const hd = headForPlace(s.code, s.geo.cx, s.geo.cy);
+            if (hd.cx === s.geo.cx && hd.cy === s.geo.cy) return null;
             return (
               <g key={`stem-${s.code}`} aria-hidden="true">
                 <line x1={s.geo.cx} y1={s.geo.cy} x2={hd.cx} y2={hd.cy} stroke="#ffe9b0" strokeWidth="0.7" strokeOpacity="0.38" />
@@ -1486,7 +1583,7 @@ function HeroMapDayLayer({
           })}
           {subdivisions.map((s, i) => {
             if (!s.geo || s.total <= 0) return null;
-            const hd = headFor(s.code, s.geo.cx, s.geo.cy);
+            const hd = headForPlace(s.code, s.geo.cx, s.geo.cy);
             return (
               <g
                 key={`head-${s.code}`}
@@ -1544,7 +1641,7 @@ function HeroMapDayLayer({
               );
             }
             const r = lightRadius(c.total);
-            const hd = headFor(c.code, c.centroid.cx, c.centroid.cy);
+            const hd = headForPlace(c.code, c.centroid.cx, c.centroid.cy);
             return (
               <g
                 key={`heart-${c.code}`}
@@ -1703,8 +1800,8 @@ function HeroMapDayLayer({
             watchHonorSet.has(c.code) && c.centroid ? (
               <WatchHonorMark
                 key={`watch-honor-${c.code}`}
-                cx={headFor(c.code, c.centroid.cx, c.centroid.cy).cx}
-                cy={headFor(c.code, c.centroid.cx, c.centroid.cy).cy}
+                cx={headForPlace(c.code, c.centroid.cx, c.centroid.cy).cx}
+                cy={headForPlace(c.code, c.centroid.cx, c.centroid.cy).cy}
               />
             ) : null
           )}
@@ -1712,8 +1809,8 @@ function HeroMapDayLayer({
             watchHonorSet.has(s.code) && s.geo ? (
               <WatchHonorMark
                 key={`watch-honor-${s.code}`}
-                cx={headFor(s.code, s.geo.cx, s.geo.cy).cx}
-                cy={headFor(s.code, s.geo.cx, s.geo.cy).cy}
+                cx={headForPlace(s.code, s.geo.cx, s.geo.cy).cx}
+                cy={headForPlace(s.code, s.geo.cx, s.geo.cy).cy}
               />
             ) : null
           )}
