@@ -18,6 +18,7 @@ import TestimonyBand from "@/components/TestimonyBand";
 import CarvedDivider from "@/components/CarvedDivider";
 import TeddyNote from "@/components/TeddyNote";
 import WalkTheFarm from "@/components/WalkTheFarm";
+import PilgrimsRoadCard from "@/components/PilgrimsRoadCard";
 import ArrowTour from "@/components/ArrowTour";
 import { BibleMonthBanner, BibleMonthSection } from "@/components/BibleMonth";
 
@@ -443,6 +444,15 @@ export default function Home() {
       {/* My Testimony — the door after the books (moved here
           Nov 5, 2026; see the note above the book grid). */}
       <TestimonyBand />
+
+      {/* The Pilgrim's Road — the game's own card (Jason,
+          Dec 1, 2026): the game spent its first day in the app
+          as a plain footer link and Jason could not find it, so
+          it takes its own spot down here — below the books and
+          the testimony, directly above Walk the Farm — wearing
+          its own title art. The footer link stays; see
+          components/PilgrimsRoadCard.tsx. */}
+      <PilgrimsRoadCard />
 
       {/* Walk the Farm — the quiet last door on the page, below the
           books and every other card (Jason, Oct 26, 2026): the
