@@ -2124,3 +2124,78 @@ sun burst looking thingy can be to the left of that?"
   pass-2 sizes and seats, and the crowned House Sound all
   verified standing on the fixed build; no component code
   changed — the diff is the geography file and this entry.
+
+## We do geographically, not politically — the whole-map audit, and Svalbard stands on its own (Dec 1, 2026)
+
+- **Jason's principle.** On the Guiana fix, Jason ruled it
+  plainly: "we dont do politically we do geographically." The
+  ruling was carried to every ring in the vendored geography:
+  each country's path was taken apart ring by ring, every ring
+  set back on the earth by its own coordinates and its region
+  named from where the land actually sits — found by geometry,
+  never guessed from a list of colonies.
+- **What the audit found.** One more territory of the Guiana
+  kind: Svalbard. Norway's path carried four rings — the
+  mainland, and three islands of the Svalbard group in the
+  high Arctic (about 78–80°N), across some thousand kilometres
+  of open Arctic sea. When Norway read, those islands wore
+  Norway's gold, though no word of the day named them; and
+  Svalbard itself — already a named place in the centroid
+  record — had no land of its own to light.
+- **The fix (geography only).** `lib/world-map.json`: the
+  three Svalbard rings leave Norway's path — Norway keeps its
+  mainland ring and its heart seat, untouched (the seat stands
+  on the mainland; it was never an average that reached the
+  islands) — and stand as their own country entry, `SJ`
+  "Svalbard and Jan Mayen", with their own heart seat over the
+  islands, so the place exists on the earth whole and can wear
+  its own light under its own name the day the Word is read
+  there. The land layer is unchanged: Svalbard's outline still
+  draws as unlit ground. Jan Mayen carries no ring in this
+  geography and never did; its name rides the same entry, as
+  the centroid record already held it. The ring count across
+  the whole map is conserved — no land was drawn or erased,
+  only re-named.
+- **Left standing, with reasons.** The scan also surfaced the
+  map's exclaves and fringes, and left them standing.
+  Kaliningrad and Crimea ride in Russia's path — a
+  same-continent land exclave, and a peninsula joined to the
+  mainland by its isthmus: contiguous land, the genuinely
+  ambiguous ground, not an ocean away. Cabinda in Angola's
+  path and Nakhchivan in Azerbaijan's are the same kind —
+  cut off by a neighbour, not by a sea. Alaska and Hawaii
+  ride in the United States' country path, but they already
+  stand under their own names in the subdivision record —
+  US-AK and US-HI are the map's finer geography, where their
+  lights are named. Tasmania, Hainan, Tierra del Fuego and
+  the nearshore islands are a country's own rim, a narrow
+  strait away. Malaysia's two halves, and the archipelago
+  nations — Indonesia, the Philippines, Canada, Japan, New
+  Zealand and their kin — are countries whose scattered land
+  IS the country; there is no distant owner to take it from.
+  And the classic overseas territories of the old atlases —
+  the Canaries, the Azores, Madeira, the Galápagos, the
+  Andamans, Socotra, Ceuta and Melilla, the Faroe and Åland
+  islands — carry no rings in this vendored geography at all,
+  so no owner's light can paint them. French Guiana was the
+  only territory seated on a foreign continent; Svalbard is
+  the only other the whole-map scan could find, seated in a
+  foreign sea.
+- **Proof.** Through the production render path
+  (/heartbeat-test, the very code the homepage runs): before,
+  a make-believe chapter for Norway lit the mainland and the
+  Arctic islands together, and a chapter for SJ could raise
+  only a centroid sun over unlit ground; after, Norway's
+  chapter lights the mainland alone, and SJ's chapter fills
+  the islands themselves with gold (GEOAUDIT-SECTOR-NO and
+  GEOAUDIT-SECTOR-SJ, BEFORE and AFTER, with the full discs,
+  in the map-fix record).
+- **Non-regression, named.** Sudan's candle, the answered
+  line and its small rings, the hundredfold and the
+  hundredfold-twice, the traces, the embers, still knocking,
+  pass-2 sizes and seats, and the crowned House Sound all
+  verified standing on the fixed build; every other country's
+  entry is byte-identical, no history key changes (SJ was
+  already a valid place key by its centroid), the typecheck
+  and the production build are clean, and no component code
+  changed — the diff is the geography file and this entry.
