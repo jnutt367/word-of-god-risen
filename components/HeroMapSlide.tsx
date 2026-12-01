@@ -1300,7 +1300,12 @@ function HeroMapDayLayer({
           )}
           {/* country hearts — the bright core of each full light;
               an ember or opens-only place with no silhouette rests
-              as its faint disc, heartless, as on the real map */}
+              as its faint disc, heartless, as on the real map.
+              (Dec 1, 2026 — the heart wears the real map's smaller
+              measure (halo 4.0, core 1.7), so the nearest neighbors
+              — the Netherlands and Belgium, their hearts now 11.1
+              units apart in lib/world-map.json — read as two
+              lights; see BodyHeartbeat's note.) */}
           {countries.map((c, i) => {
             if (!c.centroid) return null;
             if (tierOf(c) !== "full") {
@@ -1346,8 +1351,8 @@ function HeroMapDayLayer({
               >
                 {c.geo ? (
                   <>
-                    <circle cx={c.centroid.cx} cy={c.centroid.cy} r="5.2" fill="#e4b95c" opacity="0.25" />
-                    <circle cx={c.centroid.cx} cy={c.centroid.cy} r="2.3" fill="#f6d47c" />
+                    <circle cx={c.centroid.cx} cy={c.centroid.cy} r="4.0" fill="#e4b95c" opacity="0.25" />
+                    <circle cx={c.centroid.cx} cy={c.centroid.cy} r="1.7" fill="#f6d47c" />
                   </>
                 ) : (
                   <>

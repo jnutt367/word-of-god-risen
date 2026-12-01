@@ -3753,7 +3753,14 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                 little (halo 7 → 5.2, core 3 → 2.3), and those two
                 hearts rest a breath farther apart inside their
                 own borders (lib/world-map.json), so two close
-                lights read as two.) */}
+                lights read as two.)
+                (Dec 1, 2026, later — Jason's eye again: the first
+                step was too small to see. The heart steps down
+                once more (halo 5.2 → 4.0, core 2.3 → 1.7), the
+                Netherlands' heart walks up its own northern arm,
+                and Belgium's rests lower in its south, so the two
+                stand 11.1 units apart inside their own borders —
+                two lights, with dark land between them.) */}
             {mapRows.map((c, i) => {
               if (!c.centroid) return null;
               if (tierOf(c) !== "full") {
@@ -3810,8 +3817,8 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   </title>
                   {c.geo ? (
                     <>
-                      <circle cx={c.centroid.cx} cy={c.centroid.cy} r="5.2" fill="#e4b95c" opacity="0.25" />
-                      <circle cx={c.centroid.cx} cy={c.centroid.cy} r="2.3" fill="#f6d47c" />
+                      <circle cx={c.centroid.cx} cy={c.centroid.cy} r="4.0" fill="#e4b95c" opacity="0.25" />
+                      <circle cx={c.centroid.cx} cy={c.centroid.cy} r="1.7" fill="#f6d47c" />
                     </>
                   ) : (
                     <>
