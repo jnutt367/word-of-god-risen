@@ -1847,3 +1847,151 @@ Jason, in the evening, watching the day's count come in: West Virginia had read 
 - **The surfaces.** The disc and the closer-look United States panel render the badge (drawn last among the day marks, over the rings), the hero slide's best-day portrait follows the same decision and counts the mark among its legend marks (the eighth), the day-list chips carry "· ten videos watched" in the trace's blue on their honors line, the caption under the disc names it when it stands, and the aria voice extends in the rings' own pattern ("a blue play mark marks …"). The legend gains its **tenth row** — the badge's swatch, "Ten videos watched in a day" — standing directly after the plain "Video watched" row it crowns; the two prayer rows still close the key. The Earth Map pill on the homepage was left as it stands: its six dots already carry the marks by color family — and after the recolor the badge's blue IS the video family's color, whose dot already stands there — so no seventh dot was added, the hundredfold's own precedent.
 - **At ship time — and the first wearer, the same night.** The threshold was verified against fabricated rows (at ten, below at nine, divided-country sums, a country's own unrecorded-division watches) before any real wearer arrived. When the build began, Florida stood at nine — the closest any place had come. Before the night was out, Florida's tenth watch landed, and the badge's first standing was verified against the live payload itself: `watchHonorPlaces` over the real rows returns Florida alone (ten watches; West Virginia three; the United States' thirteen are the sum of its places and wear nothing). No announcement machinery, no score kept; the map gives the day its due and settles, like the scroll. (Philippians 2:3 governs the copy, as with every honor: the badge celebrates neighbors watching the films, and keeps no leaderboard.)
 
+## The hundredfold, twice — two hundred chapters in a day (Dec 1, 2026)
+
+Jason, in the afternoon, with Singapore's day still
+climbing — Singapore had crossed a hundred chapters that
+morning for the first time (113 when he first spoke of
+it, every one of them read) and was still going: "I
+think there should be a marker for 200 like there is
+for 100 — a hundred gets you the gold hundredfold,
+right?" Then his two refinements, which are the mark's
+whole character: "simple enough but with acknowledgment
+and respect," and "the second ring could have a little
+200 on it with the line running through it."
+
+- **The rule.** When a place's SHOWN day brings two
+  hundred or more chapters, the place wears a **second
+  steady gold ring**, nested outside the hundredfold's.
+  The decisions are pure functions in
+  `lib/heartbeat-display.ts` (`twofold`,
+  `countryTwofoldOn`, the threshold named as
+  `TWOFOLD_TOTAL_THRESHOLD` = 200, beside the
+  hundredfold's own): the count is the row's `total`
+  and nothing else — chapters read or heard only — read
+  off the shown day's own row exactly as the hundredfold
+  reads it, so a past day browsed in the record wears
+  the second ring on its own count, exactly as it stood
+  that day. A kindled place can never wear it: kindling
+  needs a total of zero.
+- **No new name.** Matthew 13's own words top out at a
+  hundredfold; the second ring invents nothing beyond
+  them. It is the hundredfold, twice — and everywhere
+  the map speaks, it says the count plainly: two hundred
+  chapters read or heard.
+- **The ring.** The hundredfold ring's own construction
+  in the lights' own gold (`#e4b95c` — no new color),
+  one seat farther out: around a silhouette, wider
+  passes under the same outside clip, drawn BEFORE the
+  hundredfold ring so its visible band stands beyond
+  the first ring's; around a centroid light, a plain
+  circle beyond the hundredfold's own radius. STEADY —
+  no breathing, no flare. The encompassment mirrors
+  the first ring's exactly (Jason's re-ruling, late
+  Oct 31, 2026): when one of a country's own places
+  bears the twofold, the second ring also encompasses
+  the whole country — both rings stand at both seats.
+- **The numeral.** A little "200" seated ON the outer
+  ring at its top, the ring's line running through the
+  digits the way a number sits on a band (Jason's
+  design). Engine-rendered SVG text — numerals only,
+  legible by construction — in bright gold (#ffe1a1,
+  the legend swatch's ring stroke) over a whisper of
+  the deep ground at the glyphs' edge, so the digits
+  read against the gold line behind them with no
+  backing plate: the line stays visible between the
+  digits, never punched out. It scales with its seat:
+  a centroid ring carries it at full size (24 units);
+  a silhouette carries it in proportion to its width,
+  and a place too small to seat it honestly (a scaled
+  size under 12 units — the Netherlands and Germany
+  are such places on the disc) wears the two rings
+  alone: the count is still named in the map's words,
+  and the closer look enlarges a place until the
+  numeral can sit. A country's numeral seats at its
+  shape's northernmost point — for the United States
+  that is Alaska's north in this projection, and the
+  closer-look panel's window does not reach it, so
+  down there the country's numeral rests off-view
+  while its states can carry their own.
+- **The acknowledgment** (Jason: "with acknowledgment
+  and respect"). Wherever the map acknowledges a place
+  in words, a place at two hundred is acknowledged at
+  its full count, in the hundredfold's own patterns:
+  the caption under the disc — "Two gold rings — two
+  hundred chapters read or heard here today: to God be
+  the glory, and thanks to the homes that opened the
+  Word there." — the glory given to God and gratitude
+  to the homes reading there, never fanfare, never a
+  scoreboard (Philippians 2:3 governs the copy, as
+  with every mark on this map); the day-list chips
+  carry "· the hundredfold, twice" in the hundredfold's
+  gold, standing in the first ring's place on the
+  honors line so the honor is spoken once; the legend
+  gains a row directly after the hundredfold's — two
+  concentric gold rings for a swatch, "The hundredfold,
+  twice — 200 chapters in a day"; the rings' `<title>`s,
+  the figure's aria voice, and the closer-look label
+  say it too ("two gold rings mark … — two hundred
+  chapters read or heard there today"), and a place at
+  two hundred is spoken once, at its full count — the
+  hundredfold clause yields it to the twofold's. The
+  hero slide's best-day portrait follows the decision
+  voicelessly, as with every mark, and counts no new
+  legend mark for it (a twofold day is a hundredfold
+  day). The Earth Map pill on the homepage is unchanged:
+  its dots carry the marks by color family, and gold
+  already stands there — the hundredfold's own
+  precedent.
+- **The first wearer** — none yet, at ship time.
+  Singapore's 121 chapters (Dec 1, still climbing at
+  the last live check) are the closest any place has
+  come; the tier waits for its day, verified beforehand
+  against fabricated rows and fixture renders, like the
+  watch honor before it.
+- **Verification (Dec 1, 2026).** `tsc --noEmit` clean;
+  ESLint on the touched files shows the same four
+  problems as the unmodified baseline (one error, three
+  warnings — all pre-existing, none in the new code);
+  production build clean. Fixture checks against the
+  compiled display logic pass — 20 of 20: the
+  hundredfold's standing checks (99 wears no ring, 100
+  and 101 wear it, a kindled row is not hundredfold)
+  and the new tier's (199 wears one ring, 200 and 201
+  wear two; Singapore's true 113 and 121 wear one; a
+  book finished today at 201 chapters satisfies all
+  three ring decisions at once; a country's second ring
+  encompasses it from a subdivision's 210, refuses a
+  subdivision's 199 and another country's places, and
+  the hundredfold's encompassment stands untouched
+  beside it). Renders at 390px, from the production
+  code running locally: with today's TRUE payload,
+  Singapore at 121 wears exactly one gold ring — no
+  numeral, no second ring, nothing else on the disc
+  changed; with a fixture payload (the test view's own
+  make-believe, fed through the map's data path —
+  never near the live counters) raising Singapore to
+  215, Germany to 210, the Netherlands to 205, and
+  Florida to 210 within a United States at 260,
+  Singapore wears two clearly nested steady gold rings
+  with the "200" seated legibly on the outer ring at
+  its top; Germany and the Netherlands wear the two
+  rings with no numeral (too small to seat one
+  honestly — in the dense Low Countries the bands read
+  as one thicker gold surround at whole-disc scale,
+  and no numeral crowds a neighbor); Florida in the
+  closer-look panel wears both gold rings outside its
+  green book ring; and the United States' numeral
+  stands at its shape's northernmost point, as
+  recorded above. One honest limit: at 390px the
+  numeral on a centroid ring stands about 9px tall —
+  a kept, quiet figure, legible when looked for, never
+  shouting; Jason's phone screenshot governs, as
+  always. The same commit also carries the lifted-heads
+  work in the two map components (merged the same day —
+  the heads float over the ocean on their stems while
+  the rings, this one included, stay at the true
+  anchors where they were earned, so a twofold place's
+  stem rises through its rings from the anchor, as the
+  lift's own law prescribes).
+

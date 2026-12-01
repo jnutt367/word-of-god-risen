@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import heartbeat from "@/data/heartbeat.json";
 import worldMap from "@/lib/world-map.json";
+import headLift from "@/lib/map-head-lift.json";
 import {
   EMBER_FILL_OPACITY,
   EMBER_STROKE_MAX_OPACITY,
@@ -21,6 +22,7 @@ import {
   countryHundredfoldOn,
   countryStillKnockingDeepOn,
   countryStillKnockingOn,
+  countryTwofoldOn,
   emberOpacityForOpens,
   emberStrokeForOpens,
   goldenScrollPlaces,
@@ -30,6 +32,7 @@ import {
   notRecordedLabel,
   stillKnocking,
   subdivisionsOfCountry,
+  twofold,
   unrecordedChapters,
   watchHonorPlaces,
   worldGlowOn,
@@ -497,6 +500,28 @@ interface WorldCentroid {
   cy: number;
 }
 
+
+/** THE LIFTED HEADS (Dec 1, 2026 — Jason's idea, built as a proof
+ *  for his crown): a lit place's heart no longer sits on its own
+ *  land, hiding what is under it. The head — the heart's halo and
+ *  core — floats up over the nearest ocean, and a thin, quiet stem
+ *  ties it back down to the place's true point, which never moves:
+ *  the silhouette, the rings, the traces, and every other mark stay
+ *  exactly where they were earned. The head positions are computed
+ *  against the vendored geography (lib/map-head-lift.json — every
+ *  head wholly over water with its halo, inside the disc, and clear
+ *  of every other head; screen-north preferred, the nearest water
+ *  otherwise), so no head can cover another place's land or light. */
+const HEAD_LIFT = headLift as Record<string, { x: number; y: number }>;
+function headFor(
+  code: string,
+  ax: number,
+  ay: number
+): { cx: number; cy: number } {
+  const h = HEAD_LIFT[code];
+  return h ? { cx: h.x, cy: h.y } : { cx: ax, cy: ay };
+}
+
 const hb = heartbeat as HeartbeatData;
 const world = worldMap as {
   viewBox: string;
@@ -889,6 +914,173 @@ function HundredfoldRingMark({
           strokeOpacity="0.88"
         />
       </g>
+    </g>
+  );
+}
+
+/** The northernmost point of a silhouette path and its
+ *  width — the seat of the twofold's numeral. The vendored
+ *  paths are absolute M/L pairs only, so the coordinate
+ *  pairs scan directly. */
+function pathTopSeat(d: string): { x: number; y: number; width: number } | null {
+  const nums = d.match(/-?\d+\.?\d*(?:e-?\d+)?/g);
+  if (!nums || nums.length < 2) return null;
+  let topX = 0;
+  let topY = Infinity;
+  let minX = Infinity;
+  let maxX = -Infinity;
+  for (let i = 0; i + 1 < nums.length; i += 2) {
+    const x = parseFloat(nums[i]);
+    const y = parseFloat(nums[i + 1]);
+    if (!Number.isFinite(x) || !Number.isFinite(y)) continue;
+    if (x < minX) minX = x;
+    if (x > maxX) maxX = x;
+    if (y < topY) {
+      topY = y;
+      topX = x;
+    }
+  }
+  if (!Number.isFinite(topY) || !Number.isFinite(minX)) return null;
+  return { x: topX, y: topY, width: maxX - minX };
+}
+
+/** THE "200" SEATED ON THE SECOND RING (Jason, Dec 1,
+ *  2026): a little numeral in the ring's own gold family,
+ *  centered on the ring's line at its top, so the line
+ *  runs through the digits the way a number sits on a
+ *  band. Engine-rendered SVG text — numerals only,
+ *  legible by construction. Bright gold (#ffe1a1, the
+ *  legend swatch's ring stroke) over a whisper of the
+ *  deep ground at the glyphs' edge, so the digits read
+ *  against the gold line behind them without a backing
+ *  plate: the line stays visible between the digits,
+ *  never punched out. */
+function TwofoldNumeral({
+  x,
+  y,
+  size,
+}: {
+  x: number;
+  y: number;
+  size: number;
+}) {
+  return (
+    <text
+      x={x}
+      y={y}
+      textAnchor="middle"
+      dominantBaseline="central"
+      fill="#ffe1a1"
+      stroke="#0a1f14"
+      strokeWidth={size * 0.13}
+      strokeOpacity="0.38"
+      paintOrder="stroke"
+      style={{
+        fontSize: size,
+        fontWeight: 700,
+        fontFamily: "inherit",
+        letterSpacing: "0.02em",
+      }}
+    >
+      200
+    </text>
+  );
+}
+
+/** THE TWOFOLD RING (Dec 1, 2026) — the hundredfold's
+ *  second ring: a STEADY GOLD RING nested OUTSIDE the
+ *  first for a place whose shown day brought two hundred
+ *  or more chapters read or heard (the decision is
+ *  twofold() in lib/heartbeat-display.ts). The hundredfold
+ *  ring's own construction, one seat farther out: for a
+ *  silhouette, wider passes under the same outside clip,
+ *  drawn BEFORE the hundredfold ring so its visible band
+ *  stands beyond the first ring's; for a centroid light,
+ *  a plain circle beyond the hundredfold's own radius.
+ *  STEADY — no .hb-glow, no breathing.
+ *
+ *  THE NUMERAL (Jason, Dec 1, 2026): a little "200" sits
+ *  on the ring at its top, the line running through it.
+ *  It scales with its seat — a centroid ring carries it
+ *  at full size; a silhouette carries it in proportion
+ *  to its width, and a place too small to seat it
+ *  honestly (its scaled size under 12 units) wears the
+ *  two rings alone: the count is still named in the
+ *  map's words, and the closer look enlarges small
+ *  places until the numeral can sit. */
+function TwofoldRingMark({
+  idKey,
+  d,
+  cx,
+  cy,
+  r,
+  label,
+}: {
+  idKey: string;
+  d?: string;
+  cx?: number;
+  cy?: number;
+  r?: number;
+  label: string;
+}) {
+  if (!d) {
+    if (cx === undefined || cy === undefined || r === undefined) return null;
+    return (
+      <g>
+        <title>{label}</title>
+        <circle
+          cx={cx}
+          cy={cy}
+          r={r}
+          fill="none"
+          stroke={HUNDREDFOLD_RING}
+          strokeWidth="3.4"
+          strokeOpacity="0.2"
+        />
+        <circle
+          cx={cx}
+          cy={cy}
+          r={r}
+          fill="none"
+          stroke={HUNDREDFOLD_RING}
+          strokeWidth="1.5"
+          strokeOpacity="0.9"
+        />
+        <TwofoldNumeral x={cx} y={cy - r} size={24} />
+      </g>
+    );
+  }
+  const clipId = `twofold-${idKey.replace(/[^A-Za-z0-9-]/g, "")}`;
+  const seat = pathTopSeat(d);
+  const numeralSize = seat ? Math.min(24, (seat.width - 6) * 0.32) : 0;
+  return (
+    <g>
+      <title>{label}</title>
+      <clipPath id={clipId}>
+        <path
+          d={`M-200 -200 H1200 V1200 H-200 Z ${d}`}
+          clipRule="evenodd"
+        />
+      </clipPath>
+      <g clipPath={`url(#${clipId})`}>
+        <path
+          d={d}
+          fill="none"
+          stroke={HUNDREDFOLD_RING}
+          strokeWidth="15"
+          strokeOpacity="0.2"
+        />
+        <path
+          d={d}
+          fill="none"
+          stroke={HUNDREDFOLD_RING}
+          strokeWidth="11.5"
+          strokeOpacity="0.88"
+        />
+      </g>
+      {seat && numeralSize >= 12 ? (
+        <TwofoldNumeral x={seat.x} y={seat.y - 4} size={numeralSize} />
+      ) : null}
     </g>
   );
 }
@@ -2805,6 +2997,20 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
     shownSubdivisions.some((s) => subHundredfoldOn(s));
   const hundredfoldTitle = (name: string) =>
     `${name} — a gold ring: the hundredfold — a hundred chapters read or heard here ${shownWhen}`;
+  // THE TWOFOLD (Dec 1, 2026) — the hundredfold, twice:
+  // decided on the shown rows exactly as its brother is
+  // (twofold() in lib/heartbeat-display.ts reads the row's
+  // own total), and a country's second ring ENCOMPASSES it
+  // when one of its subdivisions bears the twofold, as the
+  // first ring does (countryTwofoldOn). No date gate.
+  const subTwofoldOn = (s: LiveSubdivisionDisplay) => twofold(s);
+  const countryTwofoldSignOn = (c: HbCountryRow) =>
+    countryTwofoldOn(c, shownSubdivisions);
+  const anyTwofold =
+    mapRows.some((c) => countryTwofoldSignOn(c)) ||
+    shownSubdivisions.some((s) => subTwofoldOn(s));
+  const twofoldTitle = (name: string) =>
+    `${name} — a second gold ring: two hundred chapters read or heard here ${shownWhen}`;
   // STILL KNOCKING (Oct 30, 2026) — decided against the SHOWN
   // set on the rows themselves, like the hundredfold: each
   // shown row IS its day's row, so the purple glow is true at
@@ -2888,11 +3094,26 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
   // chapters, and an opens-only country has none.)
   const hundredfoldClause = (c: HbCountryRow): string => {
     const names: string[] = [];
-    if (countryHundredfoldSignOn(c)) names.push(c.name);
+    if (countryHundredfoldSignOn(c) && !countryTwofoldSignOn(c))
+      names.push(c.name);
     for (const s of subsOf(c.code))
-      if (subHundredfoldOn(s)) names.push(s.name);
+      if (subHundredfoldOn(s) && !subTwofoldOn(s)) names.push(s.name);
     return names.length
       ? `; a gold ring marks ${names.join(" and ")} — the hundredfold: a hundred chapters read or heard there ${shownWhen}`
+      : "";
+  };
+  // The aria voice of the second ring, in hundredfoldClause's
+  // own shape: the places within this country that wear BOTH
+  // rings in the shown day, named plainly — and the first
+  // ring's clause above yields them to this one, so a place
+  // at two hundred is spoken once, at its full count.
+  const twofoldClause = (c: HbCountryRow): string => {
+    const names: string[] = [];
+    if (countryTwofoldSignOn(c)) names.push(c.name);
+    for (const s of subsOf(c.code))
+      if (subTwofoldOn(s)) names.push(s.name);
+    return names.length
+      ? `; two gold rings mark ${names.join(" and ")} — two hundred chapters read or heard there ${shownWhen}`
       : "";
   };
 
@@ -2970,9 +3191,11 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               (subHaloOn(s)
                 ? "; a green ring marks it — book finished here today"
                 : "") +
-              (subHundredfoldOn(s)
-                ? `; a gold ring marks it — the hundredfold: a hundred chapters read or heard here ${shownWhen}`
-                : "") +
+              (subTwofoldOn(s)
+                ? `; two gold rings mark it — two hundred chapters read or heard here ${shownWhen}`
+                : subHundredfoldOn(s)
+                  ? `; a gold ring marks it — the hundredfold: a hundred chapters read or heard here ${shownWhen}`
+                  : "") +
               (subStillKnockingOn(s)
                 ? `; a purple glow marks it — still knocking: a hundred visits here ${shownWhen}`
                 : "") +
@@ -3024,9 +3247,9 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
     }
     if (modeOf(c.code) === "ember") {
       const subs = subsOf(c.code);
-      return `reading recorded across ${c.name} — ${fmt(c.total)} ${c.total === 1 ? "chapter" : "chapters"} ${shownWhen}; ${c.name} itself rests as a faint ember, not lit, and its divisions are lit where recorded: ${subs.map((s) => subdivisionPhrase(s) + watchClause(s)).join("; ")}${ringClause(c)}${hundredfoldClause(c)}${knockingClause(c)}${watchHonorClause(c)}${countryWatchHeartOn(c) ? watchClause(c) : ""}`;
+      return `reading recorded across ${c.name} — ${fmt(c.total)} ${c.total === 1 ? "chapter" : "chapters"} ${shownWhen}; ${c.name} itself rests as a faint ember, not lit, and its divisions are lit where recorded: ${subs.map((s) => subdivisionPhrase(s) + watchClause(s)).join("; ")}${ringClause(c)}${hundredfoldClause(c)}${twofoldClause(c)}${knockingClause(c)}${watchHonorClause(c)}${countryWatchHeartOn(c) ? watchClause(c) : ""}`;
     }
-    return `${mapPhrase(c)}, lit in its own shape${ringClause(c)}${hundredfoldClause(c)}${knockingClause(c)}${watchHonorClause(c)}${watchClause(c)}`;
+    return `${mapPhrase(c)}, lit in its own shape${ringClause(c)}${hundredfoldClause(c)}${twofoldClause(c)}${knockingClause(c)}${watchHonorClause(c)}${watchClause(c)}`;
   };
 
   const figureLabel = gathering
@@ -3647,9 +3870,11 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                     {subHaloOn(s)
                       ? " — book finished here today; a green ring marks it"
                       : ""}
-                    {subHundredfoldOn(s)
-                      ? ` — the hundredfold: a hundred chapters read or heard here ${shownWhen}; a gold ring marks it`
-                      : ""}
+                    {subTwofoldOn(s)
+                      ? ` — two hundred chapters read or heard here ${shownWhen}; two gold rings mark it`
+                      : subHundredfoldOn(s)
+                        ? ` — the hundredfold: a hundred chapters read or heard here ${shownWhen}; a gold ring marks it`
+                        : ""}
                     {stillKnockingClause(s)}
                     {watchHonorFragment(watchHonorOn(s.code))}
                     {watchTitle(s)}
@@ -3670,12 +3895,10 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                     strokeWidth="0.7"
                     strokeOpacity="0.55"
                   />
-                  {/* the subdivision's heart — the bright core of
-                      its light, at its own center: on the disc
-                      that center is the row's heart field — for a
-                      US state, the panel's seat (Nov 5, 2026) */}
-                  <circle cx={s.heart?.cx ?? s.geo.cx} cy={s.heart?.cy ?? s.geo.cy} r="6.5" fill="#ffdf8a" opacity="0.3" />
-                  <circle cx={s.heart?.cx ?? s.geo.cx} cy={s.heart?.cy ?? s.geo.cy} r="2.6" fill="#fff3c4" />
+                  {/* the subdivision's heart no longer sits
+                      here — it rides the lifted heads layer
+                      below, over the ocean, tied to this center
+                      by its stem (Dec 1, 2026) */}
                 </g>
                 ) : (
                   // OPENS-ONLY subdivision (Oct 27, 2026): the
@@ -3738,6 +3961,57 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                 />
               ) : null
             )}
+            {/* THE STEMS (Dec 1, 2026) — one thin, quiet line
+                from each lifted head down to its place's true
+                point, with a small foot at the point itself, so
+                the floating light can never be mistaken for
+                another place's: the stem is a tether, drawn under
+                the heads and over the fills, in the lights' own
+                cream at a whisper of strength. Only full lights
+                wear heads — an ember or opens-only place has no
+                heart to lift and keeps its resting disc. */}
+            {mapRows.map((c) => {
+              if (!c.centroid || tierOf(c) !== "full") return null;
+              const hd = headFor(c.code, c.centroid.cx, c.centroid.cy);
+              return (
+                <g key={`stem-${c.code}`} aria-hidden="true">
+                  <line x1={c.centroid.cx} y1={c.centroid.cy} x2={hd.cx} y2={hd.cy} stroke="#ffe1a1" strokeWidth="0.7" strokeOpacity="0.38" />
+                  <circle cx={c.centroid.cx} cy={c.centroid.cy} r="1.1" fill="#f6d47c" opacity="0.75" />
+                </g>
+              );
+            })}
+            {shownSubdivisions.map((s) => {
+              if (!s.geo || s.total <= 0) return null;
+              const ax = s.heart?.cx ?? s.geo.cx;
+              const ay = s.heart?.cy ?? s.geo.cy;
+              const hd = headFor(s.code, ax, ay);
+              return (
+                <g key={`stem-${s.code}`} aria-hidden="true">
+                  <line x1={ax} y1={ay} x2={hd.cx} y2={hd.cy} stroke="#ffe9b0" strokeWidth="0.7" strokeOpacity="0.38" />
+                  <circle cx={ax} cy={ay} r="1.1" fill="#fff3c4" opacity="0.75" />
+                </g>
+              );
+            })}
+            {/* THE LIFTED SUBDIVISION HEADS (Dec 1, 2026) — each
+                lit subdivision's heart (halo and core, breathing
+                on the same delay as its silhouette) drawn at its
+                lifted seat over the water; the silhouette group
+                above keeps the place's title and its fill. */}
+            {shownSubdivisions.map((s, i) => {
+              if (!s.geo || s.total <= 0) return null;
+              const hd = headFor(s.code, s.heart?.cx ?? s.geo.cx, s.heart?.cy ?? s.geo.cy);
+              return (
+                <g
+                  key={`head-${s.code}`}
+                  className="hb-glow"
+                  style={{ animationDelay: `${((i + 2) % 5) * 0.9}s` }}
+                  aria-hidden="true"
+                >
+                  <circle cx={hd.cx} cy={hd.cy} r="6.5" fill="#ffdf8a" opacity="0.3" />
+                  <circle cx={hd.cx} cy={hd.cy} r="2.6" fill="#fff3c4" />
+                </g>
+              );
+            })}
             {/* country hearts — a small bright core at each lit
                 country's center; for a counted country with no
                 polygon, the heart carries a fuller halo and ring
@@ -3805,6 +4079,7 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                 );
               }
               const r = lightRadius(c.total);
+              const hd = headFor(c.code, c.centroid.cx, c.centroid.cy);
               return (
                 <g
                   key={`heart-${c.code}`}
@@ -3817,15 +4092,15 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   </title>
                   {c.geo ? (
                     <>
-                      <circle cx={c.centroid.cx} cy={c.centroid.cy} r="4.0" fill="#e4b95c" opacity="0.25" />
-                      <circle cx={c.centroid.cx} cy={c.centroid.cy} r="1.7" fill="#f6d47c" />
+                      <circle cx={hd.cx} cy={hd.cy} r="4.0" fill="#e4b95c" opacity="0.25" />
+                      <circle cx={hd.cx} cy={hd.cy} r="1.7" fill="#f6d47c" />
                     </>
                   ) : (
                     <>
-                      <circle cx={c.centroid.cx} cy={c.centroid.cy} r={r * 2.1} fill="#e4b95c" opacity="0.16" />
+                      <circle cx={hd.cx} cy={hd.cy} r={r * 2.1} fill="#e4b95c" opacity="0.16" />
                       <circle
-                        cx={c.centroid.cx}
-                        cy={c.centroid.cy}
+                        cx={hd.cx}
+                        cy={hd.cy}
                         r={r}
                         fill="#e4b95c"
                         fillOpacity="0.30"
@@ -3833,7 +4108,7 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                         strokeWidth="1"
                         strokeOpacity="0.85"
                       />
-                      <circle cx={c.centroid.cx} cy={c.centroid.cy} r={Math.max(2.2, r * 0.5)} fill="#f6d47c" />
+                      <circle cx={hd.cx} cy={hd.cy} r={Math.max(2.2, r * 0.5)} fill="#f6d47c" />
                     </>
                   )}
                 </g>
@@ -3883,6 +4158,48 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                     label={`${c.name} — a blue inner trace: a video was watched here ${shownWhen}`}
                   />
                 ) : null
+              ) : null
+            )}
+            {/* THE TWOFOLD RING (Dec 1, 2026) — the second
+                gold ring, drawn just before the hundredfold
+                rings so its band stands OUTSIDE theirs: where
+                a place's shown day brought two hundred or
+                more chapters, two steady gold rings nest
+                beyond the ivory — the hundredfold, twice —
+                and a little "200" sits on the outer ring at
+                its top, the line running through it. A
+                country's second ring ENCOMPASSES it when one
+                of its subdivisions bears the twofold
+                (countryTwofoldOn), as the first ring does. */}
+            {mapRows.map((c) =>
+              countryTwofoldSignOn(c) ? (
+                c.geo ? (
+                  <TwofoldRingMark
+                    key={`twofold-${c.code}`}
+                    idKey={c.code}
+                    d={c.geo.path}
+                    label={twofoldTitle(c.name)}
+                  />
+                ) : c.centroid ? (
+                  <TwofoldRingMark
+                    key={`twofold-${c.code}`}
+                    idKey={c.code}
+                    cx={c.centroid.cx}
+                    cy={c.centroid.cy}
+                    r={lightRadius(c.total) * 2.1 + 16}
+                    label={twofoldTitle(c.name)}
+                  />
+                ) : null
+              ) : null
+            )}
+            {shownSubdivisions.map((s) =>
+              subTwofoldOn(s) && s.geo ? (
+                <TwofoldRingMark
+                  key={`twofold-${s.code}`}
+                  idKey={s.code}
+                  d={s.geo.path}
+                  label={twofoldTitle(s.name)}
+                />
               ) : null
             )}
             {/* THE HUNDREDFOLD RING (Oct 30, 2026) — drawn just
@@ -4014,8 +4331,8 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               watchHonorOn(c.code) && c.centroid ? (
                 <WatchHonorMark
                   key={`watch-honor-${c.code}`}
-                  cx={c.centroid.cx}
-                  cy={c.centroid.cy}
+                  cx={headFor(c.code, c.centroid.cx, c.centroid.cy).cx}
+                  cy={headFor(c.code, c.centroid.cx, c.centroid.cy).cy}
                   label={watchHonorTitle(c.name)}
                 />
               ) : null
@@ -4024,8 +4341,8 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               watchHonorOn(s.code) && s.geo ? (
                 <WatchHonorMark
                   key={`watch-honor-${s.code}`}
-                  cx={s.heart?.cx ?? s.geo.cx}
-                  cy={s.heart?.cy ?? s.geo.cy}
+                  cx={headFor(s.code, s.heart?.cx ?? s.geo.cx, s.heart?.cy ?? s.geo.cy).cx}
+                  cy={headFor(s.code, s.heart?.cx ?? s.geo.cx, s.heart?.cy ?? s.geo.cy).cy}
                   label={watchHonorTitle(s.name)}
                 />
               ) : null
@@ -4246,6 +4563,9 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
             {anyHundredfold
               ? ` A gold ring — the hundredfold: 100 chapters read or heard here ${shownWhen}.`
               : ""}
+            {anyTwofold
+              ? ` Two gold rings — two hundred chapters read or heard here ${shownWhen}: to God be the glory, and thanks to the homes that opened the Word there.`
+              : ""}
             {anyStillKnocking
               ? ` A purple glow — still knocking: 100 visits here ${shownWhen}.`
               : ""}
@@ -4420,6 +4740,22 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               </svg>
               <span className="text-[15px] leading-snug text-[#f6efdb]">
                 Hundredfold — 100 chapters in a day
+              </span>
+            </li>
+            <li className="flex items-center gap-3">
+              <svg
+                viewBox="0 0 26 26"
+                aria-hidden="true"
+                focusable="false"
+                className="h-[26px] w-[26px] shrink-0"
+              >
+                <circle cx="13" cy="13" r="11" fill="none" stroke="#e4b95c" strokeWidth="2.6" strokeOpacity="0.2" />
+                <circle cx="13" cy="13" r="11" fill="none" stroke="#e4b95c" strokeWidth="1.3" strokeOpacity="0.9" />
+                <circle cx="13" cy="13" r="6.8" fill="none" stroke="#e4b95c" strokeWidth="2.2" strokeOpacity="0.2" />
+                <circle cx="13" cy="13" r="6.8" fill="none" stroke="#e4b95c" strokeWidth="1.1" strokeOpacity="0.9" />
+              </svg>
+              <span className="text-[15px] leading-snug text-[#f6efdb]">
+                The hundredfold, twice — 200 chapters in a day
               </span>
             </li>
             <li className="flex items-center gap-3">
@@ -4636,9 +4972,11 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                         {subHaloOn(s)
                           ? " — book finished here today; a green ring marks it"
                           : ""}
-                        {subHundredfoldOn(s)
-                          ? ` — the hundredfold: a hundred chapters read or heard here ${shownWhen}; a gold ring marks it`
-                          : ""}
+                        {subTwofoldOn(s)
+                          ? ` — two hundred chapters read or heard here ${shownWhen}; two gold rings mark it`
+                          : subHundredfoldOn(s)
+                            ? ` — the hundredfold: a hundred chapters read or heard here ${shownWhen}; a gold ring marks it`
+                            : ""}
                         {stillKnockingClause(s)}
                         {watchHonorFragment(watchHonorOn(s.code))}
                         {watchTitle(s)}
@@ -4755,6 +5093,33 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                       idKey={`panel-${s.code}`}
                       d={s.geo.path}
                       label={`${s.name} — a blue inner trace: a video was watched here ${shownWhen}`}
+                    />
+                  ) : null
+                )}
+                {/* THE TWOFOLD (Dec 1, 2026) — the second
+                    gold ring in the panel, drawn before the
+                    hundredfold rings so the two nest here as
+                    they do on the disc: the country's outline
+                    first when the United States encompasses
+                    it, then the states' own — and the little
+                    "200" seated on the outer ring, which this
+                    larger scale seats on places the disc
+                    cannot. */}
+                {usCountryRow?.geo && countryTwofoldSignOn(usCountryRow) ? (
+                  <TwofoldRingMark
+                    key="us-twofold-US"
+                    idKey="panel-US"
+                    d={usCountryRow.geo.path}
+                    label={twofoldTitle(usCountryRow.name)}
+                  />
+                ) : null}
+                {usShownSubdivisions.map((s) =>
+                  subTwofoldOn(s) && s.geo ? (
+                    <TwofoldRingMark
+                      key={`us-twofold-${s.code}`}
+                      idKey={`panel-${s.code}`}
+                      d={s.geo.path}
+                      label={twofoldTitle(s.name)}
                     />
                   ) : null
                 )}
@@ -4905,6 +5270,7 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                 // no chip can run off the edge again.
                 const bookFinished = countryHaloOn(c);
                 const hundredfoldSign = countryHundredfoldSignOn(c);
+                const twofoldSign = countryTwofoldSignOn(c);
                 const knockingSign = countryStillKnockingSignOn(c);
                 const watchHonorSign = watchHonorOn(c.code);
                 const honored = bookFinished || hundredfoldSign || knockingSign || watchHonorSign;
@@ -4974,8 +5340,11 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                             : "book finished"}
                         </span>
                       )}
-                      {hundredfoldSign && (
+                      {hundredfoldSign && !twofoldSign && (
                         <span className="text-[#e4b95c]">· hundredfold</span>
+                      )}
+                      {twofoldSign && (
+                        <span className="text-[#e4b95c]">· the hundredfold, twice</span>
                       )}
                       {watchHonorSign && (
                         <span className="text-[#8fd8ff]">· ten videos watched</span>
@@ -5018,6 +5387,7 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                       // stats, in their marks' own colors.
                       const bookFinished = subHaloOn(s);
                       const hundredfoldSign = subHundredfoldOn(s);
+                      const twofoldSign = subTwofoldOn(s);
                       const knockingSign = subStillKnockingOn(s);
                       const watchHonorSign = watchHonorOn(s.code);
                       const honored = bookFinished || hundredfoldSign || knockingSign || watchHonorSign;
@@ -5084,8 +5454,11 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                                   : "book finished"}
                               </span>
                             )}
-                            {hundredfoldSign && (
+                            {hundredfoldSign && !twofoldSign && (
                               <span className="text-[#e4b95c]">· hundredfold</span>
+                            )}
+                            {twofoldSign && (
+                              <span className="text-[#e4b95c]">· the hundredfold, twice</span>
                             )}
                             {watchHonorSign && (
                               <span className="text-[#8fd8ff]">· ten videos watched</span>

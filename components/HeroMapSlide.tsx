@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import worldMap from "@/lib/world-map.json";
+import headLift from "@/lib/map-head-lift.json";
 import {
   EMBER_FILL_OPACITY,
   EMBER_STROKE_MAX_OPACITY,
@@ -18,12 +19,14 @@ import {
   countryHundredfoldOn,
   countryStillKnockingDeepOn,
   countryStillKnockingOn,
+  countryTwofoldOn,
   emberOpacityForOpens,
   emberStrokeForOpens,
   hundredfold,
   kindled,
   lightModeForCountry,
   stillKnocking,
+  twofold,
   watchHonorPlaces,
   worldGlowOn,
 } from "@/lib/heartbeat-display";
@@ -317,6 +320,27 @@ const world = worldMap as {
   extraCentroids?: Record<string, { name: string; cx: number; cy: number }>;
   subdivisions?: Record<string, WorldCountry>;
 };
+/** THE LIFTED HEADS (Dec 1, 2026 — Jason's idea, built as a proof
+ *  for his crown): a lit place's heart no longer sits on its own
+ *  land, hiding what is under it. The head — the heart's halo and
+ *  core — floats up over the nearest ocean, and a thin, quiet stem
+ *  ties it back down to the place's true point, which never moves:
+ *  the silhouette, the rings, the traces, and every other mark stay
+ *  exactly where they were earned. The head positions are computed
+ *  against the vendored geography (lib/map-head-lift.json — every
+ *  head wholly over water with its halo, inside the disc, and clear
+ *  of every other head; screen-north preferred, the nearest water
+ *  otherwise), so no head can cover another place's land or light. */
+const HEAD_LIFT = headLift as Record<string, { x: number; y: number }>;
+function headFor(
+  code: string,
+  ax: number,
+  ay: number
+): { cx: number; cy: number } {
+  const h = HEAD_LIFT[code];
+  return h ? { cx: h.x, cy: h.y } : { cx: ax, cy: ay };
+}
+
 
 /* The render treatment — copied verbatim from BodyHeartbeat.tsx
  * (its silhouette warmth, glow and radius curves, and the map
@@ -531,6 +555,140 @@ function HundredfoldRingMark({
           strokeOpacity="0.88"
         />
       </g>
+    </g>
+  );
+}
+
+/** The twofold ring (Dec 1, 2026) — BodyHeartbeat's
+ *  TwofoldRingMark: a second gold ring outside the
+ *  hundredfold's, with the little "200" seated on it at
+ *  its top, the line running through the digits.
+ *  Voiceless here, like every hero mark — the real map
+ *  below names it. */
+function pathTopSeat(d: string): { x: number; y: number; width: number } | null {
+  const nums = d.match(/-?\d+\.?\d*(?:e-?\d+)?/g);
+  if (!nums || nums.length < 2) return null;
+  let topX = 0;
+  let topY = Infinity;
+  let minX = Infinity;
+  let maxX = -Infinity;
+  for (let i = 0; i + 1 < nums.length; i += 2) {
+    const x = parseFloat(nums[i]);
+    const y = parseFloat(nums[i + 1]);
+    if (!Number.isFinite(x) || !Number.isFinite(y)) continue;
+    if (x < minX) minX = x;
+    if (x > maxX) maxX = x;
+    if (y < topY) {
+      topY = y;
+      topX = x;
+    }
+  }
+  if (!Number.isFinite(topY) || !Number.isFinite(minX)) return null;
+  return { x: topX, y: topY, width: maxX - minX };
+}
+
+function TwofoldRingMark({
+  idKey,
+  d,
+  cx,
+  cy,
+  r,
+}: {
+  idKey: string;
+  d?: string;
+  cx?: number;
+  cy?: number;
+  r?: number;
+}) {
+  if (!d) {
+    if (cx === undefined || cy === undefined || r === undefined) return null;
+    return (
+      <g>
+        <circle
+          cx={cx}
+          cy={cy}
+          r={r}
+          fill="none"
+          stroke={HUNDREDFOLD_RING}
+          strokeWidth="3.4"
+          strokeOpacity="0.2"
+        />
+        <circle
+          cx={cx}
+          cy={cy}
+          r={r}
+          fill="none"
+          stroke={HUNDREDFOLD_RING}
+          strokeWidth="1.5"
+          strokeOpacity="0.9"
+        />
+        <text
+          x={cx}
+          y={cy - r}
+          textAnchor="middle"
+          dominantBaseline="central"
+          fill="#ffe1a1"
+          stroke="#0a1f14"
+          strokeWidth={24 * 0.13}
+          strokeOpacity="0.38"
+          paintOrder="stroke"
+          style={{
+            fontSize: 24,
+            fontWeight: 700,
+            fontFamily: "inherit",
+            letterSpacing: "0.02em",
+          }}
+        >
+          200
+        </text>
+      </g>
+    );
+  }
+  const clipId = `hero-twofold-${idKey.replace(/[^A-Za-z0-9-]/g, "")}`;
+  const seat = pathTopSeat(d);
+  const numeralSize = seat ? Math.min(24, (seat.width - 6) * 0.32) : 0;
+  return (
+    <g>
+      <clipPath id={clipId}>
+        <path d={`M-200 -200 H1200 V1200 H-200 Z ${d}`} clipRule="evenodd" />
+      </clipPath>
+      <g clipPath={`url(#${clipId})`}>
+        <path
+          d={d}
+          fill="none"
+          stroke={HUNDREDFOLD_RING}
+          strokeWidth="15"
+          strokeOpacity="0.2"
+        />
+        <path
+          d={d}
+          fill="none"
+          stroke={HUNDREDFOLD_RING}
+          strokeWidth="11.5"
+          strokeOpacity="0.88"
+        />
+      </g>
+      {seat && numeralSize >= 12 ? (
+        <text
+          x={seat.x}
+          y={seat.y - 4}
+          textAnchor="middle"
+          dominantBaseline="central"
+          fill="#ffe1a1"
+          stroke="#0a1f14"
+          strokeWidth={numeralSize * 0.13}
+          strokeOpacity="0.38"
+          paintOrder="stroke"
+          style={{
+            fontSize: numeralSize,
+            fontWeight: 700,
+            fontFamily: "inherit",
+            letterSpacing: "0.02em",
+          }}
+        >
+          200
+        </text>
+      ) : null}
     </g>
   );
 }
@@ -997,6 +1155,9 @@ function HeroMapDayLayer({
   const subHundredfoldOn = (s: SubdivisionDisplay) => hundredfold(s);
   const countryHundredfoldSignOn = (c: CountryDisplay) =>
     countryHundredfoldOn(c, subdivisions);
+  const subTwofoldOn = (s: SubdivisionDisplay) => twofold(s);
+  const countryTwofoldSignOn = (c: CountryDisplay) =>
+    countryTwofoldOn(c, subdivisions);
   const subStillKnockingOn = (s: SubdivisionDisplay) => stillKnocking(s);
   const countryStillKnockingSignOn = (c: CountryDisplay) =>
     countryStillKnockingOn(c, subdivisions);
@@ -1267,8 +1428,8 @@ function HeroMapDayLayer({
                     strokeWidth="0.7"
                     strokeOpacity="0.55"
                   />
-                  <circle cx={s.geo.cx} cy={s.geo.cy} r="6.5" fill="#ffdf8a" opacity="0.3" />
-                  <circle cx={s.geo.cx} cy={s.geo.cy} r="2.6" fill="#fff3c4" />
+                  {/* the subdivision's heart rides the lifted
+                      heads layer below (Dec 1, 2026) */}
                 </g>
               ) : (
                 <path
@@ -1298,6 +1459,46 @@ function HeroMapDayLayer({
               <StillKnockingTraceMark key={`knocking-trace-${s.code}`} idKey={s.code} d={s.geo.path} />
             ) : null
           )}
+          {/* THE STEMS + LIFTED SUBDIVISION HEADS (Dec 1,
+              2026) — as on the real map: each full light's heart
+              floats over the nearest ocean on a thin stem tied
+              to its true point (lib/map-head-lift.json), so the
+              portrait can never disagree with the map below. */}
+          {countries.map((c) => {
+            if (!c.centroid || tierOf(c) !== "full") return null;
+            const hd = headFor(c.code, c.centroid.cx, c.centroid.cy);
+            return (
+              <g key={`stem-${c.code}`} aria-hidden="true">
+                <line x1={c.centroid.cx} y1={c.centroid.cy} x2={hd.cx} y2={hd.cy} stroke="#ffe1a1" strokeWidth="0.7" strokeOpacity="0.38" />
+                <circle cx={c.centroid.cx} cy={c.centroid.cy} r="1.1" fill="#f6d47c" opacity="0.75" />
+              </g>
+            );
+          })}
+          {subdivisions.map((s) => {
+            if (!s.geo || s.total <= 0) return null;
+            const hd = headFor(s.code, s.geo.cx, s.geo.cy);
+            return (
+              <g key={`stem-${s.code}`} aria-hidden="true">
+                <line x1={s.geo.cx} y1={s.geo.cy} x2={hd.cx} y2={hd.cy} stroke="#ffe9b0" strokeWidth="0.7" strokeOpacity="0.38" />
+                <circle cx={s.geo.cx} cy={s.geo.cy} r="1.1" fill="#fff3c4" opacity="0.75" />
+              </g>
+            );
+          })}
+          {subdivisions.map((s, i) => {
+            if (!s.geo || s.total <= 0) return null;
+            const hd = headFor(s.code, s.geo.cx, s.geo.cy);
+            return (
+              <g
+                key={`head-${s.code}`}
+                className="hb-glow"
+                style={{ animationDelay: `${((i + 2) % 5) * 0.9}s` }}
+                aria-hidden="true"
+              >
+                <circle cx={hd.cx} cy={hd.cy} r="6.5" fill="#ffdf8a" opacity="0.3" />
+                <circle cx={hd.cx} cy={hd.cy} r="2.6" fill="#fff3c4" />
+              </g>
+            );
+          })}
           {/* country hearts — the bright core of each full light;
               an ember or opens-only place with no silhouette rests
               as its faint disc, heartless, as on the real map.
@@ -1343,6 +1544,7 @@ function HeroMapDayLayer({
               );
             }
             const r = lightRadius(c.total);
+            const hd = headFor(c.code, c.centroid.cx, c.centroid.cy);
             return (
               <g
                 key={`heart-${c.code}`}
@@ -1351,15 +1553,15 @@ function HeroMapDayLayer({
               >
                 {c.geo ? (
                   <>
-                    <circle cx={c.centroid.cx} cy={c.centroid.cy} r="4.0" fill="#e4b95c" opacity="0.25" />
-                    <circle cx={c.centroid.cx} cy={c.centroid.cy} r="1.7" fill="#f6d47c" />
+                    <circle cx={hd.cx} cy={hd.cy} r="4.0" fill="#e4b95c" opacity="0.25" />
+                    <circle cx={hd.cx} cy={hd.cy} r="1.7" fill="#f6d47c" />
                   </>
                 ) : (
                   <>
-                    <circle cx={c.centroid.cx} cy={c.centroid.cy} r={r * 2.1} fill="#e4b95c" opacity="0.16" />
+                    <circle cx={hd.cx} cy={hd.cy} r={r * 2.1} fill="#e4b95c" opacity="0.16" />
                     <circle
-                      cx={c.centroid.cx}
-                      cy={c.centroid.cy}
+                      cx={hd.cx}
+                      cy={hd.cy}
                       r={r}
                       fill="#e4b95c"
                       fillOpacity="0.30"
@@ -1367,7 +1569,7 @@ function HeroMapDayLayer({
                       strokeWidth="1"
                       strokeOpacity="0.85"
                     />
-                    <circle cx={c.centroid.cx} cy={c.centroid.cy} r={Math.max(2.2, r * 0.5)} fill="#f6d47c" />
+                    <circle cx={hd.cx} cy={hd.cy} r={Math.max(2.2, r * 0.5)} fill="#f6d47c" />
                   </>
                 )}
               </g>
@@ -1392,6 +1594,29 @@ function HeroMapDayLayer({
                   fallbackR={lightRadius(c.total) * 2.1 + 2}
                 />
               ) : null
+            ) : null
+          )}
+          {/* the twofold gold rings — just before the
+              hundredfold's, so the second ring stands outside
+              the first as it does on the real map */}
+          {countries.map((c) =>
+            countryTwofoldSignOn(c) ? (
+              c.geo ? (
+                <TwofoldRingMark key={`twofold-${c.code}`} idKey={c.code} d={c.geo.path} />
+              ) : c.centroid ? (
+                <TwofoldRingMark
+                  key={`twofold-${c.code}`}
+                  idKey={c.code}
+                  cx={c.centroid.cx}
+                  cy={c.centroid.cy}
+                  r={lightRadius(c.total) * 2.1 + 16}
+                />
+              ) : null
+            ) : null
+          )}
+          {subdivisions.map((s) =>
+            subTwofoldOn(s) && s.geo ? (
+              <TwofoldRingMark key={`twofold-${s.code}`} idKey={s.code} d={s.geo.path} />
             ) : null
           )}
           {/* the hundredfold gold rings — just before the ivory,
@@ -1478,8 +1703,8 @@ function HeroMapDayLayer({
             watchHonorSet.has(c.code) && c.centroid ? (
               <WatchHonorMark
                 key={`watch-honor-${c.code}`}
-                cx={c.centroid.cx}
-                cy={c.centroid.cy}
+                cx={headFor(c.code, c.centroid.cx, c.centroid.cy).cx}
+                cy={headFor(c.code, c.centroid.cx, c.centroid.cy).cy}
               />
             ) : null
           )}
@@ -1487,8 +1712,8 @@ function HeroMapDayLayer({
             watchHonorSet.has(s.code) && s.geo ? (
               <WatchHonorMark
                 key={`watch-honor-${s.code}`}
-                cx={s.geo.cx}
-                cy={s.geo.cy}
+                cx={headFor(s.code, s.geo.cx, s.geo.cy).cx}
+                cy={headFor(s.code, s.geo.cx, s.geo.cy).cy}
               />
             ) : null
           )}

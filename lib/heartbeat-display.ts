@@ -242,6 +242,56 @@ export function countryHundredfoldOn(
  *  never a new color. (Red stays kindling's alone.) */
 export const HUNDREDFOLD_RING = "#e4b95c";
 
+/** THE TWOFOLD — THE HUNDREDFOLD, TWICE (Jason, Dec 1,
+ *  2026 — ruled the day Singapore first wore the gold, its
+ *  shown day at 113 chapters and still climbing: "I think
+ *  there should be a marker for 200 like there is for
+ *  100"): when a place's SHOWN day brings TWO hundred or
+ *  more chapters, that place wears a SECOND steady gold
+ *  ring, nested outside the hundredfold's — the
+ *  hundredfold, twice. Matthew 13's own words top out at
+ *  a hundredfold, so the second ring invents no name: it
+ *  says the count plainly — two hundred chapters read or
+ *  heard — in its ring, in the little "200" seated on the
+ *  ring, and in the map's words, and the glory goes to
+ *  God, with thanks to the homes reading there (the
+ *  acknowledgment is carried in the component's caption
+ *  and voices; its record stands in HEARTBEAT.md). The
+ *  count is the row's `total` and nothing else, read off
+ *  the shown day's own row exactly as the hundredfold
+ *  reads it — a past day browsed in the record wears the
+ *  second ring on its own count, exactly as it stood
+ *  that day. The ring is the hundredfold's own gold
+ *  (HUNDREDFOLD_RING), steady as its brother: no new
+ *  color, no breathing, no fanfare — a kept sign for the
+ *  day. A kindled place can never wear it: kindling
+ *  needs a total of zero. Pure function — the disc and
+ *  the closer-look panel render what this decides, so
+ *  the two surfaces always agree. */
+export const TWOFOLD_TOTAL_THRESHOLD = 200;
+
+export function twofold(row: { total: number }): boolean {
+  return row.total >= TWOFOLD_TOTAL_THRESHOLD;
+}
+
+/** A country's second ring encompasses it exactly as the
+ *  first does (countryHundredfoldOn's rule, re-ruled by
+ *  Jason late on Oct 31, 2026): when one of a country's
+ *  own places bears the twofold, the second ring ALSO
+ *  encompasses the whole country — both rings stand at
+ *  both seats: the place's around the place, the
+ *  country's around the country. A country standing in
+ *  its own count keeps its second ring as before. */
+export function countryTwofoldOn(
+  row: { code: string; total: number },
+  subdivisions: readonly SubdivisionCountLike[]
+): boolean {
+  if (twofold(row)) return true;
+  return subdivisionsOfCountry(subdivisions, row.code).some((s) =>
+    twofold(s)
+  );
+}
+
 /** STILL KNOCKING (Jason, Oct 30, 2026 — named for the friend
  *  at midnight in Luke 11, who would not stop knocking until
  *  the door opened): when a place's SHOWN day brings a
