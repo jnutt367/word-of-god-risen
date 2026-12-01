@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import worldMap from "@/lib/world-map.json";
-import headLift from "@/lib/map-head-lift.json";
 import {
   EMBER_FILL_OPACITY,
   EMBER_STROKE_MAX_OPACITY,
@@ -320,36 +319,17 @@ const world = worldMap as {
   extraCentroids?: Record<string, { name: string; cx: number; cy: number }>;
   subdivisions?: Record<string, WorldCountry>;
 };
-/** THE LIFTED HEADS (Dec 1, 2026 — Jason's idea, built as a proof
- *  for his crown): a lit place's heart no longer sits on its own
- *  land, hiding what is under it. The head — the heart's halo and
- *  core — floats up over the nearest ocean, and a thin, quiet stem
- *  ties it back down to the place's true point, which never moves:
- *  the silhouette, the rings, the traces, and every other mark stay
- *  exactly where they were earned. The head positions are computed
- *  against the vendored geography (lib/map-head-lift.json — every
- *  head wholly over water with its halo, inside the disc, and clear
- *  of every other head; screen-north preferred, the nearest water
- *  otherwise), so no head can cover another place's land or light.
- *  RE-SCOPED THE SAME DAY (Dec 1, 2026, later — Jason's ruling:
- *  "Negative on both. ONLY the heads that have the big giant
- *  light for the ones we had prayed for and then after prayer
- *  they read — ONLY those — and they go into the ocean so we
- *  can clearly see who they belong to."): the lift now belongs
- *  to each day's answered places alone — the places that earned
- *  the raised answered sun on that day, decided by the caller
- *  under the real map's own answered rule (see answeredByDate
- *  below). Every other head rests at its true point again,
- *  exactly as the portrait stood before the lift. */
-const HEAD_LIFT = headLift as Record<string, { x: number; y: number }>;
-function headFor(
-  code: string,
-  ax: number,
-  ay: number
-): { cx: number; cy: number } {
-  const h = HEAD_LIFT[code];
-  return h ? { cx: h.x, cy: h.y } : { cx: ax, cy: ay };
-}
+/** THE LIFTED HEADS — RETIRED (Dec 1, 2026, Jason's settled
+ *  ruling, the same day the lift was built and twice
+ *  re-scoped): for one day a lit place's heart could float
+ *  up over the nearest ocean on a thin stem — first every
+ *  place's head, then each day's answered places' alone.
+ *  Jason ruled the whole family down: the lifted marks
+ *  covered the map. The portrait now follows the real map
+ *  exactly, as it did before the lift: every head rests at
+ *  its true point, and an answered day's testimony stands
+ *  in words at the slide's head (see the answered line in
+ *  HeroMapDayLayer), never in marks over the land. */
 /** The empty answered set, for a day no prayer was answered on. */
 const NO_ANSWERED_CODES: ReadonlySet<string> = new Set();
 
@@ -995,11 +975,11 @@ export default function HeroMapSlide({
     }
   }
 
-  // THE ANSWERED DAYS (Dec 1, 2026, later — the lift's
-  // re-scope, Jason's ruling): for each day in the record, the
-  // places whose head may lift on that day's portrait — the
-  // map's own answered rule, read off the whole record exactly
-  // as BodyHeartbeat decides it for today: a place records its
+  // THE ANSWERED DAYS (Dec 1, 2026, later): for each day in
+  // the record, the places that day's portrait names in its
+  // answered line at the slide's head — the map's own
+  // answered rule, read off the whole record exactly as
+  // BodyHeartbeat decides it for today: a place records its
   // FIRST chapters that day, having OPENED on an earlier day
   // (the prayer stood before the answer came). The two chosen
   // places — the Philippines and Sudan — keep their own law
@@ -1009,6 +989,10 @@ export default function HeroMapSlide({
   // in ascending order so "before that day" is exact; today's
   // rows are the payload's own, as rankedHeroMapDays takes
   // them, and a history row dated today never double-counts.
+  // (The set first served the lift's re-scope — the answered
+  // places' heads alone went into the ocean — until Jason
+  // retired the lift the same day and the testimony moved
+  // into these words.)
   const answeredByDate = new Map<string, Set<string>>();
   {
     const chaptersOfRow = (r: {
@@ -1141,6 +1125,68 @@ export default function HeroMapSlide({
   );
 }
 
+/** THE ANSWERED SUNBURST GLYPH (Dec 1, 2026) — the emblem at
+ *  the left of the answered line at the slide's head, drawn
+ *  in the same grammar as the real map's (twelve short rays,
+ *  the gold-white ring in its double stroke, a bright core),
+ *  at the size of the line it introduces. One mark total,
+ *  above the portrait's disc, never over land. Decorative:
+ *  the line of text beside it carries the whole meaning. */
+function AnsweredSunGlyph() {
+  const rays = Array.from({ length: 12 }, (_, k) => {
+    const a = (Math.PI / 6) * k;
+    return {
+      x1: 20 + 10.5 * Math.cos(a),
+      y1: 20 + 10.5 * Math.sin(a),
+      x2: 20 + 14.5 * Math.cos(a),
+      y2: 20 + 14.5 * Math.sin(a),
+    };
+  });
+  return (
+    <svg
+      viewBox="0 0 40 40"
+      width="22"
+      height="22"
+      aria-hidden="true"
+      focusable="false"
+      className="shrink-0"
+    >
+      {rays.map((r, k) => (
+        <line
+          key={k}
+          x1={r.x1}
+          y1={r.y1}
+          x2={r.x2}
+          y2={r.y2}
+          stroke="#ffe9a8"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeOpacity="0.9"
+        />
+      ))}
+      <circle
+        cx="20"
+        cy="20"
+        r="8.5"
+        fill="none"
+        stroke="#fff3c4"
+        strokeWidth="3.4"
+        strokeOpacity="0.22"
+      />
+      <circle
+        cx="20"
+        cy="20"
+        r="8.5"
+        fill="none"
+        stroke="#fff3c4"
+        strokeWidth="1.7"
+        strokeOpacity="0.95"
+      />
+      <circle cx="20" cy="20" r="3.4" fill="#fff8dc" />
+    </svg>
+  );
+}
+
 /** One day's portrait — the slide as it always was, drawn for a
  *  single day's rows: the same normalization, the same imported
  *  decisions, the same marks in the same order. Layers stack and
@@ -1221,18 +1267,23 @@ function HeroMapDayLayer({
   const allTimeOpensOfSubdivision = (s: PlaceRow): number =>
     Math.max(s.opens, lifetimeOpensBySubdivision.get(s.code) ?? 0);
 
-  // THE LIFT, RE-SCOPED (Dec 1, 2026, later): this day's
-  // answered places alone lift — the caller's set, decided by
-  // the map's own answered rule for this day. headForPlace is
-  // the one door every head, stem, and head-riding badge
-  // passes through: an answered place takes its vendored seat
-  // over the water; any other place gets its true point back.
-  const headForPlace = (
-    code: string,
-    ax: number,
-    ay: number
-  ): { cx: number; cy: number } =>
-    answeredCodes.has(code) ? headFor(code, ax, ay) : { cx: ax, cy: ay };
+  // THE ANSWERED LINE'S NAMES (Dec 1, 2026): this day's
+  // answered set — the caller's codes, decided by the map's
+  // own answered rule for this day — turned into the names
+  // the line at the slide's head speaks, in the set's own
+  // order. The names are the vendored geography's (the
+  // portrait's rows carry no names of their own); a code
+  // the geography cannot name speaks its code rather than
+  // staying silent. When the set is empty, no line stands.
+  const answeredNames: string[] = [];
+  for (const code of answeredCodes) {
+    answeredNames.push(
+      world.countries[code]?.name ??
+        world.extraCentroids?.[code]?.name ??
+        world.subdivisions?.[code]?.name ??
+        code
+    );
+  }
 
   // The decisions — every one an imported pure function, read off
   // today's rows, in BodyHeartbeat's own arrangement (v3.1.1:
@@ -1551,39 +1602,14 @@ function HeroMapDayLayer({
               <StillKnockingTraceMark key={`knocking-trace-${s.code}`} idKey={s.code} d={s.geo.path} />
             ) : null
           )}
-          {/* THE STEMS + LIFTED SUBDIVISION HEADS (Dec 1,
-              2026) — as on the real map: each full light's heart
-              floats over the nearest ocean on a thin stem tied
-              to its true point (lib/map-head-lift.json), so the
-              portrait can never disagree with the map below.
-              (Re-scoped the same day: only this day's answered
-              places lift, so only they wear stems.) */}
-          {countries.map((c) => {
-            if (!c.centroid || tierOf(c) !== "full") return null;
-            const hd = headForPlace(c.code, c.centroid.cx, c.centroid.cy);
-            if (hd.cx === c.centroid.cx && hd.cy === c.centroid.cy)
-              return null;
-            return (
-              <g key={`stem-${c.code}`} aria-hidden="true">
-                <line x1={c.centroid.cx} y1={c.centroid.cy} x2={hd.cx} y2={hd.cy} stroke="#ffe1a1" strokeWidth="0.7" strokeOpacity="0.38" />
-                <circle cx={c.centroid.cx} cy={c.centroid.cy} r="1.1" fill="#f6d47c" opacity="0.75" />
-              </g>
-            );
-          })}
-          {subdivisions.map((s) => {
-            if (!s.geo || s.total <= 0) return null;
-            const hd = headForPlace(s.code, s.geo.cx, s.geo.cy);
-            if (hd.cx === s.geo.cx && hd.cy === s.geo.cy) return null;
-            return (
-              <g key={`stem-${s.code}`} aria-hidden="true">
-                <line x1={s.geo.cx} y1={s.geo.cy} x2={hd.cx} y2={hd.cy} stroke="#ffe9b0" strokeWidth="0.7" strokeOpacity="0.38" />
-                <circle cx={s.geo.cx} cy={s.geo.cy} r="1.1" fill="#fff3c4" opacity="0.75" />
-              </g>
-            );
-          })}
+          {/* THE SUBDIVISION HEADS — each lit subdivision's
+              heart at its own center, as on the real map.
+              (The stems that tied the lifted heads down for
+              one day — Dec 1, 2026 — are retired with the
+              lift itself, on Jason's settled ruling: no
+              lifted heads, no stems, on either surface.) */}
           {subdivisions.map((s, i) => {
             if (!s.geo || s.total <= 0) return null;
-            const hd = headForPlace(s.code, s.geo.cx, s.geo.cy);
             return (
               <g
                 key={`head-${s.code}`}
@@ -1591,8 +1617,8 @@ function HeroMapDayLayer({
                 style={{ animationDelay: `${((i + 2) % 5) * 0.9}s` }}
                 aria-hidden="true"
               >
-                <circle cx={hd.cx} cy={hd.cy} r="6.5" fill="#ffdf8a" opacity="0.3" />
-                <circle cx={hd.cx} cy={hd.cy} r="2.6" fill="#fff3c4" />
+                <circle cx={s.geo.cx} cy={s.geo.cy} r="6.5" fill="#ffdf8a" opacity="0.3" />
+                <circle cx={s.geo.cx} cy={s.geo.cy} r="2.6" fill="#fff3c4" />
               </g>
             );
           })}
@@ -1641,7 +1667,7 @@ function HeroMapDayLayer({
               );
             }
             const r = lightRadius(c.total);
-            const hd = headForPlace(c.code, c.centroid.cx, c.centroid.cy);
+            const hd = c.centroid;
             return (
               <g
                 key={`heart-${c.code}`}
@@ -1800,8 +1826,8 @@ function HeroMapDayLayer({
             watchHonorSet.has(c.code) && c.centroid ? (
               <WatchHonorMark
                 key={`watch-honor-${c.code}`}
-                cx={headForPlace(c.code, c.centroid.cx, c.centroid.cy).cx}
-                cy={headForPlace(c.code, c.centroid.cx, c.centroid.cy).cy}
+                cx={c.centroid.cx}
+                cy={c.centroid.cy}
               />
             ) : null
           )}
@@ -1809,8 +1835,8 @@ function HeroMapDayLayer({
             watchHonorSet.has(s.code) && s.geo ? (
               <WatchHonorMark
                 key={`watch-honor-${s.code}`}
-                cx={headForPlace(s.code, s.geo.cx, s.geo.cy).cx}
-                cy={headForPlace(s.code, s.geo.cx, s.geo.cy).cy}
+                cx={s.geo.cx}
+                cy={s.geo.cy}
               />
             ) : null
           )}
@@ -1820,6 +1846,26 @@ function HeroMapDayLayer({
             portrait day's world reached a thousand visits */}
         {worldGlow ? <WorldGlowRimMark filterId="hero-map-bow" /> : null}
       </svg>
+      {/* The answered line (Dec 1, 2026 — the real map's rule,
+          followed here as in every mark): on a day a prayer
+          was answered, the testimony stands in words at the
+          slide's head — one quiet line naming the day's
+          answered set, with the one sunburst at its left as
+          its emblem — and no mark over the land says it.
+          It belongs to the day, not to the best-five pass:
+          it stands whenever this portrait's own day earned
+          it, fading with its day like the caption below. */}
+      {answeredNames.length > 0 ? (
+        <p className="absolute inset-x-0 top-5 flex items-center justify-center gap-2 px-6 text-center text-[13px] font-medium tracking-wide text-cream-100/85 sm:top-7 sm:text-sm">
+          <AnsweredSunGlyph />
+          <span>
+            Prayed for — and then they read:{" "}
+            <span className="font-semibold text-gold-300">
+              {answeredNames.join(" · ")}
+            </span>
+          </span>
+        </p>
+      ) : null}
       {/* The day's name (Nov 2, 2026) — carried only on the
           best-five pass: the day's real date in long form and
           its real chapter count, small at the slide's foot in

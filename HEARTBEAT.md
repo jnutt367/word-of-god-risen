@@ -1995,3 +1995,89 @@ and respect," and "the second ring could have a little
   stem rises through its rings from the anchor, as the
   lift's own law prescribes).
 
+
+## The answered line — the testimony in words at the top (Dec 1, 2026)
+
+Jason, in the evening, looking at the map with the day's
+answered places lifted into the ocean on their stems —
+the United Kingdom, Ireland, Canada, and Massachusetts
+wearing their raised suns: "The map just needs to have
+the marks that show we prayed for and then they read —
+just have it mention them at the top in the ocean at
+this point. Do you not see this mark is covering all
+the rest of the map for readability? Can we think of a
+proper solution?" The solution he settled, confirming
+the proposal with his own layout addition: "that big
+sun burst looking thingy can be to the left of that?"
+
+- **The lift retires entirely.** Built that morning,
+  re-scoped at midday to the answered places alone, and
+  retired by nightfall: no lifted heads, no stems, for
+  any place — answered or not. Every place's light rests
+  at its true home, exactly as the map stood before the
+  lift. The vendored seat table
+  (`lib/map-head-lift.json`) stays in the repo as the
+  record of the experiment; nothing reads it.
+- **The giant answered suns retire with it.** The wide,
+  radiant burst (Nov 2, 2026; raised Nov 5) is gone from
+  the disc. An answered place keeps only a **small light
+  at its true home**: its own traced shape in low gold,
+  as it rested beneath the old sun, and one small
+  gold-white ring around its heart — the old burst's
+  ring in the ivory double-stroke grammar, shrunk to
+  the heart's own scale (r=10.5 against the heart's 4.0
+  halo; r=15 around the fuller light of a place known
+  only by its center). It covers no neighbor and claims
+  no ground beyond the place's own shape.
+- **The testimony moves into words at the top.** One
+  quiet line at the map's head, above the disc where the
+  golden scroll stands: **"Prayed for — and then they
+  read: United Kingdom · Ireland · Canada ·
+  Massachusetts"** — the day's answered set in the map's
+  own order (the Philippines first on its day, then
+  every place the standing answered rule finds — opened
+  on an earlier day, first chapters today — then the
+  chosen place on its day), the names in the lights'
+  gold, and **one sunburst at the line's left** as its
+  emblem: the old burst's own grammar — twelve rays,
+  the double-stroked ring, a bright core — at the size
+  of the line it introduces. When the set is empty, no
+  line renders. The disc's own top ocean was measured
+  for the words and found too pinched — inside the rim
+  the Arctic water narrows to a few hundred units
+  between the northern coasts, and no honest line at a
+  readable size rests wholly over water there (the same
+  proof that moved the legend off the disc on
+  Oct 29, 2026) — so the words stand over the deep
+  panel at the disc's head, at full size, and never
+  over land at all.
+- **Every voice agrees.** The caption under the disc
+  speaks the line's words for the whole set; the
+  figure's aria speaks them once ("Prayed for — and
+  then they read: …"); each answered place's title names
+  its small ring ("a small gold ring at its light:
+  prayer answered"); and the legend's answered swatch —
+  a miniature sunburst since Nov 2 — now shows the
+  small ring itself, as every swatch shows its own
+  mark. The candles, the knocking discipline, and the
+  answered rule itself are untouched: a place still
+  earns its answered day only when the prayer stood
+  before the answer came.
+- **The hero slide follows.** The portrait's stems and
+  lifted heads retire in the same commit; each day's
+  portrait carries the same line at the slide's head
+  whenever its own day earned one, the names read from
+  the vendored geography, fading with its day like the
+  foot caption. The portrait's marks remain voiceless,
+  as always — the line is the day's testimony, not a
+  mark.
+- **Non-regression, named.** Pass 2 stands untouched:
+  the light sizes, the Netherlands (513.3, 614.3) and
+  Belgium (509.5, 624.7) centroids in
+  `lib/world-map.json`, the hundredfold and twofold
+  rings and their words, the traces, the embers, still
+  knocking, and the crowned House Sound
+  (`house-sound-crowned-2026-11-30`). The answered
+  decisions themselves — `answeredPlaces`, the
+  Philippines' and Sudan's own blocks — are read, not
+  changed; only their rendering moved.

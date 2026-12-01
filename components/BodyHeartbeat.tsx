@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import heartbeat from "@/data/heartbeat.json";
 import worldMap from "@/lib/world-map.json";
-import headLift from "@/lib/map-head-lift.json";
 import {
   EMBER_FILL_OPACITY,
   EMBER_STROKE_MAX_OPACITY,
@@ -235,7 +234,10 @@ import { isVideoOpen } from "@/lib/video-open";
  * wears the ordinary marks like any neighbor. Both signs
  * belong to the live default, never to day browsing. See
  * the decision block below (prayerLightOn /
- * prayerAnsweredToday).
+ * prayerAnsweredToday). (Dec 1, 2026: the wide mark is
+ * retired — the answered day now wears the small ring at
+ * home and speaks in the line at the map's head; see
+ * AnsweredHomeMark.)
  *
  * THE PRAYER HANDS, WIDENED (Nov 5, 2026, Jason's word —
  * "see where are the places that most are in need of
@@ -255,6 +257,9 @@ import { isVideoOpen } from "@/lib/video-open";
  * RAISED answered sun for that day — raised, so the
  * day's other lights stay visible beneath it — and
  * from the next day, the ordinary marks alone.
+ * (Dec 1, 2026: the raised sun is retired with the lift;
+ * the answered day now wears the small ring at home and
+ * is named in the line at the map's head.)
  *
  * THE CHOSEN PLACE (Nov 5, 2026, Jason's word — "pick
  * one place that's never been even clicked that's
@@ -265,6 +270,9 @@ import { isVideoOpen } from "@/lib/video-open";
  * all. It stands until the Word is first opened there;
  * that day Sudan wears the raised sun, and the candle
  * is done. (CHOSEN_PRAYER_CODE in the decision block.)
+ * (Dec 1, 2026: Sudan's answered day will wear the small
+ * ring and join the line at the map's head, like every
+ * answered place — the raised sun is retired.)
  *
  * THE GOLDEN SCROLL (Nov 3, 2026, Jason's crown — born of a
  * dictation that heard "squirrel" for SCROLL, and kept
@@ -501,36 +509,20 @@ interface WorldCentroid {
 }
 
 
-/** THE LIFTED HEADS (Dec 1, 2026 — Jason's idea, built as a proof
- *  for his crown): a lit place's heart no longer sits on its own
- *  land, hiding what is under it. The head — the heart's halo and
- *  core — floats up over the nearest ocean, and a thin, quiet stem
- *  ties it back down to the place's true point, which never moves:
- *  the silhouette, the rings, the traces, and every other mark stay
- *  exactly where they were earned. The head positions are computed
- *  against the vendored geography (lib/map-head-lift.json — every
- *  head wholly over water with its halo, inside the disc, and clear
- *  of every other head; screen-north preferred, the nearest water
- *  otherwise), so no head can cover another place's land or light.
- *  RE-SCOPED THE SAME DAY (Dec 1, 2026, later — Jason's ruling:
- *  "Negative on both. ONLY the heads that have the big giant
- *  light for the ones we had prayed for and then after prayer
- *  they read — ONLY those — and they go into the ocean so we
- *  can clearly see who they belong to."): the lift now belongs
- *  to the answered places alone — the places wearing the raised
- *  answered sun that day (see answeredHeadCodes in the
- *  component). Every other head rests at its true point again,
- *  exactly as the map stood before the lift; the table keeps
- *  every place's seat, so any place's answered day can lift it. */
-const HEAD_LIFT = headLift as Record<string, { x: number; y: number }>;
-function headFor(
-  code: string,
-  ax: number,
-  ay: number
-): { cx: number; cy: number } {
-  const h = HEAD_LIFT[code];
-  return h ? { cx: h.x, cy: h.y } : { cx: ax, cy: ay };
-}
+/** THE LIFTED HEADS — RETIRED (Dec 1, 2026, Jason's settled
+ *  ruling, the same day the lift was built and twice re-scoped):
+ *  for one day a lit place's heart could float up over the
+ *  nearest ocean on a thin stem — first every place's head,
+ *  then the answered places' alone. Jason, looking at the
+ *  result, ruled the whole family down: the lifted marks
+ *  "cover all the rest of the map for readability." There is
+ *  no lift anymore, for any place, answered or not: every
+ *  place's light rests at its true home, and the answered
+ *  day's testimony is carried in words at the map's head
+ *  instead (see answeredNames in the component and
+ *  AnsweredHomeMark below). The vendored seat table
+ *  (lib/map-head-lift.json) stays in the repo as the record
+ *  of the experiment; nothing reads it. */
 
 const hb = heartbeat as HeartbeatData;
 const world = worldMap as {
@@ -1833,125 +1825,78 @@ function PrayerHandsMarkPanel({
 }
 
 /** PRAYER ANSWERED (Nov 2, 2026 — Jason: "that one would
- *  be big") — the candle's successor for ONE day: the
- *  first day the Philippines records chapter activity,
- *  the place wears this wide, radiant mark instead. It is
- *  built to be impossible to mistake for an ordinary read:
- *  where a chapter light's whole halo spans ~27 units and
- *  the widest ring ~37, this burst runs to 60 — a broad
- *  soft halo, TWELVE rays, a gold-white ring at r=36 in
- *  the ivory ring's double-stroke grammar but far wider,
- *  and a bright core over the country's own radiant fill.
- *  It breathes on the lights' .hb-glow (steady under
- *  reduced motion, like them). Drawn last in the disc's
- *  group, over the ordinary light the day also earned —
- *  the day after, only that ordinary light remains.
+ *  be big") — the candle's successor for ONE day: the first
+ *  day a prayed-for place records chapter activity. For
+ *  most of its life the mark was big on purpose — a wide,
+ *  radiant burst, raised off the place from Nov 5, 2026 so
+ *  the day's other lights stayed visible beneath it.
  *
- *  THE RAISED SUN (Nov 5, 2026 — Jason's design, the
- *  night the Philippines also earned its first BLUE
- *  WATCH TRACE and the burst, centered on the country,
- *  buried the blue completely: Jason could not see it,
- *  and neither could the kids who love the mark): the
- *  whole burst now rises straight up off the country by
- *  SUN_LIFT units into the open sea above, and a thin
- *  gold line — the pin — runs from the sun's underside
- *  down INTO the country's own light, ending in a small
- *  dot on the ground it celebrates. The country itself
- *  keeps only its traced shape in low gold beneath, so
- *  the blue trace inside its border reads clear: sun
- *  above, line down, blue within — both honors visible
- *  at once, and the line leaves no doubt which place
- *  the sun belongs to. The pin is drawn FIRST, under
- *  the burst, so the sun sits on its point like a
- *  balloon on a string. */
-function PrayerAnsweredMark({
+ *  THE SMALL MARK AT HOME (Dec 1, 2026 — Jason's settled
+ *  ruling, the day the lift retired): looking at the map,
+ *  Jason ruled that the raised suns "cover all the rest of
+ *  the map for readability" — so the burst is retired, and
+ *  the testimony moved into words at the map's head (the
+ *  line above the disc, with its one sunburst emblem; see
+ *  answeredNames in the component). What the place itself
+ *  keeps is small and at home: its own traced shape in low
+ *  gold, exactly as it rested beneath the old sun, and one
+ *  small gold-white ring around its heart — the answered
+ *  ring of the old burst, shrunk to the heart's own scale
+ *  (r=10.5 against the heart's 4.0 halo), in the ivory
+ *  ring's double-stroke grammar. It breathes on the
+ *  lights' .hb-glow, claims no ground beyond the place's
+ *  own shape, and covers no neighbor's light. Drawn last
+ *  in the disc's group, over the ordinary light the day
+ *  also earned — the day after, only that light remains.
+ *  A place known only by its center (no shape to trace)
+ *  wears the same ring a little wider (r=15), around the
+ *  fuller light a centroid carries. */
+function AnsweredHomeMark({
   d,
   cx,
   cy,
+  r = 10.5,
   label,
 }: {
   d: string;
   cx: number;
   cy: number;
+  r?: number;
   label: string;
 }) {
-  // THE RAISED SUN (Nov 5, 2026): the burst's center
-  // rides SUN_LIFT units above the country's own center;
-  // the country's traced shape stays at home in low gold.
-  const SUN_LIFT = 88;
-  const sy = cy - SUN_LIFT;
-  const rays = Array.from({ length: 12 }, (_, k) => {
-    const a = (Math.PI / 6) * k;
-    return {
-      x1: cx + 41 * Math.cos(a),
-      y1: sy + 41 * Math.sin(a),
-      x2: cx + 56 * Math.cos(a),
-      y2: sy + 56 * Math.sin(a),
-    };
-  });
   return (
     <g className="hb-glow">
       <title>{label}</title>
-      {/* The pin: a thin gold line from the sun's
-          underside down into the country's own light,
-          ending in a small dot on the ground it
-          celebrates — drawn first, under the burst. */}
-      <line
-        x1={cx}
-        y1={sy + 34}
-        x2={cx}
-        y2={cy}
-        stroke="#ffe9a8"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeOpacity="0.85"
-      />
-      <circle cx={cx} cy={cy} r="3.5" fill="#ffe9a8" opacity="0.95" />
-      {/* The country's own traced shape, in low gold at
-          home — the burst no longer fills it, so the
-          blue watch trace inside its border reads clear. */}
-      <path d={d} fill="#ffdf8a" fillRule="evenodd" fillOpacity="0.18" />
+      {/* The place's own traced shape, in low gold at
+          home — the ground the old sun rested over, kept
+          exactly as it was; it fills nothing but the
+          place itself. */}
+      {d ? (
+        <path d={d} fill="#ffdf8a" fillRule="evenodd" fillOpacity="0.18" />
+      ) : null}
+      {/* The small answered ring at the heart — the old
+          burst's ring in miniature: a soft wide pass under
+          a bright thin one, the double-stroke grammar
+          every ring on this map speaks. */}
       <circle
         cx={cx}
-        cy={sy}
-        r="60"
-        fill="#ffdf8a"
-        opacity="0.32"
-        filter="url(#hb-soft)"
-      />
-      {rays.map((r, k) => (
-        <line
-          key={k}
-          x1={r.x1}
-          y1={r.y1}
-          x2={r.x2}
-          y2={r.y2}
-          stroke="#ffe9a8"
-          strokeWidth="3"
-          strokeLinecap="round"
-          strokeOpacity="0.9"
-        />
-      ))}
-      <circle
-        cx={cx}
-        cy={sy}
-        r="36"
+        cy={cy}
+        r={r}
         fill="none"
         stroke="#fff3c4"
-        strokeWidth="7.5"
+        strokeWidth="5"
         strokeOpacity="0.22"
       />
       <circle
         cx={cx}
-        cy={sy}
-        r="36"
+        cy={cy}
+        r={r}
         fill="none"
         stroke="#fff3c4"
-        strokeWidth="3"
+        strokeWidth="2"
         strokeOpacity="0.95"
       />
-      <circle cx={cx} cy={sy} r="11" fill="#fff8dc" opacity="0.9" />
-      <circle cx={cx} cy={sy} r="5.5" fill="#ffffff" opacity="0.95" />
+      <circle cx={cx} cy={cy} r="3.2" fill="#fff8dc" opacity="0.9" />
     </g>
   );
 }
@@ -1994,6 +1939,71 @@ function GoldenScrollGlyph() {
       />
       <rect x="3.5" y="2.5" width="5.5" height="23" rx="2.75" fill="#e4b95c" />
       <rect x="31" y="2.5" width="5.5" height="23" rx="2.75" fill="#e4b95c" />
+    </svg>
+  );
+}
+
+/** THE ANSWERED SUNBURST GLYPH (Dec 1, 2026) — the one
+ *  sunburst that remains on the map, shrunk to an emblem:
+ *  it stands at the left of the answered line at the map's
+ *  head (Jason's placement: "that big sun burst looking
+ *  thingy can be to the left of that?"), drawn in the old
+ *  burst's own grammar — twelve short rays, the gold-white
+ *  ring in its double stroke, a bright core — at the size
+ *  of the line it introduces. One mark total, above the
+ *  disc, never over land. Decorative: the line of text
+ *  beside it carries the whole meaning. */
+function AnsweredSunGlyph() {
+  const rays = Array.from({ length: 12 }, (_, k) => {
+    const a = (Math.PI / 6) * k;
+    return {
+      x1: 20 + 10.5 * Math.cos(a),
+      y1: 20 + 10.5 * Math.sin(a),
+      x2: 20 + 14.5 * Math.cos(a),
+      y2: 20 + 14.5 * Math.sin(a),
+    };
+  });
+  return (
+    <svg
+      viewBox="0 0 40 40"
+      width="26"
+      height="26"
+      aria-hidden="true"
+      focusable="false"
+      className="shrink-0"
+    >
+      {rays.map((r, k) => (
+        <line
+          key={k}
+          x1={r.x1}
+          y1={r.y1}
+          x2={r.x2}
+          y2={r.y2}
+          stroke="#ffe9a8"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeOpacity="0.9"
+        />
+      ))}
+      <circle
+        cx="20"
+        cy="20"
+        r="8.5"
+        fill="none"
+        stroke="#fff3c4"
+        strokeWidth="3.4"
+        strokeOpacity="0.22"
+      />
+      <circle
+        cx="20"
+        cy="20"
+        r="8.5"
+        fill="none"
+        stroke="#fff3c4"
+        strokeWidth="1.7"
+        strokeOpacity="0.95"
+      />
+      <circle cx="20" cy="20" r="3.4" fill="#fff8dc" />
     </svg>
   );
 }
@@ -2699,10 +2709,14 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
   //       countryChaptersRecorded reads read/heard only.
   //   (2) THE ANSWERED DAY: on the FIRST day of that
   //       activity — active in today's rows, never active
-  //       before today — the candle is replaced for that
-  //       day by PrayerAnsweredMark, the big radiant sign
-  //       (prayerAnsweredToday); from the next day the
-  //       Philippines wears the ordinary marks alone.
+  //       before today — the candle gives way for that day
+  //       to the small answered ring at the Philippines'
+  //       heart, and its name joins the answered line at
+  //       the map's head (prayerAnsweredToday; the big
+  //       radiant sign it wore until Dec 1, 2026 is
+  //       retired — see AnsweredHomeMark); from the next
+  //       day the Philippines wears the ordinary marks
+  //       alone.
   // Both signs belong to the live default: while day
   // browsing neither renders (the answered mark reads
   // today's rows; the candle is a present-tense sign), the
@@ -2735,7 +2749,7 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
   const prayerLightTitle =
     "Philippines — a warm, candle-like light: praying for you — we are praying the Word will be opened here";
   const prayerAnsweredTitle =
-    "Philippines — a wide, radiant light: prayer answered — the Word was opened here today, after prayer";
+    "Philippines — a small gold ring at its light: prayer answered — the Word was opened here today, after prayer";
 
   // THE PRAYER FAMILY, GENERALIZED (Nov 5, 2026 — Jason's
   // word; the design notes stand at the top of this file).
@@ -2755,9 +2769,11 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
   //       on the first day such a place records chapter
   //       activity — active in today's rows, never
   //       active on any earlier day of the record — it
-  //       wears the RAISED answered sun for that day
-  //       (Jason's rule: raised, so the day's other
-  //       lights stay visible beneath it).
+  //       wears the small answered ring at its own heart
+  //       for that day, and its name joins the answered
+  //       line at the map's head. (Until Dec 1, 2026 it
+  //       wore the raised answered sun; Jason retired
+  //       the sun that day — see AnsweredHomeMark.)
   //   (3) THE CHOSEN PLACE: Sudan (CHOSEN_PRAYER_CODE) —
   //       never clicked, at war, in famine — wears the
   //       full candle until the Word is first opened
@@ -2968,34 +2984,32 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
   // Nov 12, 2026 (Jason's ruling) — see the removal notes at
   // the disc, the closer-look panel, and the legend.
   const answeredPlaceTitle = (name: string) =>
-    `${name} — a wide, radiant light, raised so the day's other lights stay visible beneath it: prayer answered — the Word was opened here today, after prayer`;
+    `${name} — a small gold ring at its light: prayer answered — the Word was opened here today, after prayer`;
   const chosenPrayerTitle =
     "Sudan — a warm, candle-like light: praying for you — a place at war, chosen for prayer before the Word has been opened here; we are praying it will be";
   const chosenAnsweredTitle =
-    "Sudan — a wide, radiant light: prayer answered — the Word was opened here today, after prayer";
+    "Sudan — a small gold ring at its light: prayer answered — the Word was opened here today, after prayer";
 
-  // THE LIFT, RE-SCOPED (Dec 1, 2026, later — Jason's ruling,
-  // at the lift's note above): only an answered place's head
-  // goes into the ocean. The answered set is the map's own —
-  // the places wearing the raised answered sun today:
-  // answeredPlaces, the Philippines on its answered day, and
-  // the chosen place on its day. headForPlace is the one door
-  // every head, stem, and head-riding badge passes through:
-  // an answered place takes its vendored seat over the water;
-  // any other place gets its own true point back, untouched.
-  const answeredHeadCodes = new Set<string>(
-    answeredPlaces.map((p) => p.code)
-  );
-  if (prayerAnsweredToday) answeredHeadCodes.add("PH");
-  if (chosenAnsweredToday) answeredHeadCodes.add(CHOSEN_PRAYER_CODE);
-  const headForPlace = (
-    code: string,
-    ax: number,
-    ay: number
-  ): { cx: number; cy: number } =>
-    answeredHeadCodes.has(code)
-      ? headFor(code, ax, ay)
-      : { cx: ax, cy: ay };
+  // THE ANSWERED LINE (Dec 1, 2026 — Jason's settled
+  // ruling, the day the lift and the raised suns retired):
+  // the answered day's testimony is carried in WORDS at
+  // the top of the map, not in marks over the land — one
+  // quiet line at the map's head naming the day's answered
+  // set, with one sunburst at its left as its emblem. The
+  // set is the map's own answered logic, unchanged: the
+  // Philippines on its answered day, every place in
+  // answeredPlaces (opened on an earlier day, first
+  // chapters today), and the chosen place on its day. The
+  // names stand in that order — the Philippines first, as
+  // the family's first answered prayer — and when the set
+  // is empty, no line renders at all. The places themselves
+  // keep only the small answered ring at their own hearts
+  // (AnsweredHomeMark); every light on the disc rests at
+  // its true home, as the map stood before the lift.
+  const answeredNames: string[] = [];
+  if (prayerAnsweredToday) answeredNames.push("Philippines");
+  for (const p of answeredPlaces) answeredNames.push(p.name);
+  if (chosenAnsweredToday) answeredNames.push("Sudan");
 
   // THE GOLD RING (Oct 28, 2026) — decided against the SHOWN
   // set, but the sign belongs to TODAY: haloDate is today's date
@@ -3306,22 +3320,20 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
   // The prayer signs speak in the figure's own voice (they
   // carry legend rows, so — unlike the unsaid deep tier —
   // they are named): the candle as what it is, prayer and
-  // never a count, and the answered mark on its one day.
+  // never a count, and the answered day in the words of
+  // the line at the map's head, spoken once for the whole
+  // answered set (Dec 1, 2026 — the testimony moved into
+  // words; each answered place also wears a small gold
+  // ring at its own light).
   const prayerAria =
-    (prayerAnsweredToday
-      ? " The Philippines wears a wide, radiant light — a prayer answered: the Word was opened there today, after prayer."
-      : prayerLightOn
-        ? " A warm, candle-like light rests on the Philippines. It is not a count — it marks prayer: we are praying for the Philippines, that the Word will be opened there."
-        : "") +
-    (chosenAnsweredToday
-      ? " Sudan wears a wide, radiant light — a prayer answered: the Word was opened there today, after prayer."
-      : chosenCandleOn
-        ? " A warm, candle-like light rests on Sudan — a place chosen for prayer before the Word has been opened there. It is not a count — it marks prayer: we are praying for Sudan, that the Word will be opened there."
-        : "") +
-    (answeredPlaces.length
-      ? ` ${answeredPlaces.map((p) => p.name).join(", ")} ${
-          answeredPlaces.length === 1 ? "wears" : "wear"
-        } a wide, radiant light, raised so the day's other lights stay visible beneath it — a prayer answered: the Word was opened there today, after prayer.`
+    (prayerLightOn
+      ? " A warm, candle-like light rests on the Philippines. It is not a count — it marks prayer: we are praying for the Philippines, that the Word will be opened there."
+      : "") +
+    (chosenCandleOn
+      ? " A warm, candle-like light rests on Sudan — a place chosen for prayer before the Word has been opened there. It is not a count — it marks prayer: we are praying for Sudan, that the Word will be opened there."
+      : "") +
+    (answeredNames.length
+      ? ` Prayed for — and then they read: ${answeredNames.join(", ")}. A small gold ring rests at each answered place's light — a prayer answered: the Word was opened there today, after prayer.`
       : "");
   // The praying-hands clause that once closed this aria was
   // removed Nov 12, 2026 (Jason's ruling): the hands no longer
@@ -3509,6 +3521,36 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                 .
               </p>
             ))}
+          </div>
+        ) : null}
+        {/* THE ANSWERED LINE (Dec 1, 2026 — Jason's settled
+            ruling): the answered day's testimony in words at
+            the top of the map — "just have it mention them
+            at the top in the ocean" — with the one sunburst
+            at the line's left as its emblem ("that big sun
+            burst looking thingy can be to the left of
+            that?"). It stands at the map's head, above the
+            disc, where the golden scroll stands: the disc's
+            own top ocean was measured for type and found
+            too pinched — inside the rim, the Arctic water
+            narrows to a few hundred units between the
+            northern coasts, and no honest line at a
+            readable size rests wholly over water there
+            (the same proof that moved the legend off the
+            disc on Oct 29, 2026) — so the words stand over
+            the deep panel at the disc's head, at full size,
+            and never over land at all. One quiet line, no
+            pill, the names in the lights' gold; when no
+            prayer was answered today it renders nothing. */}
+        {answeredNames.length > 0 ? (
+          <div className="mx-auto mt-6 flex max-w-3xl items-center justify-center gap-2.5 px-2">
+            <AnsweredSunGlyph />
+            <p className="text-center text-sm font-medium text-cream-100/90 sm:text-[15px]">
+              Prayed for — and then they read:{" "}
+              <span className="font-semibold text-gold-300">
+                {answeredNames.join(" · ")}
+              </span>
+            </p>
           </div>
         ) : null}
         <figure role="img" aria-label={figureLabel + prayerAria} className="-mx-4 mt-6 sm:mx-auto sm:max-w-3xl">
@@ -3929,11 +3971,10 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                     strokeOpacity="0.55"
                   />
                   {/* the subdivision's heart does not sit
-                      here — it rides the heads layer below:
-                      over the ocean on its stem for an answered
-                      place, at this very center for every other
-                      (Dec 1, 2026; the lift re-scoped the same
-                      day) */}
+                      here — it rides the heads layer below, at
+                      this very center: every light rests at
+                      its true home (Dec 1, 2026 — the lift
+                      retired the same day it was built) */}
                 </g>
                 ) : (
                   // OPENS-ONLY subdivision (Oct 27, 2026): the
@@ -3996,53 +4037,22 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                 />
               ) : null
             )}
-            {/* THE STEMS (Dec 1, 2026) — one thin, quiet line
-                from each lifted head down to its place's true
-                point, with a small foot at the point itself, so
-                the floating light can never be mistaken for
-                another place's: the stem is a tether, drawn under
-                the heads and over the fills, in the lights' own
-                cream at a whisper of strength. Only full lights
-                wear heads — an ember or opens-only place has no
-                heart to lift and keeps its resting disc. (Re-scoped
-                the same day: only an answered place's head lifts,
-                so only answered places wear stems — a head resting
-                at its true point needs no tether.) */}
-            {mapRows.map((c) => {
-              if (!c.centroid || tierOf(c) !== "full") return null;
-              const hd = headForPlace(c.code, c.centroid.cx, c.centroid.cy);
-              if (hd.cx === c.centroid.cx && hd.cy === c.centroid.cy)
-                return null;
-              return (
-                <g key={`stem-${c.code}`} aria-hidden="true">
-                  <line x1={c.centroid.cx} y1={c.centroid.cy} x2={hd.cx} y2={hd.cy} stroke="#ffe1a1" strokeWidth="0.7" strokeOpacity="0.38" />
-                  <circle cx={c.centroid.cx} cy={c.centroid.cy} r="1.1" fill="#f6d47c" opacity="0.75" />
-                </g>
-              );
-            })}
-            {shownSubdivisions.map((s) => {
-              if (!s.geo || s.total <= 0) return null;
-              const ax = s.heart?.cx ?? s.geo.cx;
-              const ay = s.heart?.cy ?? s.geo.cy;
-              const hd = headForPlace(s.code, ax, ay);
-              if (hd.cx === ax && hd.cy === ay) return null;
-              return (
-                <g key={`stem-${s.code}`} aria-hidden="true">
-                  <line x1={ax} y1={ay} x2={hd.cx} y2={hd.cy} stroke="#ffe9b0" strokeWidth="0.7" strokeOpacity="0.38" />
-                  <circle cx={ax} cy={ay} r="1.1" fill="#fff3c4" opacity="0.75" />
-                </g>
-              );
-            })}
-            {/* THE LIFTED SUBDIVISION HEADS (Dec 1, 2026) — each
-                lit subdivision's heart (halo and core, breathing
-                on the same delay as its silhouette) drawn at its
-                seat — over the water only for an answered place
-                since the re-scope, at its true point otherwise;
-                the silhouette group above keeps the place's title
-                and its fill. */}
+            {/* THE STEMS — RETIRED (Dec 1, 2026, Jason's
+                settled ruling): the stems tethered the lifted
+                heads to their true points for the one day the
+                lift stood. The lift is retired entire — no
+                lifted heads, no stems, for any place — and
+                every head below is drawn at its place's own
+                heart, where it was earned. */}
+            {/* THE SUBDIVISION HEADS — each lit subdivision's
+                heart (halo and core, breathing on the same
+                delay as its silhouette) drawn at its own
+                center; the silhouette group above keeps the
+                place's title and its fill. */}
             {shownSubdivisions.map((s, i) => {
               if (!s.geo || s.total <= 0) return null;
-              const hd = headForPlace(s.code, s.heart?.cx ?? s.geo.cx, s.heart?.cy ?? s.geo.cy);
+              const hx = s.heart?.cx ?? s.geo.cx;
+              const hy = s.heart?.cy ?? s.geo.cy;
               return (
                 <g
                   key={`head-${s.code}`}
@@ -4050,8 +4060,8 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   style={{ animationDelay: `${((i + 2) % 5) * 0.9}s` }}
                   aria-hidden="true"
                 >
-                  <circle cx={hd.cx} cy={hd.cy} r="6.5" fill="#ffdf8a" opacity="0.3" />
-                  <circle cx={hd.cx} cy={hd.cy} r="2.6" fill="#fff3c4" />
+                  <circle cx={hx} cy={hy} r="6.5" fill="#ffdf8a" opacity="0.3" />
+                  <circle cx={hx} cy={hy} r="2.6" fill="#fff3c4" />
                 </g>
               );
             })}
@@ -4122,7 +4132,7 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                 );
               }
               const r = lightRadius(c.total);
-              const hd = headForPlace(c.code, c.centroid.cx, c.centroid.cy);
+              const hd = c.centroid;
               return (
                 <g
                   key={`heart-${c.code}`}
@@ -4374,8 +4384,8 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               watchHonorOn(c.code) && c.centroid ? (
                 <WatchHonorMark
                   key={`watch-honor-${c.code}`}
-                  cx={headForPlace(c.code, c.centroid.cx, c.centroid.cy).cx}
-                  cy={headForPlace(c.code, c.centroid.cx, c.centroid.cy).cy}
+                  cx={c.centroid.cx}
+                  cy={c.centroid.cy}
                   label={watchHonorTitle(c.name)}
                 />
               ) : null
@@ -4384,8 +4394,8 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               watchHonorOn(s.code) && s.geo ? (
                 <WatchHonorMark
                   key={`watch-honor-${s.code}`}
-                  cx={headForPlace(s.code, s.heart?.cx ?? s.geo.cx, s.heart?.cy ?? s.geo.cy).cx}
-                  cy={headForPlace(s.code, s.heart?.cx ?? s.geo.cx, s.heart?.cy ?? s.geo.cy).cy}
+                  cx={s.heart?.cx ?? s.geo.cx}
+                  cy={s.heart?.cy ?? s.geo.cy}
                   label={watchHonorTitle(s.name)}
                 />
               ) : null
@@ -4394,13 +4404,17 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                 over the lights it celebrates, as the ivory
                 rings are drawn over theirs: on the first day
                 the Philippines records chapter activity, the
-                candle gives way to this wide, radiant mark
-                for that day alone — far larger and brighter
-                than any ordinary light, so an answered prayer
-                can never be mistaken for one more read. From
-                the next day, only the ordinary marks remain. */}
+                candle gives way to the small answered ring at
+                its heart for that day alone, and its name
+                joins the answered line at the map's head.
+                (The wide, radiant mark it wore until Dec 1,
+                2026 — raised as a sun from Nov 5 — is retired:
+                Jason ruled that it covered the map; the
+                testimony now stands in words, and the place
+                keeps only this small ring at home.) From the
+                next day, only the ordinary marks remain. */}
             {prayerAnsweredToday && phGeo ? (
-              <PrayerAnsweredMark
+              <AnsweredHomeMark
                 d={phGeo.path}
                 cx={phGeo.cx}
                 cy={phGeo.cy}
@@ -4408,23 +4422,25 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               />
             ) : null}
             {/* PRAYER ANSWERED, WIDENED (Nov 5, 2026) —
-                the raised sun for every other prayed-for
+                the same small ring for every other prayed-for
                 place on its first day of chapter activity:
                 the knocking places whose first chapter
                 landed today, and the chosen place if its
-                day has come. Raised, by Jason's rule, so
-                the day's other lights stay visible. */}
+                day has come. A place known only by its
+                center wears the ring a little wider, around
+                the fuller light a centroid carries. */}
             {answeredPlaces.map((p) => (
-              <PrayerAnsweredMark
+              <AnsweredHomeMark
                 key={`answered-${p.code}`}
                 d={p.d}
                 cx={p.cx}
                 cy={p.cy}
+                r={p.d ? 10.5 : 15}
                 label={answeredPlaceTitle(p.name)}
               />
             ))}
             {chosenAnsweredToday && chosenGeo ? (
-              <PrayerAnsweredMark
+              <AnsweredHomeMark
                 d={chosenGeo.path}
                 cx={chosenGeo.cx}
                 cy={chosenGeo.cy}
@@ -4615,8 +4631,12 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
             {anyWatchHonor
               ? ` A blue play mark — ten or more videos watched here ${shownWhen}.`
               : ""}
-            {prayerAnsweredToday
-              ? " A wide, radiant light marks the Philippines — a prayer answered: the Word was opened there today, after prayer."
+            {answeredNames.length
+              ? ` Prayed for — and then they read: ${answeredNames.join(", ")} — ${
+                  answeredNames.length === 1
+                    ? "a prayer answered"
+                    : "prayers answered"
+                }: the Word was opened there today, after prayer, and a small gold ring rests at each light.`
               : ""}
             {prayerLightOn
               ? " A warm, candle-like light rests on the Philippines — praying for you: it marks prayer, not a count."
@@ -4706,10 +4726,14 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
             seeking family's two thresholds (75 and 100).
             (Nov 2, 2026: an eighth and ninth row — the
             prayer light's candle and the answered prayer's
-            radiant burst — the map's first marks that are
-            not counts at all: a prayer kept, and a prayer
-            answered. They close the key, in the order the
-            story itself runs.)
+            mark — the map's first marks that are not counts
+            at all: a prayer kept, and a prayer answered.
+            They close the key, in the order the story
+            itself runs. Dec 1, 2026: the answered swatch
+            was a miniature of the wide radiant burst; the
+            burst is retired, and the swatch now shows the
+            small gold ring the place itself wears, as
+            every swatch shows its own mark.)
             (Nov 1, 2026, the lighter-sea pass: the panel
             follows the sea's rim as it was designed to —
             #0b2836 → #174a73 — and the strip takes the
@@ -4870,16 +4894,6 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                 focusable="false"
                 className="h-[26px] w-[26px] shrink-0"
               >
-                <g stroke="#ffe9a8" strokeWidth="1.6" strokeLinecap="round" strokeOpacity="0.9">
-                  <line x1="13" y1="3.5" x2="13" y2="0.7" />
-                  <line x1="13" y1="22.5" x2="13" y2="25.3" />
-                  <line x1="3.5" y1="13" x2="0.7" y2="13" />
-                  <line x1="22.5" y1="13" x2="25.3" y2="13" />
-                  <line x1="19.7" y1="6.3" x2="21.7" y2="4.3" />
-                  <line x1="19.7" y1="19.7" x2="21.7" y2="21.7" />
-                  <line x1="6.3" y1="19.7" x2="4.3" y2="21.7" />
-                  <line x1="6.3" y1="6.3" x2="4.3" y2="4.3" />
-                </g>
                 <circle cx="13" cy="13" r="8.5" fill="none" stroke="#fff3c4" strokeWidth="3" strokeOpacity="0.22" />
                 <circle cx="13" cy="13" r="8.5" fill="none" stroke="#fff3c4" strokeWidth="1.6" strokeOpacity="0.95" />
                 <circle cx="13" cy="13" r="3.6" fill="#fff8dc" />
