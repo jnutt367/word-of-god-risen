@@ -2081,3 +2081,46 @@ sun burst looking thingy can be to the left of that?"
   decisions themselves — `answeredPlaces`, the
   Philippines' and Sudan's own blocks — are read, not
   changed; only their rendering moved.
+
+## The unnamed patch — French Guiana leaves France's silhouette (Dec 1, 2026)
+
+- **Jason's catch.** On today's disc a small tan country stood
+  lit on South America's east coast, and no South American
+  place stood in today's words. A light the day's text does
+  not name breaks the map's first law, so it was hunted as a
+  bug, not explained away.
+- **What it was.** The vendored geography carried France's
+  silhouette as one path of three rings: metropolitan France,
+  Corsica — and French Guiana, seated on South America's
+  northeast coast between Suriname and Brazil. France read
+  thirteen chapters today, so France's gold fill painted all
+  three rings, and Guiana wore a light its own name never
+  earned. Every fill layer that draws a country by its path
+  (the silhouette, the embers, the glows and traces clipped
+  to the shape) carried the same ring; the hero slide's day
+  portraits share the geography and carried it too.
+- **The fix (geography only).** `lib/world-map.json`: the
+  Guiana ring leaves France's path — France keeps its two
+  European rings and its heart seat, untouched — and stands
+  as its own country entry, `GF` "French Guiana", with its
+  own heart seat, so the place exists on the earth whole and
+  can wear its own light under its own name the day the Word
+  is read there. The land layer is unchanged: Guiana's
+  outline still draws as unlit ground, like every place that
+  has not read. A scan of every country's rings found no
+  other foreign territory seated on South America.
+- **Proof.** With today's live payload through the real
+  render path: before, the coast crop shows the gold patch
+  (SAPATCH-COAST-BEFORE); after, South America stands dark
+  from Colombia to Argentina while France still lights in
+  Europe with its heart (SAPATCH-SA-AFTER, SAPATCH-DISC-
+  AFTER, in the map-fix record). The DOM carries no filled
+  Guiana ring anywhere; the only South American fill left on
+  the page is Brazil in the hero slide's November 4
+  portrait, a named day wearing its own date, as designed.
+- **Non-regression, named.** Sudan's candle, the answered
+  line and its small rings, the hundredfold and the
+  hundredfold-twice, the traces, the embers, still knocking,
+  pass-2 sizes and seats, and the crowned House Sound all
+  verified standing on the fixed build; no component code
+  changed — the diff is the geography file and this entry.
