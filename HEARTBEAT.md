@@ -2199,3 +2199,68 @@ sun burst looking thingy can be to the left of that?"
   already a valid place key by its centroid), the typecheck
   and the production build are clean, and no component code
   changed — the diff is the geography file and this entry.
+
+## The Genesis corners — the crowned sheet seats the live disc (Dec 1, 2026)
+
+- **Jason's crown, installed.** The four-corners sheet —
+  Ferguson's placement, the Earth disc resting on a square
+  sheet with an angel at each corner of the sheet — was
+  crowned Dec 1 in its V2 glow-only state ("lets crown it
+  without the winds") and is installed the same evening: the
+  map's live disc now rests inside the crowned frame on the
+  homepage card. The hero slide does not carry it (below).
+- **What the frame is.** One still image
+  (`public/images/map-corners-frame.webp`, built by
+  `map-fix/build_frame_install.py` from the crowned sheet
+  build): the dark-green sheet, the antique double gold
+  neatline, the plinths, and the four angels from their own
+  crowned stills, cut whole, in the blue radiance — Michael
+  (NE), Raphael (SE), Gabriel (SW), Phanuel (NW), 1 Enoch
+  40's four, unnamed as always. The circle at its heart is
+  plain sheet field; the LIVE disc seats over it exactly —
+  the disc face (r=497 of the 1000-unit viewBox) at 67.26%
+  of the sheet's width, centred, measured dead-centre in
+  phone and desktop renders — so every light, ring, trace,
+  and control is the component's own, unreplaced and
+  unrecolored. The acknowledgment line stands under the
+  sheet in words, as in the crowned proof, and the figure's
+  aria carries the same sentence.
+- **Gabriel's polish (Jason's amendment).** "Gabe needs a
+  polish and more glow": his glow layers take ×1.42 against
+  the other three corners' crowned ×1.18 — the company's
+  strongest presence, readable at phone size, still
+  suffused and smooth. The polish is presentation only (his
+  figure is the crowned still, cut whole, never redrawn):
+  a soft head halo in the rim colour, a deeper settle at
+  his feet so the still's floor sheen sinks into his pool,
+  and the tallest, brightest of the light columns.
+- **The domes come off (Jason's approval of the
+  replacement).** The gold arch canopies are removed;
+  nothing built stands over any angel. Each angel's
+  crowning is his own light — a soft column of his blue
+  presence rising off him. The top posts' columns break the
+  frame's top neatline and fade into the sheet's margin —
+  the break is the point — and the bottom posts', whose
+  heads face the disc, rise toward the world and dissolve
+  in the open field before the rim. The neatline and the
+  plinths stay: the frame's metal.
+- **The hero slide does not carry it.** The slide's disc is
+  a full-bleed portrait backdrop inside the rotating hero,
+  not a seated disc in a card; the sheet's square
+  composition has no honest seat there, and forcing it
+  would shrink the portrait's world and fight its lines.
+  The slide stands exactly as it was — the corners belong
+  to the map card.
+- **Non-regression, named.** The answered line and its
+  sunburst at the map's head, the answered places' small
+  gold rings, the hundredfold and the hundredfold-twice,
+  Sudan's candle, the watch traces, the embers, still
+  knocking, pass-2 sizes and seats, day browsing, the zoom
+  controls, and the crowned House Sound
+  (`house-sound-crowned-2026-11-30`) — all verified
+  standing on the installed build: production build clean,
+  phone and desktop renders in the map-fix record
+  (CORNERS-INSTALL-PHONE / -DESKTOP / -GABRIEL-LIVE,
+  2026-12-01). The disc's own rendering is untouched; the
+  change is the frame around it, the acknowledgment line,
+  and one aria sentence.

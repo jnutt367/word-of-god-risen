@@ -3341,6 +3341,18 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
   // people are actually reading — so the aria no longer
   // describes a mark that isn't drawn.
 
+  // THE GENESIS CORNERS clause (Dec 1, 2026 — Jason's crown):
+  // the disc now rests on the crowned sheet — four angels at the
+  // four corners of the earth, holding the four winds
+  // (Revelation 7:1–3) — and the acknowledgment line under the
+  // sheet says so in words, as the map's law requires: the
+  // picture never carries meaning alone. The aria carries the
+  // same sentence, since the figure's role makes its children
+  // presentational. The angels are unnamed here as on the map:
+  // the line names the errand only.
+  const cornersAria =
+    " Around the disc, at the four corners of its sheet, stand four angels holding the four winds — held, until the servants of God are sealed (Revelation 7:1–3).";
+
   // "The Vine Is Growing" (Oct 21, 2026) — the day-by-day record,
   // turned into a growth story on the map's own card: a continuous
   // calendar series (days with no counted beat stand honestly at
@@ -3553,7 +3565,53 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
             </p>
           </div>
         ) : null}
-        <figure role="img" aria-label={figureLabel + prayerAria} className="-mx-4 mt-6 sm:mx-auto sm:max-w-3xl">
+        <figure role="img" aria-label={figureLabel + prayerAria + cornersAria} className="-mx-4 mt-6 sm:mx-auto sm:max-w-3xl">
+          {/* THE GENESIS CORNERS (Dec 1, 2026 — Jason's crown):
+              the disc rests on the crowned sheet — a square
+              dark-green sheet in the manner of Ferguson's 1893
+              map, the antique double gold neatline, and one
+              angel at each corner of the sheet, OUTSIDE the
+              disc: Michael (NE), Raphael (SE), Gabriel (SW),
+              Phanuel (NW) — 1 Enoch 40's four, unnamed on the
+              map, each figure the angel's own crowned-stills
+              art, cut whole, in the blue radiance that is the
+              angels' settled form (white, with blue light);
+              Gabriel's presence the strongest, polished and
+              raised at Jason's word the same evening. The gold
+              arch canopies that crowned the proof's first
+              building came OFF at his approval of Judah's
+              replacement: each angel's crowning is his own
+              light — a soft column of his blue presence rising
+              off him; the top posts' columns break the frame's
+              top line and fade into the sheet's margin, the
+              bottom posts' rise toward the world and dissolve
+              before the rim. Nothing built stands over any
+              angel; the neatline and the plinths stay — the
+              frame's metal. The frame is ONE still image
+              (public/images/map-corners-frame.webp, built by
+              map-fix/build_frame_install.py from the crowned
+              sheet build); the disc inside it is THIS LIVE
+              COMPONENT, untouched — the sheet's circle seat is
+              plain field in the image, and the live disc covers
+              it exactly: the disc face (r=497 of the 1000-unit
+              viewBox) is seated at 67.26% of the sheet's width
+              (the sheet's circle, r=529.5 of 1584, divided by
+              the face's 0.994 of its box), centred. Every light,
+              ring, trace, and control renders exactly as it did
+              on the bare card — the frame surrounds the map; it
+              never covers land or lights. The acknowledgment
+              line under the sheet names the errand in words
+              (Revelation 7:1–3), as in the crowned proof. */}
+          <div className="relative">
+            {/* eslint-disable-next-line @next/next/no-img-element -- the crowned frame is one graded still; the image optimizer would recompress the angels' light */}
+            <img
+              src="/images/map-corners-frame.webp"
+              alt=""
+              aria-hidden="true"
+              draggable={false}
+              className="pointer-events-none block w-full select-none"
+            />
+            <div className="absolute left-1/2 top-1/2 w-[67.26%] -translate-x-1/2 -translate-y-1/2">
           <div className="relative">
           <svg
             viewBox={mapViewBox}
@@ -4539,6 +4597,22 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
             Pinch or use + / − to look closer
           </p>
           </div>
+            </div>
+          </div>
+          {/* THE ACKNOWLEDGMENT (Dec 1, 2026 — the crowned
+              proof's band, standing with the map as in the
+              proof): the errand named in words under the
+              sheet — the picture never carries meaning alone.
+              The four themselves stay unnamed, here as
+              everywhere on the map. */}
+          <p className="mt-4 px-2 text-center font-display text-base leading-snug text-cream-100 sm:text-lg">
+            Four angels at the four corners of the earth, holding
+            the four winds
+            <span className="mt-1 block font-body text-sm font-normal text-sage-300 sm:text-[15px]">
+              — held, until the servants of God are sealed ·
+              Revelation 7:1–3
+            </span>
+          </p>
           <figcaption className="mt-2 text-center text-sm text-sage-300">
             {gathering ? (
               "Gathering today's count — the lights kindle as the count comes in."
