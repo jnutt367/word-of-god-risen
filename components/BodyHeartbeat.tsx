@@ -3745,7 +3745,15 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                 (v3.1.1) shows NO heart: its subdivisions hold the
                 hearts now. An OPENS-ONLY country (Oct 27, 2026)
                 shows no heart either — it rests as the same faint
-                disc an ember country leaves at a centroid. */}
+                disc an ember country leaves at a centroid.
+                (Dec 1, 2026 — Jason's note: at phone size the
+                hearts of the nearest neighbors merged into one
+                light — the Netherlands and Belgium, whose hearts
+                stood 6.4 units apart. The heart steps down a
+                little (halo 7 → 5.2, core 3 → 2.3), and those two
+                hearts rest a breath farther apart inside their
+                own borders (lib/world-map.json), so two close
+                lights read as two.) */}
             {mapRows.map((c, i) => {
               if (!c.centroid) return null;
               if (tierOf(c) !== "full") {
@@ -3802,8 +3810,8 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   </title>
                   {c.geo ? (
                     <>
-                      <circle cx={c.centroid.cx} cy={c.centroid.cy} r="7" fill="#e4b95c" opacity="0.25" />
-                      <circle cx={c.centroid.cx} cy={c.centroid.cy} r="3" fill="#f6d47c" />
+                      <circle cx={c.centroid.cx} cy={c.centroid.cy} r="5.2" fill="#e4b95c" opacity="0.25" />
+                      <circle cx={c.centroid.cx} cy={c.centroid.cy} r="2.3" fill="#f6d47c" />
                     </>
                   ) : (
                     <>

@@ -1346,8 +1346,8 @@ function HeroMapDayLayer({
               >
                 {c.geo ? (
                   <>
-                    <circle cx={c.centroid.cx} cy={c.centroid.cy} r="7" fill="#e4b95c" opacity="0.25" />
-                    <circle cx={c.centroid.cx} cy={c.centroid.cy} r="3" fill="#f6d47c" />
+                    <circle cx={c.centroid.cx} cy={c.centroid.cy} r="5.2" fill="#e4b95c" opacity="0.25" />
+                    <circle cx={c.centroid.cx} cy={c.centroid.cy} r="2.3" fill="#f6d47c" />
                   </>
                 ) : (
                   <>
