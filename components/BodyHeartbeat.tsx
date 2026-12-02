@@ -3565,7 +3565,7 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
             </p>
           </div>
         ) : null}
-        <figure role="img" aria-label={figureLabel + prayerAria + cornersAria} className="-mx-4 mt-6 sm:mx-auto sm:max-w-3xl">
+        <figure role="img" aria-label={figureLabel + prayerAria + cornersAria} className="-mx-6 mt-6 sm:mx-auto sm:max-w-3xl">
           {/* THE GENESIS CORNERS (Dec 1, 2026 — Jason's crown):
               the disc rests on the crowned sheet — a square
               dark-green sheet in the manner of Ferguson's 1893
@@ -4553,7 +4553,7 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               small sage type inside the same quiet pills, grown
               to an honest 44px tall. The sentence at bottom-left
               stays as it is, a second telling.) */}
-          <div className="absolute bottom-2 right-2 flex flex-col items-end gap-1.5">
+          <div className="absolute bottom-2 right-2 hidden flex-col items-end gap-1.5 sm:flex">
             <button
               type="button"
               onClick={() => zoomStep(1.6)}
@@ -4593,11 +4593,63 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               </button>
             )}
           </div>
-          <p aria-hidden="true" className="pointer-events-none absolute bottom-2 left-2 text-[11px] text-sage-300/70">
+          <p aria-hidden="true" className="pointer-events-none absolute bottom-2 left-2 hidden text-[11px] text-sage-300/70 sm:block">
             Pinch or use + / − to look closer
           </p>
           </div>
             </div>
+          </div>
+          {/* Zoom controls, phone seat (Dec 1, 2026 — Jason, on
+              his phone: the overlay stack "kind of cover[s] up
+              the map" when he shows the app to people). On phone
+              widths the overlay stack and its hint above are
+              hidden, and the same three controls stand in a
+              plain row UNDER the framed map instead — nothing
+              sits on the world. From sm up, the overlay stack
+              rides the disc's lower right as before. The framed
+              sheet also bleeds to the card's full width on
+              phones now (the figure's -mx-6 above), so the map
+              itself renders a little bigger where it was hardest
+              to see. */}
+          <div className="mt-3 flex items-center justify-center gap-2 sm:hidden">
+            <button
+              type="button"
+              onClick={() => zoomStep(1.6)}
+              disabled={zoom >= 4}
+              aria-label="Zoom in on the map"
+              className="flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-gold-500/30 bg-vineyard-950/80 px-4 text-cream-100 transition-colors hover:border-gold-400/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <span aria-hidden="true" className="text-base font-semibold leading-none">
+                +
+              </span>
+              <span className="text-[11px] font-medium text-sage-200">
+                Closer
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => zoomStep(1 / 1.6)}
+              disabled={zoom <= 1}
+              aria-label="Zoom out on the map"
+              className="flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-gold-500/30 bg-vineyard-950/80 px-4 text-cream-100 transition-colors hover:border-gold-400/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <span aria-hidden="true" className="text-base font-semibold leading-none">
+                −
+              </span>
+              <span className="text-[11px] font-medium text-sage-200">
+                Farther
+              </span>
+            </button>
+            {zoom > 1 && (
+              <button
+                type="button"
+                onClick={zoomReset}
+                aria-label="Reset the map to the whole view"
+                className="flex min-h-11 items-center justify-center rounded-full border border-cream-100/20 bg-vineyard-950/80 px-4 text-[11px] font-medium text-sage-200 transition-colors hover:border-gold-400/60 hover:text-cream-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300"
+              >
+                Whole map
+              </button>
+            )}
           </div>
           {/* THE ACKNOWLEDGMENT (Dec 1, 2026 — the crowned
               proof's band, standing with the map as in the
