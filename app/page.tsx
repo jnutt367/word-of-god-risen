@@ -14,6 +14,7 @@ import WelcomeFilm from "@/components/WelcomeFilm";
 import HeroWatchBubble from "@/components/HeroWatchBubble";
 import HeroCycle from "@/components/HeroCycle";
 import OpenDoor from "@/components/OpenDoor";
+import GiveCard from "@/components/GiveCard";
 import TestimonyBand from "@/components/TestimonyBand";
 import CarvedDivider from "@/components/CarvedDivider";
 import TeddyNote from "@/components/TeddyNote";
@@ -362,6 +363,15 @@ export default function Home() {
 
       {/* The Body, Reading — the Bible Heartbeat */}
       <BodyHeartbeat />
+
+      {/* Partner with us — the Give door's home-page rest
+          (Jason, Dec 2, 2026 — "both spots"): directly under the
+          map, so a reader first sees where the Word has landed,
+          then meets the door. It moved here, and into the header
+          bar, out of the farm menu where it sat tucked away.
+          Quiet by design — everything here is free, and giving
+          is never expected, only received with thanks. */}
+      <GiveCard />
 
       {/* (No film rests here anymore. Grandpa Teddy's note
           carrying "One Chapter Is Enough" held this spot under
