@@ -3601,7 +3601,26 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               on the bare card — the frame surrounds the map; it
               never covers land or lights. The acknowledgment
               line under the sheet names the errand in words
-              (Revelation 7:1–3), as in the crowned proof. */}
+              (Revelation 7:1–3), as in the crowned proof.
+              THE DRESSED SHEET (Dec 1, 2026, later — Jason's
+              crown on the dressed proof): the frame asset is
+              now the dressed sheet — Revelation 7:1–3 typeset
+              whole along the bottom margin, Genesis 1:9 turned
+              up the left margin (both letter-exact from the
+              app's own chapter text), the "THE EARTH MAP ·
+              Word of God Risen" ribbon cartouche at top center,
+              engraved corner scrollwork, a whisper vine border
+              inside the neatline, gentle aging that dulled none
+              of the blue glow. The top posts' light columns no
+              longer end at the box: the canvas carries a
+              transparent spill zone above the sheet and the
+              columns fade to nothing in open space (Jason's
+              ruling — extend the light, not the box). The
+              canvas is taller for it (1584x1844), so the disc's
+              seat drops to top-[57.05%] — the sheet's circle
+              center on the tall canvas; the disc's width share
+              (67.26%) is unchanged and the disc itself is
+              pixel-identical to the bare-sheet install. */}
           <div className="relative">
             {/* eslint-disable-next-line @next/next/no-img-element -- the crowned frame is one graded still; the image optimizer would recompress the angels' light */}
             <img
@@ -3611,7 +3630,7 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               draggable={false}
               className="pointer-events-none block w-full select-none"
             />
-            <div className="absolute left-1/2 top-1/2 w-[67.26%] -translate-x-1/2 -translate-y-1/2">
+            <div className="absolute left-1/2 top-[57.05%] w-[67.26%] -translate-x-1/2 -translate-y-1/2">
           <div className="relative">
           <svg
             viewBox={mapViewBox}
