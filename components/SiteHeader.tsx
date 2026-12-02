@@ -98,11 +98,14 @@ type FarmItem = (typeof FARM_SECTIONS)[number]["items"][number];
 // floating Listen bar lives. The Store item left this menu
 // Oct 30, 2026, on Jason's ruling — John 2:16, in his words: "I
 // don't want to make my Father's house a marketplace." And on
-// Dec 2, 2026 the Give door MOVED out of this menu altogether —
-// Jason's "both spots": it now stands in the header bar itself
-// (see GiveLink below) and as a quiet card under the Earth map
-// on the home page, where it can be seen a little better. What
-// remains here is Watch and The Porch, in their own order.)
+// Dec 2, 2026 the Give door MOVED out of this menu altogether to
+// a quiet card under the Earth map on the home page, where it can
+// be seen a little better. It stood briefly in the header bar
+// itself that same day, but Jason took the top one off — in the
+// top bar it looked like the first priority, and the Word leads;
+// giving stays a quiet door on the home page (components/
+// GiveCard.tsx). What remains here is Watch and The Porch, in
+// their own order.)
 const MOBILE_FARM_SECTIONS = [FARM_SECTIONS[0], FARM_SECTIONS[1]];
 
 /**
@@ -162,50 +165,6 @@ function FarmLink({
       {item.hint && (
         <span aria-hidden="true" className="mt-0.5 block text-sm text-sage-300">
           {item.hint}
-        </span>
-      )}
-    </a>
-  );
-}
-
-/**
- * The Give door, standing in the header bar itself (Jason, Dec 2,
- * 2026 — "both spots"). It lived tucked inside the farm menu under
- * its own heading, where a reader had to go looking for it; now it
- * stands in the top-right cluster on every page, beside the farm
- * door and Share — and a twin card rests under the Earth map on
- * the home page (components/GiveCard.tsx). Quiet by design: small,
- * gold, and carrying its soft words with it — "only if you'd like
- * to" rides as the subtext on the wide bar and in the name and
- * tooltip on the phone bar, where the word alone has room. Never
- * a popup, never a banner, never an ask repeated — the door is
- * simply there for whoever wants it. Same Cash App address the
- * menu item always carried; the About page's "Partner with us"
- * card keeps its own "give here" link, untouched.
- */
-function GiveLink({ compact = false }: { compact?: boolean }) {
-  return (
-    <a
-      href="https://cash.app/$TRUVINE365"
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label="Give — only if you'd like to (opens in a new tab)"
-      title="Give — only if you'd like to"
-      className={
-        compact
-          ? "flex min-h-[44px] items-center rounded-lg px-2 py-2 text-[13px] font-semibold text-gold-300 transition-colors hover:bg-vineyard-800 hover:text-gold-400"
-          : "flex min-h-[48px] flex-col items-center justify-center rounded-lg px-2.5 py-1.5 transition-colors hover:bg-vineyard-800"
-      }
-    >
-      <span className="text-sm font-semibold leading-tight text-gold-300">
-        Give
-      </span>
-      {!compact && (
-        <span
-          aria-hidden="true"
-          className="whitespace-nowrap text-[11px] leading-tight text-sage-300"
-        >
-          only if you&rsquo;d like to
         </span>
       )}
     </a>
@@ -372,22 +331,10 @@ export default function SiteHeader() {
             )}
           </div>
 
-          {/* The Give door stands in the bar (Dec 2, 2026) —
-              between the farm door and Share, gold like the farm
-              door it used to hide inside. */}
-          <GiveLink />
-
           {/* Share this app — in the header so the door to hand the
               app to a friend is one tap away on every page, the way
               it is when the app is opened beside somebody. */}
           <ShareAppButton />
-        </div>
-
-        {/* Mobile give — the same standing door, sized for the
-            phone bar: the word alone, its soft words carried in
-            its name and tooltip. */}
-        <div className="xl:hidden">
-          <GiveLink compact />
         </div>
 
         {/* Mobile share — the same door, sized for the phone bar */}
