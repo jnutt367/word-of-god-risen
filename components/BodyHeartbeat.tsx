@@ -3588,8 +3588,12 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               before the rim. Nothing built stands over any
               angel; the neatline and the plinths stay — the
               frame's metal. The frame is ONE still image
-              (public/images/map-corners-frame.webp, built by
-              map-fix/build_frame_install.py from the crowned
+              (public/images/map-corners-frame-dressed.webp —
+              the dressed sheet's fresh address, Dec 1, 2026:
+              the frame first shipped as map-corners-frame.webp
+              and the dressed install moved to a new path so no
+              phone keeps serving the cached bare sheet; built
+              by map-fix/build_frame_install.py from the crowned
               sheet build); the disc inside it is THIS LIVE
               COMPONENT, untouched — the sheet's circle seat is
               plain field in the image, and the live disc covers
@@ -3624,7 +3628,7 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
           <div className="relative">
             {/* eslint-disable-next-line @next/next/no-img-element -- the crowned frame is one graded still; the image optimizer would recompress the angels' light */}
             <img
-              src="/images/map-corners-frame.webp"
+              src="/images/map-corners-frame-dressed.webp"
               alt=""
               aria-hidden="true"
               draggable={false}
