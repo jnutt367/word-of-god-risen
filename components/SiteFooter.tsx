@@ -69,6 +69,10 @@ export default function SiteFooter() {
             (CC-BY)
           </p>
           <p className="mt-3 text-xs text-sage-500">
+            We&rsquo;re not affiliated with anybody or anything — just
+            God&rsquo;s Word.
+          </p>
+          <p className="mt-3 text-xs text-sage-500">
             Every door on the farm, on one ring.{" "}
             <a
               href="https://jnutt367.github.io/truvine/links/"
