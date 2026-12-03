@@ -21,13 +21,17 @@ import snapshot from "@/data/shorts-snapshot.json";
  * in its November 30 state, Day 30 of 30, all thirty doors open
  * and the journey row as it stood. Nothing was redesigned; the
  * calendar below simply answers 30 once the month has run.
+ * His wording ruling the same day: it is December now and
+ * November was last month, so the copy speaks of the month as
+ * finished — "last month," the world "opened the Word" — never
+ * as today. The calendar still answers 30 once the month has
+ * run, but 30 now names the journey's final day, not the
+ * visitor's today.
  *
  * The day is computed here on the client, never at build time:
  * these pieces mount empty and fill in once the browser knows its
- * New York date, so the "Day N of 30" line is always the
- * visitor's own today, never a fossil from when the site was last
- * built. Before mount (and before the month began) they render
- * nothing at all.
+ * New York date. Before mount (and before the month began) they
+ * render nothing at all.
  *
  * The journey: Days 1–16 walk the Gospel of Mark, chapters 1–16;
  * Days 17–30 walk Acts, chapters 1–14 (Jason's ruling, Nov 17,
@@ -40,9 +44,10 @@ import snapshot from "@/data/shorts-snapshot.json";
  * Day 17's door).
  *
  * Under the doors, the section also carries the days' Shorts —
- * "Watch the journey so far" (Jason, Nov 9, 2026) — paired with
- * the chapters they came from. See JOURNEY_WATCH below for the
- * day → video list and how a new day joins it.
+ * "Watch the journey" (Jason, Nov 9, 2026; finished-journey
+ * wording, Dec 3, 2026) — paired with the chapters they came
+ * from. See JOURNEY_WATCH below for the day → video list and how
+ * a new day joins it.
  */
 
 interface BibleMonthDay {
@@ -68,7 +73,7 @@ const DAYS: BibleMonthDay[] = Array.from({ length: 30 }, (_, i) => {
 });
 
 /**
- * "Watch the journey so far" — the month's daily Shorts, paired
+ * "Watch the journey" — the month's daily Shorts, paired
  * with the day doors above (Jason, Nov 9, 2026). ONE explicit
  * day → video list: a future day joins by appending ONE entry
  * here the night it publishes — never before, because a tile for
@@ -201,13 +206,14 @@ const nyDayParts = new Intl.DateTimeFormat("en-US", {
   day: "numeric",
 });
 
-/** Today's Global Bible Month day (1–30) in America/New_York —
+/** The Global Bible Month day (1–30) in America/New_York —
  * null until the component has mounted and honestly knows the
  * date, and null before the month began. During November 1–30,
- * 2026 it is the visitor's own day; once the month has run, the
- * completed month stands at Day 30 (Jason's restoration ruling,
- * Dec 3, 2026 — the section shows year-round in its November 30
- * state rather than taking itself down). */
+ * 2026 it was the visitor's own day; once the month has run, it
+ * answers 30 — the journey's final day (Jason's restoration and
+ * wording rulings, Dec 3, 2026 — the section shows year-round as
+ * the completed month rather than taking itself down, and its
+ * copy speaks of last month, not today). */
 function useBibleMonthToday(): number | null {
   const [today, setToday] = useState<number | null>(null);
   useEffect(() => {
@@ -225,7 +231,7 @@ function useBibleMonthToday(): number | null {
 
 /** The slim banner — deep vine green, a gold rule under it, cream
  * words, typography only (no emblem, so nothing can distort it).
- * The whole banner is a door to today's chapter. */
+ * The whole banner is a door to the journey's final chapter. */
 export function BibleMonthBanner() {
   const today = useBibleMonthToday();
   if (today === null) return null;
@@ -233,7 +239,7 @@ export function BibleMonthBanner() {
   return (
     <Link
       href={door.href}
-      aria-label={`Global Bible Month, day ${today} of 30 — open today's chapter, ${door.book} ${door.chapter}`}
+      aria-label={`Global Bible Month — last month, November 2026, the world opened the Word one chapter a day; open the final day's chapter, ${door.book} ${door.chapter}`}
       className="block border-b-2 border-gold-400 bg-vineyard-900 px-4 py-2.5 text-center transition-colors hover:bg-vineyard-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300"
     >
       <span className="text-sm text-cream-100">
@@ -241,13 +247,11 @@ export function BibleMonthBanner() {
           Global Bible Month
         </span>
         <span aria-hidden="true" className="mx-2 text-gold-400">·</span>
-        November 2026
+        Last month · November 2026
         <span aria-hidden="true" className="mx-2 text-gold-400">·</span>
         <span className="font-semibold text-cream-50">
-          Day {today} of 30
+          The world opened the Word — one chapter a day
         </span>
-        <span aria-hidden="true" className="mx-2 text-gold-400">·</span>
-        Today: {door.book} {door.chapter}
         <span className="ml-2 font-semibold text-gold-300">
           Read &amp; listen →
         </span>
@@ -256,10 +260,10 @@ export function BibleMonthBanner() {
   );
 }
 
-/** The section — the whole month as thirty open doors. Today
- * wears gold; the days already walked read as open doors; the
- * days still ahead rest quieter. Every door opens its chapter
- * regardless — the chapters are all here now. */
+/** The section — the whole month as thirty open doors. The
+ * final day wears gold; every day of the journey reads as an
+ * open door. Every door opens its chapter regardless — the
+ * chapters are all here now. */
 export function BibleMonthSection() {
   const today = useBibleMonthToday();
   // Watch-row titles: the snapshot's titles stand first (the
@@ -286,7 +290,7 @@ export function BibleMonthSection() {
       });
   }, []);
   if (today === null) return null;
-  // The journey so far, in JOURNEY_WATCH order (which is the
+  // The journey, in JOURNEY_WATCH order (which is the
   // shelf's order for these videos — the canon list leads with
   // them). An entry with no resolved title doesn't render.
   const watchItems = JOURNEY_WATCH.flatMap((entry) => {
@@ -295,7 +299,7 @@ export function BibleMonthSection() {
   });
   return (
     <section
-      aria-label="Global Bible Month — one chapter a day through November"
+      aria-label="Global Bible Month — last month's journey, one chapter a day through November"
       className="mx-auto max-w-4xl px-4 pt-10 sm:px-6 sm:pt-12"
     >
       <p className="text-center text-sm font-semibold uppercase tracking-[0.22em] text-gold-300">
@@ -305,25 +309,24 @@ export function BibleMonthSection() {
         Global Bible Month
       </h2>
       <p className="mx-auto mt-4 max-w-xl text-center text-sage-200">
-        All over the world, believers are opening God&rsquo;s Word every
-        day this month — one chapter a day. Come read and listen along.
+        Last month, all over the world, believers opened God&rsquo;s
+        Word every day — one chapter a day. Come read and listen along.
       </p>
       <p className="mt-3 text-center text-sm text-sage-300">
-        Days 1–16 walk through Mark · Days 17–30 through Acts 1–14 ·
+        Days 1–16 walked through Mark · Days 17–30 through Acts 1–14 ·
         Acts 15–28 in December
       </p>
       <div className="mt-6 grid grid-cols-5 gap-2 sm:grid-cols-6 lg:grid-cols-10">
         {DAYS.map((d) => {
-          const isToday = d.day === today;
+          const isFinalDay = d.day === 30;
           const isFuture = d.day > today;
           return (
             <Link
               key={d.day}
               href={d.href}
-              aria-label={`Day ${d.day} — ${d.book} chapter ${d.chapter}${isToday ? " — today" : ""}`}
-              aria-current={isToday ? "date" : undefined}
+              aria-label={`Day ${d.day} — ${d.book} chapter ${d.chapter}${isFinalDay ? " — the final day" : ""}`}
               className={
-                isToday
+                isFinalDay
                   ? "rounded-lg border border-gold-300 bg-gold-500 px-1.5 py-2 text-center shadow-lg transition-colors hover:bg-gold-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300"
                   : `rounded-lg border border-cream-100/25 px-1.5 py-2 text-center transition-colors hover:border-gold-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300 ${
                       isFuture ? "opacity-55 hover:opacity-90" : ""
@@ -332,19 +335,19 @@ export function BibleMonthSection() {
             >
               <span
                 className={`block text-[11px] font-semibold uppercase tracking-wider ${
-                  isToday ? "text-vineyard-900" : "text-gold-300"
+                  isFinalDay ? "text-vineyard-900" : "text-gold-300"
                 }`}
               >
-                {isToday ? "Today" : `Day ${d.day}`}
+                {isFinalDay ? "Final day" : `Day ${d.day}`}
               </span>
               <span
                 className={`mt-0.5 block text-[13px] font-medium leading-tight ${
-                  isToday ? "text-vineyard-950" : "text-cream-100"
+                  isFinalDay ? "text-vineyard-950" : "text-cream-100"
                 }`}
               >
                 {d.book === "Mark" ? `Mark ${d.chapter}` : `Acts ${d.chapter}`}
               </span>
-              {isToday && (
+              {isFinalDay && (
                 <span className="block text-[11px] font-semibold text-vineyard-900">
                   Day {d.day}
                 </span>
@@ -356,7 +359,7 @@ export function BibleMonthSection() {
       {watchItems.length > 0 && (
         <>
           <h3 className="mt-8 text-center text-sm font-semibold uppercase tracking-[0.22em] text-gold-300">
-            Watch the journey so far
+            Watch the journey
           </h3>
           <div className="-mx-4 mt-5 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6">
             <div className="flex gap-4" style={{ width: "max-content" }}>
@@ -374,8 +377,8 @@ export function BibleMonthSection() {
       )}
       <p className="mt-6 text-center text-xs leading-relaxed text-sage-300">
         Global Bible Month was launched by YouVersion, Glorify, and
-        Hallow. We&rsquo;re joining believers all over the world — one
-        chapter a day.
+        Hallow. We joined believers all over the world — one chapter
+        a day.
       </p>
     </section>
   );
