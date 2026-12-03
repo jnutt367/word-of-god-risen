@@ -35,6 +35,19 @@ const NAV_SECTIONS = [
   },
 ];
 
+// "Support" — the Give door's menu home (Jason, Dec 3, 2026).
+// After the Give link left the top bar (Dec 2: in the bar it
+// looked like the first priority, and the Word leads), Jason gave
+// it a quiet category of its own in the pull-out menu. It stands
+// apart from NAV_SECTIONS on purpose: the desktop bar's flat nav
+// is derived from those sections, and the Give door must not ride
+// back into the top bar with them. Same destination as the
+// home-page "Partner with us" card (components/GiveCard.tsx).
+const SUPPORT_SECTION = {
+  heading: "Support",
+  items: [{ href: "https://cash.app/$TRUVINE365", label: "Give" }],
+};
+
 // Flat list for desktop nav. "Home" is not in it: on the desktop
 // bar the emblem + title at the left IS the home door, and the
 // duplicate link's width is part of what starved that title (see
@@ -105,7 +118,9 @@ type FarmItem = (typeof FARM_SECTIONS)[number]["items"][number];
 // top bar it looked like the first priority, and the Word leads;
 // giving stays a quiet door on the home page (components/
 // GiveCard.tsx). What remains here is Watch and The Porch, in
-// their own order.)
+// their own order. On Dec 3, 2026 Jason also gave the Give door
+// a home in the pull-out panel above, under its own "Support"
+// category — see SUPPORT_SECTION.)
 const MOBILE_FARM_SECTIONS = [FARM_SECTIONS[0], FARM_SECTIONS[1]];
 
 /**
@@ -410,6 +425,32 @@ export default function SiteHeader() {
                 </ul>
               </div>
             ))}
+          </div>
+
+          {/* Support — the Give door, in its own quiet category
+              under the Bible's own pages (Jason, Dec 3, 2026). An
+              outbound link like the farm doors below, styled like
+              its sibling items here — no emphasis, no badge. */}
+          <div className="mt-3">
+            <p className="px-3 pb-1 text-sm font-semibold tracking-[0.06em] text-gold-400/80">
+              {SUPPORT_SECTION.heading}
+            </p>
+            <ul className="space-y-1">
+              {SUPPORT_SECTION.items.map((item) => (
+                <li key={item.label}>
+                  <a
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setOpen(false)}
+                    aria-label={`${item.label} (opens in a new tab)`}
+                    className="flex min-h-[48px] items-center rounded-lg px-3 py-3 text-lg font-medium text-cream-100 transition-colors hover:bg-vineyard-800 hover:text-gold-300"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* More from the farm — every other TruVINE door, below
