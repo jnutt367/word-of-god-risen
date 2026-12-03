@@ -37,9 +37,10 @@ export default function Home() {
     <div>
       {/* Global Bible Month banner (Jason, Nov 9, 2026) — a slim
           vine-and-gold strip above everything on the page, a door
-          to today's chapter. It lives only for November 2026 and
-          takes itself down on December 1; see
-          components/BibleMonth.tsx. */}
+          to today's chapter. It lived only for November 2026 and
+          took itself down on December 1; Jason put the month back
+          on Dec 3, 2026, and it now stands year-round in its
+          completed state; see components/BibleMonth.tsx. */}
       <BibleMonthBanner />
 
       {/* Hero */}
@@ -234,12 +235,14 @@ export default function Home() {
       <PickupBand />
 
       {/* Global Bible Month — the month's thirty day doors,
-          resting directly under the hero for November 2026 only
-          (Jason, Nov 9, 2026). Added, not rearranged: the hero
-          keeps its whole first screen, the welcome film still
-          leads the river below, and the Earth map and the books
-          stand exactly where they stood. The section takes
-          itself down on December 1; see components/BibleMonth.tsx. */}
+          resting directly under the hero (Jason, Nov 9, 2026).
+          Added, not rearranged: the hero keeps its whole first
+          screen, the welcome film still leads the river below,
+          and the Earth map and the books stand exactly where they
+          stood. The section took itself down on December 1 as
+          built; Jason restored it on Dec 3, 2026, standing
+          year-round in its completed state; see
+          components/BibleMonth.tsx. */}
       <BibleMonthSection />
 
       {/* The introduction leads the river (Jason, Nov 2, 2026):

@@ -12,16 +12,21 @@ import snapshot from "@/data/shorts-snapshot.json";
  *
  * Two pieces, one calendar: a slim banner above everything on the
  * homepage, and a section under the hero carrying all thirty day
- * doors. Both render ONLY during November 1–30, 2026 — dated by
- * the visitor's day in America/New_York, the house's calendar day
- * (the same derivation as lib/heartbeat-date.ts) — and both take
- * themselves down on December 1 with no further work.
+ * doors. Both were dated by the visitor's day in America/New_York,
+ * the house's calendar day (the same derivation as
+ * lib/heartbeat-date.ts): they rendered only during November
+ * 1–30, 2026 and took themselves down on December 1, as built.
+ * Jason's ruling (Dec 3, 2026): "Put global Bible month stuff
+ * back on the app" — the completed month now stands year-round
+ * in its November 30 state, Day 30 of 30, all thirty doors open
+ * and the journey row as it stood. Nothing was redesigned; the
+ * calendar below simply answers 30 once the month has run.
  *
  * The day is computed here on the client, never at build time:
  * these pieces mount empty and fill in once the browser knows its
  * New York date, so the "Day N of 30" line is always the
  * visitor's own today, never a fossil from when the site was last
- * built. Before mount (and outside the window) they render
+ * built. Before mount (and before the month began) they render
  * nothing at all.
  *
  * The journey: Days 1–16 walk the Gospel of Mark, chapters 1–16;
@@ -196,9 +201,13 @@ const nyDayParts = new Intl.DateTimeFormat("en-US", {
   day: "numeric",
 });
 
-/** Today's Global Bible Month day (1–30), or null outside
- * November 1–30, 2026 in America/New_York — and null until the
- * component has mounted and honestly knows the date. */
+/** Today's Global Bible Month day (1–30) in America/New_York —
+ * null until the component has mounted and honestly knows the
+ * date, and null before the month began. During November 1–30,
+ * 2026 it is the visitor's own day; once the month has run, the
+ * completed month stands at Day 30 (Jason's restoration ruling,
+ * Dec 3, 2026 — the section shows year-round in its November 30
+ * state rather than taking itself down). */
 function useBibleMonthToday(): number | null {
   const [today, setToday] = useState<number | null>(null);
   useEffect(() => {
@@ -208,7 +217,8 @@ function useBibleMonthToday(): number | null {
     const year = value("year");
     const month = value("month");
     const day = value("day");
-    setToday(year === 2026 && month === 11 && day >= 1 && day <= 30 ? day : null);
+    const stamp = year * 10000 + month * 100 + day;
+    setToday(stamp < 20261101 ? null : stamp > 20261130 ? 30 : day);
   }, []);
   return today;
 }
