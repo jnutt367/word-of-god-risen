@@ -66,4 +66,19 @@ export const SEA_STRIP_STILL =
  *     still  /images/map-sea-crystal-2026-12-04.webp
  *     panel  /images/map-sea-us-crystal-2026-12-04.webp
  *     strip  /images/map-sea-strip-crystal-2026-12-04.webp
+ *
+ *   THE ILLUSTRATED WATER (the DEEP water in an illustrated
+ *   finish — Jason, Dec 4, 2026, on the live deep water: "just
+ *   make that illustrated and BAM"): the Polina footage itself,
+ *   every frame rendered painterly — the micro-texture smoothed
+ *   into soft color fields, value quantized to 8 steps and
+ *   saturation to 6 on fixed thresholds, hue never touched, so
+ *   the motion, the composition, the deep green-navy palette
+ *   and the white water's own sparse distribution are the
+ *   footage's own; nothing drawn in, nothing added. Same shape
+ *   as the deep water (960x960, 24 fps, 12.0 s seamless loop):
+ *     video  /images/map-sea-illustrated-2026-12-04.mp4        (~1.31 MB)
+ *     still  /images/map-sea-illustrated-still-2026-12-04.webp
+ *     panel  /images/map-sea-us-illustrated-2026-12-04.webp
+ *     strip  /images/map-sea-strip-illustrated-2026-12-04.webp
  */
