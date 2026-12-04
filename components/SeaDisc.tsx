@@ -28,12 +28,15 @@ export default function SeaDisc({
 
   // Motion only for readers who have not asked the system for
   // stillness — decided after mount, so the still is what the
-  // page first paints for everyone.
+  // page first paints for everyone. An empty video address is a
+  // still-only sea (the crystal set, lib/sea-assets.ts): no
+  // motion is ever mounted for it.
   useEffect(() => {
+    if (!video) return;
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setMotion(true);
     }
-  }, []);
+  }, [video]);
 
   // Rest the water when it is not being seen: off-screen or a
   // hidden tab pauses it; returning resumes it.

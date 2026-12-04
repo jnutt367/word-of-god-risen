@@ -20,7 +20,7 @@
  *   required). A deep green-navy slate, calm rolling swell, the
  *   white water riding as flecks and small breakers. Jason, on
  *   the proof: "lets try it — the water." Production encode:
- *   960x960, 24 fps, 12.0 s loop, ~0.87 MB.
+ *   960x960, 24 fps, 12.0 s loop, ~1.30 MB.
  *
  *   READY — the LAMB water: "Top View of Flowing Water in Sea" by
  *   Kathleen Lamb (Pexels video 12339462, Pexels License). Dark
@@ -47,3 +47,23 @@ export const SEA_STILL = "/images/map-sea-polina-still-2026-12-04.webp";
 export const SEA_US_STILL = "/images/map-sea-us-polina-2026-12-04.webp";
 export const SEA_STRIP_STILL =
   "/images/map-sea-strip-polina-2026-12-04.webp";
+
+/**
+ * THE READY SETS — staged in public/images, wired to nothing,
+ * each selectable by pointing the four addresses above at it
+ * (Jason: "Lets just have both at the ready" — and then the
+ * crystal too, "altogether a different version"):
+ *
+ *   THE LAMB WATER (footage alternate):
+ *     video  /images/map-sea-lamb-2026-12-04.mp4        (~2.19 MB)
+ *     still  /images/map-sea-lamb-still-2026-12-04.webp
+ *     panel  /images/map-sea-us-lamb-2026-12-04.webp
+ *     strip  /images/map-sea-strip-lamb-2026-12-04.webp
+ *
+ *   THE CRYSTAL WATER (the synthesized v6 line — our own drawn
+ *   water at its clearest, the altogether-different version; it
+ *   is a STILL texture, so selecting it means SEA_VIDEO = ""):
+ *     still  /images/map-sea-crystal-2026-12-04.webp
+ *     panel  /images/map-sea-us-crystal-2026-12-04.webp
+ *     strip  /images/map-sea-strip-crystal-2026-12-04.webp
+ */
