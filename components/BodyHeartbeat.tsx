@@ -3715,11 +3715,44 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               pixels on an identical canvas — their on-screen
               size is the crowned size by construction.
               Built by build_ferguson_solid_1584.py; 0
+              generations.
+              THE TOPFIX (Dec 4, 2026, 16:20): Jason's eye
+              again — "the edges of the Angels at the top
+              have infiltrated the ice ring's border — or
+              is that something else." It was the wall's
+              own guard: at the bottom the band runs under
+              a pixel-precise guard and yields only at
+              Gabriel's light column itself, but at the top
+              it still obeyed the two posts' whole RECTANG-
+              ULAR guard boxes — so where the rim arc
+              crosses those boxes (42-46 degrees NE,
+              134-137 degrees NW, measured) the band simply
+              vanished, leaving flat-cut ends and a boxy
+              bite out of the ring right beside each top
+              platform. The fix releases the top boxes for
+              the wall layer under the SAME pixel-precise
+              guard (open field only, never blue presence):
+              the band now runs continuous through both
+              arcs, passing behind the platforms and
+              stopping short of the light, exactly as at
+              the bottom. The angels are untouched —
+              verified again: 0 changed ink pixels in
+              every crowned region against the crowned
+              dressed sheet, alpha identical across the
+              whole canvas, and against the previous live
+              sheet every change is confined to the two
+              arcs (plus 45 shadow-feather pixels a single
+              value-step deep at the boxes' lower edge).
+              Fresh address per the cache law
+              (map-corners-frame-ferguson-solid-1584-
+              topfix-2026-12-04.webp); the seat is
+              unchanged (top-[57.05%], w-[67.26%]).
+              Built by build_ferguson_solid_topfix.py; 0
               generations. */}
           <div className="relative">
             {/* eslint-disable-next-line @next/next/no-img-element -- the crowned frame is one graded still; the image optimizer would recompress the angels' light */}
             <img
-              src="/images/map-corners-frame-ferguson-solid-1584-2026-12-04.webp"
+              src="/images/map-corners-frame-ferguson-solid-1584-topfix-2026-12-04.webp"
               alt=""
               aria-hidden="true"
               draggable={false}
@@ -5031,7 +5064,42 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                 LEAPING FISH flexes through its arc, bent
                 up, bent down, bent up as it flies. Same
                 posts, same waters, same cadence, same
-                exit rule over all of it.) The
+                exit rule over all of it.) (Dec 4, 2026,
+                last: THE SEAL FLOE — Jason, delighted with
+                the whale and the dolphins ("look
+                awesome"), asked for "some little seals
+                and or walruses jumping into the water
+                from the ice wall and maybe some little
+                made up islands that are not on the map
+                already just made for the seals home."
+                So the southern sea now holds ONE small
+                ICE FLOE at (430,902) — a floe, never
+                charted land: an irregular pale slab in
+                the life layer only, carrying no light,
+                no name, and no geography (the world-map
+                geometry is untouched; the floe stands
+                100+ units from the nearest coast in
+                every direction, measured against the
+                land paths, and its whole company keeps
+                inside the disc's face). Hauled out on
+                it: ONE WALRUS (tusks and bulk carry it)
+                resting at the west end, lifting its head
+                now and then to look about and settling
+                again; ONE SEAL resting amidships,
+                turning its head once in a while; ONE
+                SEAL at the east end who is the jumper —
+                on its own sparse round it rouses,
+                shuffles to the edge, dives nose-first
+                with the dolphins' own splash, porpoises
+                twice on a short swim east, then sinks
+                and is gone, the exit rule over it as
+                over all the rest; and ONE PUP who hauls
+                out at the floe's front lip between
+                dives, rests a while in the sun of the
+                lamp-grade, and slips back under. Four
+                long cycles (190 / 140 / 95 / 150
+                seconds), four phases, never in unison —
+                a home, not a show.) The
                 BREATHING SHORES ride with the land layer (see
                 there): they had to be masked to the sea in
                 the map's own scaled geometry. A whisper,
@@ -6134,6 +6202,223 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                     <path d="M0 0 L0 -6" />
                     <path d="M-2.5 -0.5 L-5.5 -4.5" />
                     <path d="M2.5 -0.5 L5.5 -4.5" />
+                  </g>
+                </g>
+              </g>
+              {/* THE SEAL FLOE (Dec 4, 2026 — Jason: the
+                  whales and dolphins "look awesome," so
+                  "some little seals and or walruses jumping
+                  into the water from the ice wall and maybe
+                  some little made up islands that are not
+                  on the map already just made for the seals
+                  home"). One small ICE FLOE in the southern
+                  sea at (430,902) — a floe, never charted
+                  land: it lives in this layer only, carries
+                  no light and no name, and the map's land
+                  geometry is untouched (100+ units of open
+                  water on every side, measured against the
+                  land paths; the whole company, swim and
+                  all, keeps inside the disc's face, clear
+                  of South Africa's light far north-east
+                  and of the southern whale's post to the
+                  west). The floe itself is STILL — it is
+                  their home, not a creature — but its
+                  company moves, each like itself, on four
+                  long cycles at four phases. */}
+              <g transform="translate(430,902)">
+                <ellipse cx="0" cy="15" rx="72" ry="8" fill="#0b1e26" opacity="0.3" />
+                <path transform="translate(0,3)" d="M-74 3 Q-70 -7 -56 -10 Q-38 -14 -16 -12 Q6 -15 28 -12.5 Q52 -14 66 -8 Q76 -3 74 4 Q72 10 58 12 Q34 15 6 14 Q-28 15 -56 12 Q-73 10 -74 3 Z" fill="#a8c8bf" opacity="0.55" />
+                <path d="M-74 3 Q-70 -7 -56 -10 Q-38 -14 -16 -12 Q6 -15 28 -12.5 Q52 -14 66 -8 Q76 -3 74 4 Q72 10 58 12 Q34 15 6 14 Q-28 15 -56 12 Q-73 10 -74 3 Z" fill="#e9f1ea" />
+                <ellipse cx="-30" cy="-8" rx="16" ry="2.6" fill="#f8fbf4" opacity="0.75" />
+                <ellipse cx="34" cy="-9" rx="12" ry="2.2" fill="#f8fbf4" opacity="0.75" />
+                <path d="M-52 -4 Q-38 -1 -24 -5" fill="none" stroke="#bfdcd2" strokeWidth="1.1" opacity="0.8" />
+                <path d="M18 -6 Q30 -3 40 -6" fill="none" stroke="#bfdcd2" strokeWidth="1.1" opacity="0.8" />
+                {/* the walrus — the floe's anchor tenant,
+                    hauled out at its west end: bulk, a blunt
+                    whiskered muzzle, and two ivory tusks
+                    carry the read. It mostly rests; twice in
+                    its long round it lifts its head, looks
+                    about, and settles again — never a show. */}
+                <g transform="translate(-38,-12)" opacity="0">
+                  <animate attributeName="opacity" dur="190s" repeatCount="indefinite"
+                    values="0;0;0.92;0.92;0;0" keyTimes="0;0.05;0.09;0.80;0.86;1" />
+                  <g transform="scale(0.95)">
+                    <path d="M-28 2 Q-29 -8 -20 -12.5 Q-6 -17.5 8 -15.5 Q22 -13.5 27 -6 Q29.5 -2 27 2.2 Q14 6.2 -2 6.6 Q-16 6.8 -24 5.2 Q-28 4.2 -28 2 Z" fill="#263d46" />
+                    <path d="M10 3.6 Q16 8.8 23 10 Q17 4.8 14.5 1.8 Z" fill="#1b2f38" />
+                    <path d="M-24 3.6 Q-4 6.8 16 3.6" fill="none" stroke="#e8f2ec" strokeWidth="1" strokeLinecap="round" opacity="0.28" />
+                    <g>
+                      <animateTransform attributeName="transform" type="rotate"
+                        values="0 16 -4;0 16 -4;-10 16 -4;-10 16 -4;0 16 -4;0 16 -4;-8 16 -4;-8 16 -4;0 16 -4;0 16 -4"
+                        keyTimes="0;0.24;0.28;0.34;0.38;0.60;0.64;0.70;0.74;1"
+                        dur="190s" repeatCount="indefinite" calcMode="linear" />
+                      <path d="M14 -6 Q13 -14 20 -17 Q28 -19 31 -13 Q33 -8 29 -3.5 Q22 -0.5 16.5 -2 Q13.8 -3 14 -6 Z" fill="#263d46" />
+                      <ellipse cx="27.5" cy="-6.5" rx="5.2" ry="4.4" fill="#314c57" />
+                      <path d="M24.5 -3 Q24 3.5 25 8" stroke="#f6efdb" strokeWidth="2.3" fill="none" strokeLinecap="round" />
+                      <path d="M29.5 -3 Q29.5 3 30.5 7" stroke="#f6efdb" strokeWidth="2.1" fill="none" strokeLinecap="round" />
+                      <g fill="#e8f2ec" opacity="0.8">
+                        <circle cx="25" cy="-8" r="0.55" />
+                        <circle cx="28" cy="-9.5" r="0.55" />
+                        <circle cx="30" cy="-7.5" r="0.55" />
+                        <circle cx="26" cy="-5.5" r="0.55" />
+                      </g>
+                      <circle cx="20.5" cy="-12.5" r="1.25" fill="#e8f2ec" opacity="0.95" />
+                    </g>
+                  </g>
+                </g>
+                {/* the resting seal — amidships, quiet: once
+                    in its round it turns its head toward the
+                    water, holds a breath, and turns back. */}
+                <g transform="translate(8,-12)" opacity="0">
+                  <animate attributeName="opacity" dur="140s" repeatCount="indefinite"
+                    values="0;0;0.9;0.9;0;0" keyTimes="0;0.10;0.15;0.80;0.86;1" />
+                  <g>
+                    <animateTransform attributeName="transform" type="rotate"
+                      values="0 14 -4;0 14 -4;8 14 -4;8 14 -4;0 14 -4;0 14 -4"
+                      keyTimes="0;0.40;0.45;0.55;0.60;1"
+                      dur="140s" repeatCount="indefinite" calcMode="linear" />
+                    <g transform="scale(0.88)">
+                      <path d="M-15 1.5 Q-16 -4.5 -10 -7 Q-2 -10 6 -8.8 Q13 -7.8 15.2 -3.8 Q16.2 -1.5 14.8 0.6 Q9 3.4 -1 3.8 Q-10 3.9 -15 1.5 Z" fill="#1d3542" />
+                      <path d="M-14.6 -0.6 Q-19.2 -4.2 -21.8 -3.8 Q-20.2 -0.6 -18.2 0.8 Q-20.2 2.4 -21 4.8 Q-17.6 4.6 -14.9 1.9 Z" fill="#1d3542" />
+                      <path d="M5.5 2.8 Q8.5 7 13 8.2 Q10.2 3.6 7.8 2.2 Z" fill="#152831" />
+                      <path d="M-12 2.4 Q0 4.2 10 2" fill="none" stroke="#e8f2ec" strokeWidth="0.8" strokeLinecap="round" opacity="0.3" />
+                      <circle cx="11.3" cy="-3.6" r="0.95" fill="#e8f2ec" opacity="0.95" />
+                      <circle cx="15" cy="-2" r="0.8" fill="#0d1c24" />
+                      <g stroke="#e8f2ec" strokeWidth="0.55" strokeLinecap="round" opacity="0.75" fill="none">
+                        <path d="M13.4 -1.2 L17.8 -2.4" />
+                        <path d="M13.6 -0.4 L18 -0.6" />
+                        <path d="M13.4 0.4 L17.4 1.4" />
+                      </g>
+                    </g>
+                  </g>
+                </g>
+                {/* the diving seal — the floe's jumper, at
+                    its east end. On its own sparse round it
+                    rouses, shuffles to the edge, and dives
+                    nose-first with the dolphins' own splash,
+                    porpoises twice on a short swim east,
+                    then sinks and is gone — the exit rule
+                    over it as over all the rest: the fade
+                    waits until it is well under. */}
+                <g opacity="0">
+                  <animate attributeName="opacity" dur="95s" repeatCount="indefinite"
+                    values="0;0;0.92;0.92;0;0" keyTimes="0;0.03;0.07;0.60;0.645;1" />
+                  <g>
+                    <animateTransform attributeName="transform" type="translate"
+                      values="44 -11;44 -11;54 -10;64 -8.5;78 -2;90 5;106 2;118 9;130 5;142 18;148 28;148 28"
+                      keyTimes="0;0.30;0.36;0.42;0.46;0.50;0.535;0.56;0.585;0.615;0.64;1"
+                      dur="95s" repeatCount="indefinite" calcMode="linear" />
+                    <g>
+                      <animateTransform attributeName="transform" type="rotate"
+                        values="0;0;-5;-12;36;50;6;-7;5;32;42;42"
+                        keyTimes="0;0.30;0.36;0.42;0.46;0.50;0.535;0.56;0.585;0.615;0.64;1"
+                        dur="95s" repeatCount="indefinite" calcMode="linear" />
+                      <g transform="scale(0.95)">
+                        <path d="M-15 1.5 Q-16 -4.5 -10 -7 Q-2 -10 6 -8.8 Q13 -7.8 15.2 -3.8 Q16.2 -1.5 14.8 0.6 Q9 3.4 -1 3.8 Q-10 3.9 -15 1.5 Z" fill="#1d3542" />
+                        <path d="M-14.6 -0.6 Q-19.2 -4.2 -21.8 -3.8 Q-20.2 -0.6 -18.2 0.8 Q-20.2 2.4 -21 4.8 Q-17.6 4.6 -14.9 1.9 Z" fill="#1d3542" />
+                        <path d="M5.5 2.8 Q8.5 7 13 8.2 Q10.2 3.6 7.8 2.2 Z" fill="#152831" />
+                        <path d="M-12 2.4 Q0 4.2 10 2" fill="none" stroke="#e8f2ec" strokeWidth="0.8" strokeLinecap="round" opacity="0.3" />
+                        <circle cx="11.3" cy="-3.6" r="0.95" fill="#e8f2ec" opacity="0.95" />
+                        <circle cx="15" cy="-2" r="0.8" fill="#0d1c24" />
+                        <g stroke="#e8f2ec" strokeWidth="0.55" strokeLinecap="round" opacity="0.75" fill="none">
+                          <path d="M13.4 -1.2 L17.8 -2.4" />
+                          <path d="M13.6 -0.4 L18 -0.6" />
+                          <path d="M13.4 0.4 L17.4 1.4" />
+                        </g>
+                      </g>
+                    </g>
+                  </g>
+                </g>
+                {/* the diving seal's splashes — where it
+                    breaks the surface at (92,9) as the dive
+                    lands, and where it goes back under for
+                    good at (136,11) at the swim's end */}
+                <g>
+                  <g transform="translate(92,9)">
+                    <ellipse rx="10" ry="2.8" fill="none" stroke="#d8ecdf" strokeWidth="1.2" opacity="0">
+                      <animate attributeName="opacity" dur="95s" repeatCount="indefinite"
+                        values="0;0;0.55;0;0" keyTimes="0;0.497;0.505;0.535;1" />
+                      <animateTransform attributeName="transform" type="scale"
+                        values="0.45;0.45;1.3;1.3" keyTimes="0;0.498;0.535;1" calcMode="linear" />
+                    </ellipse>
+                    <g stroke="#eef4ee" strokeWidth="1.3" strokeLinecap="round" fill="none" opacity="0">
+                      <animate attributeName="opacity" dur="95s" repeatCount="indefinite"
+                        values="0;0;0.8;0;0" keyTimes="0;0.497;0.502;0.516;1" />
+                      <path d="M0 0 L0 -6" />
+                      <path d="M-2.5 -0.5 L-5.5 -4.5" />
+                      <path d="M2.5 -0.5 L5.5 -4.5" />
+                    </g>
+                  </g>
+                  <g transform="translate(136,11)">
+                    <ellipse rx="10" ry="2.8" fill="none" stroke="#d8ecdf" strokeWidth="1.2" opacity="0">
+                      <animate attributeName="opacity" dur="95s" repeatCount="indefinite"
+                        values="0;0;0.5;0;0" keyTimes="0;0.597;0.604;0.632;1" />
+                      <animateTransform attributeName="transform" type="scale"
+                        values="0.45;0.45;1.3;1.3" keyTimes="0;0.598;0.632;1" calcMode="linear" />
+                    </ellipse>
+                    <g stroke="#eef4ee" strokeWidth="1.3" strokeLinecap="round" fill="none" opacity="0">
+                      <animate attributeName="opacity" dur="95s" repeatCount="indefinite"
+                        values="0;0;0.8;0;0" keyTimes="0;0.597;0.602;0.614;1" />
+                      <path d="M0 0 L0 -6" />
+                      <path d="M-2.5 -0.5 L-5.5 -4.5" />
+                      <path d="M2.5 -0.5 L5.5 -4.5" />
+                    </g>
+                  </g>
+                </g>
+                {/* the pup — smallest of the company. Between
+                    dives it hauls out at the floe's front
+                    lip: up out of the water nose-first,
+                    a climb, a rest on the lip, then it
+                    slips back in and sinks before it fades
+                    — under first, gone second, like
+                    everything that swims here. */}
+                <g opacity="0">
+                  <animate attributeName="opacity" dur="150s" repeatCount="indefinite"
+                    values="0;0;0.9;0.9;0;0" keyTimes="0;0.30;0.335;0.58;0.625;1" />
+                  <g>
+                    <animateTransform attributeName="transform" type="translate"
+                      values="16 16;16 16;16 7;16 0.5;16 -0.5;16 -0.5;16 6;16 15;16 22;16 22"
+                      keyTimes="0;0.30;0.345;0.375;0.40;0.545;0.575;0.60;0.625;1"
+                      dur="150s" repeatCount="indefinite" calcMode="linear" />
+                    <g>
+                      <animateTransform attributeName="transform" type="rotate"
+                        values="-32;-32;-22;-8;0;0;-16;-30;-36;-36"
+                        keyTimes="0;0.30;0.345;0.375;0.40;0.545;0.575;0.60;0.625;1"
+                        dur="150s" repeatCount="indefinite" calcMode="linear" />
+                      <g transform="scale(0.62)">
+                        <path d="M-15 1.5 Q-16 -4.5 -10 -7 Q-2 -10 6 -8.8 Q13 -7.8 15.2 -3.8 Q16.2 -1.5 14.8 0.6 Q9 3.4 -1 3.8 Q-10 3.9 -15 1.5 Z" fill="#1d3542" />
+                        <path d="M-14.6 -0.6 Q-19.2 -4.2 -21.8 -3.8 Q-20.2 -0.6 -18.2 0.8 Q-20.2 2.4 -21 4.8 Q-17.6 4.6 -14.9 1.9 Z" fill="#1d3542" />
+                        <path d="M5.5 2.8 Q8.5 7 13 8.2 Q10.2 3.6 7.8 2.2 Z" fill="#152831" />
+                        <path d="M-12 2.4 Q0 4.2 10 2" fill="none" stroke="#e8f2ec" strokeWidth="0.8" strokeLinecap="round" opacity="0.3" />
+                        <circle cx="11.3" cy="-3.6" r="0.95" fill="#e8f2ec" opacity="0.95" />
+                        <circle cx="15" cy="-2" r="0.8" fill="#0d1c24" />
+                        <g stroke="#e8f2ec" strokeWidth="0.55" strokeLinecap="round" opacity="0.75" fill="none">
+                          <path d="M13.4 -1.2 L17.8 -2.4" />
+                          <path d="M13.6 -0.4 L18 -0.6" />
+                          <path d="M13.4 0.4 L17.4 1.4" />
+                        </g>
+                      </g>
+                    </g>
+                  </g>
+                </g>
+                {/* the pup's splashes — a small ring where it
+                    hauls out at (16,12) and where it slips
+                    back under at the same lip */}
+                <g>
+                  <g transform="translate(16,12)">
+                    <ellipse rx="7" ry="2" fill="none" stroke="#d8ecdf" strokeWidth="1.1" opacity="0">
+                      <animate attributeName="opacity" dur="150s" repeatCount="indefinite"
+                        values="0;0;0.5;0;0" keyTimes="0;0.337;0.345;0.375;1" />
+                      <animateTransform attributeName="transform" type="scale"
+                        values="0.45;0.45;1.3;1.3" keyTimes="0;0.338;0.375;1" calcMode="linear" />
+                    </ellipse>
+                  </g>
+                  <g transform="translate(16,12)">
+                    <ellipse rx="7" ry="2" fill="none" stroke="#d8ecdf" strokeWidth="1.1" opacity="0">
+                      <animate attributeName="opacity" dur="150s" repeatCount="indefinite"
+                        values="0;0;0.5;0;0" keyTimes="0;0.567;0.574;0.60;1" />
+                      <animateTransform attributeName="transform" type="scale"
+                        values="0.45;0.45;1.3;1.3" keyTimes="0;0.568;0.60;1" calcMode="linear" />
+                    </ellipse>
                   </g>
                 </g>
               </g>
