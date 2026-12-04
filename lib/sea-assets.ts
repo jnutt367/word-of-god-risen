@@ -97,4 +97,21 @@ export const SEA_STRIP_STILL =
  *     still  /images/map-sea-illustratedbusy-still-2026-12-04.webp
  *     panel  /images/map-sea-us-illustratedbusy-2026-12-04.webp
  *     strip  /images/map-sea-strip-illustratedbusy-2026-12-04.webp
+ *
+ *   THE ILLUSTRATED CALM WATER (the illustrated DEEP water with
+ *   the white turned down — Jason, Dec 4, 2026, on the illustrated
+ *   proof: "Really nice motion but less white please"): the same
+ *   illustrated finish as the illustrated water above, plus a
+ *   value ceiling inside the treatment — the top quantized value
+ *   steps are remapped down to the sea's own pale mid-tone band,
+ *   so the white water reads as faint light ON the water rather
+ *   than bright patches. Measured on the same test frame: the
+ *   bright near-white share falls from 14.1% (illustrated) to
+ *   1.7% (illustrated calm). Motion, speed, composition and hue
+ *   are the deep footage's own; nothing masked, nothing drawn
+ *   in. Same shape (960x960, 24 fps, 12.0 s seamless loop):
+ *     video  /images/map-sea-illustratedcalm-2026-12-04.mp4        (~1.16 MB)
+ *     still  /images/map-sea-illustratedcalm-still-2026-12-04.webp
+ *     panel  /images/map-sea-us-illustratedcalm-2026-12-04.webp
+ *     strip  /images/map-sea-strip-illustratedcalm-2026-12-04.webp
  */
