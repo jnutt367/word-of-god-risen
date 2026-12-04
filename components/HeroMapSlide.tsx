@@ -1389,8 +1389,11 @@ function HeroMapDayLayer({
         {/* the painted water (Dec 4, 2026; refined later the
             same day, turned a bit more blue than green
             after that, and finally toward Jason's swirl
-            sphere — vivid azure, bold foam curls — see
-            BodyHeartbeat's sea note): the
+            sphere — vivid azure, bold foam curls — and
+            finally merged with the painting's teal into
+            real, transparent-looking water, graded by its
+            distance from the coasts — see BodyHeartbeat's
+            sea note): the
             same texture the section map wears, over this
             gradient and under the land, so both maps stay
             the same world — sea only; inside the coastline's
@@ -1398,7 +1401,7 @@ function HeroMapDayLayer({
             itself, so the countries render exactly as they
             did */}
         <image
-          href="/images/map-sea-swirl-2026-12-04.webp"
+          href="/images/map-sea-real-2026-12-04.webp"
           x="0"
           y="0"
           width="1000"

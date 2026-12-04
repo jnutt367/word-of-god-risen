@@ -3828,7 +3828,33 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   pixels over the eroded land mask on the
                   disc, 0 over the eroded states mask in the
                   panel — no country and no state moved or
-                  changed color. */}
+                  changed color.
+                  THE MERGE PASS (Dec 4, 2026, later still —
+                  Jason: "Lets try and merge these two styles
+                  and make for a more transparent looking
+                  water that actually looks like real water"):
+                  the painting's teal and the sphere's azure
+                  are blended tone for tone into one water,
+                  and the field is rebuilt to read as water
+                  you look INTO, not a painting of it — the
+                  sea is graded by its distance from the
+                  nearest coast (glassy light shallows at the
+                  shores, the body deepening offshore),
+                  broad soft sheets of light and clustered
+                  sun-glitter ride it the way light lives in
+                  clear water, the pooling rides quieter, and
+                  the sphere's foam curls stay on as accents
+                  only. Fresh addresses per the cache law:
+                  disc and hero wear map-sea-real-2026-12-04
+                  .webp, the panel map-sea-us-real-2026-12-04
+                  .webp, the legend strip map-sea-strip-real-
+                  2026-12-04.webp. The preserve rule is
+                  re-proven a fifth time: 0 differing pixels
+                  over the eroded land mask on the disc, 0
+                  over the eroded states mask in the panel —
+                  the lights keep the ground they have always
+                  had, and the life in the water swims over
+                  the new sea unchanged. */}
               <radialGradient id="hb-sea" cx="50%" cy="50%" r="50%">
                 <stop offset="0%" stopColor="#2a7ab0" />
                 <stop offset="55%" stopColor="#1f6395" />
@@ -3872,7 +3898,7 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                 coordinates, and the gradient beneath shows
                 until it loads */}
             <image
-              href="/images/map-sea-swirl-2026-12-04.webp"
+              href="/images/map-sea-real-2026-12-04.webp"
               x="0"
               y="0"
               width="1000"
@@ -5656,13 +5682,16 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
             "a bit more on the blue side than green" — at
             the fresh address map-sea-strip-blue-2026-12-04
             .webp; and later still the swirl pass, at
-            map-sea-strip-swirl-2026-12-04.webp.) */}
+            map-sea-strip-swirl-2026-12-04.webp; and later
+            still the merge pass — the two styles blended
+            into real, transparent-looking water, at
+            map-sea-strip-real-2026-12-04.webp.) */}
         <div
           className="-mx-4 mt-6 rounded-2xl border border-gold-500/25 px-5 py-5 sm:mx-auto sm:max-w-3xl sm:px-6"
           style={{
             backgroundColor: "#174a73",
             backgroundImage:
-              "linear-gradient(rgba(8, 26, 38, 0.30), rgba(8, 26, 38, 0.30)), url(/images/map-sea-strip-swirl-2026-12-04.webp)",
+              "linear-gradient(rgba(8, 26, 38, 0.30), rgba(8, 26, 38, 0.30)), url(/images/map-sea-strip-real-2026-12-04.webp)",
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}
@@ -5910,10 +5939,15 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   blue side than green" — at the fresh address
                   map-sea-us-blue-2026-12-04.webp; and later
                   still the swirl pass, at map-sea-us-swirl-
-                  2026-12-04.webp — the states re-proven
-                  pixel-identical over each.) */}
+                  2026-12-04.webp; and later still the merge
+                  pass — the painting and the sphere blended
+                  into real, transparent-looking water, its
+                  shallows glassy at the states' shores and
+                  its body deepening offshore — at
+                  map-sea-us-real-2026-12-04.webp — the states
+                  re-proven pixel-identical over each.) */}
               <image
-                href="/images/map-sea-us-swirl-2026-12-04.webp"
+                href="/images/map-sea-us-real-2026-12-04.webp"
                 x="267"
                 y="426"
                 width="157"
