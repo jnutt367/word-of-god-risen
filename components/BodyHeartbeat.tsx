@@ -2261,6 +2261,23 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
     };
   }, [load, fixture]);
 
+  // LIFE IN THE WATER (Dec 4, 2026): the disc's ambient creatures
+  // rest while the tab is hidden — pauseAnimations stills every
+  // SMIL clock in the disc's SVG at once, and the first visible
+  // moment resumes them where they left off. (The disc's own
+  // breathing is CSS, not SMIL, and is untouched by this.)
+  useEffect(() => {
+    const onVis = () => {
+      const svg = (document.getElementById("hb-life") as SVGElement | null)
+        ?.ownerSVGElement;
+      if (!svg) return;
+      if (document.visibilityState === "hidden") svg.pauseAnimations();
+      else svg.unpauseAnimations();
+    };
+    document.addEventListener("visibilitychange", onVis);
+    return () => document.removeEventListener("visibilitychange", onVis);
+  }, []);
+
   const gathering = !settled;
   const liveActive = Boolean(live?.live);
   const totals = liveActive && live ? live.totals : hb.totals;
@@ -4609,6 +4626,133 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                 label={chosenAnsweredTitle}
               />
             ) : null}
+            </g>
+            {/* LIFE IN THE WATER (Dec 4, 2026 — Jason: "little
+                birds flying across every now and then, and a
+                little whale pop up here and there, maybe a
+                school of dolphins or fish or whatever — to make
+                it look alive, just for the water"): sparse
+                ambient life, SEA ONLY by construction — every
+                path and post stands in open ocean in the disc's
+                own unscaled coordinates (the waters the painted
+                texture was graded in), with wide margins from
+                every coast, and nothing crosses a land, a light,
+                or a ring: the gulls ride the Southern Ocean band
+                below every continent's tip, the whale breathes
+                in the deep south Atlantic water, the dolphins
+                arc in the mid-Atlantic gap, the fish shimmer in
+                the open northern sea. A whisper, never a show —
+                one brief event per long cycle (gulls 38s, whale
+                55s, fish 48s, dolphins 70s), a few seconds each,
+                in soft parchment silhouette against the teal;
+                the map's testimony stays the subject. No
+                assets, no animation library: SMIL transforms
+                only, paused while the tab is hidden (the effect
+                above), and readers who ask for reduced motion
+                get still water (the style tag inside). The
+                closer-look panel and the legend stay still:
+                the panel's sea is a narrow shore-hugging band
+                where a crossing would clip the states, and the
+                legend is print. */}
+            <g id="hb-life" className="hb-life" aria-hidden="true">
+              <style>{`@media (prefers-reduced-motion: reduce){.hb-life{display:none}}`}</style>
+              {/* the gulls — three, crossing the Southern Ocean */}
+              <g opacity="0">
+                <animate attributeName="opacity" dur="38s" repeatCount="indefinite"
+                  values="0;0;0.8;0.8;0;0" keyTimes="0;0.05;0.09;0.23;0.27;1" />
+                <g>
+                  <animateMotion dur="38s" repeatCount="indefinite"
+                    path="M 25,940 C 300,918 700,928 975,880"
+                    keyPoints="0;0;1;1" keyTimes="0;0.05;0.27;1" calcMode="linear" />
+                  <g>
+                    <animateTransform attributeName="transform" type="translate"
+                      values="0 0;0 -3;0 0" dur="1.7s" repeatCount="indefinite" />
+                    <g stroke="#f6efdb" strokeWidth="2.1" fill="none" strokeLinecap="round">
+                      <path d="M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0" />
+                      <path d="M-8 0 Q-4 -3 0 0 Q4 -3 8 0" transform="translate(27,-9) scale(0.8)" />
+                      <path d="M-8 0 Q-4 -3 0 0 Q4 -3 8 0" transform="translate(-25,-6) scale(0.7)" />
+                    </g>
+                  </g>
+                </g>
+              </g>
+              {/* the whale — a back breaking the southern water,
+                  one breath, then gone */}
+              <g transform="translate(350,938)" opacity="0">
+                <animate attributeName="opacity" dur="55s" repeatCount="indefinite"
+                  values="0;0;0.92;0.92;0;0" keyTimes="0;0.28;0.33;0.40;0.45;1" />
+                <ellipse rx="30" ry="5" fill="none" stroke="#cfe3d8" strokeWidth="1.5">
+                  <animate attributeName="opacity" dur="55s" repeatCount="indefinite"
+                    values="0;0;0.5;0;0" keyTimes="0;0.31;0.36;0.44;1" />
+                  <animateTransform attributeName="transform" type="scale"
+                    values="0.5;0.5;1.25;1.25" keyTimes="0;0.31;0.44;1" calcMode="linear" />
+                </ellipse>
+                <g>
+                  <animateTransform attributeName="transform" type="translate"
+                    values="0 8;0 8;0 0;0 0;0 8;0 8" keyTimes="0;0.28;0.33;0.40;0.45;1"
+                    dur="55s" repeatCount="indefinite" calcMode="linear" />
+                  <path d="M-32 2 Q0 -13 32 2 Q0 -3 -32 2 Z" fill="#13242d" />
+                  <g stroke="#e8f2ec" strokeWidth="1.6" strokeLinecap="round" opacity="0">
+                    <animate attributeName="opacity" dur="55s" repeatCount="indefinite"
+                      values="0;0;0.85;0;0" keyTimes="0;0.335;0.37;0.42;1" />
+                    <path d="M0 -11 L0 -19" />
+                    <path d="M-3 -10 L-7 -17" />
+                    <path d="M3 -10 L7 -17" />
+                  </g>
+                </g>
+              </g>
+              {/* the fish — a small school shimmering in the
+                  open northern sea */}
+              <g transform="translate(600,172)" opacity="0">
+                <animate attributeName="opacity" dur="48s" repeatCount="indefinite"
+                  values="0;0;0.5;0.5;0;0" keyTimes="0;0.55;0.60;0.67;0.72;1" />
+                <g fill="#eef4ee">
+                  <animateTransform attributeName="transform" type="translate"
+                    values="0 0;0 0;16 5;16 5;0 0;0 0" keyTimes="0;0.55;0.67;0.72;0.73;1"
+                    dur="48s" repeatCount="indefinite" calcMode="linear" />
+                  <ellipse cx="0" cy="0" rx="2.6" ry="1.1" />
+                  <ellipse cx="11" cy="-5" rx="2.6" ry="1.1" />
+                  <ellipse cx="12" cy="5" rx="2.6" ry="1.1" />
+                  <ellipse cx="22" cy="-1" rx="2.6" ry="1.1" />
+                  <ellipse cx="-11" cy="-4" rx="2.6" ry="1.1" />
+                  <ellipse cx="-12" cy="5" rx="2.6" ry="1.1" />
+                  <ellipse cx="5" cy="-11" rx="2.6" ry="1.1" />
+                  <ellipse cx="6" cy="11" rx="2.6" ry="1.1" />
+                  <ellipse cx="24" cy="8" rx="2.6" ry="1.1" />
+                  <ellipse cx="-23" cy="1" rx="2.6" ry="1.1" />
+                </g>
+              </g>
+              {/* the dolphins — three arcs in sequence in the
+                  mid-Atlantic */}
+              <g opacity="0">
+                <animate attributeName="opacity" dur="70s" repeatCount="indefinite"
+                  values="0;0;0.85;0.85;0;0" keyTimes="0;0.56;0.585;0.655;0.68;1" />
+                <g>
+                  <animateMotion dur="70s" repeatCount="indefinite" rotate="auto"
+                    path="M 292,678 Q 335,630 378,678"
+                    keyPoints="0;0;1;1" keyTimes="0;0.56;0.68;1" calcMode="linear" />
+                  <path d="M-12 0 Q0 -6.5 12 0 Q0 -2.2 -12 0 Z" fill="#e6efe9" />
+                </g>
+              </g>
+              <g opacity="0">
+                <animate attributeName="opacity" dur="70s" repeatCount="indefinite"
+                  values="0;0;0.8;0.8;0;0" keyTimes="0;0.572;0.597;0.667;0.692;1" />
+                <g>
+                  <animateMotion dur="70s" repeatCount="indefinite" rotate="auto"
+                    path="M 296,690 Q 339,642 382,690"
+                    keyPoints="0;0;1;1" keyTimes="0;0.572;0.692;1" calcMode="linear" />
+                  <path d="M-11 0 Q0 -6 11 0 Q0 -2 -11 0 Z" fill="#e6efe9" />
+                </g>
+              </g>
+              <g opacity="0">
+                <animate attributeName="opacity" dur="70s" repeatCount="indefinite"
+                  values="0;0;0.75;0.75;0;0" keyTimes="0;0.584;0.609;0.679;0.704;1" />
+                <g>
+                  <animateMotion dur="70s" repeatCount="indefinite" rotate="auto"
+                    path="M 288,666 Q 331,618 374,666"
+                    keyPoints="0;0;1;1" keyTimes="0;0.584;0.704;1" calcMode="linear" />
+                  <path d="M-10 0 Q0 -5.5 10 0 Q0 -1.8 -10 0 Z" fill="#e6efe9" />
+                </g>
+              </g>
             </g>
             {/* THE WHOLE-EARTH GLOW (Nov 4, 2026) — unsaid:
                 at a thousand visits across the whole world,
