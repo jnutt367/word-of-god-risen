@@ -3,6 +3,13 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import heartbeat from "@/data/heartbeat.json";
 import worldMap from "@/lib/world-map.json";
+import SeaDisc from "@/components/SeaDisc";
+import {
+  SEA_STILL,
+  SEA_STRIP_STILL,
+  SEA_US_STILL,
+  SEA_VIDEO,
+} from "@/lib/sea-assets";
 import {
   EMBER_FILL_OPACITY,
   EMBER_STROKE_MAX_OPACITY,
@@ -3854,7 +3861,35 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   over the eroded states mask in the panel —
                   the lights keep the ground they have always
                   had, and the life in the water swims over
-                  the new sea unchanged. */}
+                  the new sea unchanged.
+                  THE REAL WATER (Dec 4, 2026, last of the
+                  day — Jason asked what the map would look
+                  like with actual water footage, watched the
+                  proofs, and ruled: "all that stuff that we
+                  add just makes the real water look fake" —
+                  and of the deep water, "lets try it — the
+                  water"): the painted sea retires. The disc's
+                  water is now real footage of the sea, as
+                  shot — no grade, no blend, no painted base
+                  — slowed to one-fifth speed and looped
+                  (see lib/sea-assets.ts; the live water is
+                  Polina's deep sea, Pexels 6788539, and the
+                  Lamb surf stands ready beside it). It plays
+                  inside this clip, in the disc's own
+                  coordinates, under the true land and every
+                  light; the land itself is untouched — the
+                  same path, the same scale, the same marks
+                  in the same places — only the ground under
+                  the translucent earth is alive now, and the
+                  earth breathes faintly where the water
+                  moves beneath it, as the deep proof showed
+                  it would. The life in the water swims over
+                  the real sea unchanged, and a true frame of
+                  the footage stands as the still wherever
+                  motion cannot. The preserve rule's long
+                  reign ends with honor: it guarded the land
+                  through every painted pass, and the land it
+                  guarded is the land that stands. */}
               <radialGradient id="hb-sea" cx="50%" cy="50%" r="50%">
                 <stop offset="0%" stopColor="#2a7ab0" />
                 <stop offset="55%" stopColor="#1f6395" />
@@ -3891,21 +3926,15 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                 presence pass below, so the disc reads as a disc
                 at phone width) */}
             <circle cx="500" cy="500" r="497" fill="url(#hb-sea)" />
-            {/* the painted water (Dec 4, 2026 — see the sea
-                note in defs): one texture over the gradient,
+            {/* the real water (Dec 4, 2026 — see the sea
+                note in defs and lib/sea-assets.ts): a still
+                frame of the footage stands over the gradient,
+                and the footage itself plays over the still,
                 under every land and light; it zooms with the
                 disc because it lives in the disc's own
                 coordinates, and the gradient beneath shows
                 until it loads */}
-            <image
-              href="/images/map-sea-real-2026-12-04.webp"
-              x="0"
-              y="0"
-              width="1000"
-              height="1000"
-              clipPath="url(#hb-disc-face)"
-              preserveAspectRatio="none"
-            />
+            <SeaDisc still={SEA_STILL} video={SEA_VIDEO} clipId="hb-disc-face" />
             <circle
               cx="500"
               cy="500"
@@ -4003,15 +4032,27 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                 clock while the tab is hidden. One slow
                 breath, eighteen seconds, at a whisper's
                 opacity — the sea alive between creature
-                events, never a change on the land. */}
-            <g className="hb-life" aria-hidden="true" mask="url(#hb-sea-mask)" opacity="0.07">
+                events, never a change on the land.
+                THE LAP (Dec 4, 2026, with the real water):
+                the breath deepens one honest notch toward
+                a gentle lap — the shimmer a touch wider
+                (7 → 9), a touch whiter (#cfe8dc →
+                #e8f5ee), its peak raised (0.13 → 0.22) —
+                because the shore character belongs where
+                OUR land actually is, and only this layer
+                knows where that is: a shoreline texture
+                in the footage itself would carry a foreign
+                beach across the open sea. Still masked to
+                the water side, still one slow breath, still
+                never a change on the land. */}
+            <g className="hb-life" aria-hidden="true" mask="url(#hb-sea-mask)" opacity="0.12">
               <animate attributeName="opacity" dur="18s" repeatCount="indefinite"
-                values="0.05;0.13;0.05" keyTimes="0;0.5;1" calcMode="linear" />
+                values="0.09;0.22;0.09" keyTimes="0;0.5;1" calcMode="linear" />
               <path
                 d={world.land}
                 fill="none"
-                stroke="#cfe8dc"
-                strokeWidth="7"
+                stroke="#e8f5ee"
+                strokeWidth="9"
                 strokeLinejoin="round"
                 filter="url(#hb-shore-soft)"
               />
@@ -5685,13 +5726,18 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
             map-sea-strip-swirl-2026-12-04.webp; and later
             still the merge pass — the two styles blended
             into real, transparent-looking water, at
-            map-sea-strip-real-2026-12-04.webp.) */}
+            map-sea-strip-real-2026-12-04.webp. And last,
+            the real water (Dec 4, 2026): the strip now
+            wears a true frame of the live footage itself,
+            cropped from the disc's still (SEA_STRIP_STILL,
+            lib/sea-assets.ts), under the same soft veil —
+            the key reads over the same water the map
+            swims in.) */}
         <div
           className="-mx-4 mt-6 rounded-2xl border border-gold-500/25 px-5 py-5 sm:mx-auto sm:max-w-3xl sm:px-6"
           style={{
             backgroundColor: "#174a73",
-            backgroundImage:
-              "linear-gradient(rgba(8, 26, 38, 0.30), rgba(8, 26, 38, 0.30)), url(/images/map-sea-strip-real-2026-12-04.webp)",
+            backgroundImage: `linear-gradient(rgba(8, 26, 38, 0.30), rgba(8, 26, 38, 0.30)), url(${SEA_STRIP_STILL})`,
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}
@@ -5946,8 +5992,14 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   its body deepening offshore — at
                   map-sea-us-real-2026-12-04.webp — the states
                   re-proven pixel-identical over each.) */}
+              {/* (Dec 4, 2026, the real water: the panel
+                  keeps a STILL sea — a true frame of the
+                  live footage, cropped from the same frame
+                  the disc wears (see lib/sea-assets.ts), so
+                  the closer look and the disc are one water.
+                  The states above it are untouched.) */}
               <image
-                href="/images/map-sea-us-real-2026-12-04.webp"
+                href={SEA_US_STILL}
                 x="267"
                 y="426"
                 width="157"

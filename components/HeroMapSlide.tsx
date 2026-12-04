@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import worldMap from "@/lib/world-map.json";
+import SeaDisc from "@/components/SeaDisc";
+import { SEA_STILL, SEA_VIDEO } from "@/lib/sea-assets";
 import {
   EMBER_FILL_OPACITY,
   EMBER_STROKE_MAX_OPACITY,
@@ -1399,16 +1401,11 @@ function HeroMapDayLayer({
             the same world — sea only; inside the coastline's
             preserve band the texture is the blue gradient
             itself, so the countries render exactly as they
-            did */}
-        <image
-          href="/images/map-sea-real-2026-12-04.webp"
-          x="0"
-          y="0"
-          width="1000"
-          height="1000"
-          clipPath="url(#hero-map-disc-face)"
-          preserveAspectRatio="none"
-        />
+            did. (And last, the real water — Dec 4, 2026:
+            the hero wears the same living sea as the
+            section map, footage as shot under the same
+            land; see lib/sea-assets.ts.) */}
+        <SeaDisc still={SEA_STILL} video={SEA_VIDEO} clipId="hero-map-disc-face" />
         <circle
           cx="500"
           cy="500"
