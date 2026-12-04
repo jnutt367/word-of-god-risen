@@ -81,4 +81,20 @@ export const SEA_STRIP_STILL =
  *     still  /images/map-sea-illustrated-still-2026-12-04.webp
  *     panel  /images/map-sea-us-illustrated-2026-12-04.webp
  *     strip  /images/map-sea-strip-illustrated-2026-12-04.webp
+ *
+ *   THE ILLUSTRATED BUSY WATER (the LAMB water in the same
+ *   illustrated finish — Jason, Dec 4, 2026: "Make an illustrated
+ *   version of the busier water in case neither of what we see
+ *   works"): the Lamb footage itself, rendered with the identical
+ *   finish as the illustrated water above — micro-texture
+ *   smoothed into soft color fields, value quantized to 8 steps
+ *   and saturation to 6 on fixed thresholds, hue never touched —
+ *   so the busy water's dark sapphire body, its motion, its
+ *   composition and its energetic white water survive whole;
+ *   nothing drawn in, nothing added. Same shape as the Lamb
+ *   water (960x960, 24 fps, 12.0 s seamless loop):
+ *     video  /images/map-sea-illustratedbusy-2026-12-04.mp4        (~1.70 MB)
+ *     still  /images/map-sea-illustratedbusy-still-2026-12-04.webp
+ *     panel  /images/map-sea-us-illustratedbusy-2026-12-04.webp
+ *     strip  /images/map-sea-strip-illustratedbusy-2026-12-04.webp
  */
