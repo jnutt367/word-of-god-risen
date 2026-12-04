@@ -135,4 +135,32 @@ export const SEA_STRIP_STILL =
  *     still  /images/map-sea-illustratedblue-still-2026-12-04.webp
  *     panel  /images/map-sea-us-illustratedblue-2026-12-04.webp
  *     strip  /images/map-sea-strip-illustratedblue-2026-12-04.webp
+ *
+ *   THE ILLUSTRATED DEPTH WATER (the illustrated blue with the
+ *   light pulled down — Jason, Dec 4, 2026, viewing the blue
+ *   live: "way less light coloring — maybe that secondary color
+ *   is almost as dark as the primary, for depth and realism?"):
+ *   the treated sea measured bimodal — a dark body (median value
+ *   0.282) and a broad pale band plateaued at value 0.569-0.620
+ *   covering 26.6% of the water. That band is the light coloring
+ *   he meant. So the value axis is compressed above the body
+ *   (identity to 0.35, slope 0.30 above it) BEFORE the azure
+ *   re-base, and hue/saturation come from the same ramp at the
+ *   compressed value — nothing reaches the ramp's light stops.
+ *   The pale band lands at value ~0.41-0.43: dark water with a
+ *   hint of lift, its shapes and motion untouched. Measured on
+ *   the same test frame: mean sea color (47,70,90) -> (37,58,77),
+ *   mean value 0.354 -> 0.303, the share of sea at value >= 0.45
+ *   falls 26.6% -> 0.0%, the brightest tone 0.620 -> 0.427, and
+ *   the near-white share stays 0.0% — the light patches never
+ *   come back as white. The lights were checked on the darker
+ *   water in the proof and read clean — the gold pops the harder
+ *   for the deep ground. Land law re-verified: 0 of 77,896 land
+ *   pixels differ between frames 4 s apart while 357,814 sea
+ *   pixels move. Same shape (960x960, 24 fps, 12.0 s seamless
+ *   loop):
+ *     video  /images/map-sea-illustrateddepth-2026-12-04.mp4        (~0.77 MB)
+ *     still  /images/map-sea-illustrateddepth-still-2026-12-04.webp
+ *     panel  /images/map-sea-us-illustrateddepth-2026-12-04.webp
+ *     strip  /images/map-sea-strip-illustrateddepth-2026-12-04.webp
  */
