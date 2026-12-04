@@ -3734,7 +3734,37 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   gold keeps its separation, better than on the
                   retired parchment proof; the disc sits quieter
                   in its sheet — a deep pool, not a medallion —
-                  the trade Jason chose with his eyes open. */}
+                  the trade Jason chose with his eyes open.
+                  PAINTED WATER REFINEMENT (Dec 4, 2026, later
+                  the same day — Jason, on the live install:
+                  "We wanted the water to look more like the
+                  original painting"; the white in it is "like
+                  ocean swirls"; "make the water the same on
+                  the US version"; "Must change the legend
+                  portion to look the same as the water"): the
+                  texture was rebuilt FROM the painting itself
+                  — its own water, harvested from Jason's
+                  screenshot of it (the original file did not
+                  survive the Prayers page's true-geometry
+                  re-render), laid down as a tonal wash and
+                  finished with irregular pooling shapes and
+                  pale curling swirls in the painting's own
+                  palette, its median matched to the painting's
+                  water (the first texture ran deeper and
+                  smoother than the painting, and Jason's eye
+                  caught both). New fresh addresses, per the
+                  cache law: the disc and the hero slide wear
+                  map-sea-painting-2026-12-04.webp; the
+                  closer-look panel wears its own
+                  map-sea-us-painting-2026-12-04.webp, built in
+                  panel space under the same preserve rule (the
+                  states verified pixel-identical over it); the
+                  legend strip wears a plain rectangle of the
+                  same field, map-sea-strip-painting-2026-12-04
+                  .webp, as its panel background. The preserve
+                  rule is unchanged: under every land the
+                  texture is still this blue gradient, so no
+                  country and no state moved or changed color. */}
               <radialGradient id="hb-sea" cx="50%" cy="50%" r="50%">
                 <stop offset="0%" stopColor="#2a7ab0" />
                 <stop offset="55%" stopColor="#1f6395" />
@@ -3759,7 +3789,7 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                 coordinates, and the gradient beneath shows
                 until it loads */}
             <image
-              href="/images/map-sea-painted-2026-12-04.webp"
+              href="/images/map-sea-painting-2026-12-04.webp"
               x="0"
               y="0"
               width="1000"
@@ -4945,10 +4975,24 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
             videos watched in a place in a day, standing
             directly after the plain "Video watched" row it
             crowns, among the day-feats; the two prayer rows
-            still close the key, in the order the story runs.) */}
+            still close the key, in the order the story runs.)
+            (Dec 4, 2026: the strip's flat rim-blue ground
+            gives way to the painted water itself — Jason:
+            "Must change the legend portion to look the same
+            as the water" — a plain rectangle of the disc's
+            refined painted field as the panel's background,
+            under a soft dark veil so the key's words and
+            swatches keep their contrast; the flat #174a73
+            stays beneath as the load-time fallback color.) */}
         <div
           className="-mx-4 mt-6 rounded-2xl border border-gold-500/25 px-5 py-5 sm:mx-auto sm:max-w-3xl sm:px-6"
-          style={{ backgroundColor: "#174a73" }}
+          style={{
+            backgroundColor: "#174a73",
+            backgroundImage:
+              "linear-gradient(rgba(8, 26, 38, 0.30), rgba(8, 26, 38, 0.30)), url(/images/map-sea-strip-painting-2026-12-04.webp)",
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }}
         >
           <h3 className="text-base font-semibold text-[#e8d9ae]">
             How to read this map:
@@ -5164,11 +5208,39 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   <stop offset="55%" stopColor="#1f6395" />
                   <stop offset="100%" stopColor="#174a73" />
                 </radialGradient>
+                {/* the painted sea's clip for the panel — the
+                    sea rect itself, so the texture can never
+                    paint past the map's edge (Dec 4, 2026) */}
+                <clipPath id="hb-us-sea-clip">
+                  <rect x="267" y="426" width="157" height="100" />
+                </clipPath>
               </defs>
               {/* the ocean inside the panel's map — an
                   unrotated rect in panel space behind the
                   rotated states (third pass, Nov 1, 2026) */}
               <rect x="267" y="426" width="157" height="100" fill="url(#hb-sea-us)" />
+              {/* the painted water in the panel (Dec 4, 2026 —
+                  Jason: "make the water the same on the US
+                  version"): the disc's refined painted sea,
+                  built in panel space as its own texture
+                  (map-sea-us-painting-2026-12-04.webp) over
+                  this gradient and under the states. SEA ONLY,
+                  by the same preserve rule as the disc: inside
+                  the states' preserve band the texture IS this
+                  panel gradient, so the states (0.62 over it)
+                  render pixel-identical — verified numerically
+                  at build, 0 differing pixels over the eroded
+                  states mask. The gradient rect stays beneath
+                  as the load-time fallback. */}
+              <image
+                href="/images/map-sea-us-painting-2026-12-04.webp"
+                x="267"
+                y="426"
+                width="157"
+                height="100"
+                clipPath="url(#hb-us-sea-clip)"
+                preserveAspectRatio="none"
+              />
               <g transform={US_PANEL_TRANSFORM}>
                 {/* every mainland state + DC, quiet — the same
                     dark earth the disc's land wears (third
