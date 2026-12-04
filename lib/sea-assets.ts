@@ -163,4 +163,31 @@ export const SEA_STRIP_STILL =
  *     still  /images/map-sea-illustrateddepth-still-2026-12-04.webp
  *     panel  /images/map-sea-us-illustrateddepth-2026-12-04.webp
  *     strip  /images/map-sea-strip-illustrateddepth-2026-12-04.webp
+ *
+ *   THE ILLUSTRATED DARK WATER (the illustrated depth, darker
+ *   yet — Jason, Dec 4, 2026, viewing the depth water live:
+ *   "Maybe even darker yet still"): where the depth pass
+ *   compressed only the top of the value axis, this pass pulls
+ *   the WHOLE axis down — the depth compression first (so the
+ *   pale band never comes back), then a uniform gain of 0.78 on
+ *   every value, body and secondary alike, the secondary barely
+ *   above the body. Hue and saturation come from the same azure
+ *   ramp at the final darkened value. Measured on the same test
+ *   frame, depth -> dark: mean sea color (37,58,77) ->
+ *   (28,44,60), mean value 0.303 -> 0.236, the brightest tone
+ *   0.427 -> 0.333, the share of sea at value >= 0.45 stays
+ *   0.0% and the near-white share stays 0.0%. The pattern is
+ *   not flattened: the illustrated finish's distinct value
+ *   levels survive whole and the value spread scales with the
+ *   axis (std 0.098 -> 0.077) — depth, not murk. The lights
+ *   were checked on the darker water in the proof and pop the
+ *   harder for it — the US gold disc, Singapore's double ring,
+ *   Hong Kong's ring and the Philippines' pale ring all stand
+ *   crisp. Land law re-verified: 0 of 77,896 land pixels differ
+ *   between frames 4 s apart while 354,377 sea pixels move.
+ *   Same shape (960x960, 24 fps, 12.0 s seamless loop):
+ *     video  /images/map-sea-illustrateddark-2026-12-04.mp4        (~0.62 MB)
+ *     still  /images/map-sea-illustrateddark-still-2026-12-04.webp
+ *     panel  /images/map-sea-us-illustrateddark-2026-12-04.webp
+ *     strip  /images/map-sea-strip-illustrateddark-2026-12-04.webp
  */
