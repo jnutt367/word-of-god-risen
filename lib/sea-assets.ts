@@ -42,11 +42,11 @@
  * The sea never renders blank or black: the gradient beneath,
  * then the still, then the water itself.
  */
-export const SEA_VIDEO = "/images/map-sea-polina-2026-12-04.mp4";
-export const SEA_STILL = "/images/map-sea-polina-still-2026-12-04.webp";
-export const SEA_US_STILL = "/images/map-sea-us-polina-2026-12-04.webp";
+export const SEA_VIDEO = "/images/map-sea-lamb-2026-12-04.mp4";
+export const SEA_STILL = "/images/map-sea-lamb-still-2026-12-04.webp";
+export const SEA_US_STILL = "/images/map-sea-us-lamb-2026-12-04.webp";
 export const SEA_STRIP_STILL =
-  "/images/map-sea-strip-polina-2026-12-04.webp";
+  "/images/map-sea-strip-lamb-2026-12-04.webp";
 
 /**
  * THE READY SETS — staged in public/images, wired to nothing,
