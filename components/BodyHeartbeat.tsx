@@ -3782,6 +3782,32 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   rule is unchanged: under every land the
                   texture is still this blue gradient, so no
                   country and no state moved or changed color.
+                  THE SWIRL PASS (Dec 4, 2026, last of the
+                  day — Jason sent a picture, a bright blue
+                  water-swirl sphere, and asked: "Can it be
+                  more like this"): the water's character
+                  turns toward the sphere — vivid azure, BOLD
+                  white foamy swirl curls, droplet energy.
+                  The sphere is watermarked stock, character
+                  only: its palette was measured (base
+                  (41,97,142), deep navy (5,27,52), sky
+                  (132,183,221), foam (191,234,255)) and our
+                  own field's luminance was re-dressed
+                  through it, the foam swirls drawn bold —
+                  a soft under-glow and a bright crest in
+                  the foam tone, with droplet speckle — so
+                  the curls read as foam, not pale tint. No
+                  pixel of the sphere is in any asset. Fresh
+                  addresses per the cache law: disc and hero
+                  wear map-sea-swirl-2026-12-04.webp, the
+                  panel map-sea-us-swirl-2026-12-04.webp,
+                  the legend strip map-sea-strip-swirl-
+                  2026-12-04.webp. The preserve rule is
+                  re-proven a fourth time (0 differing
+                  pixels, disc land and panel states alike);
+                  the lights keep the ground they have
+                  always had — the preserve band under every
+                  land is untouched by the foam.
                   THE BLUE PASS (Dec 4, 2026, later still —
                   Jason: "make the water in the app on all
                   surfaces it shows up a bit more on the blue
@@ -3846,7 +3872,7 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                 coordinates, and the gradient beneath shows
                 until it loads */}
             <image
-              href="/images/map-sea-blue-2026-12-04.webp"
+              href="/images/map-sea-swirl-2026-12-04.webp"
               x="0"
               y="0"
               width="1000"
@@ -4733,7 +4759,23 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                 the west Pacific; a single FISH LEAPS at two
                 posts, north and south; and now and then a
                 BIRD over the north-west Pacific folds its
-                wings and drops — one small ring, gone. The
+                wings and drops — one small ring, gone. THE
+                EXIT RULE (Jason, Dec 4, 2026, later still:
+                "we can kind of see the animations going back
+                under the water before they disappear"): every
+                creature's event ENDS with a visible going-
+                under — the dolphins' arcs run a breath below
+                the surface line and their fade waits until
+                the arc completes; the whale's back sinks its
+                full depth before any fade, its ripple closing
+                over it last; the turtle sinks likewise; the
+                leaping fish falls back to its ripple before
+                it fades; the school shimmers DOWN as it goes;
+                the dive's dart keeps descending under its
+                splash ring. Nothing pops out or fades mid-air
+                or mid-surface. The birds alone leave by air,
+                off the disc's edge — except the dive, which
+                goes under by design. The
                 BREATHING SHORES ride with the land layer (see
                 there): they had to be masked to the sea in
                 the map's own scaled geometry. A whisper,
@@ -4860,8 +4902,8 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                 </ellipse>
                 <g>
                   <animateMotion dur="83s" repeatCount="indefinite"
-                    path="M 0,-20 L 0,-2"
-                    keyPoints="0;0;1;1" keyTimes="0;0.26;0.272;1" calcMode="linear" />
+                    path="M 0,-20 L 0,4"
+                    keyPoints="0;0;0.75;1;1" keyTimes="0;0.26;0.272;0.286;1" calcMode="linear" />
                   <g opacity="1">
                     <animate attributeName="opacity" dur="83s" repeatCount="indefinite"
                       values="1;1;0;0" keyTimes="0;0.258;0.266;1" />
@@ -4874,24 +4916,25 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   </g>
                   <path d="M-4.6 -3.4 L0 4.2 L4.6 -3.4 L0 -0.8 Z" fill="#f6efdb" opacity="0">
                     <animate attributeName="opacity" dur="83s" repeatCount="indefinite"
-                      values="0;0;1;1;0;0" keyTimes="0;0.258;0.266;0.274;0.284;1" />
+                      values="0;0;1;1;0;0" keyTimes="0;0.258;0.266;0.276;0.288;1" />
                   </path>
                 </g>
               </g>
               {/* the whale — a back breaking the southern water,
-                  one breath, then gone (the first post) */}
+                  one breath, then it sinks back under, the
+                  ripple closing over it (the first post) */}
               <g transform="translate(350,938)" opacity="0">
                 <animate attributeName="opacity" dur="55s" repeatCount="indefinite"
-                  values="0;0;0.92;0.92;0;0" keyTimes="0;0.28;0.33;0.40;0.45;1" />
+                  values="0;0;0.92;0.92;0;0" keyTimes="0;0.28;0.33;0.445;0.475;1" />
                 <ellipse rx="30" ry="5" fill="none" stroke="#cfe3d8" strokeWidth="1.5">
                   <animate attributeName="opacity" dur="55s" repeatCount="indefinite"
-                    values="0;0;0.5;0;0" keyTimes="0;0.31;0.36;0.44;1" />
+                    values="0;0;0.5;0;0" keyTimes="0;0.31;0.37;0.50;1" />
                   <animateTransform attributeName="transform" type="scale"
-                    values="0.5;0.5;1.25;1.25" keyTimes="0;0.31;0.44;1" calcMode="linear" />
+                    values="0.5;0.5;1.25;1.25" keyTimes="0;0.31;0.50;1" calcMode="linear" />
                 </ellipse>
                 <g>
                   <animateTransform attributeName="transform" type="translate"
-                    values="0 8;0 8;0 0;0 0;0 8;0 8" keyTimes="0;0.28;0.33;0.40;0.45;1"
+                    values="0 12;0 12;0 0;0 0;0 12;0 12" keyTimes="0;0.28;0.33;0.40;0.445;1"
                     dur="55s" repeatCount="indefinite" calcMode="linear" />
                   <path d="M-32 2 Q0 -13 32 2 Q0 -3 -32 2 Z" fill="#13242d" />
                   <g stroke="#e8f2ec" strokeWidth="1.6" strokeLinecap="round" opacity="0">
@@ -4906,16 +4949,16 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               {/* the whale's second post — the north Pacific */}
               <g transform="translate(264,236)" opacity="0">
                 <animate attributeName="opacity" dur="107s" repeatCount="indefinite"
-                  values="0;0;0.92;0.92;0;0" keyTimes="0;0.15;0.185;0.235;0.27;1" />
+                  values="0;0;0.92;0.92;0;0" keyTimes="0;0.15;0.185;0.262;0.285;1" />
                 <ellipse rx="30" ry="5" fill="none" stroke="#cfe3d8" strokeWidth="1.5">
                   <animate attributeName="opacity" dur="107s" repeatCount="indefinite"
-                    values="0;0;0.5;0;0" keyTimes="0;0.175;0.21;0.265;1" />
+                    values="0;0;0.5;0;0" keyTimes="0;0.175;0.21;0.30;1" />
                   <animateTransform attributeName="transform" type="scale"
-                    values="0.5;0.5;1.25;1.25" keyTimes="0;0.175;0.265;1" calcMode="linear" />
+                    values="0.5;0.5;1.25;1.25" keyTimes="0;0.175;0.30;1" calcMode="linear" />
                 </ellipse>
                 <g>
                   <animateTransform attributeName="transform" type="translate"
-                    values="0 8;0 8;0 0;0 0;0 8;0 8" keyTimes="0;0.15;0.185;0.235;0.27;1"
+                    values="0 12;0 12;0 0;0 0;0 12;0 12" keyTimes="0;0.15;0.185;0.235;0.262;1"
                     dur="107s" repeatCount="indefinite" calcMode="linear" />
                   <path d="M-32 2 Q0 -13 32 2 Q0 -3 -32 2 Z" fill="#13242d" />
                   <g stroke="#e8f2ec" strokeWidth="1.6" strokeLinecap="round" opacity="0">
@@ -4930,16 +4973,16 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               {/* the whale's third post — the Indian Ocean */}
               <g transform="translate(838,644)" opacity="0">
                 <animate attributeName="opacity" dur="139s" repeatCount="indefinite"
-                  values="0;0;0.92;0.92;0;0" keyTimes="0;0.55;0.578;0.618;0.646;1" />
+                  values="0;0;0.92;0.92;0;0" keyTimes="0;0.55;0.578;0.638;0.662;1" />
                 <ellipse rx="30" ry="5" fill="none" stroke="#cfe3d8" strokeWidth="1.5">
                   <animate attributeName="opacity" dur="139s" repeatCount="indefinite"
-                    values="0;0;0.5;0;0" keyTimes="0;0.568;0.59;0.64;1" />
+                    values="0;0;0.5;0;0" keyTimes="0;0.568;0.59;0.675;1" />
                   <animateTransform attributeName="transform" type="scale"
-                    values="0.5;0.5;1.25;1.25" keyTimes="0;0.568;0.64;1" calcMode="linear" />
+                    values="0.5;0.5;1.25;1.25" keyTimes="0;0.568;0.675;1" calcMode="linear" />
                 </ellipse>
                 <g>
                   <animateTransform attributeName="transform" type="translate"
-                    values="0 8;0 8;0 0;0 0;0 8;0 8" keyTimes="0;0.55;0.578;0.618;0.646;1"
+                    values="0 12;0 12;0 0;0 0;0 12;0 12" keyTimes="0;0.55;0.578;0.618;0.638;1"
                     dur="139s" repeatCount="indefinite" calcMode="linear" />
                   <path d="M-32 2 Q0 -13 32 2 Q0 -3 -32 2 Z" fill="#13242d" />
                   <g stroke="#e8f2ec" strokeWidth="1.6" strokeLinecap="round" opacity="0">
@@ -4955,16 +4998,16 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   Pacific, takes one breath, sinks */}
               <g transform="translate(150,380)" opacity="0">
                 <animate attributeName="opacity" dur="157s" repeatCount="indefinite"
-                  values="0;0;0.95;0.95;0;0" keyTimes="0;0.30;0.345;0.415;0.46;1" />
+                  values="0;0;0.95;0.95;0;0" keyTimes="0;0.30;0.345;0.455;0.485;1" />
                 <ellipse rx="24" ry="5" fill="none" stroke="#cfe3d8" strokeWidth="1.3" opacity="0">
                   <animate attributeName="opacity" dur="157s" repeatCount="indefinite"
-                    values="0;0;0.35;0.35;0;0" keyTimes="0;0.315;0.35;0.41;0.45;1" />
+                    values="0;0;0.35;0.35;0;0" keyTimes="0;0.315;0.35;0.43;0.50;1" />
                   <animateTransform attributeName="transform" type="scale"
-                    values="0.7;0.7;1.2;1.2" keyTimes="0;0.315;0.45;1" calcMode="linear" />
+                    values="0.7;0.7;1.2;1.2" keyTimes="0;0.315;0.50;1" calcMode="linear" />
                 </ellipse>
                 <g>
                   <animateTransform attributeName="transform" type="translate"
-                    values="0 9;0 9;0 0;0 0;0 9;0 9" keyTimes="0;0.30;0.345;0.415;0.46;1"
+                    values="0 11;0 11;0 0;0 0;0 11;0 11" keyTimes="0;0.30;0.345;0.415;0.455;1"
                     dur="157s" repeatCount="indefinite" calcMode="linear" />
                   <path d="M-17 3 Q0 -11 17 3 Q0 6.5 -17 3 Z" fill="#14313c" />
                   <circle cx="20.5" cy="0.5" r="3.4" fill="#14313c" />
@@ -4983,7 +5026,7 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   values="0;0;0.5;0.5;0;0" keyTimes="0;0.55;0.60;0.67;0.72;1" />
                 <g fill="#eef4ee">
                   <animateTransform attributeName="transform" type="translate"
-                    values="0 0;0 0;16 5;16 5;0 0;0 0" keyTimes="0;0.55;0.67;0.72;0.73;1"
+                    values="0 0;0 0;16 5;27 17;27 17;0 0" keyTimes="0;0.55;0.67;0.72;0.73;1"
                     dur="48s" repeatCount="indefinite" calcMode="linear" />
                   <ellipse cx="0" cy="0" rx="2.6" ry="1.1" />
                   <ellipse cx="11" cy="-5" rx="2.6" ry="1.1" />
@@ -5001,7 +5044,7 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   ripple, first post: the northern sea */}
               <g opacity="0">
                 <animate attributeName="opacity" dur="97s" repeatCount="indefinite"
-                  values="0;0;0.9;0.9;0;0" keyTimes="0;0.398;0.402;0.412;0.416;1" />
+                  values="0;0;0.9;0.9;0;0" keyTimes="0;0.398;0.402;0.414;0.419;1" />
                 <g transform="translate(582,214)">
                   <ellipse rx="11" ry="3" fill="none" stroke="#d8ecdf" strokeWidth="1.2" opacity="0">
                     <animate attributeName="opacity" dur="97s" repeatCount="indefinite"
@@ -5021,7 +5064,7 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   band */}
               <g opacity="0">
                 <animate attributeName="opacity" dur="137s" repeatCount="indefinite"
-                  values="0;0;0.9;0.9;0;0" keyTimes="0;0.618;0.622;0.628;0.632;1" />
+                  values="0;0;0.9;0.9;0;0" keyTimes="0;0.618;0.622;0.630;0.635;1" />
                 <g transform="translate(502,868)">
                   <ellipse rx="11" ry="3" fill="none" stroke="#d8ecdf" strokeWidth="1.2" opacity="0">
                     <animate attributeName="opacity" dur="137s" repeatCount="indefinite"
@@ -5041,10 +5084,10 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   mid-Atlantic, each trailed by its sparkle */}
               <g opacity="0">
                 <animate attributeName="opacity" dur="70s" repeatCount="indefinite"
-                  values="0;0;0.85;0.85;0;0" keyTimes="0;0.56;0.585;0.655;0.68;1" />
+                  values="0;0;0.85;0.85;0;0" keyTimes="0;0.56;0.585;0.68;0.698;1" />
                 <g>
                   <animateMotion dur="70s" repeatCount="indefinite" rotate="auto"
-                    path="M 292,678 Q 335,630 378,678"
+                    path="M 292,678 Q 335,628 378,685"
                     keyPoints="0;0;1;1" keyTimes="0;0.56;0.68;1" calcMode="linear" />
                   <path d="M-12 0 Q0 -6.5 12 0 Q0 -2.2 -12 0 Z" fill="#e6efe9" />
                 </g>
@@ -5062,10 +5105,10 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               </g>
               <g opacity="0">
                 <animate attributeName="opacity" dur="70s" repeatCount="indefinite"
-                  values="0;0;0.8;0.8;0;0" keyTimes="0;0.572;0.597;0.667;0.692;1" />
+                  values="0;0;0.8;0.8;0;0" keyTimes="0;0.572;0.597;0.692;0.71;1" />
                 <g>
                   <animateMotion dur="70s" repeatCount="indefinite" rotate="auto"
-                    path="M 296,690 Q 339,642 382,690"
+                    path="M 296,690 Q 339,640 382,697"
                     keyPoints="0;0;1;1" keyTimes="0;0.572;0.692;1" calcMode="linear" />
                   <path d="M-11 0 Q0 -6 11 0 Q0 -2 -11 0 Z" fill="#e6efe9" />
                 </g>
@@ -5083,10 +5126,10 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               </g>
               <g opacity="0">
                 <animate attributeName="opacity" dur="70s" repeatCount="indefinite"
-                  values="0;0;0.75;0.75;0;0" keyTimes="0;0.584;0.609;0.679;0.704;1" />
+                  values="0;0;0.75;0.75;0;0" keyTimes="0;0.584;0.609;0.704;0.722;1" />
                 <g>
                   <animateMotion dur="70s" repeatCount="indefinite" rotate="auto"
-                    path="M 288,666 Q 331,618 374,666"
+                    path="M 288,666 Q 331,616 374,673"
                     keyPoints="0;0;1;1" keyTimes="0;0.584;0.704;1" calcMode="linear" />
                   <path d="M-10 0 Q0 -5.5 10 0 Q0 -1.8 -10 0 Z" fill="#e6efe9" />
                 </g>
@@ -5106,10 +5149,10 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   arcs and sparkles as above */}
               <g opacity="0">
                 <animate attributeName="opacity" dur="121s" repeatCount="indefinite"
-                  values="0;0;0.85;0.85;0;0" keyTimes="0;0.30;0.318;0.357;0.375;1" />
+                  values="0;0;0.85;0.85;0;0" keyTimes="0;0.30;0.318;0.375;0.39;1" />
                 <g>
                   <animateMotion dur="121s" repeatCount="indefinite" rotate="auto"
-                    path="M 788,654 Q 836,606 884,654"
+                    path="M 788,654 Q 836,604 884,661"
                     keyPoints="0;0;1;1" keyTimes="0;0.30;0.375;1" calcMode="linear" />
                   <path d="M-12 0 Q0 -6.5 12 0 Q0 -2.2 -12 0 Z" fill="#e6efe9" />
                 </g>
@@ -5127,10 +5170,10 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               </g>
               <g opacity="0">
                 <animate attributeName="opacity" dur="121s" repeatCount="indefinite"
-                  values="0;0;0.8;0.8;0;0" keyTimes="0;0.311;0.329;0.368;0.386;1" />
+                  values="0;0;0.8;0.8;0;0" keyTimes="0;0.311;0.329;0.386;0.401;1" />
                 <g>
                   <animateMotion dur="121s" repeatCount="indefinite" rotate="auto"
-                    path="M 792,666 Q 840,618 888,666"
+                    path="M 792,666 Q 840,616 888,673"
                     keyPoints="0;0;1;1" keyTimes="0;0.311;0.386;1" calcMode="linear" />
                   <path d="M-11 0 Q0 -6 11 0 Q0 -2 -11 0 Z" fill="#e6efe9" />
                 </g>
@@ -5148,10 +5191,10 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               </g>
               <g opacity="0">
                 <animate attributeName="opacity" dur="121s" repeatCount="indefinite"
-                  values="0;0;0.75;0.75;0;0" keyTimes="0;0.322;0.340;0.379;0.397;1" />
+                  values="0;0;0.75;0.75;0;0" keyTimes="0;0.322;0.340;0.397;0.412;1" />
                 <g>
                   <animateMotion dur="121s" repeatCount="indefinite" rotate="auto"
-                    path="M 784,642 Q 832,594 880,642"
+                    path="M 784,642 Q 832,592 880,649"
                     keyPoints="0;0;1;1" keyTimes="0;0.322;0.397;1" calcMode="linear" />
                   <path d="M-10 0 Q0 -5.5 10 0 Q0 -1.8 -10 0 Z" fill="#e6efe9" />
                 </g>
@@ -5171,10 +5214,10 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   Pacific, arcs and sparkles as above */}
               <g opacity="0">
                 <animate attributeName="opacity" dur="109s" repeatCount="indefinite"
-                  values="0;0;0.85;0.85;0;0" keyTimes="0;0.60;0.622;0.663;0.685;1" />
+                  values="0;0;0.85;0.85;0;0" keyTimes="0;0.60;0.622;0.685;0.702;1" />
                 <g>
                   <animateMotion dur="109s" repeatCount="indefinite" rotate="auto"
-                    path="M 318,662 Q 366,616 414,662"
+                    path="M 318,662 Q 366,614 414,669"
                     keyPoints="0;0;1;1" keyTimes="0;0.60;0.685;1" calcMode="linear" />
                   <path d="M-12 0 Q0 -6.5 12 0 Q0 -2.2 -12 0 Z" fill="#e6efe9" />
                 </g>
@@ -5192,10 +5235,10 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               </g>
               <g opacity="0">
                 <animate attributeName="opacity" dur="109s" repeatCount="indefinite"
-                  values="0;0;0.8;0.8;0;0" keyTimes="0;0.612;0.634;0.675;0.697;1" />
+                  values="0;0;0.8;0.8;0;0" keyTimes="0;0.612;0.634;0.697;0.714;1" />
                 <g>
                   <animateMotion dur="109s" repeatCount="indefinite" rotate="auto"
-                    path="M 322,674 Q 370,628 418,674"
+                    path="M 322,674 Q 370,626 418,681"
                     keyPoints="0;0;1;1" keyTimes="0;0.612;0.697;1" calcMode="linear" />
                   <path d="M-11 0 Q0 -6 11 0 Q0 -2 -11 0 Z" fill="#e6efe9" />
                 </g>
@@ -5213,10 +5256,10 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               </g>
               <g opacity="0">
                 <animate attributeName="opacity" dur="109s" repeatCount="indefinite"
-                  values="0;0;0.75;0.75;0;0" keyTimes="0;0.624;0.646;0.687;0.709;1" />
+                  values="0;0;0.75;0.75;0;0" keyTimes="0;0.624;0.646;0.709;0.726;1" />
                 <g>
                   <animateMotion dur="109s" repeatCount="indefinite" rotate="auto"
-                    path="M 314,650 Q 362,604 410,650"
+                    path="M 314,650 Q 362,602 410,657"
                     keyPoints="0;0;1;1" keyTimes="0;0.624;0.709;1" calcMode="linear" />
                   <path d="M-10 0 Q0 -5.5 10 0 Q0 -1.8 -10 0 Z" fill="#e6efe9" />
                 </g>
@@ -5612,13 +5655,14 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
             the blue pass like every other surface — Jason:
             "a bit more on the blue side than green" — at
             the fresh address map-sea-strip-blue-2026-12-04
-            .webp.) */}
+            .webp; and later still the swirl pass, at
+            map-sea-strip-swirl-2026-12-04.webp.) */}
         <div
           className="-mx-4 mt-6 rounded-2xl border border-gold-500/25 px-5 py-5 sm:mx-auto sm:max-w-3xl sm:px-6"
           style={{
             backgroundColor: "#174a73",
             backgroundImage:
-              "linear-gradient(rgba(8, 26, 38, 0.30), rgba(8, 26, 38, 0.30)), url(/images/map-sea-strip-blue-2026-12-04.webp)",
+              "linear-gradient(rgba(8, 26, 38, 0.30), rgba(8, 26, 38, 0.30)), url(/images/map-sea-strip-swirl-2026-12-04.webp)",
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}
@@ -5864,10 +5908,12 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   day the panel takes the blue pass with every
                   other surface — Jason: "a bit more on the
                   blue side than green" — at the fresh address
-                  map-sea-us-blue-2026-12-04.webp, the states
-                  re-proven pixel-identical over it.) */}
+                  map-sea-us-blue-2026-12-04.webp; and later
+                  still the swirl pass, at map-sea-us-swirl-
+                  2026-12-04.webp — the states re-proven
+                  pixel-identical over each.) */}
               <image
-                href="/images/map-sea-us-blue-2026-12-04.webp"
+                href="/images/map-sea-us-swirl-2026-12-04.webp"
                 x="267"
                 y="426"
                 width="157"
