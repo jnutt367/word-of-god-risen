@@ -4878,7 +4878,13 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                 and THE DOLPHINS arc at three — mid-Atlantic,
                 Indian, south Pacific — each arc trailed by a
                 faint sparkle, light on the water remembering
-                them. A TURTLE breathes at one slow post in
+                them. (Dec 4, 2026, later: the sparkle trail is
+                GONE at Jason's word — "maybe it can be water
+                splash instead?" — and each arc now wears a
+                small splash, a droplet crown and a ring, where
+                it breaks out and where it goes back under;
+                nothing trails behind the animal. See the
+                dolphins' own note below.) A TURTLE breathes at one slow post in
                 the west Pacific; a single FISH LEAPS at two
                 posts, north and south; and now and then a
                 BIRD over the north-west Pacific folds its
@@ -5204,7 +5210,14 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                 </g>
               </g>
               {/* the dolphins — three arcs in sequence in the
-                  mid-Atlantic, each trailed by its sparkle */}
+                  mid-Atlantic. (Dec 4, 2026, later: the sparkle
+                  trail is GONE at Jason's word — he looked at
+                  it close, wasn't sure about the "tail," and
+                  ruled "maybe it can be water splash instead?"
+                  Each arc now wears a small splash — a droplet
+                  crown and a ring — where it breaks out and
+                  where it goes back under, and nothing trails
+                  behind the animal.) */}
               <g opacity="0">
                 <animate attributeName="opacity" dur="70s" repeatCount="indefinite"
                   values="0;0;0.85;0.85;0;0" keyTimes="0;0.56;0.585;0.68;0.698;1" />
@@ -5215,15 +5228,39 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   <path d="M-12 0 Q0 -6.5 12 0 Q0 -2.2 -12 0 Z" fill="#e6efe9" />
                 </g>
               </g>
-              <g opacity="0">
-                <animate attributeName="opacity" dur="70s" repeatCount="indefinite"
-                  values="0;0;0.5;0.5;0;0" keyTimes="0;0.575;0.605;0.695;0.74;1" />
-                <path d="M 292,678 Q 335,630 378,678" fill="none" stroke="#fff3cf" strokeWidth="1.4"
-                  strokeLinecap="round" strokeDasharray="0.1 6" />
-                <g stroke="#fff6da" strokeWidth="1.1" strokeLinecap="round" fill="none">
-                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(313,660)" />
-                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(339,654)" />
-                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(365,666)" />
+              {/* dolphin one's splashes — where it breaks out
+                  at (292,678) as its arc begins, and where it
+                  goes back under at (378,685) as the arc ends */}
+              <g>
+                <g transform="translate(292,678)">
+                  <ellipse rx="10" ry="2.8" fill="none" stroke="#d8ecdf" strokeWidth="1.2" opacity="0">
+                    <animate attributeName="opacity" dur="70s" repeatCount="indefinite"
+                      values="0;0;0.55;0;0" keyTimes="0;0.557;0.564;0.590;1" />
+                    <animateTransform attributeName="transform" type="scale"
+                      values="0.45;0.45;1.3;1.3" keyTimes="0;0.558;0.590;1" calcMode="linear" />
+                  </ellipse>
+                  <g stroke="#eef4ee" strokeWidth="1.3" strokeLinecap="round" fill="none" opacity="0">
+                    <animate attributeName="opacity" dur="70s" repeatCount="indefinite"
+                      values="0;0;0.8;0;0" keyTimes="0;0.557;0.562;0.576;1" />
+                    <path d="M0 0 L0 -6" />
+                    <path d="M-2.5 -0.5 L-5.5 -4.5" />
+                    <path d="M2.5 -0.5 L5.5 -4.5" />
+                  </g>
+                </g>
+                <g transform="translate(378,685)">
+                  <ellipse rx="10" ry="2.8" fill="none" stroke="#d8ecdf" strokeWidth="1.2" opacity="0">
+                    <animate attributeName="opacity" dur="70s" repeatCount="indefinite"
+                      values="0;0;0.55;0;0" keyTimes="0;0.677;0.684;0.710;1" />
+                    <animateTransform attributeName="transform" type="scale"
+                      values="0.45;0.45;1.3;1.3" keyTimes="0;0.678;0.710;1" calcMode="linear" />
+                  </ellipse>
+                  <g stroke="#eef4ee" strokeWidth="1.3" strokeLinecap="round" fill="none" opacity="0">
+                    <animate attributeName="opacity" dur="70s" repeatCount="indefinite"
+                      values="0;0;0.8;0;0" keyTimes="0;0.677;0.682;0.696;1" />
+                    <path d="M0 0 L0 -6" />
+                    <path d="M-2.5 -0.5 L-5.5 -4.5" />
+                    <path d="M2.5 -0.5 L5.5 -4.5" />
+                  </g>
                 </g>
               </g>
               <g opacity="0">
@@ -5236,15 +5273,38 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   <path d="M-11 0 Q0 -6 11 0 Q0 -2 -11 0 Z" fill="#e6efe9" />
                 </g>
               </g>
-              <g opacity="0">
-                <animate attributeName="opacity" dur="70s" repeatCount="indefinite"
-                  values="0;0;0.5;0.5;0;0" keyTimes="0;0.587;0.617;0.707;0.752;1" />
-                <path d="M 296,690 Q 339,642 382,690" fill="none" stroke="#fff3cf" strokeWidth="1.4"
-                  strokeLinecap="round" strokeDasharray="0.1 6" />
-                <g stroke="#fff6da" strokeWidth="1.1" strokeLinecap="round" fill="none">
-                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(317,672)" />
-                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(343,666)" />
-                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(369,678)" />
+              {/* dolphin two's splashes — out at (296,690),
+                  under at (382,697) */}
+              <g>
+                <g transform="translate(296,690)">
+                  <ellipse rx="10" ry="2.8" fill="none" stroke="#d8ecdf" strokeWidth="1.2" opacity="0">
+                    <animate attributeName="opacity" dur="70s" repeatCount="indefinite"
+                      values="0;0;0.55;0;0" keyTimes="0;0.569;0.576;0.602;1" />
+                    <animateTransform attributeName="transform" type="scale"
+                      values="0.45;0.45;1.3;1.3" keyTimes="0;0.570;0.602;1" calcMode="linear" />
+                  </ellipse>
+                  <g stroke="#eef4ee" strokeWidth="1.3" strokeLinecap="round" fill="none" opacity="0">
+                    <animate attributeName="opacity" dur="70s" repeatCount="indefinite"
+                      values="0;0;0.8;0;0" keyTimes="0;0.569;0.574;0.588;1" />
+                    <path d="M0 0 L0 -6" />
+                    <path d="M-2.5 -0.5 L-5.5 -4.5" />
+                    <path d="M2.5 -0.5 L5.5 -4.5" />
+                  </g>
+                </g>
+                <g transform="translate(382,697)">
+                  <ellipse rx="10" ry="2.8" fill="none" stroke="#d8ecdf" strokeWidth="1.2" opacity="0">
+                    <animate attributeName="opacity" dur="70s" repeatCount="indefinite"
+                      values="0;0;0.55;0;0" keyTimes="0;0.689;0.696;0.722;1" />
+                    <animateTransform attributeName="transform" type="scale"
+                      values="0.45;0.45;1.3;1.3" keyTimes="0;0.690;0.722;1" calcMode="linear" />
+                  </ellipse>
+                  <g stroke="#eef4ee" strokeWidth="1.3" strokeLinecap="round" fill="none" opacity="0">
+                    <animate attributeName="opacity" dur="70s" repeatCount="indefinite"
+                      values="0;0;0.8;0;0" keyTimes="0;0.689;0.694;0.708;1" />
+                    <path d="M0 0 L0 -6" />
+                    <path d="M-2.5 -0.5 L-5.5 -4.5" />
+                    <path d="M2.5 -0.5 L5.5 -4.5" />
+                  </g>
                 </g>
               </g>
               <g opacity="0">
@@ -5257,19 +5317,42 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   <path d="M-10 0 Q0 -5.5 10 0 Q0 -1.8 -10 0 Z" fill="#e6efe9" />
                 </g>
               </g>
-              <g opacity="0">
-                <animate attributeName="opacity" dur="70s" repeatCount="indefinite"
-                  values="0;0;0.5;0.5;0;0" keyTimes="0;0.599;0.629;0.719;0.764;1" />
-                <path d="M 288,666 Q 331,618 374,666" fill="none" stroke="#fff3cf" strokeWidth="1.4"
-                  strokeLinecap="round" strokeDasharray="0.1 6" />
-                <g stroke="#fff6da" strokeWidth="1.1" strokeLinecap="round" fill="none">
-                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(309,648)" />
-                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(335,642)" />
-                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(361,654)" />
+              {/* dolphin three's splashes — out at (288,666),
+                  under at (374,673) */}
+              <g>
+                <g transform="translate(288,666)">
+                  <ellipse rx="10" ry="2.8" fill="none" stroke="#d8ecdf" strokeWidth="1.2" opacity="0">
+                    <animate attributeName="opacity" dur="70s" repeatCount="indefinite"
+                      values="0;0;0.55;0;0" keyTimes="0;0.581;0.588;0.614;1" />
+                    <animateTransform attributeName="transform" type="scale"
+                      values="0.45;0.45;1.3;1.3" keyTimes="0;0.582;0.614;1" calcMode="linear" />
+                  </ellipse>
+                  <g stroke="#eef4ee" strokeWidth="1.3" strokeLinecap="round" fill="none" opacity="0">
+                    <animate attributeName="opacity" dur="70s" repeatCount="indefinite"
+                      values="0;0;0.8;0;0" keyTimes="0;0.581;0.586;0.600;1" />
+                    <path d="M0 0 L0 -6" />
+                    <path d="M-2.5 -0.5 L-5.5 -4.5" />
+                    <path d="M2.5 -0.5 L5.5 -4.5" />
+                  </g>
+                </g>
+                <g transform="translate(374,673)">
+                  <ellipse rx="10" ry="2.8" fill="none" stroke="#d8ecdf" strokeWidth="1.2" opacity="0">
+                    <animate attributeName="opacity" dur="70s" repeatCount="indefinite"
+                      values="0;0;0.55;0;0" keyTimes="0;0.701;0.708;0.734;1" />
+                    <animateTransform attributeName="transform" type="scale"
+                      values="0.45;0.45;1.3;1.3" keyTimes="0;0.702;0.734;1" calcMode="linear" />
+                  </ellipse>
+                  <g stroke="#eef4ee" strokeWidth="1.3" strokeLinecap="round" fill="none" opacity="0">
+                    <animate attributeName="opacity" dur="70s" repeatCount="indefinite"
+                      values="0;0;0.8;0;0" keyTimes="0;0.701;0.706;0.720;1" />
+                    <path d="M0 0 L0 -6" />
+                    <path d="M-2.5 -0.5 L-5.5 -4.5" />
+                    <path d="M2.5 -0.5 L5.5 -4.5" />
+                  </g>
                 </g>
               </g>
               {/* the dolphins' second water — the Indian Ocean,
-                  arcs and sparkles as above */}
+                  arcs and splashes as above */}
               <g opacity="0">
                 <animate attributeName="opacity" dur="121s" repeatCount="indefinite"
                   values="0;0;0.85;0.85;0;0" keyTimes="0;0.30;0.318;0.375;0.39;1" />
@@ -5280,15 +5363,38 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   <path d="M-12 0 Q0 -6.5 12 0 Q0 -2.2 -12 0 Z" fill="#e6efe9" />
                 </g>
               </g>
-              <g opacity="0">
-                <animate attributeName="opacity" dur="121s" repeatCount="indefinite"
-                  values="0;0;0.5;0.5;0;0" keyTimes="0;0.315;0.34;0.385;0.425;1" />
-                <path d="M 788,654 Q 836,606 884,654" fill="none" stroke="#fff3cf" strokeWidth="1.4"
-                  strokeLinecap="round" strokeDasharray="0.1 6" />
-                <g stroke="#fff6da" strokeWidth="1.1" strokeLinecap="round" fill="none">
-                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(812,636)" />
-                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(841,630)" />
-                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(870,642)" />
+              {/* dolphin one's splashes — out at (788,654),
+                  under at (884,661) */}
+              <g>
+                <g transform="translate(788,654)">
+                  <ellipse rx="10" ry="2.8" fill="none" stroke="#d8ecdf" strokeWidth="1.2" opacity="0">
+                    <animate attributeName="opacity" dur="121s" repeatCount="indefinite"
+                      values="0;0;0.55;0;0" keyTimes="0;0.297;0.303;0.318;1" />
+                    <animateTransform attributeName="transform" type="scale"
+                      values="0.45;0.45;1.3;1.3" keyTimes="0;0.298;0.318;1" calcMode="linear" />
+                  </ellipse>
+                  <g stroke="#eef4ee" strokeWidth="1.3" strokeLinecap="round" fill="none" opacity="0">
+                    <animate attributeName="opacity" dur="121s" repeatCount="indefinite"
+                      values="0;0;0.8;0;0" keyTimes="0;0.297;0.301;0.309;1" />
+                    <path d="M0 0 L0 -6" />
+                    <path d="M-2.5 -0.5 L-5.5 -4.5" />
+                    <path d="M2.5 -0.5 L5.5 -4.5" />
+                  </g>
+                </g>
+                <g transform="translate(884,661)">
+                  <ellipse rx="10" ry="2.8" fill="none" stroke="#d8ecdf" strokeWidth="1.2" opacity="0">
+                    <animate attributeName="opacity" dur="121s" repeatCount="indefinite"
+                      values="0;0;0.55;0;0" keyTimes="0;0.372;0.378;0.393;1" />
+                    <animateTransform attributeName="transform" type="scale"
+                      values="0.45;0.45;1.3;1.3" keyTimes="0;0.373;0.393;1" calcMode="linear" />
+                  </ellipse>
+                  <g stroke="#eef4ee" strokeWidth="1.3" strokeLinecap="round" fill="none" opacity="0">
+                    <animate attributeName="opacity" dur="121s" repeatCount="indefinite"
+                      values="0;0;0.8;0;0" keyTimes="0;0.372;0.376;0.384;1" />
+                    <path d="M0 0 L0 -6" />
+                    <path d="M-2.5 -0.5 L-5.5 -4.5" />
+                    <path d="M2.5 -0.5 L5.5 -4.5" />
+                  </g>
                 </g>
               </g>
               <g opacity="0">
@@ -5301,15 +5407,38 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   <path d="M-11 0 Q0 -6 11 0 Q0 -2 -11 0 Z" fill="#e6efe9" />
                 </g>
               </g>
-              <g opacity="0">
-                <animate attributeName="opacity" dur="121s" repeatCount="indefinite"
-                  values="0;0;0.5;0.5;0;0" keyTimes="0;0.326;0.351;0.396;0.436;1" />
-                <path d="M 792,666 Q 840,618 888,666" fill="none" stroke="#fff3cf" strokeWidth="1.4"
-                  strokeLinecap="round" strokeDasharray="0.1 6" />
-                <g stroke="#fff6da" strokeWidth="1.1" strokeLinecap="round" fill="none">
-                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(816,648)" />
-                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(845,642)" />
-                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(874,654)" />
+              {/* dolphin two's splashes — out at (792,666),
+                  under at (888,673) */}
+              <g>
+                <g transform="translate(792,666)">
+                  <ellipse rx="10" ry="2.8" fill="none" stroke="#d8ecdf" strokeWidth="1.2" opacity="0">
+                    <animate attributeName="opacity" dur="121s" repeatCount="indefinite"
+                      values="0;0;0.55;0;0" keyTimes="0;0.308;0.314;0.329;1" />
+                    <animateTransform attributeName="transform" type="scale"
+                      values="0.45;0.45;1.3;1.3" keyTimes="0;0.309;0.329;1" calcMode="linear" />
+                  </ellipse>
+                  <g stroke="#eef4ee" strokeWidth="1.3" strokeLinecap="round" fill="none" opacity="0">
+                    <animate attributeName="opacity" dur="121s" repeatCount="indefinite"
+                      values="0;0;0.8;0;0" keyTimes="0;0.308;0.312;0.320;1" />
+                    <path d="M0 0 L0 -6" />
+                    <path d="M-2.5 -0.5 L-5.5 -4.5" />
+                    <path d="M2.5 -0.5 L5.5 -4.5" />
+                  </g>
+                </g>
+                <g transform="translate(888,673)">
+                  <ellipse rx="10" ry="2.8" fill="none" stroke="#d8ecdf" strokeWidth="1.2" opacity="0">
+                    <animate attributeName="opacity" dur="121s" repeatCount="indefinite"
+                      values="0;0;0.55;0;0" keyTimes="0;0.383;0.389;0.404;1" />
+                    <animateTransform attributeName="transform" type="scale"
+                      values="0.45;0.45;1.3;1.3" keyTimes="0;0.384;0.404;1" calcMode="linear" />
+                  </ellipse>
+                  <g stroke="#eef4ee" strokeWidth="1.3" strokeLinecap="round" fill="none" opacity="0">
+                    <animate attributeName="opacity" dur="121s" repeatCount="indefinite"
+                      values="0;0;0.8;0;0" keyTimes="0;0.383;0.387;0.395;1" />
+                    <path d="M0 0 L0 -6" />
+                    <path d="M-2.5 -0.5 L-5.5 -4.5" />
+                    <path d="M2.5 -0.5 L5.5 -4.5" />
+                  </g>
                 </g>
               </g>
               <g opacity="0">
@@ -5322,19 +5451,42 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   <path d="M-10 0 Q0 -5.5 10 0 Q0 -1.8 -10 0 Z" fill="#e6efe9" />
                 </g>
               </g>
-              <g opacity="0">
-                <animate attributeName="opacity" dur="121s" repeatCount="indefinite"
-                  values="0;0;0.5;0.5;0;0" keyTimes="0;0.337;0.362;0.407;0.447;1" />
-                <path d="M 784,642 Q 832,594 880,642" fill="none" stroke="#fff3cf" strokeWidth="1.4"
-                  strokeLinecap="round" strokeDasharray="0.1 6" />
-                <g stroke="#fff6da" strokeWidth="1.1" strokeLinecap="round" fill="none">
-                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(808,624)" />
-                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(837,618)" />
-                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(866,630)" />
+              {/* dolphin three's splashes — out at (784,642),
+                  under at (880,649) */}
+              <g>
+                <g transform="translate(784,642)">
+                  <ellipse rx="10" ry="2.8" fill="none" stroke="#d8ecdf" strokeWidth="1.2" opacity="0">
+                    <animate attributeName="opacity" dur="121s" repeatCount="indefinite"
+                      values="0;0;0.55;0;0" keyTimes="0;0.319;0.325;0.340;1" />
+                    <animateTransform attributeName="transform" type="scale"
+                      values="0.45;0.45;1.3;1.3" keyTimes="0;0.320;0.340;1" calcMode="linear" />
+                  </ellipse>
+                  <g stroke="#eef4ee" strokeWidth="1.3" strokeLinecap="round" fill="none" opacity="0">
+                    <animate attributeName="opacity" dur="121s" repeatCount="indefinite"
+                      values="0;0;0.8;0;0" keyTimes="0;0.319;0.323;0.331;1" />
+                    <path d="M0 0 L0 -6" />
+                    <path d="M-2.5 -0.5 L-5.5 -4.5" />
+                    <path d="M2.5 -0.5 L5.5 -4.5" />
+                  </g>
+                </g>
+                <g transform="translate(880,649)">
+                  <ellipse rx="10" ry="2.8" fill="none" stroke="#d8ecdf" strokeWidth="1.2" opacity="0">
+                    <animate attributeName="opacity" dur="121s" repeatCount="indefinite"
+                      values="0;0;0.55;0;0" keyTimes="0;0.394;0.400;0.415;1" />
+                    <animateTransform attributeName="transform" type="scale"
+                      values="0.45;0.45;1.3;1.3" keyTimes="0;0.395;0.415;1" calcMode="linear" />
+                  </ellipse>
+                  <g stroke="#eef4ee" strokeWidth="1.3" strokeLinecap="round" fill="none" opacity="0">
+                    <animate attributeName="opacity" dur="121s" repeatCount="indefinite"
+                      values="0;0;0.8;0;0" keyTimes="0;0.394;0.398;0.406;1" />
+                    <path d="M0 0 L0 -6" />
+                    <path d="M-2.5 -0.5 L-5.5 -4.5" />
+                    <path d="M2.5 -0.5 L5.5 -4.5" />
+                  </g>
                 </g>
               </g>
               {/* the dolphins' third water — the south
-                  Pacific, arcs and sparkles as above */}
+                  Pacific, arcs and splashes as above */}
               <g opacity="0">
                 <animate attributeName="opacity" dur="109s" repeatCount="indefinite"
                   values="0;0;0.85;0.85;0;0" keyTimes="0;0.60;0.622;0.685;0.702;1" />
@@ -5345,15 +5497,38 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   <path d="M-12 0 Q0 -6.5 12 0 Q0 -2.2 -12 0 Z" fill="#e6efe9" />
                 </g>
               </g>
-              <g opacity="0">
-                <animate attributeName="opacity" dur="109s" repeatCount="indefinite"
-                  values="0;0;0.5;0.5;0;0" keyTimes="0;0.615;0.642;0.695;0.74;1" />
-                <path d="M 318,662 Q 366,616 414,662" fill="none" stroke="#fff3cf" strokeWidth="1.4"
-                  strokeLinecap="round" strokeDasharray="0.1 6" />
-                <g stroke="#fff6da" strokeWidth="1.1" strokeLinecap="round" fill="none">
-                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(342,645)" />
-                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(371,639)" />
-                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(400,650)" />
+              {/* dolphin one's splashes — out at (318,662),
+                  under at (414,669) */}
+              <g>
+                <g transform="translate(318,662)">
+                  <ellipse rx="10" ry="2.8" fill="none" stroke="#d8ecdf" strokeWidth="1.2" opacity="0">
+                    <animate attributeName="opacity" dur="109s" repeatCount="indefinite"
+                      values="0;0;0.55;0;0" keyTimes="0;0.597;0.603;0.620;1" />
+                    <animateTransform attributeName="transform" type="scale"
+                      values="0.45;0.45;1.3;1.3" keyTimes="0;0.598;0.620;1" calcMode="linear" />
+                  </ellipse>
+                  <g stroke="#eef4ee" strokeWidth="1.3" strokeLinecap="round" fill="none" opacity="0">
+                    <animate attributeName="opacity" dur="109s" repeatCount="indefinite"
+                      values="0;0;0.8;0;0" keyTimes="0;0.597;0.601;0.610;1" />
+                    <path d="M0 0 L0 -6" />
+                    <path d="M-2.5 -0.5 L-5.5 -4.5" />
+                    <path d="M2.5 -0.5 L5.5 -4.5" />
+                  </g>
+                </g>
+                <g transform="translate(414,669)">
+                  <ellipse rx="10" ry="2.8" fill="none" stroke="#d8ecdf" strokeWidth="1.2" opacity="0">
+                    <animate attributeName="opacity" dur="109s" repeatCount="indefinite"
+                      values="0;0;0.55;0;0" keyTimes="0;0.682;0.688;0.705;1" />
+                    <animateTransform attributeName="transform" type="scale"
+                      values="0.45;0.45;1.3;1.3" keyTimes="0;0.683;0.705;1" calcMode="linear" />
+                  </ellipse>
+                  <g stroke="#eef4ee" strokeWidth="1.3" strokeLinecap="round" fill="none" opacity="0">
+                    <animate attributeName="opacity" dur="109s" repeatCount="indefinite"
+                      values="0;0;0.8;0;0" keyTimes="0;0.682;0.686;0.695;1" />
+                    <path d="M0 0 L0 -6" />
+                    <path d="M-2.5 -0.5 L-5.5 -4.5" />
+                    <path d="M2.5 -0.5 L5.5 -4.5" />
+                  </g>
                 </g>
               </g>
               <g opacity="0">
@@ -5366,15 +5541,38 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   <path d="M-11 0 Q0 -6 11 0 Q0 -2 -11 0 Z" fill="#e6efe9" />
                 </g>
               </g>
-              <g opacity="0">
-                <animate attributeName="opacity" dur="109s" repeatCount="indefinite"
-                  values="0;0;0.5;0.5;0;0" keyTimes="0;0.627;0.654;0.707;0.752;1" />
-                <path d="M 322,674 Q 370,628 418,674" fill="none" stroke="#fff3cf" strokeWidth="1.4"
-                  strokeLinecap="round" strokeDasharray="0.1 6" />
-                <g stroke="#fff6da" strokeWidth="1.1" strokeLinecap="round" fill="none">
-                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(346,657)" />
-                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(375,651)" />
-                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(404,662)" />
+              {/* dolphin two's splashes — out at (322,674),
+                  under at (418,681) */}
+              <g>
+                <g transform="translate(322,674)">
+                  <ellipse rx="10" ry="2.8" fill="none" stroke="#d8ecdf" strokeWidth="1.2" opacity="0">
+                    <animate attributeName="opacity" dur="109s" repeatCount="indefinite"
+                      values="0;0;0.55;0;0" keyTimes="0;0.609;0.615;0.632;1" />
+                    <animateTransform attributeName="transform" type="scale"
+                      values="0.45;0.45;1.3;1.3" keyTimes="0;0.610;0.632;1" calcMode="linear" />
+                  </ellipse>
+                  <g stroke="#eef4ee" strokeWidth="1.3" strokeLinecap="round" fill="none" opacity="0">
+                    <animate attributeName="opacity" dur="109s" repeatCount="indefinite"
+                      values="0;0;0.8;0;0" keyTimes="0;0.609;0.613;0.622;1" />
+                    <path d="M0 0 L0 -6" />
+                    <path d="M-2.5 -0.5 L-5.5 -4.5" />
+                    <path d="M2.5 -0.5 L5.5 -4.5" />
+                  </g>
+                </g>
+                <g transform="translate(418,681)">
+                  <ellipse rx="10" ry="2.8" fill="none" stroke="#d8ecdf" strokeWidth="1.2" opacity="0">
+                    <animate attributeName="opacity" dur="109s" repeatCount="indefinite"
+                      values="0;0;0.55;0;0" keyTimes="0;0.694;0.700;0.717;1" />
+                    <animateTransform attributeName="transform" type="scale"
+                      values="0.45;0.45;1.3;1.3" keyTimes="0;0.695;0.717;1" calcMode="linear" />
+                  </ellipse>
+                  <g stroke="#eef4ee" strokeWidth="1.3" strokeLinecap="round" fill="none" opacity="0">
+                    <animate attributeName="opacity" dur="109s" repeatCount="indefinite"
+                      values="0;0;0.8;0;0" keyTimes="0;0.694;0.698;0.707;1" />
+                    <path d="M0 0 L0 -6" />
+                    <path d="M-2.5 -0.5 L-5.5 -4.5" />
+                    <path d="M2.5 -0.5 L5.5 -4.5" />
+                  </g>
                 </g>
               </g>
               <g opacity="0">
@@ -5387,15 +5585,38 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   <path d="M-10 0 Q0 -5.5 10 0 Q0 -1.8 -10 0 Z" fill="#e6efe9" />
                 </g>
               </g>
-              <g opacity="0">
-                <animate attributeName="opacity" dur="109s" repeatCount="indefinite"
-                  values="0;0;0.5;0.5;0;0" keyTimes="0;0.639;0.666;0.719;0.764;1" />
-                <path d="M 314,650 Q 362,604 410,650" fill="none" stroke="#fff3cf" strokeWidth="1.4"
-                  strokeLinecap="round" strokeDasharray="0.1 6" />
-                <g stroke="#fff6da" strokeWidth="1.1" strokeLinecap="round" fill="none">
-                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(338,633)" />
-                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(367,627)" />
-                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(396,638)" />
+              {/* dolphin three's splashes — out at (314,650),
+                  under at (410,657) */}
+              <g>
+                <g transform="translate(314,650)">
+                  <ellipse rx="10" ry="2.8" fill="none" stroke="#d8ecdf" strokeWidth="1.2" opacity="0">
+                    <animate attributeName="opacity" dur="109s" repeatCount="indefinite"
+                      values="0;0;0.55;0;0" keyTimes="0;0.621;0.627;0.644;1" />
+                    <animateTransform attributeName="transform" type="scale"
+                      values="0.45;0.45;1.3;1.3" keyTimes="0;0.622;0.644;1" calcMode="linear" />
+                  </ellipse>
+                  <g stroke="#eef4ee" strokeWidth="1.3" strokeLinecap="round" fill="none" opacity="0">
+                    <animate attributeName="opacity" dur="109s" repeatCount="indefinite"
+                      values="0;0;0.8;0;0" keyTimes="0;0.621;0.625;0.634;1" />
+                    <path d="M0 0 L0 -6" />
+                    <path d="M-2.5 -0.5 L-5.5 -4.5" />
+                    <path d="M2.5 -0.5 L5.5 -4.5" />
+                  </g>
+                </g>
+                <g transform="translate(410,657)">
+                  <ellipse rx="10" ry="2.8" fill="none" stroke="#d8ecdf" strokeWidth="1.2" opacity="0">
+                    <animate attributeName="opacity" dur="109s" repeatCount="indefinite"
+                      values="0;0;0.55;0;0" keyTimes="0;0.706;0.712;0.729;1" />
+                    <animateTransform attributeName="transform" type="scale"
+                      values="0.45;0.45;1.3;1.3" keyTimes="0;0.707;0.729;1" calcMode="linear" />
+                  </ellipse>
+                  <g stroke="#eef4ee" strokeWidth="1.3" strokeLinecap="round" fill="none" opacity="0">
+                    <animate attributeName="opacity" dur="109s" repeatCount="indefinite"
+                      values="0;0;0.8;0;0" keyTimes="0;0.706;0.710;0.719;1" />
+                    <path d="M0 0 L0 -6" />
+                    <path d="M-2.5 -0.5 L-5.5 -4.5" />
+                    <path d="M2.5 -0.5 L5.5 -4.5" />
+                  </g>
                 </g>
               </g>
             </g>
