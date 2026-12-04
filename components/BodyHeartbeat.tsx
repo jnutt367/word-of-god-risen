@@ -3648,17 +3648,46 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               seat drops to top-[57.05%] — the sheet's circle
               center on the tall canvas; the disc's width share
               (67.26%) is unchanged and the disc itself is
-              pixel-identical to the bare-sheet install. */}
+              pixel-identical to the bare-sheet install.
+              THE FERGUSON SHEET (Dec 4, 2026 — Jason's crown on
+              the Ferguson proof, his depth steering, and his
+              margin wording): the frame is now the dressed sheet
+              in the manner of Ferguson's 1893 Square and
+              Stationary Earth — a ring of painted ice peaks
+              standing on the disc's rim (named nowhere, as he
+              ruled), the disc given thickness (a dark side wall
+              under the rim, deepest at the bottom) and a cast
+              shadow on the sheet, a deep crescent beneath the
+              disc over a deepened bottom margin, the sheet laid
+              on an aged parchment mat with its own shadow (the
+              canvas grew a mat's width on the left, right and
+              bottom — 1712x1972 — so the disc's seat moves to
+              top-[56.59%], w-[62.23%]; the top stays open so the
+              light still spills into the page), ground swells
+              and contact shadows under the angels' platforms,
+              and the bottom margin's scripture carries Jason's
+              heading under its citation: "Scripture that
+              supports this Earth Model". The angels are the
+              crowned frame's own pixels, untouched — verified
+              pixel for pixel against the outgoing sheet (0
+              changed ink pixels in every crowned region), and
+              the asset is saved lossless so no crowned pixel is
+              re-quantised. Ferguson's one depth NOT taken: his
+              disc's perspective tilt — this disc is a living
+              map, and its lights must land on true places
+              face-on. Built by map-fix/painted-water-proof-
+              2026-12-04/build_ferguson_install.py; 0
+              generations. */}
           <div className="relative">
             {/* eslint-disable-next-line @next/next/no-img-element -- the crowned frame is one graded still; the image optimizer would recompress the angels' light */}
             <img
-              src="/images/map-corners-frame-dressed.webp"
+              src="/images/map-corners-frame-ferguson-2026-12-04.webp"
               alt=""
               aria-hidden="true"
               draggable={false}
               className="pointer-events-none block w-full select-none"
             />
-            <div className="absolute left-1/2 top-[57.05%] w-[67.26%] -translate-x-1/2 -translate-y-1/2">
+            <div className="absolute left-1/2 top-[56.59%] w-[62.23%] -translate-x-1/2 -translate-y-1/2">
           <div className="relative">
           <svg
             viewBox={mapViewBox}
@@ -4918,7 +4947,53 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                 longer; the dive's bird beats its wings as
                 it hovers, then folds as it always did.
                 Same parchment, same paths, same waters —
-                only the wings learned to work.) The
+                only the wings learned to work.) (Dec 4, 2026,
+                last: the ART upgrade — Jason held up the
+                🐋 and asked why our whale did not look
+                like that, and the dolphins too. The whale
+                and the dolphins are now drawn WHOLE in
+                the layer's parchment ink: a right-whale
+                profile — great head, arched mouth line,
+                eye, paddle flipper, long back, and the
+                broad fluke as its own group at the tail
+                stock, its spout moved over the blowhole
+                — and bottlenose dolphins with beak,
+                melon, dorsal fin, flipper, eye and
+                fluke, the fluke likewise its own group,
+                so the coming roll and flex have their
+                parts ready. Every path, post, splash and
+                timing stands as built; the turtle, the
+                fish and the birds keep their art.) (Dec 4,
+                2026, last: the MOTION pass — Jason: "lets
+                do that for all of the animals on here —
+                make the blank move like blanks," the birds'
+                realism carried to every other creature.
+                THE WHALE rolls on the whole profile the
+                art upgrade drew: it rises a touch
+                tail-down, levels as it breaks the surface,
+                blows at the crest (the spout re-timed to
+                the moment the back is fully up), then
+                pitches head-down and glides forward as it
+                sinks, the fluke group bending up at the
+                tail stock — fluke clear last — before the
+                whole animal slides under, the ripple
+                closing over it. THE DOLPHINS flex the way
+                dolphins move: the fluke group at the tail
+                stock beats gently up and down through the
+                whole arc, each animal a breath out of
+                time with the others. THE TURTLE rows: two
+                front flippers — new in the layer's ink at
+                the shell's front corners — paddle in slow
+                alternation, a stroke, a recovery, a
+                glide, while the head rides steady. THE
+                SCHOOL undulates: a bobbing wave runs
+                through the fish from front to back while
+                the whole school breathes, bunching and
+                thinning — never a rigid block again. THE
+                LEAPING FISH flexes through its arc, bent
+                up, bent down, bent up as it flies. Same
+                posts, same waters, same cadence, same
+                exit rule over all of it.) The
                 BREATHING SHORES ride with the land layer (see
                 there): they had to be masked to the sea in
                 the map's own scaled geometry. A whisper,
@@ -5186,13 +5261,17 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   </path>
                 </g>
               </g>
-              {/* the whale — a back breaking the southern water,
-                  one breath, then it sinks back under, the
-                  ripple closing over it (the first post) */}
+              {/* the whale — a whole right whale rolling at
+                  the southern water: it rises a touch
+                  tail-down, levels and blows at the crest,
+                  then pitches head-down, glides forward,
+                  and the fluke bends up at the tail stock
+                  and slips under last, the ripple closing
+                  over it (the first post) */}
               <g transform="translate(350,938)" opacity="0">
                 <animate attributeName="opacity" dur="55s" repeatCount="indefinite"
                   values="0;0;0.92;0.92;0;0" keyTimes="0;0.28;0.33;0.445;0.475;1" />
-                <ellipse rx="30" ry="5" fill="none" stroke="#cfe3d8" strokeWidth="1.5">
+                <ellipse rx="36" ry="5" fill="none" stroke="#cfe3d8" strokeWidth="1.5">
                   <animate attributeName="opacity" dur="55s" repeatCount="indefinite"
                     values="0;0;0.5;0;0" keyTimes="0;0.31;0.37;0.50;1" />
                   <animateTransform attributeName="transform" type="scale"
@@ -5202,10 +5281,30 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   <animateTransform attributeName="transform" type="translate"
                     values="0 12;0 12;0 0;0 0;0 12;0 12" keyTimes="0;0.28;0.33;0.40;0.445;1"
                     dur="55s" repeatCount="indefinite" calcMode="linear" />
-                  <path d="M-32 2 Q0 -13 32 2 Q0 -3 -32 2 Z" fill="#13242d" />
-                  <g stroke="#e8f2ec" strokeWidth="1.6" strokeLinecap="round" opacity="0">
+                  <g>
+                    <animateTransform attributeName="transform" type="translate"
+                      values="0 0;0 0;-8 1;-8 1" keyTimes="0;0.36;0.445;1"
+                      dur="55s" repeatCount="indefinite" calcMode="linear" />
+                  <g>
+                    <animateTransform attributeName="transform" type="rotate"
+                      values="4;4;0;-3;-12;-12" keyTimes="0;0.28;0.33;0.40;0.445;1"
+                      dur="55s" repeatCount="indefinite" calcMode="linear" />
+                    <path d="M-40 0.5 Q-41 -6 -36.5 -9.5 Q-31 -12.5 -24 -12.8 Q-8 -14.5 6 -13.2 Q20 -11.8 27 -8.6 Q31.5 -6.8 33.5 -5.6 Q33 -3.4 31.5 -2.2 Q22 1.8 10 4.2 Q-4 6.6 -16 6.2 Q-28 5.6 -34 3.4 Q-39 2.2 -40 0.5 Z" fill="#13242d" />
+                    <g>
+                      <animateTransform attributeName="transform" type="rotate"
+                        values="0 33 -4;0 33 -4;-38 33 -4;-26 33 -4;-6 33 -4;-6 33 -4" keyTimes="0;0.395;0.43;0.445;0.465;1"
+                        dur="55s" repeatCount="indefinite" calcMode="linear" />
+                      <path d="M32 -5.8 Q37 -11 43.5 -12.6 Q44.6 -12.8 44 -11.4 Q41.5 -6.4 38.6 -4.6 Q41 -2.8 42.8 1.2 Q43.3 2.4 42 2.2 Q37.5 1.4 33.2 -1.8 Q31.8 -3.2 32 -5.8 Z" fill="#13242d" />
+                    </g>
+                    <path d="M-21 4.4 Q-19.2 10.4 -12.6 13.3 Q-10.9 13.9 -10.7 12.1 Q-10.3 7.7 -12.9 4 Z" fill="#223c49" />
+                    <path d="M-33.5 2.6 Q-12 6.4 8 4.4 Q17 3.6 22 1.4" fill="none" stroke="#e8f2ec" strokeWidth="1" strokeLinecap="round" opacity="0.32" />
+                    <path d="M-39.6 -0.6 Q-30 -6.4 -19.5 -3.2 Q-13.5 -1.5 -9.8 0.3" fill="none" stroke="#e8f2ec" strokeWidth="1.1" strokeLinecap="round" opacity="0.5" />
+                    <circle cx="-21" cy="-4.2" r="1.1" fill="#e8f2ec" opacity="0.9" />
+                  </g>
+                  </g>
+                  <g transform="translate(-29,0)" stroke="#e8f2ec" strokeWidth="1.6" strokeLinecap="round" opacity="0">
                     <animate attributeName="opacity" dur="55s" repeatCount="indefinite"
-                      values="0;0;0.85;0;0" keyTimes="0;0.335;0.37;0.42;1" />
+                      values="0;0;0.85;0;0" keyTimes="0;0.332;0.358;0.395;1" />
                     <path d="M0 -11 L0 -19" />
                     <path d="M-3 -10 L-7 -17" />
                     <path d="M3 -10 L7 -17" />
@@ -5216,7 +5315,7 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               <g transform="translate(264,236)" opacity="0">
                 <animate attributeName="opacity" dur="107s" repeatCount="indefinite"
                   values="0;0;0.92;0.92;0;0" keyTimes="0;0.15;0.185;0.262;0.285;1" />
-                <ellipse rx="30" ry="5" fill="none" stroke="#cfe3d8" strokeWidth="1.5">
+                <ellipse rx="36" ry="5" fill="none" stroke="#cfe3d8" strokeWidth="1.5">
                   <animate attributeName="opacity" dur="107s" repeatCount="indefinite"
                     values="0;0;0.5;0;0" keyTimes="0;0.175;0.21;0.30;1" />
                   <animateTransform attributeName="transform" type="scale"
@@ -5226,10 +5325,30 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   <animateTransform attributeName="transform" type="translate"
                     values="0 12;0 12;0 0;0 0;0 12;0 12" keyTimes="0;0.15;0.185;0.235;0.262;1"
                     dur="107s" repeatCount="indefinite" calcMode="linear" />
-                  <path d="M-32 2 Q0 -13 32 2 Q0 -3 -32 2 Z" fill="#13242d" />
-                  <g stroke="#e8f2ec" strokeWidth="1.6" strokeLinecap="round" opacity="0">
+                  <g>
+                    <animateTransform attributeName="transform" type="translate"
+                      values="0 0;0 0;-8 1;-8 1" keyTimes="0;0.205;0.262;1"
+                      dur="107s" repeatCount="indefinite" calcMode="linear" />
+                  <g>
+                    <animateTransform attributeName="transform" type="rotate"
+                      values="4;4;0;-3;-12;-12" keyTimes="0;0.15;0.185;0.235;0.262;1"
+                      dur="107s" repeatCount="indefinite" calcMode="linear" />
+                    <path d="M-40 0.5 Q-41 -6 -36.5 -9.5 Q-31 -12.5 -24 -12.8 Q-8 -14.5 6 -13.2 Q20 -11.8 27 -8.6 Q31.5 -6.8 33.5 -5.6 Q33 -3.4 31.5 -2.2 Q22 1.8 10 4.2 Q-4 6.6 -16 6.2 Q-28 5.6 -34 3.4 Q-39 2.2 -40 0.5 Z" fill="#13242d" />
+                    <g>
+                      <animateTransform attributeName="transform" type="rotate"
+                        values="0 33 -4;0 33 -4;-38 33 -4;-26 33 -4;-6 33 -4;-6 33 -4" keyTimes="0;0.23;0.25;0.262;0.278;1"
+                        dur="107s" repeatCount="indefinite" calcMode="linear" />
+                      <path d="M32 -5.8 Q37 -11 43.5 -12.6 Q44.6 -12.8 44 -11.4 Q41.5 -6.4 38.6 -4.6 Q41 -2.8 42.8 1.2 Q43.3 2.4 42 2.2 Q37.5 1.4 33.2 -1.8 Q31.8 -3.2 32 -5.8 Z" fill="#13242d" />
+                    </g>
+                    <path d="M-21 4.4 Q-19.2 10.4 -12.6 13.3 Q-10.9 13.9 -10.7 12.1 Q-10.3 7.7 -12.9 4 Z" fill="#223c49" />
+                    <path d="M-33.5 2.6 Q-12 6.4 8 4.4 Q17 3.6 22 1.4" fill="none" stroke="#e8f2ec" strokeWidth="1" strokeLinecap="round" opacity="0.32" />
+                    <path d="M-39.6 -0.6 Q-30 -6.4 -19.5 -3.2 Q-13.5 -1.5 -9.8 0.3" fill="none" stroke="#e8f2ec" strokeWidth="1.1" strokeLinecap="round" opacity="0.5" />
+                    <circle cx="-21" cy="-4.2" r="1.1" fill="#e8f2ec" opacity="0.9" />
+                  </g>
+                  </g>
+                  <g transform="translate(-29,0)" stroke="#e8f2ec" strokeWidth="1.6" strokeLinecap="round" opacity="0">
                     <animate attributeName="opacity" dur="107s" repeatCount="indefinite"
-                      values="0;0;0.85;0;0" keyTimes="0;0.19;0.215;0.255;1" />
+                      values="0;0;0.85;0;0" keyTimes="0;0.187;0.203;0.235;1" />
                     <path d="M0 -11 L0 -19" />
                     <path d="M-3 -10 L-7 -17" />
                     <path d="M3 -10 L7 -17" />
@@ -5240,7 +5359,7 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               <g transform="translate(838,644)" opacity="0">
                 <animate attributeName="opacity" dur="139s" repeatCount="indefinite"
                   values="0;0;0.92;0.92;0;0" keyTimes="0;0.55;0.578;0.638;0.662;1" />
-                <ellipse rx="30" ry="5" fill="none" stroke="#cfe3d8" strokeWidth="1.5">
+                <ellipse rx="36" ry="5" fill="none" stroke="#cfe3d8" strokeWidth="1.5">
                   <animate attributeName="opacity" dur="139s" repeatCount="indefinite"
                     values="0;0;0.5;0;0" keyTimes="0;0.568;0.59;0.675;1" />
                   <animateTransform attributeName="transform" type="scale"
@@ -5250,10 +5369,30 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   <animateTransform attributeName="transform" type="translate"
                     values="0 12;0 12;0 0;0 0;0 12;0 12" keyTimes="0;0.55;0.578;0.618;0.638;1"
                     dur="139s" repeatCount="indefinite" calcMode="linear" />
-                  <path d="M-32 2 Q0 -13 32 2 Q0 -3 -32 2 Z" fill="#13242d" />
-                  <g stroke="#e8f2ec" strokeWidth="1.6" strokeLinecap="round" opacity="0">
+                  <g>
+                    <animateTransform attributeName="transform" type="translate"
+                      values="0 0;0 0;-8 1;-8 1" keyTimes="0;0.595;0.638;1"
+                      dur="139s" repeatCount="indefinite" calcMode="linear" />
+                  <g>
+                    <animateTransform attributeName="transform" type="rotate"
+                      values="4;4;0;-3;-12;-12" keyTimes="0;0.55;0.578;0.618;0.638;1"
+                      dur="139s" repeatCount="indefinite" calcMode="linear" />
+                    <path d="M-40 0.5 Q-41 -6 -36.5 -9.5 Q-31 -12.5 -24 -12.8 Q-8 -14.5 6 -13.2 Q20 -11.8 27 -8.6 Q31.5 -6.8 33.5 -5.6 Q33 -3.4 31.5 -2.2 Q22 1.8 10 4.2 Q-4 6.6 -16 6.2 Q-28 5.6 -34 3.4 Q-39 2.2 -40 0.5 Z" fill="#13242d" />
+                    <g>
+                      <animateTransform attributeName="transform" type="rotate"
+                        values="0 33 -4;0 33 -4;-38 33 -4;-26 33 -4;-6 33 -4;-6 33 -4" keyTimes="0;0.612;0.628;0.638;0.652;1"
+                        dur="139s" repeatCount="indefinite" calcMode="linear" />
+                      <path d="M32 -5.8 Q37 -11 43.5 -12.6 Q44.6 -12.8 44 -11.4 Q41.5 -6.4 38.6 -4.6 Q41 -2.8 42.8 1.2 Q43.3 2.4 42 2.2 Q37.5 1.4 33.2 -1.8 Q31.8 -3.2 32 -5.8 Z" fill="#13242d" />
+                    </g>
+                    <path d="M-21 4.4 Q-19.2 10.4 -12.6 13.3 Q-10.9 13.9 -10.7 12.1 Q-10.3 7.7 -12.9 4 Z" fill="#223c49" />
+                    <path d="M-33.5 2.6 Q-12 6.4 8 4.4 Q17 3.6 22 1.4" fill="none" stroke="#e8f2ec" strokeWidth="1" strokeLinecap="round" opacity="0.32" />
+                    <path d="M-39.6 -0.6 Q-30 -6.4 -19.5 -3.2 Q-13.5 -1.5 -9.8 0.3" fill="none" stroke="#e8f2ec" strokeWidth="1.1" strokeLinecap="round" opacity="0.5" />
+                    <circle cx="-21" cy="-4.2" r="1.1" fill="#e8f2ec" opacity="0.9" />
+                  </g>
+                  </g>
+                  <g transform="translate(-29,0)" stroke="#e8f2ec" strokeWidth="1.6" strokeLinecap="round" opacity="0">
                     <animate attributeName="opacity" dur="139s" repeatCount="indefinite"
-                      values="0;0;0.85;0;0" keyTimes="0;0.583;0.60;0.632;1" />
+                      values="0;0;0.85;0;0" keyTimes="0;0.580;0.591;0.618;1" />
                     <path d="M0 -11 L0 -19" />
                     <path d="M-3 -10 L-7 -17" />
                     <path d="M3 -10 L7 -17" />
@@ -5261,7 +5400,13 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                 </g>
               </g>
               {/* THE SEA TURTLE — rises slowly in the west
-                  Pacific, takes one breath, sinks */}
+                  Pacific, takes one breath, sinks. (Dec 4,
+                  2026: it ROWS now — two front flippers at
+                  the shell's front corners, in the shell's
+                  own ink, paddling in slow alternation: a
+                  stroke, a recovery, a glide, the far
+                  flipper half a cycle behind the near one,
+                  while the head rides steady.) */}
               <g transform="translate(150,380)" opacity="0">
                 <animate attributeName="opacity" dur="157s" repeatCount="indefinite"
                   values="0;0;0.95;0.95;0;0" keyTimes="0;0.30;0.345;0.455;0.485;1" />
@@ -5276,6 +5421,22 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                     values="0 11;0 11;0 0;0 0;0 11;0 11" keyTimes="0;0.30;0.345;0.415;0.455;1"
                     dur="157s" repeatCount="indefinite" calcMode="linear" />
                   <path d="M-17 3 Q0 -11 17 3 Q0 6.5 -17 3 Z" fill="#14313c" />
+                  <g transform="translate(12,-0.5) rotate(-30)">
+                    <g>
+                      <animateTransform attributeName="transform" type="rotate"
+                        values="10;-30;2;10;10" keyTimes="0;0.26;0.52;0.72;1"
+                        dur="4.8s" repeatCount="indefinite" calcMode="linear" />
+                      <path d="M0 0 Q7.5 -3.5 14 -1.5 Q7.5 1.5 1 3 Z" fill="#14313c" />
+                    </g>
+                  </g>
+                  <g transform="translate(12,4.3) rotate(30) scale(0.82)">
+                    <g>
+                      <animateTransform attributeName="transform" type="rotate" begin="-2.4s"
+                        values="-10;30;-2;-10;-10" keyTimes="0;0.26;0.52;0.72;1"
+                        dur="4.8s" repeatCount="indefinite" calcMode="linear" />
+                      <path d="M0 0 Q7.5 -3.5 14 -1.5 Q7.5 1.5 1 3 Z" fill="#14313c" />
+                    </g>
+                  </g>
                   <circle cx="20.5" cy="0.5" r="3.4" fill="#14313c" />
                   <ellipse cx="24" cy="0" rx="6" ry="2" fill="none" stroke="#d8ecdf" strokeWidth="1.1" opacity="0">
                     <animate attributeName="opacity" dur="157s" repeatCount="indefinite"
@@ -5285,8 +5446,14 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   </ellipse>
                 </g>
               </g>
-              {/* the fish — a small school shimmering in the
-                  open northern sea (as built) */}
+              {/* the fish — a small school in the open
+                  northern sea. (Dec 4, 2026: it UNDULATES
+                  now — every fish bobs on the same slow
+                  wave, the front fish first and the wave
+                  running back through the school, while
+                  the whole school breathes inside a slow
+                  scale, bunching and thinning as it
+                  travels. Never a rigid block again.) */}
               <g transform="translate(600,172)" opacity="0">
                 <animate attributeName="opacity" dur="48s" repeatCount="indefinite"
                   values="0;0;0.5;0.5;0;0" keyTimes="0;0.55;0.60;0.67;0.72;1" />
@@ -5294,16 +5461,71 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   <animateTransform attributeName="transform" type="translate"
                     values="0 0;0 0;16 5;27 17;27 17;0 0" keyTimes="0;0.55;0.67;0.72;0.73;1"
                     dur="48s" repeatCount="indefinite" calcMode="linear" />
-                  <ellipse cx="0" cy="0" rx="2.6" ry="1.1" />
-                  <ellipse cx="11" cy="-5" rx="2.6" ry="1.1" />
-                  <ellipse cx="12" cy="5" rx="2.6" ry="1.1" />
-                  <ellipse cx="22" cy="-1" rx="2.6" ry="1.1" />
-                  <ellipse cx="-11" cy="-4" rx="2.6" ry="1.1" />
-                  <ellipse cx="-12" cy="5" rx="2.6" ry="1.1" />
-                  <ellipse cx="5" cy="-11" rx="2.6" ry="1.1" />
-                  <ellipse cx="6" cy="11" rx="2.6" ry="1.1" />
-                  <ellipse cx="24" cy="8" rx="2.6" ry="1.1" />
-                  <ellipse cx="-23" cy="1" rx="2.6" ry="1.1" />
+                  <g>
+                    <animateTransform attributeName="transform" type="scale"
+                      values="1 1;1.07 0.93;1 1;0.93 1.07;1 1" keyTimes="0;0.25;0.5;0.75;1"
+                      dur="5.2s" repeatCount="indefinite" calcMode="linear" />
+                    <g>
+                      <animateTransform attributeName="transform" type="translate" begin="-1.3s"
+                        values="0 -1.1;0 1.1;0 -1.1" keyTimes="0;0.5;1"
+                        dur="2.6s" repeatCount="indefinite" calcMode="linear" />
+                      <ellipse cx="0" cy="0" rx="2.6" ry="1.1" />
+                    </g>
+                    <g>
+                      <animateTransform attributeName="transform" type="translate" begin="-0.7s"
+                        values="0 -1.1;0 1.1;0 -1.1" keyTimes="0;0.5;1"
+                        dur="2.6s" repeatCount="indefinite" calcMode="linear" />
+                      <ellipse cx="11" cy="-5" rx="2.6" ry="1.1" />
+                    </g>
+                    <g>
+                      <animateTransform attributeName="transform" type="translate" begin="-0.65s"
+                        values="0 -1.1;0 1.1;0 -1.1" keyTimes="0;0.5;1"
+                        dur="2.6s" repeatCount="indefinite" calcMode="linear" />
+                      <ellipse cx="12" cy="5" rx="2.6" ry="1.1" />
+                    </g>
+                    <g>
+                      <animateTransform attributeName="transform" type="translate" begin="-0.11s"
+                        values="0 -1.1;0 1.1;0 -1.1" keyTimes="0;0.5;1"
+                        dur="2.6s" repeatCount="indefinite" calcMode="linear" />
+                      <ellipse cx="22" cy="-1" rx="2.6" ry="1.1" />
+                    </g>
+                    <g>
+                      <animateTransform attributeName="transform" type="translate" begin="-1.89s"
+                        values="0 -1.1;0 1.1;0 -1.1" keyTimes="0;0.5;1"
+                        dur="2.6s" repeatCount="indefinite" calcMode="linear" />
+                      <ellipse cx="-11" cy="-4" rx="2.6" ry="1.1" />
+                    </g>
+                    <g>
+                      <animateTransform attributeName="transform" type="translate" begin="-1.95s"
+                        values="0 -1.1;0 1.1;0 -1.1" keyTimes="0;0.5;1"
+                        dur="2.6s" repeatCount="indefinite" calcMode="linear" />
+                      <ellipse cx="-12" cy="5" rx="2.6" ry="1.1" />
+                    </g>
+                    <g>
+                      <animateTransform attributeName="transform" type="translate" begin="-1.03s"
+                        values="0 -1.1;0 1.1;0 -1.1" keyTimes="0;0.5;1"
+                        dur="2.6s" repeatCount="indefinite" calcMode="linear" />
+                      <ellipse cx="5" cy="-11" rx="2.6" ry="1.1" />
+                    </g>
+                    <g>
+                      <animateTransform attributeName="transform" type="translate" begin="-0.97s"
+                        values="0 -1.1;0 1.1;0 -1.1" keyTimes="0;0.5;1"
+                        dur="2.6s" repeatCount="indefinite" calcMode="linear" />
+                      <ellipse cx="6" cy="11" rx="2.6" ry="1.1" />
+                    </g>
+                    <g>
+                      <animateTransform attributeName="transform" type="translate"
+                        values="0 -1.1;0 1.1;0 -1.1" keyTimes="0;0.5;1"
+                        dur="2.6s" repeatCount="indefinite" calcMode="linear" />
+                      <ellipse cx="24" cy="8" rx="2.6" ry="1.1" />
+                    </g>
+                    <g>
+                      <animateTransform attributeName="transform" type="translate" begin="-2.54s"
+                        values="0 -1.1;0 1.1;0 -1.1" keyTimes="0;0.5;1"
+                        dur="2.6s" repeatCount="indefinite" calcMode="linear" />
+                      <ellipse cx="-23" cy="1" rx="2.6" ry="1.1" />
+                    </g>
+                  </g>
                 </g>
               </g>
               {/* ONE FISH LEAPING — a small silver arc and a
@@ -5323,7 +5545,11 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   <animateMotion dur="97s" repeatCount="indefinite" rotate="auto"
                     path="M 538,214 Q 560,192 582,214"
                     keyPoints="0;0;1;1" keyTimes="0;0.40;0.414;1" calcMode="linear" />
-                  <path d="M-8 0 Q0 -4.5 8 0 Q0 -1.6 -8 0 Z" fill="#eef4ee" />
+                  <path d="M-8 0 Q0 -4.5 8 0 Q0 -1.6 -8 0 Z" fill="#eef4ee">
+                    <animate attributeName="d" dur="97s" repeatCount="indefinite"
+                      values="M-8 0 Q0 -4.5 8 0 Q0 -1.6 -8 0 Z;M-8 0 Q0 -4.5 8 0 Q0 -1.6 -8 0 Z;M-8 0 Q0 -6.8 8 0 Q0 -0.4 -8 0 Z;M-8 0 Q0 -2.8 8 0 Q0 -3.4 -8 0 Z;M-8 0 Q0 -6.8 8 0 Q0 -0.4 -8 0 Z;M-8 0 Q0 -4.5 8 0 Q0 -1.6 -8 0 Z;M-8 0 Q0 -4.5 8 0 Q0 -1.6 -8 0 Z"
+                      keyTimes="0;0.40;0.4035;0.407;0.4105;0.414;1" />
+                  </path>
                 </g>
               </g>
               {/* ONE FISH LEAPING — second post: the southern
@@ -5343,7 +5569,11 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   <animateMotion dur="137s" repeatCount="indefinite" rotate="auto"
                     path="M 458,868 Q 480,846 502,868"
                     keyPoints="0;0;1;1" keyTimes="0;0.62;0.63;1" calcMode="linear" />
-                  <path d="M-8 0 Q0 -4.5 8 0 Q0 -1.6 -8 0 Z" fill="#eef4ee" />
+                  <path d="M-8 0 Q0 -4.5 8 0 Q0 -1.6 -8 0 Z" fill="#eef4ee">
+                    <animate attributeName="d" dur="137s" repeatCount="indefinite"
+                      values="M-8 0 Q0 -4.5 8 0 Q0 -1.6 -8 0 Z;M-8 0 Q0 -4.5 8 0 Q0 -1.6 -8 0 Z;M-8 0 Q0 -6.8 8 0 Q0 -0.4 -8 0 Z;M-8 0 Q0 -2.8 8 0 Q0 -3.4 -8 0 Z;M-8 0 Q0 -6.8 8 0 Q0 -0.4 -8 0 Z;M-8 0 Q0 -4.5 8 0 Q0 -1.6 -8 0 Z;M-8 0 Q0 -4.5 8 0 Q0 -1.6 -8 0 Z"
+                      keyTimes="0;0.62;0.6225;0.625;0.6275;0.63;1" />
+                  </path>
                 </g>
               </g>
               {/* the dolphins — three arcs in sequence in the
@@ -5354,7 +5584,12 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   Each arc now wears a small splash — a droplet
                   crown and a ring — where it breaks out and
                   where it goes back under, and nothing trails
-                  behind the animal.) */}
+                  behind the animal.) (Dec 4, 2026, last:
+                  the fluke group the art upgrade drew at
+                  the tail stock BEATS now — a gentle
+                  up-and-down at swimming pace through the
+                  whole arc, each dolphin a breath out of
+                  time with the others.) */}
               <g opacity="0">
                 <animate attributeName="opacity" dur="70s" repeatCount="indefinite"
                   values="0;0;0.85;0.85;0;0" keyTimes="0;0.56;0.585;0.68;0.698;1" />
@@ -5362,7 +5597,19 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   <animateMotion dur="70s" repeatCount="indefinite" rotate="auto"
                     path="M 292,678 Q 335,628 378,685"
                     keyPoints="0;0;1;1" keyTimes="0;0.56;0.68;1" calcMode="linear" />
-                  <path d="M-12 0 Q0 -6.5 12 0 Q0 -2.2 -12 0 Z" fill="#e6efe9" />
+                  <g transform="scale(0.85)">
+                    <path d="M15 0.2 Q13.5 -2.6 10.5 -3.6 Q6 -4.9 2.5 -4.9 Q1.2 -8.8 -1.8 -9.6 Q-2.6 -9.7 -2.4 -8.2 Q-2 -5.6 -3.5 -4.7 Q-8 -3.9 -12 -2.4 Q-13.8 -1.7 -14.6 -1.1 Q-13.9 0.2 -13.6 0.8 Q-8 3.1 -2 3.6 Q4 3.8 8.5 2.9 Q12.5 2.2 14.2 1.3 Q15 0.9 15 0.2 Z" fill="#e6efe9" />
+                    <g>
+                      <animateTransform attributeName="transform" type="rotate"
+                        values="11 -13.9 -1;-11 -13.9 -1;11 -13.9 -1" keyTimes="0;0.5;1"
+                        dur="0.9s" repeatCount="indefinite" calcMode="linear" />
+                      <path d="M-13.9 -1.3 Q-16.6 -4.6 -19.9 -5.6 Q-20.5 -5.7 -20.1 -4.5 Q-18.7 -1.7 -17 -0.8 Q-18.4 0.7 -19.4 3 Q-19.8 4 -18.7 3.8 Q-16 3.1 -13.7 0.9 Q-13.3 -0.2 -13.9 -1.3 Z" fill="#e6efe9" />
+                    </g>
+                    <path d="M7.6 2.8 Q5.4 6.2 3.6 7.5 Q3 8 3.4 6.5 Q4.6 4.1 5.6 3 Z" fill="#c3d8cc" />
+                    <path d="M8.6 2.4 Q2 3.3 -6 2.8 Q-10.5 2.4 -13.2 1" fill="none" stroke="#274b57" strokeWidth="0.5" strokeLinecap="round" opacity="0.3" />
+                    <path d="M14.7 0.9 Q11.2 2 8 1.8" fill="none" stroke="#274b57" strokeWidth="0.55" strokeLinecap="round" opacity="0.7" />
+                    <circle cx="11" cy="-0.9" r="0.85" fill="#274b57" />
+                  </g>
                 </g>
               </g>
               {/* dolphin one's splashes — where it breaks out
@@ -5407,7 +5654,19 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   <animateMotion dur="70s" repeatCount="indefinite" rotate="auto"
                     path="M 296,690 Q 339,640 382,697"
                     keyPoints="0;0;1;1" keyTimes="0;0.572;0.692;1" calcMode="linear" />
-                  <path d="M-11 0 Q0 -6 11 0 Q0 -2 -11 0 Z" fill="#e6efe9" />
+                  <g transform="scale(0.78)">
+                    <path d="M15 0.2 Q13.5 -2.6 10.5 -3.6 Q6 -4.9 2.5 -4.9 Q1.2 -8.8 -1.8 -9.6 Q-2.6 -9.7 -2.4 -8.2 Q-2 -5.6 -3.5 -4.7 Q-8 -3.9 -12 -2.4 Q-13.8 -1.7 -14.6 -1.1 Q-13.9 0.2 -13.6 0.8 Q-8 3.1 -2 3.6 Q4 3.8 8.5 2.9 Q12.5 2.2 14.2 1.3 Q15 0.9 15 0.2 Z" fill="#e6efe9" />
+                    <g>
+                      <animateTransform attributeName="transform" type="rotate" begin="-0.35s"
+                        values="11 -13.9 -1;-11 -13.9 -1;11 -13.9 -1" keyTimes="0;0.5;1"
+                        dur="0.9s" repeatCount="indefinite" calcMode="linear" />
+                      <path d="M-13.9 -1.3 Q-16.6 -4.6 -19.9 -5.6 Q-20.5 -5.7 -20.1 -4.5 Q-18.7 -1.7 -17 -0.8 Q-18.4 0.7 -19.4 3 Q-19.8 4 -18.7 3.8 Q-16 3.1 -13.7 0.9 Q-13.3 -0.2 -13.9 -1.3 Z" fill="#e6efe9" />
+                    </g>
+                    <path d="M7.6 2.8 Q5.4 6.2 3.6 7.5 Q3 8 3.4 6.5 Q4.6 4.1 5.6 3 Z" fill="#c3d8cc" />
+                    <path d="M8.6 2.4 Q2 3.3 -6 2.8 Q-10.5 2.4 -13.2 1" fill="none" stroke="#274b57" strokeWidth="0.5" strokeLinecap="round" opacity="0.3" />
+                    <path d="M14.7 0.9 Q11.2 2 8 1.8" fill="none" stroke="#274b57" strokeWidth="0.55" strokeLinecap="round" opacity="0.7" />
+                    <circle cx="11" cy="-0.9" r="0.85" fill="#274b57" />
+                  </g>
                 </g>
               </g>
               {/* dolphin two's splashes — out at (296,690),
@@ -5451,7 +5710,19 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   <animateMotion dur="70s" repeatCount="indefinite" rotate="auto"
                     path="M 288,666 Q 331,616 374,673"
                     keyPoints="0;0;1;1" keyTimes="0;0.584;0.704;1" calcMode="linear" />
-                  <path d="M-10 0 Q0 -5.5 10 0 Q0 -1.8 -10 0 Z" fill="#e6efe9" />
+                  <g transform="scale(0.72)">
+                    <path d="M15 0.2 Q13.5 -2.6 10.5 -3.6 Q6 -4.9 2.5 -4.9 Q1.2 -8.8 -1.8 -9.6 Q-2.6 -9.7 -2.4 -8.2 Q-2 -5.6 -3.5 -4.7 Q-8 -3.9 -12 -2.4 Q-13.8 -1.7 -14.6 -1.1 Q-13.9 0.2 -13.6 0.8 Q-8 3.1 -2 3.6 Q4 3.8 8.5 2.9 Q12.5 2.2 14.2 1.3 Q15 0.9 15 0.2 Z" fill="#e6efe9" />
+                    <g>
+                      <animateTransform attributeName="transform" type="rotate" begin="-0.6s"
+                        values="11 -13.9 -1;-11 -13.9 -1;11 -13.9 -1" keyTimes="0;0.5;1"
+                        dur="0.9s" repeatCount="indefinite" calcMode="linear" />
+                      <path d="M-13.9 -1.3 Q-16.6 -4.6 -19.9 -5.6 Q-20.5 -5.7 -20.1 -4.5 Q-18.7 -1.7 -17 -0.8 Q-18.4 0.7 -19.4 3 Q-19.8 4 -18.7 3.8 Q-16 3.1 -13.7 0.9 Q-13.3 -0.2 -13.9 -1.3 Z" fill="#e6efe9" />
+                    </g>
+                    <path d="M7.6 2.8 Q5.4 6.2 3.6 7.5 Q3 8 3.4 6.5 Q4.6 4.1 5.6 3 Z" fill="#c3d8cc" />
+                    <path d="M8.6 2.4 Q2 3.3 -6 2.8 Q-10.5 2.4 -13.2 1" fill="none" stroke="#274b57" strokeWidth="0.5" strokeLinecap="round" opacity="0.3" />
+                    <path d="M14.7 0.9 Q11.2 2 8 1.8" fill="none" stroke="#274b57" strokeWidth="0.55" strokeLinecap="round" opacity="0.7" />
+                    <circle cx="11" cy="-0.9" r="0.85" fill="#274b57" />
+                  </g>
                 </g>
               </g>
               {/* dolphin three's splashes — out at (288,666),
@@ -5497,7 +5768,19 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   <animateMotion dur="121s" repeatCount="indefinite" rotate="auto"
                     path="M 788,654 Q 836,604 884,661"
                     keyPoints="0;0;1;1" keyTimes="0;0.30;0.375;1" calcMode="linear" />
-                  <path d="M-12 0 Q0 -6.5 12 0 Q0 -2.2 -12 0 Z" fill="#e6efe9" />
+                  <g transform="scale(0.85)">
+                    <path d="M15 0.2 Q13.5 -2.6 10.5 -3.6 Q6 -4.9 2.5 -4.9 Q1.2 -8.8 -1.8 -9.6 Q-2.6 -9.7 -2.4 -8.2 Q-2 -5.6 -3.5 -4.7 Q-8 -3.9 -12 -2.4 Q-13.8 -1.7 -14.6 -1.1 Q-13.9 0.2 -13.6 0.8 Q-8 3.1 -2 3.6 Q4 3.8 8.5 2.9 Q12.5 2.2 14.2 1.3 Q15 0.9 15 0.2 Z" fill="#e6efe9" />
+                    <g>
+                      <animateTransform attributeName="transform" type="rotate"
+                        values="11 -13.9 -1;-11 -13.9 -1;11 -13.9 -1" keyTimes="0;0.5;1"
+                        dur="0.9s" repeatCount="indefinite" calcMode="linear" />
+                      <path d="M-13.9 -1.3 Q-16.6 -4.6 -19.9 -5.6 Q-20.5 -5.7 -20.1 -4.5 Q-18.7 -1.7 -17 -0.8 Q-18.4 0.7 -19.4 3 Q-19.8 4 -18.7 3.8 Q-16 3.1 -13.7 0.9 Q-13.3 -0.2 -13.9 -1.3 Z" fill="#e6efe9" />
+                    </g>
+                    <path d="M7.6 2.8 Q5.4 6.2 3.6 7.5 Q3 8 3.4 6.5 Q4.6 4.1 5.6 3 Z" fill="#c3d8cc" />
+                    <path d="M8.6 2.4 Q2 3.3 -6 2.8 Q-10.5 2.4 -13.2 1" fill="none" stroke="#274b57" strokeWidth="0.5" strokeLinecap="round" opacity="0.3" />
+                    <path d="M14.7 0.9 Q11.2 2 8 1.8" fill="none" stroke="#274b57" strokeWidth="0.55" strokeLinecap="round" opacity="0.7" />
+                    <circle cx="11" cy="-0.9" r="0.85" fill="#274b57" />
+                  </g>
                 </g>
               </g>
               {/* dolphin one's splashes — out at (788,654),
@@ -5541,7 +5824,19 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   <animateMotion dur="121s" repeatCount="indefinite" rotate="auto"
                     path="M 792,666 Q 840,616 888,673"
                     keyPoints="0;0;1;1" keyTimes="0;0.311;0.386;1" calcMode="linear" />
-                  <path d="M-11 0 Q0 -6 11 0 Q0 -2 -11 0 Z" fill="#e6efe9" />
+                  <g transform="scale(0.78)">
+                    <path d="M15 0.2 Q13.5 -2.6 10.5 -3.6 Q6 -4.9 2.5 -4.9 Q1.2 -8.8 -1.8 -9.6 Q-2.6 -9.7 -2.4 -8.2 Q-2 -5.6 -3.5 -4.7 Q-8 -3.9 -12 -2.4 Q-13.8 -1.7 -14.6 -1.1 Q-13.9 0.2 -13.6 0.8 Q-8 3.1 -2 3.6 Q4 3.8 8.5 2.9 Q12.5 2.2 14.2 1.3 Q15 0.9 15 0.2 Z" fill="#e6efe9" />
+                    <g>
+                      <animateTransform attributeName="transform" type="rotate" begin="-0.35s"
+                        values="11 -13.9 -1;-11 -13.9 -1;11 -13.9 -1" keyTimes="0;0.5;1"
+                        dur="0.9s" repeatCount="indefinite" calcMode="linear" />
+                      <path d="M-13.9 -1.3 Q-16.6 -4.6 -19.9 -5.6 Q-20.5 -5.7 -20.1 -4.5 Q-18.7 -1.7 -17 -0.8 Q-18.4 0.7 -19.4 3 Q-19.8 4 -18.7 3.8 Q-16 3.1 -13.7 0.9 Q-13.3 -0.2 -13.9 -1.3 Z" fill="#e6efe9" />
+                    </g>
+                    <path d="M7.6 2.8 Q5.4 6.2 3.6 7.5 Q3 8 3.4 6.5 Q4.6 4.1 5.6 3 Z" fill="#c3d8cc" />
+                    <path d="M8.6 2.4 Q2 3.3 -6 2.8 Q-10.5 2.4 -13.2 1" fill="none" stroke="#274b57" strokeWidth="0.5" strokeLinecap="round" opacity="0.3" />
+                    <path d="M14.7 0.9 Q11.2 2 8 1.8" fill="none" stroke="#274b57" strokeWidth="0.55" strokeLinecap="round" opacity="0.7" />
+                    <circle cx="11" cy="-0.9" r="0.85" fill="#274b57" />
+                  </g>
                 </g>
               </g>
               {/* dolphin two's splashes — out at (792,666),
@@ -5585,7 +5880,19 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   <animateMotion dur="121s" repeatCount="indefinite" rotate="auto"
                     path="M 784,642 Q 832,592 880,649"
                     keyPoints="0;0;1;1" keyTimes="0;0.322;0.397;1" calcMode="linear" />
-                  <path d="M-10 0 Q0 -5.5 10 0 Q0 -1.8 -10 0 Z" fill="#e6efe9" />
+                  <g transform="scale(0.72)">
+                    <path d="M15 0.2 Q13.5 -2.6 10.5 -3.6 Q6 -4.9 2.5 -4.9 Q1.2 -8.8 -1.8 -9.6 Q-2.6 -9.7 -2.4 -8.2 Q-2 -5.6 -3.5 -4.7 Q-8 -3.9 -12 -2.4 Q-13.8 -1.7 -14.6 -1.1 Q-13.9 0.2 -13.6 0.8 Q-8 3.1 -2 3.6 Q4 3.8 8.5 2.9 Q12.5 2.2 14.2 1.3 Q15 0.9 15 0.2 Z" fill="#e6efe9" />
+                    <g>
+                      <animateTransform attributeName="transform" type="rotate" begin="-0.6s"
+                        values="11 -13.9 -1;-11 -13.9 -1;11 -13.9 -1" keyTimes="0;0.5;1"
+                        dur="0.9s" repeatCount="indefinite" calcMode="linear" />
+                      <path d="M-13.9 -1.3 Q-16.6 -4.6 -19.9 -5.6 Q-20.5 -5.7 -20.1 -4.5 Q-18.7 -1.7 -17 -0.8 Q-18.4 0.7 -19.4 3 Q-19.8 4 -18.7 3.8 Q-16 3.1 -13.7 0.9 Q-13.3 -0.2 -13.9 -1.3 Z" fill="#e6efe9" />
+                    </g>
+                    <path d="M7.6 2.8 Q5.4 6.2 3.6 7.5 Q3 8 3.4 6.5 Q4.6 4.1 5.6 3 Z" fill="#c3d8cc" />
+                    <path d="M8.6 2.4 Q2 3.3 -6 2.8 Q-10.5 2.4 -13.2 1" fill="none" stroke="#274b57" strokeWidth="0.5" strokeLinecap="round" opacity="0.3" />
+                    <path d="M14.7 0.9 Q11.2 2 8 1.8" fill="none" stroke="#274b57" strokeWidth="0.55" strokeLinecap="round" opacity="0.7" />
+                    <circle cx="11" cy="-0.9" r="0.85" fill="#274b57" />
+                  </g>
                 </g>
               </g>
               {/* dolphin three's splashes — out at (784,642),
@@ -5631,7 +5938,19 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   <animateMotion dur="109s" repeatCount="indefinite" rotate="auto"
                     path="M 318,662 Q 366,614 414,669"
                     keyPoints="0;0;1;1" keyTimes="0;0.60;0.685;1" calcMode="linear" />
-                  <path d="M-12 0 Q0 -6.5 12 0 Q0 -2.2 -12 0 Z" fill="#e6efe9" />
+                  <g transform="scale(0.85)">
+                    <path d="M15 0.2 Q13.5 -2.6 10.5 -3.6 Q6 -4.9 2.5 -4.9 Q1.2 -8.8 -1.8 -9.6 Q-2.6 -9.7 -2.4 -8.2 Q-2 -5.6 -3.5 -4.7 Q-8 -3.9 -12 -2.4 Q-13.8 -1.7 -14.6 -1.1 Q-13.9 0.2 -13.6 0.8 Q-8 3.1 -2 3.6 Q4 3.8 8.5 2.9 Q12.5 2.2 14.2 1.3 Q15 0.9 15 0.2 Z" fill="#e6efe9" />
+                    <g>
+                      <animateTransform attributeName="transform" type="rotate"
+                        values="11 -13.9 -1;-11 -13.9 -1;11 -13.9 -1" keyTimes="0;0.5;1"
+                        dur="0.9s" repeatCount="indefinite" calcMode="linear" />
+                      <path d="M-13.9 -1.3 Q-16.6 -4.6 -19.9 -5.6 Q-20.5 -5.7 -20.1 -4.5 Q-18.7 -1.7 -17 -0.8 Q-18.4 0.7 -19.4 3 Q-19.8 4 -18.7 3.8 Q-16 3.1 -13.7 0.9 Q-13.3 -0.2 -13.9 -1.3 Z" fill="#e6efe9" />
+                    </g>
+                    <path d="M7.6 2.8 Q5.4 6.2 3.6 7.5 Q3 8 3.4 6.5 Q4.6 4.1 5.6 3 Z" fill="#c3d8cc" />
+                    <path d="M8.6 2.4 Q2 3.3 -6 2.8 Q-10.5 2.4 -13.2 1" fill="none" stroke="#274b57" strokeWidth="0.5" strokeLinecap="round" opacity="0.3" />
+                    <path d="M14.7 0.9 Q11.2 2 8 1.8" fill="none" stroke="#274b57" strokeWidth="0.55" strokeLinecap="round" opacity="0.7" />
+                    <circle cx="11" cy="-0.9" r="0.85" fill="#274b57" />
+                  </g>
                 </g>
               </g>
               {/* dolphin one's splashes — out at (318,662),
@@ -5675,7 +5994,19 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   <animateMotion dur="109s" repeatCount="indefinite" rotate="auto"
                     path="M 322,674 Q 370,626 418,681"
                     keyPoints="0;0;1;1" keyTimes="0;0.612;0.697;1" calcMode="linear" />
-                  <path d="M-11 0 Q0 -6 11 0 Q0 -2 -11 0 Z" fill="#e6efe9" />
+                  <g transform="scale(0.78)">
+                    <path d="M15 0.2 Q13.5 -2.6 10.5 -3.6 Q6 -4.9 2.5 -4.9 Q1.2 -8.8 -1.8 -9.6 Q-2.6 -9.7 -2.4 -8.2 Q-2 -5.6 -3.5 -4.7 Q-8 -3.9 -12 -2.4 Q-13.8 -1.7 -14.6 -1.1 Q-13.9 0.2 -13.6 0.8 Q-8 3.1 -2 3.6 Q4 3.8 8.5 2.9 Q12.5 2.2 14.2 1.3 Q15 0.9 15 0.2 Z" fill="#e6efe9" />
+                    <g>
+                      <animateTransform attributeName="transform" type="rotate" begin="-0.35s"
+                        values="11 -13.9 -1;-11 -13.9 -1;11 -13.9 -1" keyTimes="0;0.5;1"
+                        dur="0.9s" repeatCount="indefinite" calcMode="linear" />
+                      <path d="M-13.9 -1.3 Q-16.6 -4.6 -19.9 -5.6 Q-20.5 -5.7 -20.1 -4.5 Q-18.7 -1.7 -17 -0.8 Q-18.4 0.7 -19.4 3 Q-19.8 4 -18.7 3.8 Q-16 3.1 -13.7 0.9 Q-13.3 -0.2 -13.9 -1.3 Z" fill="#e6efe9" />
+                    </g>
+                    <path d="M7.6 2.8 Q5.4 6.2 3.6 7.5 Q3 8 3.4 6.5 Q4.6 4.1 5.6 3 Z" fill="#c3d8cc" />
+                    <path d="M8.6 2.4 Q2 3.3 -6 2.8 Q-10.5 2.4 -13.2 1" fill="none" stroke="#274b57" strokeWidth="0.5" strokeLinecap="round" opacity="0.3" />
+                    <path d="M14.7 0.9 Q11.2 2 8 1.8" fill="none" stroke="#274b57" strokeWidth="0.55" strokeLinecap="round" opacity="0.7" />
+                    <circle cx="11" cy="-0.9" r="0.85" fill="#274b57" />
+                  </g>
                 </g>
               </g>
               {/* dolphin two's splashes — out at (322,674),
@@ -5719,7 +6050,19 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   <animateMotion dur="109s" repeatCount="indefinite" rotate="auto"
                     path="M 314,650 Q 362,602 410,657"
                     keyPoints="0;0;1;1" keyTimes="0;0.624;0.709;1" calcMode="linear" />
-                  <path d="M-10 0 Q0 -5.5 10 0 Q0 -1.8 -10 0 Z" fill="#e6efe9" />
+                  <g transform="scale(0.72)">
+                    <path d="M15 0.2 Q13.5 -2.6 10.5 -3.6 Q6 -4.9 2.5 -4.9 Q1.2 -8.8 -1.8 -9.6 Q-2.6 -9.7 -2.4 -8.2 Q-2 -5.6 -3.5 -4.7 Q-8 -3.9 -12 -2.4 Q-13.8 -1.7 -14.6 -1.1 Q-13.9 0.2 -13.6 0.8 Q-8 3.1 -2 3.6 Q4 3.8 8.5 2.9 Q12.5 2.2 14.2 1.3 Q15 0.9 15 0.2 Z" fill="#e6efe9" />
+                    <g>
+                      <animateTransform attributeName="transform" type="rotate" begin="-0.6s"
+                        values="11 -13.9 -1;-11 -13.9 -1;11 -13.9 -1" keyTimes="0;0.5;1"
+                        dur="0.9s" repeatCount="indefinite" calcMode="linear" />
+                      <path d="M-13.9 -1.3 Q-16.6 -4.6 -19.9 -5.6 Q-20.5 -5.7 -20.1 -4.5 Q-18.7 -1.7 -17 -0.8 Q-18.4 0.7 -19.4 3 Q-19.8 4 -18.7 3.8 Q-16 3.1 -13.7 0.9 Q-13.3 -0.2 -13.9 -1.3 Z" fill="#e6efe9" />
+                    </g>
+                    <path d="M7.6 2.8 Q5.4 6.2 3.6 7.5 Q3 8 3.4 6.5 Q4.6 4.1 5.6 3 Z" fill="#c3d8cc" />
+                    <path d="M8.6 2.4 Q2 3.3 -6 2.8 Q-10.5 2.4 -13.2 1" fill="none" stroke="#274b57" strokeWidth="0.5" strokeLinecap="round" opacity="0.3" />
+                    <path d="M14.7 0.9 Q11.2 2 8 1.8" fill="none" stroke="#274b57" strokeWidth="0.55" strokeLinecap="round" opacity="0.7" />
+                    <circle cx="11" cy="-0.9" r="0.85" fill="#274b57" />
+                  </g>
                 </g>
               </g>
               {/* dolphin three's splashes — out at (314,650),
