@@ -1387,14 +1387,16 @@ function HeroMapDayLayer({
         {/* the disc, held in a soft gold rim light */}
         <circle cx="500" cy="500" r="497" fill="url(#hero-map-sea)" />
         {/* the painted water (Dec 4, 2026; refined later the
-            same day — see BodyHeartbeat's sea note): the same
-            texture the section map wears, over this gradient
-            and under the land, so both maps stay the same
-            world — sea only; inside the coastline's preserve
-            band the texture is the blue gradient itself, so
-            the countries render exactly as they did */}
+            same day, and turned a bit more blue than green
+            later still — see BodyHeartbeat's sea note): the
+            same texture the section map wears, over this
+            gradient and under the land, so both maps stay
+            the same world — sea only; inside the coastline's
+            preserve band the texture is the blue gradient
+            itself, so the countries render exactly as they
+            did */}
         <image
-          href="/images/map-sea-painting-2026-12-04.webp"
+          href="/images/map-sea-blue-2026-12-04.webp"
           x="0"
           y="0"
           width="1000"

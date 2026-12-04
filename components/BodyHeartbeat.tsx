@@ -3781,7 +3781,28 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   .webp, as its panel background. The preserve
                   rule is unchanged: under every land the
                   texture is still this blue gradient, so no
-                  country and no state moved or changed color. */}
+                  country and no state moved or changed color.
+                  THE BLUE PASS (Dec 4, 2026, later still —
+                  Jason: "make the water in the app on all
+                  surfaces it shows up a bit more on the blue
+                  side than green"): the same v2 build with
+                  every harvested patch and palette tone
+                  hue-rotated +30 degrees — the painting's
+                  base (42,82,71), hue ~164, lands at
+                  (42,73,82), hue ~194: a clear azure-teal,
+                  more blue than green, with the painting's
+                  pooling, pale swirls, fringe, speckle and
+                  grain carried whole. All surfaces take it,
+                  at fresh addresses per the cache law: disc
+                  and hero slide wear map-sea-blue-2026-12-04
+                  .webp, the panel map-sea-us-blue-2026-12-04
+                  .webp, the legend strip map-sea-strip-blue-
+                  2026-12-04.webp. The preserve rule is
+                  re-proven for the third time: 0 differing
+                  pixels over the eroded land mask on the
+                  disc, 0 over the eroded states mask in the
+                  panel — no country and no state moved or
+                  changed color. */}
               <radialGradient id="hb-sea" cx="50%" cy="50%" r="50%">
                 <stop offset="0%" stopColor="#2a7ab0" />
                 <stop offset="55%" stopColor="#1f6395" />
@@ -3793,6 +3814,25 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               <clipPath id="hb-disc-face">
                 <circle cx="500" cy="500" r="497" />
               </clipPath>
+              {/* the breathing shores' sea mask (Dec 4,
+                  2026): a white disc with the land itself
+                  cut black, so the shore shimmer can only
+                  ever paint water. A mask's shapes are read
+                  in the user space of the element that
+                  wears it — the scaled map group, where
+                  world.land's own coordinates live — so
+                  the cut follows the displayed coastlines
+                  exactly, at every zoom */}
+              <mask id="hb-sea-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000">
+                <circle cx="500" cy="500" r="497" fill="#fff" />
+                <path d={world.land} fill="#000" fillRule="evenodd" />
+              </mask>
+              {/* the shores' softening — a wide blur, so
+                  the shimmer reads as a breath of light on
+                  the water, never as a drawn line */}
+              <filter id="hb-shore-soft">
+                <feGaussianBlur stdDeviation="3.5" />
+              </filter>
             </defs>
             {/* the disc's rim — a soft ring holding the world
                 (lifted a touch, 0.18 → 0.25, in the Nov 1, 2026
@@ -3806,7 +3846,7 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                 coordinates, and the gradient beneath shows
                 until it loads */}
             <image
-              href="/images/map-sea-painting-2026-12-04.webp"
+              href="/images/map-sea-blue-2026-12-04.webp"
               x="0"
               y="0"
               width="1000"
@@ -3892,6 +3932,38 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               strokeWidth="0.8"
               strokeOpacity="0.42"
             />
+            {/* BREATHING SHORES (Dec 4, 2026 — one of the
+                five life additions Jason approved whole
+                that day): a soft shimmer that slowly laps
+                along the coastlines, on the WATER side
+                only. The land path is stroked wide and
+                pale and blurred soft, and the whole group
+                wears the sea mask (see defs), which cuts
+                every pixel that would fall on a country —
+                the land itself can never brighten; only
+                the water at its edge breathes. It rides
+                inside the map group so the mask and the
+                coastlines share the group's own scaled
+                geometry, under every light and ring, and
+                it wears the hb-life class, so it stills
+                with the creatures for reduced-motion
+                readers and rests with the disc's SMIL
+                clock while the tab is hidden. One slow
+                breath, eighteen seconds, at a whisper's
+                opacity — the sea alive between creature
+                events, never a change on the land. */}
+            <g className="hb-life" aria-hidden="true" mask="url(#hb-sea-mask)" opacity="0.07">
+              <animate attributeName="opacity" dur="18s" repeatCount="indefinite"
+                values="0.05;0.13;0.05" keyTimes="0;0.5;1" calcMode="linear" />
+              <path
+                d={world.land}
+                fill="none"
+                stroke="#cfe8dc"
+                strokeWidth="7"
+                strokeLinejoin="round"
+                filter="url(#hb-shore-soft)"
+              />
+            </g>
             {/* (No vine overlay — v3.1.3 removed it under Jason's
                 rule "if they stay they should look like what they
                 are": the one permitted redesign, tapered filled
@@ -4631,32 +4703,53 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                 birds flying across every now and then, and a
                 little whale pop up here and there, maybe a
                 school of dolphins or fish or whatever — to make
-                it look alive, just for the water"): sparse
+                it look alive, just for the water"; later the
+                same day: "make the birds show up more often
+                and in different spots and be different types
+                of birds as well and the dolphins and whale
+                show up at more random spots too" — and five
+                more of Judah's suggestions approved whole: the
+                dive, a sea turtle, one fish leaping, sparkle
+                trails behind the dolphins, breathing shores):
                 ambient life, SEA ONLY by construction — every
                 path and post stands in open ocean in the disc's
-                own unscaled coordinates (the waters the painted
-                texture was graded in), with wide margins from
-                every coast, and nothing crosses a land, a light,
-                or a ring: the gulls ride the Southern Ocean band
-                below every continent's tip, the whale breathes
-                in the deep south Atlantic water, the dolphins
-                arc in the mid-Atlantic gap, the fish shimmer in
-                the open northern sea. A whisper, never a show —
-                one brief event per long cycle (gulls 38s, whale
-                55s, fish 48s, dolphins 70s), a few seconds each,
-                in soft parchment silhouette against the teal;
-                the map's testimony stays the subject. No
-                assets, no animation library: SMIL transforms
-                only, paused while the tab is hidden (the effect
-                above), and readers who ask for reduced motion
-                get still water (the style tag inside). The
-                closer-look panel and the legend stay still:
-                the panel's sea is a narrow shore-hugging band
-                where a crossing would clip the states, and the
-                legend is print. */}
+                own unscaled coordinates, measured against the
+                displayed land (MAP_SCALE geometry) with wide
+                margins from every coast, and nothing crosses a
+                land, a light, or a ring. THE BIRDS are a small
+                rotation, each kind on its own long cycle at its
+                own phase, so a small crossing comes every
+                little while and rarely two at once: the first
+                gull trio over the Southern Ocean, a gull pair
+                crossing back below it the other way, a tern
+                over the north-west Pacific, a little flock
+                over the west Pacific, a swift darting its arc.
+                THE WHALE breathes at three posts — the deep
+                south, the north Pacific, the Indian Ocean —
+                and THE DOLPHINS arc at three — mid-Atlantic,
+                Indian, south Pacific — each arc trailed by a
+                faint sparkle, light on the water remembering
+                them. A TURTLE breathes at one slow post in
+                the west Pacific; a single FISH LEAPS at two
+                posts, north and south; and now and then a
+                BIRD over the north-west Pacific folds its
+                wings and drops — one small ring, gone. The
+                BREATHING SHORES ride with the land layer (see
+                there): they had to be masked to the sea in
+                the map's own scaled geometry. A whisper,
+                never a show — the map's testimony stays the
+                subject. No assets, no animation library:
+                SMIL transforms only, paused while the tab is
+                hidden (the effect above), and readers who ask
+                for reduced motion get still water (the style
+                tag inside). The closer-look panel and the
+                legend stay still: the panel's sea is a narrow
+                shore-hugging band where a crossing would clip
+                the states, and the legend is print. */}
             <g id="hb-life" className="hb-life" aria-hidden="true">
               <style>{`@media (prefers-reduced-motion: reduce){.hb-life{display:none}}`}</style>
-              {/* the gulls — three, crossing the Southern Ocean */}
+              {/* the gulls — three, crossing the Southern Ocean
+                  (the first life, as built) */}
               <g opacity="0">
                 <animate attributeName="opacity" dur="38s" repeatCount="indefinite"
                   values="0;0;0.8;0.8;0;0" keyTimes="0;0.05;0.09;0.23;0.27;1" />
@@ -4675,8 +4768,118 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   </g>
                 </g>
               </g>
+              {/* the gull pair — crossing back below the trio's
+                  band, the other way, on the southern corridor's
+                  west reach */}
+              <g opacity="0">
+                <animate attributeName="opacity" dur="74s" repeatCount="indefinite"
+                  values="0;0;0.8;0.8;0;0" keyTimes="0;0.55;0.575;0.645;0.67;1" />
+                <g>
+                  <animateMotion dur="74s" repeatCount="indefinite"
+                    path="M 560,930 C 470,912 350,912 238,884"
+                    keyPoints="0;0;1;1" keyTimes="0;0.55;0.67;1" calcMode="linear" />
+                  <g>
+                    <animateTransform attributeName="transform" type="translate"
+                      values="0 0;0 -3;0 0" dur="1.9s" repeatCount="indefinite" />
+                    <g stroke="#f6efdb" strokeWidth="2.1" fill="none" strokeLinecap="round">
+                      <path d="M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0" />
+                      <path d="M-8 0 Q-4 -3 0 0 Q4 -3 8 0" transform="translate(25,-8) scale(0.82)" />
+                    </g>
+                  </g>
+                </g>
+              </g>
+              {/* the tern — one slim bird, long wings and a
+                  forked tail, over the north-west Pacific */}
+              <g opacity="0">
+                <animate attributeName="opacity" dur="101s" repeatCount="indefinite"
+                  values="0;0;0.85;0.85;0;0" keyTimes="0;0.30;0.325;0.375;0.40;1" />
+                <g>
+                  <animateMotion dur="101s" repeatCount="indefinite"
+                    path="M 75,330 C 160,262 262,222 388,205"
+                    keyPoints="0;0;1;1" keyTimes="0;0.30;0.40;1" calcMode="linear" />
+                  <g>
+                    <animateTransform attributeName="transform" type="translate"
+                      values="0 0;0 -2.2;0 0" dur="1.25s" repeatCount="indefinite" />
+                    <g stroke="#f6efdb" strokeWidth="1.9" fill="none" strokeLinecap="round">
+                      <path d="M-14 0 Q-7 -2.4 -1.5 -0.5 Q0 0.2 1.5 -0.5 Q7 -2.4 14 0" />
+                      <path d="M-1.5 -0.5 L-5.5 3.8 M1.5 -0.5 L5 4" />
+                    </g>
+                  </g>
+                </g>
+              </g>
+              {/* the flock — five small birds in a loose V,
+                  slow over the west Pacific */}
+              <g opacity="0">
+                <animate attributeName="opacity" dur="119s" repeatCount="indefinite"
+                  values="0;0;0.75;0.75;0;0" keyTimes="0;0.62;0.645;0.705;0.73;1" />
+                <g>
+                  <animateMotion dur="119s" repeatCount="indefinite"
+                    path="M 58,478 C 116,440 182,434 252,406"
+                    keyPoints="0;0;1;1" keyTimes="0;0.62;0.73;1" calcMode="linear" />
+                  <g>
+                    <animateTransform attributeName="transform" type="translate"
+                      values="0 0;0 -2;0 0" dur="2.3s" repeatCount="indefinite" />
+                    <g stroke="#f6efdb" strokeWidth="2" fill="none" strokeLinecap="round">
+                      <path d="M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0" transform="scale(0.62)" />
+                      <path d="M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0" transform="translate(-16,-8) scale(0.55)" />
+                      <path d="M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0" transform="translate(-16,8) scale(0.55)" />
+                      <path d="M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0" transform="translate(-31,-15) scale(0.48)" />
+                      <path d="M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0" transform="translate(-31,15) scale(0.48)" />
+                    </g>
+                  </g>
+                </g>
+              </g>
+              {/* the swift — one small crescent, a fast dart
+                  along its arc in the west Pacific */}
+              <g opacity="0">
+                <animate attributeName="opacity" dur="67s" repeatCount="indefinite"
+                  values="0;0;0.85;0.85;0;0" keyTimes="0;0.42;0.435;0.475;0.49;1" />
+                <g>
+                  <animateMotion dur="67s" repeatCount="indefinite"
+                    path="M 110,430 Q 165,385 235,428"
+                    keyPoints="0;0;1;1" keyTimes="0;0.42;0.49;1" calcMode="linear" />
+                  <g>
+                    <animateTransform attributeName="transform" type="translate"
+                      values="0 0;0 -2;0 0" dur="0.8s" repeatCount="indefinite" />
+                    <path d="M-9 1.5 Q-4.5 -3.5 0 -0.8 Q4.5 -3.5 9 1.5" stroke="#f6efdb"
+                      strokeWidth="1.8" fill="none" strokeLinecap="round" />
+                  </g>
+                </g>
+              </g>
+              {/* THE DIVE — a bird hovers over the north-west
+                  Pacific, folds its wings, and drops: one tiny
+                  splash-ring, gone */}
+              <g transform="translate(300,300)" opacity="0">
+                <animate attributeName="opacity" dur="83s" repeatCount="indefinite"
+                  values="0;0;0.9;0.9;0;0" keyTimes="0;0.20;0.225;0.295;0.315;1" />
+                <ellipse rx="15" ry="4" fill="none" stroke="#d8ecdf" strokeWidth="1.4" opacity="0">
+                  <animate attributeName="opacity" dur="83s" repeatCount="indefinite"
+                    values="0;0;0.7;0;0" keyTimes="0;0.272;0.282;0.305;1" />
+                  <animateTransform attributeName="transform" type="scale"
+                    values="0.25;0.25;1;1" keyTimes="0;0.272;0.305;1" calcMode="linear" />
+                </ellipse>
+                <g>
+                  <animateMotion dur="83s" repeatCount="indefinite"
+                    path="M 0,-20 L 0,-2"
+                    keyPoints="0;0;1;1" keyTimes="0;0.26;0.272;1" calcMode="linear" />
+                  <g opacity="1">
+                    <animate attributeName="opacity" dur="83s" repeatCount="indefinite"
+                      values="1;1;0;0" keyTimes="0;0.258;0.266;1" />
+                    <g>
+                      <animateTransform attributeName="transform" type="translate"
+                        values="0 0;0 -2.4;0 0" dur="1.1s" repeatCount="indefinite" />
+                      <path d="M-9 0 Q-4.5 -3.4 0 0 Q4.5 -3.4 9 0" stroke="#f6efdb"
+                        strokeWidth="2" fill="none" strokeLinecap="round" />
+                    </g>
+                  </g>
+                  <path d="M-4.6 -3.4 L0 4.2 L4.6 -3.4 L0 -0.8 Z" fill="#f6efdb" opacity="0">
+                    <animate attributeName="opacity" dur="83s" repeatCount="indefinite"
+                      values="0;0;1;1;0;0" keyTimes="0;0.258;0.266;0.274;0.284;1" />
+                  </path>
+                </g>
+              </g>
               {/* the whale — a back breaking the southern water,
-                  one breath, then gone */}
+                  one breath, then gone (the first post) */}
               <g transform="translate(350,938)" opacity="0">
                 <animate attributeName="opacity" dur="55s" repeatCount="indefinite"
                   values="0;0;0.92;0.92;0;0" keyTimes="0;0.28;0.33;0.40;0.45;1" />
@@ -4700,8 +4903,81 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   </g>
                 </g>
               </g>
+              {/* the whale's second post — the north Pacific */}
+              <g transform="translate(264,236)" opacity="0">
+                <animate attributeName="opacity" dur="107s" repeatCount="indefinite"
+                  values="0;0;0.92;0.92;0;0" keyTimes="0;0.15;0.185;0.235;0.27;1" />
+                <ellipse rx="30" ry="5" fill="none" stroke="#cfe3d8" strokeWidth="1.5">
+                  <animate attributeName="opacity" dur="107s" repeatCount="indefinite"
+                    values="0;0;0.5;0;0" keyTimes="0;0.175;0.21;0.265;1" />
+                  <animateTransform attributeName="transform" type="scale"
+                    values="0.5;0.5;1.25;1.25" keyTimes="0;0.175;0.265;1" calcMode="linear" />
+                </ellipse>
+                <g>
+                  <animateTransform attributeName="transform" type="translate"
+                    values="0 8;0 8;0 0;0 0;0 8;0 8" keyTimes="0;0.15;0.185;0.235;0.27;1"
+                    dur="107s" repeatCount="indefinite" calcMode="linear" />
+                  <path d="M-32 2 Q0 -13 32 2 Q0 -3 -32 2 Z" fill="#13242d" />
+                  <g stroke="#e8f2ec" strokeWidth="1.6" strokeLinecap="round" opacity="0">
+                    <animate attributeName="opacity" dur="107s" repeatCount="indefinite"
+                      values="0;0;0.85;0;0" keyTimes="0;0.19;0.215;0.255;1" />
+                    <path d="M0 -11 L0 -19" />
+                    <path d="M-3 -10 L-7 -17" />
+                    <path d="M3 -10 L7 -17" />
+                  </g>
+                </g>
+              </g>
+              {/* the whale's third post — the Indian Ocean */}
+              <g transform="translate(838,644)" opacity="0">
+                <animate attributeName="opacity" dur="139s" repeatCount="indefinite"
+                  values="0;0;0.92;0.92;0;0" keyTimes="0;0.55;0.578;0.618;0.646;1" />
+                <ellipse rx="30" ry="5" fill="none" stroke="#cfe3d8" strokeWidth="1.5">
+                  <animate attributeName="opacity" dur="139s" repeatCount="indefinite"
+                    values="0;0;0.5;0;0" keyTimes="0;0.568;0.59;0.64;1" />
+                  <animateTransform attributeName="transform" type="scale"
+                    values="0.5;0.5;1.25;1.25" keyTimes="0;0.568;0.64;1" calcMode="linear" />
+                </ellipse>
+                <g>
+                  <animateTransform attributeName="transform" type="translate"
+                    values="0 8;0 8;0 0;0 0;0 8;0 8" keyTimes="0;0.55;0.578;0.618;0.646;1"
+                    dur="139s" repeatCount="indefinite" calcMode="linear" />
+                  <path d="M-32 2 Q0 -13 32 2 Q0 -3 -32 2 Z" fill="#13242d" />
+                  <g stroke="#e8f2ec" strokeWidth="1.6" strokeLinecap="round" opacity="0">
+                    <animate attributeName="opacity" dur="139s" repeatCount="indefinite"
+                      values="0;0;0.85;0;0" keyTimes="0;0.583;0.60;0.632;1" />
+                    <path d="M0 -11 L0 -19" />
+                    <path d="M-3 -10 L-7 -17" />
+                    <path d="M3 -10 L7 -17" />
+                  </g>
+                </g>
+              </g>
+              {/* THE SEA TURTLE — rises slowly in the west
+                  Pacific, takes one breath, sinks */}
+              <g transform="translate(150,380)" opacity="0">
+                <animate attributeName="opacity" dur="157s" repeatCount="indefinite"
+                  values="0;0;0.95;0.95;0;0" keyTimes="0;0.30;0.345;0.415;0.46;1" />
+                <ellipse rx="24" ry="5" fill="none" stroke="#cfe3d8" strokeWidth="1.3" opacity="0">
+                  <animate attributeName="opacity" dur="157s" repeatCount="indefinite"
+                    values="0;0;0.35;0.35;0;0" keyTimes="0;0.315;0.35;0.41;0.45;1" />
+                  <animateTransform attributeName="transform" type="scale"
+                    values="0.7;0.7;1.2;1.2" keyTimes="0;0.315;0.45;1" calcMode="linear" />
+                </ellipse>
+                <g>
+                  <animateTransform attributeName="transform" type="translate"
+                    values="0 9;0 9;0 0;0 0;0 9;0 9" keyTimes="0;0.30;0.345;0.415;0.46;1"
+                    dur="157s" repeatCount="indefinite" calcMode="linear" />
+                  <path d="M-17 3 Q0 -11 17 3 Q0 6.5 -17 3 Z" fill="#14313c" />
+                  <circle cx="20.5" cy="0.5" r="3.4" fill="#14313c" />
+                  <ellipse cx="24" cy="0" rx="6" ry="2" fill="none" stroke="#d8ecdf" strokeWidth="1.1" opacity="0">
+                    <animate attributeName="opacity" dur="157s" repeatCount="indefinite"
+                      values="0;0;0.55;0;0" keyTimes="0;0.36;0.385;0.41;1" />
+                    <animateTransform attributeName="transform" type="scale"
+                      values="0.6;0.6;1.35;1.35" keyTimes="0;0.36;0.41;1" calcMode="linear" />
+                  </ellipse>
+                </g>
+              </g>
               {/* the fish — a small school shimmering in the
-                  open northern sea */}
+                  open northern sea (as built) */}
               <g transform="translate(600,172)" opacity="0">
                 <animate attributeName="opacity" dur="48s" repeatCount="indefinite"
                   values="0;0;0.5;0.5;0;0" keyTimes="0;0.55;0.60;0.67;0.72;1" />
@@ -4721,8 +4997,48 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   <ellipse cx="-23" cy="1" rx="2.6" ry="1.1" />
                 </g>
               </g>
+              {/* ONE FISH LEAPING — a small silver arc and a
+                  ripple, first post: the northern sea */}
+              <g opacity="0">
+                <animate attributeName="opacity" dur="97s" repeatCount="indefinite"
+                  values="0;0;0.9;0.9;0;0" keyTimes="0;0.398;0.402;0.412;0.416;1" />
+                <g transform="translate(582,214)">
+                  <ellipse rx="11" ry="3" fill="none" stroke="#d8ecdf" strokeWidth="1.2" opacity="0">
+                    <animate attributeName="opacity" dur="97s" repeatCount="indefinite"
+                      values="0;0;0.6;0;0" keyTimes="0;0.408;0.418;0.435;1" />
+                    <animateTransform attributeName="transform" type="scale"
+                      values="0.4;0.4;1.2;1.2" keyTimes="0;0.408;0.435;1" calcMode="linear" />
+                  </ellipse>
+                </g>
+                <g>
+                  <animateMotion dur="97s" repeatCount="indefinite" rotate="auto"
+                    path="M 538,214 Q 560,192 582,214"
+                    keyPoints="0;0;1;1" keyTimes="0;0.40;0.414;1" calcMode="linear" />
+                  <path d="M-8 0 Q0 -4.5 8 0 Q0 -1.6 -8 0 Z" fill="#eef4ee" />
+                </g>
+              </g>
+              {/* ONE FISH LEAPING — second post: the southern
+                  band */}
+              <g opacity="0">
+                <animate attributeName="opacity" dur="137s" repeatCount="indefinite"
+                  values="0;0;0.9;0.9;0;0" keyTimes="0;0.618;0.622;0.628;0.632;1" />
+                <g transform="translate(502,868)">
+                  <ellipse rx="11" ry="3" fill="none" stroke="#d8ecdf" strokeWidth="1.2" opacity="0">
+                    <animate attributeName="opacity" dur="137s" repeatCount="indefinite"
+                      values="0;0;0.6;0;0" keyTimes="0;0.626;0.634;0.65;1" />
+                    <animateTransform attributeName="transform" type="scale"
+                      values="0.4;0.4;1.2;1.2" keyTimes="0;0.626;0.65;1" calcMode="linear" />
+                  </ellipse>
+                </g>
+                <g>
+                  <animateMotion dur="137s" repeatCount="indefinite" rotate="auto"
+                    path="M 458,868 Q 480,846 502,868"
+                    keyPoints="0;0;1;1" keyTimes="0;0.62;0.63;1" calcMode="linear" />
+                  <path d="M-8 0 Q0 -4.5 8 0 Q0 -1.6 -8 0 Z" fill="#eef4ee" />
+                </g>
+              </g>
               {/* the dolphins — three arcs in sequence in the
-                  mid-Atlantic */}
+                  mid-Atlantic, each trailed by its sparkle */}
               <g opacity="0">
                 <animate attributeName="opacity" dur="70s" repeatCount="indefinite"
                   values="0;0;0.85;0.85;0;0" keyTimes="0;0.56;0.585;0.655;0.68;1" />
@@ -4731,6 +5047,17 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                     path="M 292,678 Q 335,630 378,678"
                     keyPoints="0;0;1;1" keyTimes="0;0.56;0.68;1" calcMode="linear" />
                   <path d="M-12 0 Q0 -6.5 12 0 Q0 -2.2 -12 0 Z" fill="#e6efe9" />
+                </g>
+              </g>
+              <g opacity="0">
+                <animate attributeName="opacity" dur="70s" repeatCount="indefinite"
+                  values="0;0;0.5;0.5;0;0" keyTimes="0;0.575;0.605;0.695;0.74;1" />
+                <path d="M 292,678 Q 335,630 378,678" fill="none" stroke="#fff3cf" strokeWidth="1.4"
+                  strokeLinecap="round" strokeDasharray="0.1 6" />
+                <g stroke="#fff6da" strokeWidth="1.1" strokeLinecap="round" fill="none">
+                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(313,660)" />
+                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(339,654)" />
+                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(365,666)" />
                 </g>
               </g>
               <g opacity="0">
@@ -4745,6 +5072,17 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               </g>
               <g opacity="0">
                 <animate attributeName="opacity" dur="70s" repeatCount="indefinite"
+                  values="0;0;0.5;0.5;0;0" keyTimes="0;0.587;0.617;0.707;0.752;1" />
+                <path d="M 296,690 Q 339,642 382,690" fill="none" stroke="#fff3cf" strokeWidth="1.4"
+                  strokeLinecap="round" strokeDasharray="0.1 6" />
+                <g stroke="#fff6da" strokeWidth="1.1" strokeLinecap="round" fill="none">
+                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(317,672)" />
+                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(343,666)" />
+                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(369,678)" />
+                </g>
+              </g>
+              <g opacity="0">
+                <animate attributeName="opacity" dur="70s" repeatCount="indefinite"
                   values="0;0;0.75;0.75;0;0" keyTimes="0;0.584;0.609;0.679;0.704;1" />
                 <g>
                   <animateMotion dur="70s" repeatCount="indefinite" rotate="auto"
@@ -4753,7 +5091,149 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   <path d="M-10 0 Q0 -5.5 10 0 Q0 -1.8 -10 0 Z" fill="#e6efe9" />
                 </g>
               </g>
+              <g opacity="0">
+                <animate attributeName="opacity" dur="70s" repeatCount="indefinite"
+                  values="0;0;0.5;0.5;0;0" keyTimes="0;0.599;0.629;0.719;0.764;1" />
+                <path d="M 288,666 Q 331,618 374,666" fill="none" stroke="#fff3cf" strokeWidth="1.4"
+                  strokeLinecap="round" strokeDasharray="0.1 6" />
+                <g stroke="#fff6da" strokeWidth="1.1" strokeLinecap="round" fill="none">
+                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(309,648)" />
+                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(335,642)" />
+                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(361,654)" />
+                </g>
+              </g>
+              {/* the dolphins' second water — the Indian Ocean,
+                  arcs and sparkles as above */}
+              <g opacity="0">
+                <animate attributeName="opacity" dur="121s" repeatCount="indefinite"
+                  values="0;0;0.85;0.85;0;0" keyTimes="0;0.30;0.318;0.357;0.375;1" />
+                <g>
+                  <animateMotion dur="121s" repeatCount="indefinite" rotate="auto"
+                    path="M 788,654 Q 836,606 884,654"
+                    keyPoints="0;0;1;1" keyTimes="0;0.30;0.375;1" calcMode="linear" />
+                  <path d="M-12 0 Q0 -6.5 12 0 Q0 -2.2 -12 0 Z" fill="#e6efe9" />
+                </g>
+              </g>
+              <g opacity="0">
+                <animate attributeName="opacity" dur="121s" repeatCount="indefinite"
+                  values="0;0;0.5;0.5;0;0" keyTimes="0;0.315;0.34;0.385;0.425;1" />
+                <path d="M 788,654 Q 836,606 884,654" fill="none" stroke="#fff3cf" strokeWidth="1.4"
+                  strokeLinecap="round" strokeDasharray="0.1 6" />
+                <g stroke="#fff6da" strokeWidth="1.1" strokeLinecap="round" fill="none">
+                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(812,636)" />
+                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(841,630)" />
+                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(870,642)" />
+                </g>
+              </g>
+              <g opacity="0">
+                <animate attributeName="opacity" dur="121s" repeatCount="indefinite"
+                  values="0;0;0.8;0.8;0;0" keyTimes="0;0.311;0.329;0.368;0.386;1" />
+                <g>
+                  <animateMotion dur="121s" repeatCount="indefinite" rotate="auto"
+                    path="M 792,666 Q 840,618 888,666"
+                    keyPoints="0;0;1;1" keyTimes="0;0.311;0.386;1" calcMode="linear" />
+                  <path d="M-11 0 Q0 -6 11 0 Q0 -2 -11 0 Z" fill="#e6efe9" />
+                </g>
+              </g>
+              <g opacity="0">
+                <animate attributeName="opacity" dur="121s" repeatCount="indefinite"
+                  values="0;0;0.5;0.5;0;0" keyTimes="0;0.326;0.351;0.396;0.436;1" />
+                <path d="M 792,666 Q 840,618 888,666" fill="none" stroke="#fff3cf" strokeWidth="1.4"
+                  strokeLinecap="round" strokeDasharray="0.1 6" />
+                <g stroke="#fff6da" strokeWidth="1.1" strokeLinecap="round" fill="none">
+                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(816,648)" />
+                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(845,642)" />
+                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(874,654)" />
+                </g>
+              </g>
+              <g opacity="0">
+                <animate attributeName="opacity" dur="121s" repeatCount="indefinite"
+                  values="0;0;0.75;0.75;0;0" keyTimes="0;0.322;0.340;0.379;0.397;1" />
+                <g>
+                  <animateMotion dur="121s" repeatCount="indefinite" rotate="auto"
+                    path="M 784,642 Q 832,594 880,642"
+                    keyPoints="0;0;1;1" keyTimes="0;0.322;0.397;1" calcMode="linear" />
+                  <path d="M-10 0 Q0 -5.5 10 0 Q0 -1.8 -10 0 Z" fill="#e6efe9" />
+                </g>
+              </g>
+              <g opacity="0">
+                <animate attributeName="opacity" dur="121s" repeatCount="indefinite"
+                  values="0;0;0.5;0.5;0;0" keyTimes="0;0.337;0.362;0.407;0.447;1" />
+                <path d="M 784,642 Q 832,594 880,642" fill="none" stroke="#fff3cf" strokeWidth="1.4"
+                  strokeLinecap="round" strokeDasharray="0.1 6" />
+                <g stroke="#fff6da" strokeWidth="1.1" strokeLinecap="round" fill="none">
+                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(808,624)" />
+                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(837,618)" />
+                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(866,630)" />
+                </g>
+              </g>
+              {/* the dolphins' third water — the south
+                  Pacific, arcs and sparkles as above */}
+              <g opacity="0">
+                <animate attributeName="opacity" dur="109s" repeatCount="indefinite"
+                  values="0;0;0.85;0.85;0;0" keyTimes="0;0.60;0.622;0.663;0.685;1" />
+                <g>
+                  <animateMotion dur="109s" repeatCount="indefinite" rotate="auto"
+                    path="M 318,662 Q 366,616 414,662"
+                    keyPoints="0;0;1;1" keyTimes="0;0.60;0.685;1" calcMode="linear" />
+                  <path d="M-12 0 Q0 -6.5 12 0 Q0 -2.2 -12 0 Z" fill="#e6efe9" />
+                </g>
+              </g>
+              <g opacity="0">
+                <animate attributeName="opacity" dur="109s" repeatCount="indefinite"
+                  values="0;0;0.5;0.5;0;0" keyTimes="0;0.615;0.642;0.695;0.74;1" />
+                <path d="M 318,662 Q 366,616 414,662" fill="none" stroke="#fff3cf" strokeWidth="1.4"
+                  strokeLinecap="round" strokeDasharray="0.1 6" />
+                <g stroke="#fff6da" strokeWidth="1.1" strokeLinecap="round" fill="none">
+                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(342,645)" />
+                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(371,639)" />
+                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(400,650)" />
+                </g>
+              </g>
+              <g opacity="0">
+                <animate attributeName="opacity" dur="109s" repeatCount="indefinite"
+                  values="0;0;0.8;0.8;0;0" keyTimes="0;0.612;0.634;0.675;0.697;1" />
+                <g>
+                  <animateMotion dur="109s" repeatCount="indefinite" rotate="auto"
+                    path="M 322,674 Q 370,628 418,674"
+                    keyPoints="0;0;1;1" keyTimes="0;0.612;0.697;1" calcMode="linear" />
+                  <path d="M-11 0 Q0 -6 11 0 Q0 -2 -11 0 Z" fill="#e6efe9" />
+                </g>
+              </g>
+              <g opacity="0">
+                <animate attributeName="opacity" dur="109s" repeatCount="indefinite"
+                  values="0;0;0.5;0.5;0;0" keyTimes="0;0.627;0.654;0.707;0.752;1" />
+                <path d="M 322,674 Q 370,628 418,674" fill="none" stroke="#fff3cf" strokeWidth="1.4"
+                  strokeLinecap="round" strokeDasharray="0.1 6" />
+                <g stroke="#fff6da" strokeWidth="1.1" strokeLinecap="round" fill="none">
+                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(346,657)" />
+                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(375,651)" />
+                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(404,662)" />
+                </g>
+              </g>
+              <g opacity="0">
+                <animate attributeName="opacity" dur="109s" repeatCount="indefinite"
+                  values="0;0;0.75;0.75;0;0" keyTimes="0;0.624;0.646;0.687;0.709;1" />
+                <g>
+                  <animateMotion dur="109s" repeatCount="indefinite" rotate="auto"
+                    path="M 314,650 Q 362,604 410,650"
+                    keyPoints="0;0;1;1" keyTimes="0;0.624;0.709;1" calcMode="linear" />
+                  <path d="M-10 0 Q0 -5.5 10 0 Q0 -1.8 -10 0 Z" fill="#e6efe9" />
+                </g>
+              </g>
+              <g opacity="0">
+                <animate attributeName="opacity" dur="109s" repeatCount="indefinite"
+                  values="0;0;0.5;0.5;0;0" keyTimes="0;0.639;0.666;0.719;0.764;1" />
+                <path d="M 314,650 Q 362,604 410,650" fill="none" stroke="#fff3cf" strokeWidth="1.4"
+                  strokeLinecap="round" strokeDasharray="0.1 6" />
+                <g stroke="#fff6da" strokeWidth="1.1" strokeLinecap="round" fill="none">
+                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(338,633)" />
+                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(367,627)" />
+                  <path d="M-3 0 H3 M0 -3 V3" transform="translate(396,638)" />
+                </g>
+              </g>
             </g>
+
             {/* THE WHOLE-EARTH GLOW (Nov 4, 2026) — unsaid:
                 at a thousand visits across the whole world,
                 the covenant bow rests on the disc's rim,
@@ -5127,13 +5607,18 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
             refined painted field as the panel's background,
             under a soft dark veil so the key's words and
             swatches keep their contrast; the flat #174a73
-            stays beneath as the load-time fallback color.) */}
+            stays beneath as the load-time fallback color.
+            Later the same day the strip's rectangle takes
+            the blue pass like every other surface — Jason:
+            "a bit more on the blue side than green" — at
+            the fresh address map-sea-strip-blue-2026-12-04
+            .webp.) */}
         <div
           className="-mx-4 mt-6 rounded-2xl border border-gold-500/25 px-5 py-5 sm:mx-auto sm:max-w-3xl sm:px-6"
           style={{
             backgroundColor: "#174a73",
             backgroundImage:
-              "linear-gradient(rgba(8, 26, 38, 0.30), rgba(8, 26, 38, 0.30)), url(/images/map-sea-strip-painting-2026-12-04.webp)",
+              "linear-gradient(rgba(8, 26, 38, 0.30), rgba(8, 26, 38, 0.30)), url(/images/map-sea-strip-blue-2026-12-04.webp)",
             backgroundSize: "cover",
             backgroundPosition: "center",
           }}
@@ -5375,9 +5860,14 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   render pixel-identical — verified numerically
                   at build, 0 differing pixels over the eroded
                   states mask. The gradient rect stays beneath
-                  as the load-time fallback. */}
+                  as the load-time fallback. (Later the same
+                  day the panel takes the blue pass with every
+                  other surface — Jason: "a bit more on the
+                  blue side than green" — at the fresh address
+                  map-sea-us-blue-2026-12-04.webp, the states
+                  re-proven pixel-identical over it.) */}
               <image
-                href="/images/map-sea-us-painting-2026-12-04.webp"
+                href="/images/map-sea-us-blue-2026-12-04.webp"
                 x="267"
                 y="426"
                 width="157"
