@@ -34,6 +34,23 @@
  * nothing else): the still is each water's own frame, so the
  * panel, the legend, the poster and every fallback follow.
  *
+ * (Later the same day, the panel and the legend MOVE: Jason —
+ * "I think America's map water should move too and maybe even
+ * the legend." Two more addresses stand under the four: the
+ * panel's loop and the strip's loop, each the live water
+ * cropped in its own space exactly as its still was cropped
+ * from the disc's frame — the panel's the frame's middle band
+ * (y 196..884 of 1080), the strip's its middle third
+ * (y 360..720) — encoded from the disc's own mp4, so the
+ * motion's character is the disc's own. They play under the
+ * disc's discipline (components/SeaMotion.tsx): the still
+ * first as poster, reduced-motion sea and fallback; motion
+ * only for readers who allow it; rest off-screen and on a
+ * hidden tab. A still-only set (the crystal) points both
+ * video addresses at "" and its panel and legend stand
+ * still, as its disc does. The stills below keep their
+ * addresses and their duties either way.)
+ *
  * The stills are not a painted substitute: each is a true frame
  * of its water (the disc's at 1080x1080, the panel's and the
  * strip's cropped from the same frame), standing in wherever
@@ -47,6 +64,10 @@ export const SEA_STILL = "/images/map-sea-illustrateddark-still-2026-12-04.webp"
 export const SEA_US_STILL = "/images/map-sea-us-illustrateddark-2026-12-04.webp";
 export const SEA_STRIP_STILL =
   "/images/map-sea-strip-illustrateddark-2026-12-04.webp";
+export const SEA_US_VIDEO =
+  "/images/map-sea-us-illustrateddark-2026-12-04.mp4";
+export const SEA_STRIP_VIDEO =
+  "/images/map-sea-strip-illustrateddark-2026-12-04.mp4";
 
 /**
  * THE READY SETS — staged in public/images, wired to nothing,

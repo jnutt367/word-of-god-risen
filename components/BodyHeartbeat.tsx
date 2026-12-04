@@ -4,10 +4,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import heartbeat from "@/data/heartbeat.json";
 import worldMap from "@/lib/world-map.json";
 import SeaDisc from "@/components/SeaDisc";
+import { SeaRect, SeaStripMedia } from "@/components/SeaMotion";
 import {
   SEA_STILL,
   SEA_STRIP_STILL,
+  SEA_STRIP_VIDEO,
   SEA_US_STILL,
+  SEA_US_VIDEO,
   SEA_VIDEO,
 } from "@/lib/sea-assets";
 import {
@@ -6524,16 +6527,25 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
             cropped from the disc's still (SEA_STRIP_STILL,
             lib/sea-assets.ts), under the same soft veil —
             the key reads over the same water the map
-            swims in.) */}
+            swims in. Later still, the strip's sea MOVES
+            — Jason: "and maybe even the legend" — the
+            same loop cropped in strip space plays over
+            the still under the same veil, the layers
+            seated absolutely inside the panel so the
+            key's words never shift (components/
+            SeaMotion.tsx); the still stands as poster,
+            reduced-motion sea and fallback, and the
+            flat #174a73 still waits beneath all of it.) */}
         <div
-          className="-mx-4 mt-6 rounded-2xl border border-gold-500/25 px-5 py-5 sm:mx-auto sm:max-w-3xl sm:px-6"
-          style={{
-            backgroundColor: "#174a73",
-            backgroundImage: `linear-gradient(rgba(8, 26, 38, 0.30), rgba(8, 26, 38, 0.30)), url(${SEA_STRIP_STILL})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
+          className="relative -mx-4 mt-6 overflow-hidden rounded-2xl border border-transparent sm:mx-auto sm:max-w-3xl"
+          style={{ backgroundColor: "#174a73" }}
         >
+          <SeaStripMedia still={SEA_STRIP_STILL} video={SEA_STRIP_VIDEO} />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-2xl border border-gold-500/25"
+          />
+          <div className="relative px-5 py-5 sm:px-6">
           <h3 className="text-base font-semibold text-[#e8d9ae]">
             How to read this map:
           </h3>
@@ -6687,6 +6699,7 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               </span>
             </li>
           </ul>
+          </div>
         </div>
 
         {/* A CLOSER LOOK (Oct 29, 2026, Jason's crown — see
@@ -6790,14 +6803,26 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   the disc wears (see lib/sea-assets.ts), so
                   the closer look and the disc are one water.
                   The states above it are untouched.) */}
-              <image
-                href={SEA_US_STILL}
-                x="267"
-                y="426"
-                width="157"
-                height="100"
-                clipPath="url(#hb-us-sea-clip)"
-                preserveAspectRatio="none"
+              {/* (Dec 4, 2026, later — the panel's sea
+                  MOVES: Jason: "I think America's map water
+                  should move too." The same loop, cropped
+                  in panel space as the still was, plays
+                  over the still inside the same clip (the
+                  SeaDisc pattern in a rect, components/
+                  SeaMotion.tsx); the still stands as
+                  poster, reduced-motion sea and fallback.
+                  The states above render opaque over both
+                  — the water lives only in the panel's
+                  water, and no state ever shows it
+                  through.) */}
+              <SeaRect
+                still={SEA_US_STILL}
+                video={SEA_US_VIDEO}
+                x={267}
+                y={426}
+                width={157}
+                height={100}
+                clipId="hb-us-sea-clip"
               />
               <g transform={US_PANEL_TRANSFORM}>
                 {/* every mainland state + DC, quiet — the same
