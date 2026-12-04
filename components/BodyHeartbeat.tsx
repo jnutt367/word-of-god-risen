@@ -3831,13 +3831,81 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               cache law (map-corners-frame-ferguson-solid-
               1584-botfix-2026-12-04.webp); the seat is
               unchanged (top-[57.05%], w-[67.26%]).
-              Built by build_ferguson_solid_botfix.py and
-              build_ferguson_solid_1584_botfix.py; 0
+              RIMFIX (Dec 4, 2026, 17:10) — Jason, from
+              his own screenshot of the live page: "Can u
+              see the icewall that has the light from the
+              angels infringing?" His ruling on the fix:
+              "the wall holds its edge, the light yields
+              at the rim." Measured on the BOTFIX sheet,
+              the infringement was in the wall's
+              SILHOUETTE and its surroundings, not its
+              body: the band itself was never interrupted
+              (0.00% of its pixels are blue presence), but
+              (1) the per-angle reach cap traced EVERY
+              non-field pixel as ink — the angels' soft
+              halo included — so wherever a halo mass
+              neared the rim, the wall's edge pulled back
+              around the glow itself: a flat rectangular
+              step on Raphael's arc (sheet ~1145-1190 x
+              1435-1480) and detours at the other corners;
+              and (2) what halo did reach the rim's
+              approach zone stood un-faded right up to
+              the edge line. THE FIX
+              (build_ferguson_solid_rimfix.py): the cap
+              now traces HARD ink only — the blue
+              presence itself (the columns and aura
+              cores, which the wall still yields to, as
+              crowned), gold ink, and every dense
+              non-field mass (figures, robes, platforms)
+              — so the band runs its true harmonic
+              silhouette past the glow and renders clean
+              and solid over where the glow was; and the
+              halo component of the base is blended back
+              toward the sheet's own field tone under a
+              smooth radial falloff seated on that same
+              edge (full strength at the edge, easing to
+              nothing 55px beyond it; the lift estimate
+              is blurred before use, so there is no clip
+              line in the glow itself). The light keeps
+              spilling everywhere else exactly as
+              crowned — open field, outside the box, the
+              platforms, the columns themselves (blue
+              presence and bright cores are never faded).
+              Measured after: Raphael's arc edge step
+              11.2px -> 0.6px per 2 degrees; of 20,975
+              pixels changed against the BOTFIX sheet,
+              15,860 are the wall band itself, 4,674 its
+              own shadow fringe, 348 the glow approach,
+              1,152 the shared re-typeset zones, and 65
+              strays at a max channel delta of 1 (the
+              shadow's last rounding step). HARD ink:
+              the rimfix changes ZERO hard pixels the
+              BOTFIX sheet did not already carry (the
+              790 hard pixels that differ from the
+              dressed sheet are BOTFIX's own identical
+              set — the bevel hairline ring and the
+              glyph-lift margins); alpha identical. The
+              re-typeset scripture keeps its sharpness
+              (11.70 -> 11.71, 8.87 -> 8.87); the ring's
+              bottom profile is unchanged. One honest
+              measure: the dressed sheet's field at the
+              rim is already dark (lum 21-30 along the
+              corner rays), so the falloff's work is
+              small — the bright masses near the corners
+              are the platforms' own lit grounds, which
+              are crowned and were not touched. Saved
+              LOSSLESS (1,943 KB). Fresh address per the
+              cache law (map-corners-frame-ferguson-
+              solid-1584-rimfix-2026-12-04.webp); the
+              seat is unchanged (top-[57.05%],
+              w-[67.26%]).
+              Built by build_ferguson_solid_rimfix.py and
+              build_ferguson_solid_1584_rimfix.py; 0
               generations. */}
           <div className="relative">
             {/* eslint-disable-next-line @next/next/no-img-element -- the crowned frame is one graded still; the image optimizer would recompress the angels' light */}
             <img
-              src="/images/map-corners-frame-ferguson-solid-1584-botfix-2026-12-04.webp"
+              src="/images/map-corners-frame-ferguson-solid-1584-rimfix-2026-12-04.webp"
               alt=""
               aria-hidden="true"
               draggable={false}
