@@ -6076,11 +6076,18 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                 {US_PANEL_STATES.map(({ code, geo }) => (
                   <g key={`us-base-${code}`}>
                     <title>{geo.name}</title>
+                    {/* LAND IS SOLID in the panel too (Jason,
+                        Dec 4, 2026, after the disc fix: "USA map
+                        is still showing the ocean behind its
+                        transparency" — the panel's base sat at
+                        0.62, the last painted-era translucency.
+                        The states now render FULLY OPAQUE like
+                        every other land on the map; no sea shows
+                        through a state. */}
                     <path
                       d={geo.path}
                       fill="#5f5430"
                       fillRule="evenodd"
-                      fillOpacity="0.62"
                       stroke="#e8d9ae"
                       strokeWidth="0.6"
                       strokeOpacity="0.34"
