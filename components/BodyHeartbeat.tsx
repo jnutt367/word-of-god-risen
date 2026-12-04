@@ -4004,11 +4004,20 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                 them darkened. The hero slide and the closer
                 look wear the same earth, so the page is one
                 world. */}
+            {/* LAND IS SOLID (Jason, Dec 4, 2026, on the live
+                real water: "dont allow it to be seen through the
+                actual map land" — and, seeing it live: "Right now
+                we can see the water through the land"). The 0.78
+                fill was a painted-sea-era grade; under moving
+                footage it let the sea breathe through every
+                country. The land now renders FULLY OPAQUE — the
+                same earth color at full strength — and no sea,
+                painted or real, illustrated or not, ever shows
+                through a country again. */}
             <path
               d={world.land}
               fill="#5f5430"
               fillRule="evenodd"
-              fillOpacity="0.78"
               stroke="#e8d9ae"
               strokeWidth="0.8"
               strokeOpacity="0.42"

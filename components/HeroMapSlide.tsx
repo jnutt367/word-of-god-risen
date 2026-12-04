@@ -1437,11 +1437,15 @@ function HeroMapDayLayer({
             opacity="0.20"
             filter="url(#hero-map-soft-lg)"
           />
+          {/* LAND IS SOLID here too (Jason, Dec 4, 2026 — the
+              no-see-through law covers every map surface): the
+              hero's true pass renders fully opaque, like the
+              disc's; the blurred underlay beneath it is now
+              invisible on land and only softens the rim. */}
           <path
             d={world.land}
             fill="#5f5430"
             fillRule="evenodd"
-            fillOpacity="0.58"
             stroke="#e8d9ae"
             strokeWidth="0.6"
             strokeOpacity="0.34"
