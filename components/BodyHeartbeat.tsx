@@ -3704,18 +3704,69 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   deep-sea panels below (the legend strip, the
                   closer look) follow the rim to #174a73 as they
                   were always designed to — panel and rim are
-                  one color. */}
+                  one color.
+                  PAINTED WATER PASS (Dec 4, 2026 — Jason, on
+                  seeing the painted Earth map heading the
+                  Prayers for the Places page: "make the water
+                  like the painted map — that looked really good
+                  — and leave the countries how they are"; the
+                  V2 proof crowned the same day): the disc's
+                  water is now a painted sea — a deep teal-green
+                  watercolor wash (base (44,85,72) family,
+                  sampled from that painting: mottled pooling,
+                  speckle, grain, a slight deepening at the
+                  coasts) carried on ONE pre-rendered texture
+                  (public/images/map-sea-painted-2026-12-04.webp,
+                  a fresh address per the cache law) laid over
+                  this gradient and under the land. SEA ONLY, by
+                  construction: inside the coastline's preserve
+                  band the texture IS this blue gradient, so the
+                  translucent land (0.78) composites over exactly
+                  the ground it has today and the countries
+                  render pixel-identical (verified numerically
+                  at build: 0 differing pixels over the eroded
+                  land mask); outside the band the painted water
+                  runs to the rim. This gradient circle stays
+                  beneath the texture as the load-time fallback,
+                  and the panels below keep their own seas, as
+                  built. Every light, ring, and trace was
+                  re-proven against the teal in the proof: the
+                  gold keeps its separation, better than on the
+                  retired parchment proof; the disc sits quieter
+                  in its sheet — a deep pool, not a medallion —
+                  the trade Jason chose with his eyes open. */}
               <radialGradient id="hb-sea" cx="50%" cy="50%" r="50%">
                 <stop offset="0%" stopColor="#2a7ab0" />
                 <stop offset="55%" stopColor="#1f6395" />
                 <stop offset="100%" stopColor="#174a73" />
               </radialGradient>
+              {/* the painted sea's clip — the disc's face
+                  itself, so the texture can never paint past
+                  the rim (Dec 4, 2026) */}
+              <clipPath id="hb-disc-face">
+                <circle cx="500" cy="500" r="497" />
+              </clipPath>
             </defs>
             {/* the disc's rim — a soft ring holding the world
                 (lifted a touch, 0.18 → 0.25, in the Nov 1, 2026
                 presence pass below, so the disc reads as a disc
                 at phone width) */}
             <circle cx="500" cy="500" r="497" fill="url(#hb-sea)" />
+            {/* the painted water (Dec 4, 2026 — see the sea
+                note in defs): one texture over the gradient,
+                under every land and light; it zooms with the
+                disc because it lives in the disc's own
+                coordinates, and the gradient beneath shows
+                until it loads */}
+            <image
+              href="/images/map-sea-painted-2026-12-04.webp"
+              x="0"
+              y="0"
+              width="1000"
+              height="1000"
+              clipPath="url(#hb-disc-face)"
+              preserveAspectRatio="none"
+            />
             <circle
               cx="500"
               cy="500"

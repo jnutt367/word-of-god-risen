@@ -1377,9 +1377,30 @@ function HeroMapDayLayer({
             <stop offset="55%" stopColor="#1f6395" />
             <stop offset="100%" stopColor="#174a73" />
           </radialGradient>
+          {/* the painted sea's clip — the disc's face itself
+              (Dec 4, 2026, the painted water pass; see
+              BodyHeartbeat's sea note) */}
+          <clipPath id="hero-map-disc-face">
+            <circle cx="500" cy="500" r="497" />
+          </clipPath>
         </defs>
         {/* the disc, held in a soft gold rim light */}
         <circle cx="500" cy="500" r="497" fill="url(#hero-map-sea)" />
+        {/* the painted water (Dec 4, 2026): the same texture
+            the section map wears, over this gradient and under
+            the land, so both maps stay the same world — sea
+            only; inside the coastline's preserve band the
+            texture is the blue gradient itself, so the
+            countries render exactly as they did */}
+        <image
+          href="/images/map-sea-painted-2026-12-04.webp"
+          x="0"
+          y="0"
+          width="1000"
+          height="1000"
+          clipPath="url(#hero-map-disc-face)"
+          preserveAspectRatio="none"
+        />
         <circle
           cx="500"
           cy="500"
