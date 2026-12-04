@@ -4904,7 +4904,21 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                 splash ring. Nothing pops out or fades mid-air
                 or mid-surface. The birds alone leave by air,
                 off the disc's edge — except the dive, which
-                goes under by design. The
+                goes under by design. (Dec 4, 2026, later
+                still — Jason: "can the birds move more like
+                birds?" — the flying birds now FLAP: each
+                bird's wing shape cycles raised, pressed
+                down, raised, in a short burst — flap, flap,
+                flap — then holds the old glide shape a
+                while, the way real birds cross a sky, with
+                a small rise of the body on every
+                downstroke. The flock's five beat out of
+                time with one another, never in unison; the
+                swift's burst is quicker and its glide
+                longer; the dive's bird beats its wings as
+                it hovers, then folds as it always did.
+                Same parchment, same paths, same waters —
+                only the wings learned to work.) The
                 BREATHING SHORES ride with the land layer (see
                 there): they had to be masked to the sea in
                 the map's own scaled geometry. A whisper,
@@ -4920,7 +4934,10 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
             <g id="hb-life" className="hb-life" aria-hidden="true">
               <style>{`@media (prefers-reduced-motion: reduce){.hb-life{display:none}}`}</style>
               {/* the gulls — three, crossing the Southern Ocean
-                  (the first life, as built) */}
+                  (the first life, as built; their wings flap
+                  now — a burst of three beats, a rise on every
+                  downstroke, then a glide, each bird a breath
+                  out of time with the others) */}
               <g opacity="0">
                 <animate attributeName="opacity" dur="38s" repeatCount="indefinite"
                   values="0;0;0.8;0.8;0;0" keyTimes="0;0.05;0.09;0.23;0.27;1" />
@@ -4928,13 +4945,43 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   <animateMotion dur="38s" repeatCount="indefinite"
                     path="M 25,940 C 300,918 700,928 975,880"
                     keyPoints="0;0;1;1" keyTimes="0;0.05;0.27;1" calcMode="linear" />
-                  <g>
-                    <animateTransform attributeName="transform" type="translate"
-                      values="0 0;0 -3;0 0" dur="1.7s" repeatCount="indefinite" />
-                    <g stroke="#f6efdb" strokeWidth="2.1" fill="none" strokeLinecap="round">
-                      <path d="M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0" />
-                      <path d="M-8 0 Q-4 -3 0 0 Q4 -3 8 0" transform="translate(27,-9) scale(0.8)" />
-                      <path d="M-8 0 Q-4 -3 0 0 Q4 -3 8 0" transform="translate(-25,-6) scale(0.7)" />
+                  <g stroke="#f6efdb" strokeWidth="2.1" fill="none" strokeLinecap="round">
+                    <g>
+                      <animateTransform attributeName="transform" type="translate"
+                        values="0 0;0 0.4;0 -1.5;0 -0.4;0 -1.5;0 -0.4;0 -1.5;0 -0.7;0 0"
+                        keyTimes="0;0.07;0.16;0.25;0.34;0.43;0.52;0.62;1"
+                        dur="3.4s" repeatCount="indefinite" />
+                      <path d="M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0">
+                        <animate attributeName="d" dur="3.4s" repeatCount="indefinite"
+                          values="M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0;M-10 -6 Q-5 -7.5 0 -1 Q5 -7.5 10 -6;M-10 5 Q-5 6 0 1.5 Q5 6 10 5;M-10 -6 Q-5 -7.5 0 -1 Q5 -7.5 10 -6;M-10 5 Q-5 6 0 1.5 Q5 6 10 5;M-10 -6 Q-5 -7.5 0 -1 Q5 -7.5 10 -6;M-10 5 Q-5 6 0 1.5 Q5 6 10 5;M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0;M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0"
+                          keyTimes="0;0.07;0.16;0.25;0.34;0.43;0.52;0.62;1" />
+                      </path>
+                    </g>
+                    <g transform="translate(27,-9) scale(0.8)">
+                      <g>
+                      <animateTransform attributeName="transform" type="translate" begin="-1.2s"
+                        values="0 0;0 0.4;0 -1.5;0 -0.4;0 -1.5;0 -0.4;0 -1.5;0 -0.7;0 0"
+                        keyTimes="0;0.07;0.16;0.25;0.34;0.43;0.52;0.62;1"
+                        dur="3.4s" repeatCount="indefinite" />
+                      <path d="M-8 0 Q-4 -3 0 0 Q4 -3 8 0">
+                        <animate attributeName="d" dur="3.4s" begin="-1.2s" repeatCount="indefinite"
+                          values="M-8 0 Q-4 -3 0 0 Q4 -3 8 0;M-8 -4.8 Q-4 -6 0 -0.8 Q4 -6 8 -4.8;M-8 4 Q-4 4.8 0 1.2 Q4 4.8 8 4;M-8 -4.8 Q-4 -6 0 -0.8 Q4 -6 8 -4.8;M-8 4 Q-4 4.8 0 1.2 Q4 4.8 8 4;M-8 -4.8 Q-4 -6 0 -0.8 Q4 -6 8 -4.8;M-8 4 Q-4 4.8 0 1.2 Q4 4.8 8 4;M-8 0 Q-4 -3 0 0 Q4 -3 8 0;M-8 0 Q-4 -3 0 0 Q4 -3 8 0"
+                          keyTimes="0;0.07;0.16;0.25;0.34;0.43;0.52;0.62;1" />
+                      </path>
+                      </g>
+                    </g>
+                    <g transform="translate(-25,-6) scale(0.7)">
+                      <g>
+                      <animateTransform attributeName="transform" type="translate" begin="-2.1s"
+                        values="0 0;0 0.4;0 -1.5;0 -0.4;0 -1.5;0 -0.4;0 -1.5;0 -0.7;0 0"
+                        keyTimes="0;0.07;0.16;0.25;0.34;0.43;0.52;0.62;1"
+                        dur="3.4s" repeatCount="indefinite" />
+                      <path d="M-8 0 Q-4 -3 0 0 Q4 -3 8 0">
+                        <animate attributeName="d" dur="3.4s" begin="-2.1s" repeatCount="indefinite"
+                          values="M-8 0 Q-4 -3 0 0 Q4 -3 8 0;M-8 -4.8 Q-4 -6 0 -0.8 Q4 -6 8 -4.8;M-8 4 Q-4 4.8 0 1.2 Q4 4.8 8 4;M-8 -4.8 Q-4 -6 0 -0.8 Q4 -6 8 -4.8;M-8 4 Q-4 4.8 0 1.2 Q4 4.8 8 4;M-8 -4.8 Q-4 -6 0 -0.8 Q4 -6 8 -4.8;M-8 4 Q-4 4.8 0 1.2 Q4 4.8 8 4;M-8 0 Q-4 -3 0 0 Q4 -3 8 0;M-8 0 Q-4 -3 0 0 Q4 -3 8 0"
+                          keyTimes="0;0.07;0.16;0.25;0.34;0.43;0.52;0.62;1" />
+                      </path>
+                      </g>
                     </g>
                   </g>
                 </g>
@@ -4949,12 +4996,30 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   <animateMotion dur="74s" repeatCount="indefinite"
                     path="M 560,930 C 470,912 350,912 238,884"
                     keyPoints="0;0;1;1" keyTimes="0;0.55;0.67;1" calcMode="linear" />
-                  <g>
-                    <animateTransform attributeName="transform" type="translate"
-                      values="0 0;0 -3;0 0" dur="1.9s" repeatCount="indefinite" />
-                    <g stroke="#f6efdb" strokeWidth="2.1" fill="none" strokeLinecap="round">
-                      <path d="M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0" />
-                      <path d="M-8 0 Q-4 -3 0 0 Q4 -3 8 0" transform="translate(25,-8) scale(0.82)" />
+                  <g stroke="#f6efdb" strokeWidth="2.1" fill="none" strokeLinecap="round">
+                    <g>
+                      <animateTransform attributeName="transform" type="translate"
+                        values="0 0;0 0.4;0 -1.5;0 -0.4;0 -1.5;0 -0.4;0 -1.5;0 -0.7;0 0"
+                        keyTimes="0;0.07;0.16;0.25;0.34;0.43;0.52;0.62;1"
+                        dur="3.4s" repeatCount="indefinite" />
+                      <path d="M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0">
+                        <animate attributeName="d" dur="3.4s" repeatCount="indefinite"
+                          values="M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0;M-10 -6 Q-5 -7.5 0 -1 Q5 -7.5 10 -6;M-10 5 Q-5 6 0 1.5 Q5 6 10 5;M-10 -6 Q-5 -7.5 0 -1 Q5 -7.5 10 -6;M-10 5 Q-5 6 0 1.5 Q5 6 10 5;M-10 -6 Q-5 -7.5 0 -1 Q5 -7.5 10 -6;M-10 5 Q-5 6 0 1.5 Q5 6 10 5;M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0;M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0"
+                          keyTimes="0;0.07;0.16;0.25;0.34;0.43;0.52;0.62;1" />
+                      </path>
+                    </g>
+                    <g transform="translate(25,-8) scale(0.82)">
+                      <g>
+                      <animateTransform attributeName="transform" type="translate" begin="-1.6s"
+                        values="0 0;0 0.4;0 -1.5;0 -0.4;0 -1.5;0 -0.4;0 -1.5;0 -0.7;0 0"
+                        keyTimes="0;0.07;0.16;0.25;0.34;0.43;0.52;0.62;1"
+                        dur="3.4s" repeatCount="indefinite" />
+                      <path d="M-8 0 Q-4 -3 0 0 Q4 -3 8 0">
+                        <animate attributeName="d" dur="3.4s" begin="-1.6s" repeatCount="indefinite"
+                          values="M-8 0 Q-4 -3 0 0 Q4 -3 8 0;M-8 -4.8 Q-4 -6 0 -0.8 Q4 -6 8 -4.8;M-8 4 Q-4 4.8 0 1.2 Q4 4.8 8 4;M-8 -4.8 Q-4 -6 0 -0.8 Q4 -6 8 -4.8;M-8 4 Q-4 4.8 0 1.2 Q4 4.8 8 4;M-8 -4.8 Q-4 -6 0 -0.8 Q4 -6 8 -4.8;M-8 4 Q-4 4.8 0 1.2 Q4 4.8 8 4;M-8 0 Q-4 -3 0 0 Q4 -3 8 0;M-8 0 Q-4 -3 0 0 Q4 -3 8 0"
+                          keyTimes="0;0.07;0.16;0.25;0.34;0.43;0.52;0.62;1" />
+                      </path>
+                      </g>
                     </g>
                   </g>
                 </g>
@@ -4970,9 +5035,15 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                     keyPoints="0;0;1;1" keyTimes="0;0.30;0.40;1" calcMode="linear" />
                   <g>
                     <animateTransform attributeName="transform" type="translate"
-                      values="0 0;0 -2.2;0 0" dur="1.25s" repeatCount="indefinite" />
+                      values="0 0;0 0.3;0 -1.3;0 -0.3;0 -1.3;0 -0.3;0 -1.3;0 -0.6;0 0"
+                      keyTimes="0;0.08;0.18;0.28;0.38;0.48;0.58;0.68;1"
+                      dur="2.8s" repeatCount="indefinite" />
                     <g stroke="#f6efdb" strokeWidth="1.9" fill="none" strokeLinecap="round">
-                      <path d="M-14 0 Q-7 -2.4 -1.5 -0.5 Q0 0.2 1.5 -0.5 Q7 -2.4 14 0" />
+                      <path d="M-14 0 Q-7 -2.4 -1.5 -0.5 Q0 0.2 1.5 -0.5 Q7 -2.4 14 0">
+                        <animate attributeName="d" dur="2.8s" repeatCount="indefinite"
+                          values="M-14 0 Q-7 -2.4 -1.5 -0.5 Q0 0.2 1.5 -0.5 Q7 -2.4 14 0;M-14 -6.5 Q-7 -7.5 -1.5 -1.2 Q0 -0.8 1.5 -1.2 Q7 -7.5 14 -6.5;M-14 5.5 Q-7 6.5 -1.5 0.6 Q0 1.2 1.5 0.6 Q7 6.5 14 5.5;M-14 -6.5 Q-7 -7.5 -1.5 -1.2 Q0 -0.8 1.5 -1.2 Q7 -7.5 14 -6.5;M-14 5.5 Q-7 6.5 -1.5 0.6 Q0 1.2 1.5 0.6 Q7 6.5 14 5.5;M-14 -6.5 Q-7 -7.5 -1.5 -1.2 Q0 -0.8 1.5 -1.2 Q7 -7.5 14 -6.5;M-14 5.5 Q-7 6.5 -1.5 0.6 Q0 1.2 1.5 0.6 Q7 6.5 14 5.5;M-14 0 Q-7 -2.4 -1.5 -0.5 Q0 0.2 1.5 -0.5 Q7 -2.4 14 0;M-14 0 Q-7 -2.4 -1.5 -0.5 Q0 0.2 1.5 -0.5 Q7 -2.4 14 0"
+                          keyTimes="0;0.08;0.18;0.28;0.38;0.48;0.58;0.68;1" />
+                      </path>
                       <path d="M-1.5 -0.5 L-5.5 3.8 M1.5 -0.5 L5 4" />
                     </g>
                   </g>
@@ -4987,15 +5058,71 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   <animateMotion dur="119s" repeatCount="indefinite"
                     path="M 58,478 C 116,440 182,434 252,406"
                     keyPoints="0;0;1;1" keyTimes="0;0.62;0.73;1" calcMode="linear" />
-                  <g>
-                    <animateTransform attributeName="transform" type="translate"
-                      values="0 0;0 -2;0 0" dur="2.3s" repeatCount="indefinite" />
-                    <g stroke="#f6efdb" strokeWidth="2" fill="none" strokeLinecap="round">
-                      <path d="M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0" transform="scale(0.62)" />
-                      <path d="M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0" transform="translate(-16,-8) scale(0.55)" />
-                      <path d="M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0" transform="translate(-16,8) scale(0.55)" />
-                      <path d="M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0" transform="translate(-31,-15) scale(0.48)" />
-                      <path d="M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0" transform="translate(-31,15) scale(0.48)" />
+                  <g stroke="#f6efdb" strokeWidth="2" fill="none" strokeLinecap="round">
+                    <g transform="scale(0.62)">
+                      <g>
+                      <animateTransform attributeName="transform" type="translate"
+                        values="0 0;0 0.4;0 -1.5;0 -0.4;0 -1.5;0 -0.4;0 -1.5;0 -0.7;0 0"
+                        keyTimes="0;0.07;0.16;0.25;0.34;0.43;0.52;0.62;1"
+                        dur="3.8s" repeatCount="indefinite" />
+                      <path d="M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0">
+                        <animate attributeName="d" dur="3.8s" repeatCount="indefinite"
+                          values="M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0;M-10 -6 Q-5 -7.5 0 -1 Q5 -7.5 10 -6;M-10 5 Q-5 6 0 1.5 Q5 6 10 5;M-10 -6 Q-5 -7.5 0 -1 Q5 -7.5 10 -6;M-10 5 Q-5 6 0 1.5 Q5 6 10 5;M-10 -6 Q-5 -7.5 0 -1 Q5 -7.5 10 -6;M-10 5 Q-5 6 0 1.5 Q5 6 10 5;M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0;M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0"
+                          keyTimes="0;0.07;0.16;0.25;0.34;0.43;0.52;0.62;1" />
+                      </path>
+                      </g>
+                    </g>
+                    <g transform="translate(-16,-8) scale(0.55)">
+                      <g>
+                      <animateTransform attributeName="transform" type="translate" begin="-0.8s"
+                        values="0 0;0 0.4;0 -1.5;0 -0.4;0 -1.5;0 -0.4;0 -1.5;0 -0.7;0 0"
+                        keyTimes="0;0.07;0.16;0.25;0.34;0.43;0.52;0.62;1"
+                        dur="3.8s" repeatCount="indefinite" />
+                      <path d="M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0">
+                        <animate attributeName="d" dur="3.8s" begin="-0.8s" repeatCount="indefinite"
+                          values="M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0;M-10 -6 Q-5 -7.5 0 -1 Q5 -7.5 10 -6;M-10 5 Q-5 6 0 1.5 Q5 6 10 5;M-10 -6 Q-5 -7.5 0 -1 Q5 -7.5 10 -6;M-10 5 Q-5 6 0 1.5 Q5 6 10 5;M-10 -6 Q-5 -7.5 0 -1 Q5 -7.5 10 -6;M-10 5 Q-5 6 0 1.5 Q5 6 10 5;M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0;M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0"
+                          keyTimes="0;0.07;0.16;0.25;0.34;0.43;0.52;0.62;1" />
+                      </path>
+                      </g>
+                    </g>
+                    <g transform="translate(-16,8) scale(0.55)">
+                      <g>
+                      <animateTransform attributeName="transform" type="translate" begin="-1.5s"
+                        values="0 0;0 0.4;0 -1.5;0 -0.4;0 -1.5;0 -0.4;0 -1.5;0 -0.7;0 0"
+                        keyTimes="0;0.07;0.16;0.25;0.34;0.43;0.52;0.62;1"
+                        dur="3.8s" repeatCount="indefinite" />
+                      <path d="M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0">
+                        <animate attributeName="d" dur="3.8s" begin="-1.5s" repeatCount="indefinite"
+                          values="M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0;M-10 -6 Q-5 -7.5 0 -1 Q5 -7.5 10 -6;M-10 5 Q-5 6 0 1.5 Q5 6 10 5;M-10 -6 Q-5 -7.5 0 -1 Q5 -7.5 10 -6;M-10 5 Q-5 6 0 1.5 Q5 6 10 5;M-10 -6 Q-5 -7.5 0 -1 Q5 -7.5 10 -6;M-10 5 Q-5 6 0 1.5 Q5 6 10 5;M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0;M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0"
+                          keyTimes="0;0.07;0.16;0.25;0.34;0.43;0.52;0.62;1" />
+                      </path>
+                      </g>
+                    </g>
+                    <g transform="translate(-31,-15) scale(0.48)">
+                      <g>
+                      <animateTransform attributeName="transform" type="translate" begin="-2.3s"
+                        values="0 0;0 0.4;0 -1.5;0 -0.4;0 -1.5;0 -0.4;0 -1.5;0 -0.7;0 0"
+                        keyTimes="0;0.07;0.16;0.25;0.34;0.43;0.52;0.62;1"
+                        dur="3.8s" repeatCount="indefinite" />
+                      <path d="M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0">
+                        <animate attributeName="d" dur="3.8s" begin="-2.3s" repeatCount="indefinite"
+                          values="M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0;M-10 -6 Q-5 -7.5 0 -1 Q5 -7.5 10 -6;M-10 5 Q-5 6 0 1.5 Q5 6 10 5;M-10 -6 Q-5 -7.5 0 -1 Q5 -7.5 10 -6;M-10 5 Q-5 6 0 1.5 Q5 6 10 5;M-10 -6 Q-5 -7.5 0 -1 Q5 -7.5 10 -6;M-10 5 Q-5 6 0 1.5 Q5 6 10 5;M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0;M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0"
+                          keyTimes="0;0.07;0.16;0.25;0.34;0.43;0.52;0.62;1" />
+                      </path>
+                      </g>
+                    </g>
+                    <g transform="translate(-31,15) scale(0.48)">
+                      <g>
+                      <animateTransform attributeName="transform" type="translate" begin="-3s"
+                        values="0 0;0 0.4;0 -1.5;0 -0.4;0 -1.5;0 -0.4;0 -1.5;0 -0.7;0 0"
+                        keyTimes="0;0.07;0.16;0.25;0.34;0.43;0.52;0.62;1"
+                        dur="3.8s" repeatCount="indefinite" />
+                      <path d="M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0">
+                        <animate attributeName="d" dur="3.8s" begin="-3s" repeatCount="indefinite"
+                          values="M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0;M-10 -6 Q-5 -7.5 0 -1 Q5 -7.5 10 -6;M-10 5 Q-5 6 0 1.5 Q5 6 10 5;M-10 -6 Q-5 -7.5 0 -1 Q5 -7.5 10 -6;M-10 5 Q-5 6 0 1.5 Q5 6 10 5;M-10 -6 Q-5 -7.5 0 -1 Q5 -7.5 10 -6;M-10 5 Q-5 6 0 1.5 Q5 6 10 5;M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0;M-10 0 Q-5 -3.8 0 0 Q5 -3.8 10 0"
+                          keyTimes="0;0.07;0.16;0.25;0.34;0.43;0.52;0.62;1" />
+                      </path>
+                      </g>
                     </g>
                   </g>
                 </g>
@@ -5011,9 +5138,15 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                     keyPoints="0;0;1;1" keyTimes="0;0.42;0.49;1" calcMode="linear" />
                   <g>
                     <animateTransform attributeName="transform" type="translate"
-                      values="0 0;0 -2;0 0" dur="0.8s" repeatCount="indefinite" />
+                      values="0 0;0 0.2;0 -1;0 0.2;0 -1;0 0.2;0 -1;0 0.2;0 -1;0 -0.5;0 0"
+                      keyTimes="0;0.045;0.09;0.135;0.18;0.225;0.27;0.315;0.36;0.44;1"
+                      dur="4.4s" repeatCount="indefinite" />
                     <path d="M-9 1.5 Q-4.5 -3.5 0 -0.8 Q4.5 -3.5 9 1.5" stroke="#f6efdb"
-                      strokeWidth="1.8" fill="none" strokeLinecap="round" />
+                      strokeWidth="1.8" fill="none" strokeLinecap="round">
+                      <animate attributeName="d" dur="4.4s" repeatCount="indefinite"
+                        values="M-9 1.5 Q-4.5 -3.5 0 -0.8 Q4.5 -3.5 9 1.5;M-9 -4.5 Q-4.5 -6.5 0 -1.2 Q4.5 -6.5 9 -4.5;M-9 5.5 Q-4.5 6 0 1.2 Q4.5 6 9 5.5;M-9 -4.5 Q-4.5 -6.5 0 -1.2 Q4.5 -6.5 9 -4.5;M-9 5.5 Q-4.5 6 0 1.2 Q4.5 6 9 5.5;M-9 -4.5 Q-4.5 -6.5 0 -1.2 Q4.5 -6.5 9 -4.5;M-9 5.5 Q-4.5 6 0 1.2 Q4.5 6 9 5.5;M-9 -4.5 Q-4.5 -6.5 0 -1.2 Q4.5 -6.5 9 -4.5;M-9 5.5 Q-4.5 6 0 1.2 Q4.5 6 9 5.5;M-9 1.5 Q-4.5 -3.5 0 -0.8 Q4.5 -3.5 9 1.5;M-9 1.5 Q-4.5 -3.5 0 -0.8 Q4.5 -3.5 9 1.5"
+                        keyTimes="0;0.045;0.09;0.135;0.18;0.225;0.27;0.315;0.36;0.44;1" />
+                    </path>
                   </g>
                 </g>
               </g>
@@ -5040,7 +5173,11 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                       <animateTransform attributeName="transform" type="translate"
                         values="0 0;0 -2.4;0 0" dur="1.1s" repeatCount="indefinite" />
                       <path d="M-9 0 Q-4.5 -3.4 0 0 Q4.5 -3.4 9 0" stroke="#f6efdb"
-                        strokeWidth="2" fill="none" strokeLinecap="round" />
+                        strokeWidth="2" fill="none" strokeLinecap="round">
+                        <animate attributeName="d" dur="1.5s" repeatCount="indefinite"
+                          values="M-9 -5.5 Q-4.5 -6.8 0 -0.9 Q4.5 -6.8 9 -5.5;M-9 4.5 Q-4.5 5.4 0 1.3 Q4.5 5.4 9 4.5;M-9 -5.5 Q-4.5 -6.8 0 -0.9 Q4.5 -6.8 9 -5.5;M-9 4.5 Q-4.5 5.4 0 1.3 Q4.5 5.4 9 4.5;M-9 -5.5 Q-4.5 -6.8 0 -0.9 Q4.5 -6.8 9 -5.5"
+                          keyTimes="0;0.25;0.5;0.75;1" />
+                      </path>
                     </g>
                   </g>
                   <path d="M-4.6 -3.4 L0 4.2 L4.6 -3.4 L0 -0.8 Z" fill="#f6efdb" opacity="0">
