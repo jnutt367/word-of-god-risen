@@ -42,11 +42,11 @@
  * The sea never renders blank or black: the gradient beneath,
  * then the still, then the water itself.
  */
-export const SEA_VIDEO = "/images/map-sea-illustratedblue-2026-12-04.mp4";
-export const SEA_STILL = "/images/map-sea-illustratedblue-still-2026-12-04.webp";
-export const SEA_US_STILL = "/images/map-sea-us-illustratedblue-2026-12-04.webp";
+export const SEA_VIDEO = "/images/map-sea-illustrateddepth-2026-12-04.mp4";
+export const SEA_STILL = "/images/map-sea-illustrateddepth-still-2026-12-04.webp";
+export const SEA_US_STILL = "/images/map-sea-us-illustrateddepth-2026-12-04.webp";
 export const SEA_STRIP_STILL =
-  "/images/map-sea-strip-illustratedblue-2026-12-04.webp";
+  "/images/map-sea-strip-illustrateddepth-2026-12-04.webp";
 
 /**
  * THE READY SETS — staged in public/images, wired to nothing,
@@ -55,10 +55,10 @@ export const SEA_STRIP_STILL =
  * crystal too, "altogether a different version"):
  *
  *   THE LAMB WATER (footage alternate):
- *     video  /images/map-sea-illustratedblue-2026-12-04.mp4        (~2.19 MB)
- *     still  /images/map-sea-illustratedblue-still-2026-12-04.webp
- *     panel  /images/map-sea-us-illustratedblue-2026-12-04.webp
- *     strip  /images/map-sea-strip-illustratedblue-2026-12-04.webp
+ *     video  /images/map-sea-illustrateddepth-2026-12-04.mp4        (~2.19 MB)
+ *     still  /images/map-sea-illustrateddepth-still-2026-12-04.webp
+ *     panel  /images/map-sea-us-illustrateddepth-2026-12-04.webp
+ *     strip  /images/map-sea-strip-illustrateddepth-2026-12-04.webp
  *
  *   THE CRYSTAL WATER (the synthesized v6 line — our own drawn
  *   water at its clearest, the altogether-different version; it
@@ -77,10 +77,10 @@ export const SEA_STRIP_STILL =
  *   and the white water's own sparse distribution are the
  *   footage's own; nothing drawn in, nothing added. Same shape
  *   as the deep water (960x960, 24 fps, 12.0 s seamless loop):
- *     video  /images/map-sea-illustratedblue-2026-12-04.mp4        (~1.31 MB)
- *     still  /images/map-sea-illustratedblue-still-2026-12-04.webp
- *     panel  /images/map-sea-us-illustratedblue-2026-12-04.webp
- *     strip  /images/map-sea-strip-illustratedblue-2026-12-04.webp
+ *     video  /images/map-sea-illustrateddepth-2026-12-04.mp4        (~1.31 MB)
+ *     still  /images/map-sea-illustrateddepth-still-2026-12-04.webp
+ *     panel  /images/map-sea-us-illustrateddepth-2026-12-04.webp
+ *     strip  /images/map-sea-strip-illustrateddepth-2026-12-04.webp
  *
  *   THE ILLUSTRATED BUSY WATER (the LAMB water in the same
  *   illustrated finish — Jason, Dec 4, 2026: "Make an illustrated
@@ -131,10 +131,10 @@ export const SEA_STRIP_STILL =
  *   near-white share falls to 0.0% — the pale patches now read
  *   as light azure on the water, never white. Same shape
  *   (960x960, 24 fps, 12.0 s seamless loop):
- *     video  /images/map-sea-illustratedblue-2026-12-04.mp4        (~1.05 MB)
- *     still  /images/map-sea-illustratedblue-still-2026-12-04.webp
- *     panel  /images/map-sea-us-illustratedblue-2026-12-04.webp
- *     strip  /images/map-sea-strip-illustratedblue-2026-12-04.webp
+ *     video  /images/map-sea-illustrateddepth-2026-12-04.mp4        (~1.05 MB)
+ *     still  /images/map-sea-illustrateddepth-still-2026-12-04.webp
+ *     panel  /images/map-sea-us-illustrateddepth-2026-12-04.webp
+ *     strip  /images/map-sea-strip-illustrateddepth-2026-12-04.webp
  *
  *   THE ILLUSTRATED DEPTH WATER (the illustrated blue with the
  *   light pulled down — Jason, Dec 4, 2026, viewing the blue
