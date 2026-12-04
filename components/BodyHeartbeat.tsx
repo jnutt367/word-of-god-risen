@@ -3920,6 +3920,13 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               <filter id="hb-shore-soft">
                 <feGaussianBlur stdDeviation="3.5" />
               </filter>
+              {/* the hit edge's softening (Dec 4, 2026) —
+                  a much lighter blur, so the wash's bright
+                  contact line stays a line: light where the
+                  water meets the land, not a smear */}
+              <filter id="hb-shore-edge">
+                <feGaussianBlur stdDeviation="1.1" />
+              </filter>
             </defs>
             {/* the disc's rim — a soft ring holding the world
                 (lifted a touch, 0.18 → 0.25, in the Nov 1, 2026
@@ -4053,18 +4060,58 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                 in the footage itself would carry a foreign
                 beach across the open sea. Still masked to
                 the water side, still one slow breath, still
-                never a change on the land. */}
-            <g className="hb-life" aria-hidden="true" mask="url(#hb-sea-mask)" opacity="0.12">
-              <animate attributeName="opacity" dur="18s" repeatCount="indefinite"
-                values="0.09;0.22;0.09" keyTimes="0;0.5;1" calcMode="linear" />
+                never a change on the land.
+                THE HIT (Dec 4, 2026 — Jason: "anywhere the
+                water hits the land it looks like it hits
+                the land — can we create that effect or too
+                hard?" and then, "I dont think u can do
+                it"): the breath becomes a WASH, in two
+                strokes of the same land path on a ten-second
+                lap cycle. The BODY swells and thins —
+                stroke 7 → 11.5 → 7, opacity breathing with
+                it — the water arriving and pulling back.
+                The EDGE is a thin, brighter line (stroke 3,
+                barely blurred) that stays dark while the
+                wash gathers, flashes soft at the moment of
+                contact, and fades as the water retreats:
+                the hit itself, drawn as light on the exact
+                coastline. Not a physics sim — a stylized
+                wash that reads, at map scale, as water
+                meeting land. Restrained per Jason's
+                less-white word the same day: a soft pale
+                edge, never foam, never white spread. The
+                mask is unchanged, so the land still never
+                changes — only the water at its edge moves,
+                and both strokes still with the hb-life
+                class for reduced-motion readers and rest
+                with the disc's SMIL clock in a hidden tab. */}
+            <g className="hb-life" aria-hidden="true" mask="url(#hb-sea-mask)">
               <path
                 d={world.land}
                 fill="none"
                 stroke="#e8f5ee"
-                strokeWidth="9"
+                strokeWidth="7"
                 strokeLinejoin="round"
                 filter="url(#hb-shore-soft)"
-              />
+                opacity="0.07"
+              >
+                <animate attributeName="stroke-width" dur="10s" repeatCount="indefinite"
+                  values="7;7;11.5;8;7" keyTimes="0;0.18;0.5;0.78;1" calcMode="linear" />
+                <animate attributeName="opacity" dur="10s" repeatCount="indefinite"
+                  values="0.07;0.07;0.17;0.10;0.07" keyTimes="0;0.18;0.5;0.78;1" calcMode="linear" />
+              </path>
+              <path
+                d={world.land}
+                fill="none"
+                stroke="#f4faf3"
+                strokeWidth="3"
+                strokeLinejoin="round"
+                filter="url(#hb-shore-edge)"
+                opacity="0"
+              >
+                <animate attributeName="opacity" dur="10s" repeatCount="indefinite"
+                  values="0;0;0.32;0.10;0" keyTimes="0;0.34;0.55;0.8;1" calcMode="linear" />
+              </path>
             </g>
             {/* (No vine overlay — v3.1.3 removed it under Jason's
                 rule "if they stay they should look like what they
