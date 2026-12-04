@@ -42,11 +42,11 @@
  * The sea never renders blank or black: the gradient beneath,
  * then the still, then the water itself.
  */
-export const SEA_VIDEO = "/images/map-sea-lamb-2026-12-04.mp4";
-export const SEA_STILL = "/images/map-sea-lamb-still-2026-12-04.webp";
-export const SEA_US_STILL = "/images/map-sea-us-lamb-2026-12-04.webp";
+export const SEA_VIDEO = "/images/map-sea-illustrated-2026-12-04.mp4";
+export const SEA_STILL = "/images/map-sea-illustrated-still-2026-12-04.webp";
+export const SEA_US_STILL = "/images/map-sea-us-illustrated-2026-12-04.webp";
 export const SEA_STRIP_STILL =
-  "/images/map-sea-strip-lamb-2026-12-04.webp";
+  "/images/map-sea-strip-illustrated-2026-12-04.webp";
 
 /**
  * THE READY SETS — staged in public/images, wired to nothing,
@@ -55,10 +55,10 @@ export const SEA_STRIP_STILL =
  * crystal too, "altogether a different version"):
  *
  *   THE LAMB WATER (footage alternate):
- *     video  /images/map-sea-lamb-2026-12-04.mp4        (~2.19 MB)
- *     still  /images/map-sea-lamb-still-2026-12-04.webp
- *     panel  /images/map-sea-us-lamb-2026-12-04.webp
- *     strip  /images/map-sea-strip-lamb-2026-12-04.webp
+ *     video  /images/map-sea-illustrated-2026-12-04.mp4        (~2.19 MB)
+ *     still  /images/map-sea-illustrated-still-2026-12-04.webp
+ *     panel  /images/map-sea-us-illustrated-2026-12-04.webp
+ *     strip  /images/map-sea-strip-illustrated-2026-12-04.webp
  *
  *   THE CRYSTAL WATER (the synthesized v6 line — our own drawn
  *   water at its clearest, the altogether-different version; it
