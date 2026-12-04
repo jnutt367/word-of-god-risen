@@ -3677,17 +3677,52 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               map, and its lights must land on true places
               face-on. Built by map-fix/painted-water-proof-
               2026-12-04/build_ferguson_install.py; 0
+              generations.
+              THE SOLID WALL + THE SCALE FIX (Dec 4, 2026,
+              later still): grading the live sheet on his
+              phone, Jason ruled the jagged peaks too much —
+              "can we just do it solid ice wall" — and then
+              caught the install's quiet cost: "I hope we
+              didn't make the Angels scale down in size due
+              to giving it depth." He was right: the grown
+              canvas (1712x1972) rendered at the same figure
+              width had shrunk every crowned element, angels
+              included, to 1584/1712 = 92.5% of its crowned
+              size. The frame is now the SOLID-wall sheet
+              rebuilt at the crowned canvas, 1584x1844
+              (map-corners-frame-ferguson-solid-1584-2026-
+              12-04.webp — the fresh address, per the cache
+              law): one smooth band of ice on the rim in
+              place of the peaks, and everything else the
+              Ferguson install painted — the disc's side
+              wall and cast shadow, the deep beneath, the
+              grounds, Jason's heading — carried over pixel
+              for pixel. The seat returns to the crowned
+              geometry (top-[57.05%], w-[67.26%]). What did
+              not carry: the parchment mat — inside the
+              original canvas there is no room for it (the
+              crowned sheet fills its canvas edge to edge)
+              except by shrinking the sheet's content or
+              painting over its border, so the sheet once
+              again meets the page exactly as the crowned
+              dressed sheet did. The angels are verified
+              against the crowned dressed sheet: 0 changed
+              ink pixels in every crowned region, and each
+              angel's ink bounding box identical in sheet
+              pixels on an identical canvas — their on-screen
+              size is the crowned size by construction.
+              Built by build_ferguson_solid_1584.py; 0
               generations. */}
           <div className="relative">
             {/* eslint-disable-next-line @next/next/no-img-element -- the crowned frame is one graded still; the image optimizer would recompress the angels' light */}
             <img
-              src="/images/map-corners-frame-ferguson-2026-12-04.webp"
+              src="/images/map-corners-frame-ferguson-solid-1584-2026-12-04.webp"
               alt=""
               aria-hidden="true"
               draggable={false}
               className="pointer-events-none block w-full select-none"
             />
-            <div className="absolute left-1/2 top-[56.59%] w-[62.23%] -translate-x-1/2 -translate-y-1/2">
+            <div className="absolute left-1/2 top-[57.05%] w-[67.26%] -translate-x-1/2 -translate-y-1/2">
           <div className="relative">
           <svg
             viewBox={mapViewBox}
