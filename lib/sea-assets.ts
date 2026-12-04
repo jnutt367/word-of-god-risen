@@ -114,4 +114,25 @@ export const SEA_STRIP_STILL =
  *     still  /images/map-sea-illustratedcalm-still-2026-12-04.webp
  *     panel  /images/map-sea-us-illustratedcalm-2026-12-04.webp
  *     strip  /images/map-sea-strip-illustratedcalm-2026-12-04.webp
+ *
+ *   THE ILLUSTRATED BLUE WATER (the illustrated calm water in
+ *   OUR blue — Jason, Dec 4, 2026: "Could we change this back to
+ *   our original blue that we loved — but keep the new
+ *   characteristics?"): everything new stays — the illustrated
+ *   finish, the footage's own motion and loop, the less-white
+ *   ceiling — and only the hue family changes: every treated
+ *   tone is re-based onto the azure ramp measured from the
+ *   sphere reference and the painted sea (dark (5,27,52), base
+ *   (41,97,142), light (132,183,221), pale (191,234,255)), value
+ *   preserved exactly, saturation averaged with the ramp's so
+ *   foam stays relatively pale. Measured on the same test frame:
+ *   mean sea color (73,82,90) grey-slate -> (47,70,90) true
+ *   azure, mean saturation 0.26 -> 0.53, and the bright
+ *   near-white share falls to 0.0% — the pale patches now read
+ *   as light azure on the water, never white. Same shape
+ *   (960x960, 24 fps, 12.0 s seamless loop):
+ *     video  /images/map-sea-illustratedblue-2026-12-04.mp4        (~1.05 MB)
+ *     still  /images/map-sea-illustratedblue-still-2026-12-04.webp
+ *     panel  /images/map-sea-us-illustratedblue-2026-12-04.webp
+ *     strip  /images/map-sea-strip-illustratedblue-2026-12-04.webp
  */
