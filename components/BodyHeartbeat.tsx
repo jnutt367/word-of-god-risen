@@ -3748,11 +3748,96 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               topfix-2026-12-04.webp); the seat is
               unchanged (top-[57.05%], w-[67.26%]).
               Built by build_ferguson_solid_topfix.py; 0
+              generations.
+              THE BOTFIX (Dec 4, 2026, 16:31): Jason's eye
+              once more — "The bottom of the ring is also
+              cutoff." It was, and it was ours three ways:
+              the wall's height tapered to a third at
+              bottom centre (11px against 30-39 elsewhere),
+              the Revelation block's RECTANGULAR guard —
+              the same disease the topfix cured at the
+              top — sliced even that stub off level at
+              y=1580, and the plate's side wall was cut by
+              the same box, so the disc had no thickness
+              at bottom centre either; measured on the
+              live sheet, the ring's coverage fell from
+              ~1,400-1,600 px per 5 degrees to 375 at
+              bottom centre, its ice ending ABOVE the
+              face edge, hidden behind the disc itself.
+              THE FIX (build_ferguson_solid_botfix.py):
+              the taper is gone — the band keeps its full
+              height all the way round — and in the bottom
+              sector the rectangle guard is replaced by
+              the MOAT: open field with at least 5px of
+              clearance from any ink. The wall's reach is
+              capped per angle at 6px short of the first
+              ink along its ray (the cap following the
+              ink's envelope, never its skyline), so the
+              band runs whole behind the scripture block's
+              zone the way it runs behind the angels'
+              platforms — as tall as the letters allow,
+              never over one. The underside is completed
+              to the layout of Ferguson's own 1893 sheet,
+              whose bottom margin Jason held up the same
+              hour ("I like the way this is layed out"):
+              the disc rests on a broad, dark underside —
+              the side wall thickened toward the bottom
+              (slope 15 to 21) and the deep crescent
+              deepened and reaching further in the bottom
+              sector — with our scripture margin below it,
+              ours exactly: the Revelation 7:1-3 block and
+              Jason's heading as they stood. Measured
+              after: bottom-centre coverage 857-953 px
+              per 5 degrees (was 375-383), the flanks
+              1,600+, the bright edge present at every
+              degree of the arc.
+              THE BLURRY SCRIPTURE, SAME PASS (Jason,
+              16:36): "our map has had some scripture on
+              it that is very blurry compared to the rest
+              of the map." The cause: the crowned dressed
+              sheet itself was saved LOSSY — 385 KB for
+              this painting, where the Ferguson builds run
+              ~2.0 MB lossless — and lossy compression
+              eats the finest detail first, which on this
+              sheet is the margin lettering. Both
+              scripture blocks (the Revelation passage and
+              citation, the Genesis 1:9 margin and its
+              citation) are therefore RE-TYPESET in the
+              same build: the old glyphs lifted (sparse-
+              gold cover only, so the angels' lit platform
+              stone, which shares the letters' warm tone,
+              is never taken) and filled from the
+              surrounding field, the same words rendered
+              fresh in the sheet's own Noto Serif Display,
+              supersampled x4 and downscaled once, fitted
+              to the originals' measured bands, centres
+              and ink colour. NOT ONE CHARACTER CHANGES —
+              the texts were transcribed letter for letter
+              from the crowned sheet and match WEB
+              Rev 7:1-3 and Gen 1:9 exactly. The cartouche
+              was checked and left: a title, not
+              scripture, and large enough to have survived
+              the lossy save sharp.
+              THE ANGELS UNTOUCHED: 0 changed ink pixels
+              in every crowned region against the crowned
+              dressed sheet OUTSIDE the two re-typeset
+              scripture zones, alpha identical; the only
+              ink that changed anywhere is the scripture
+              lettering itself, replaced letter-exact.
+              Saved LOSSLESS (1,945 KB; the outgoing live
+              asset was 1,957 KB — sharpness here costs
+              nothing; the lossy 385 KB dressed sheet was
+              the false economy). Fresh address per the
+              cache law (map-corners-frame-ferguson-solid-
+              1584-botfix-2026-12-04.webp); the seat is
+              unchanged (top-[57.05%], w-[67.26%]).
+              Built by build_ferguson_solid_botfix.py and
+              build_ferguson_solid_1584_botfix.py; 0
               generations. */}
           <div className="relative">
             {/* eslint-disable-next-line @next/next/no-img-element -- the crowned frame is one graded still; the image optimizer would recompress the angels' light */}
             <img
-              src="/images/map-corners-frame-ferguson-solid-1584-topfix-2026-12-04.webp"
+              src="/images/map-corners-frame-ferguson-solid-1584-botfix-2026-12-04.webp"
               alt=""
               aria-hidden="true"
               draggable={false}
