@@ -225,17 +225,33 @@ export default function Home() {
         </div>
       </section>
 
+      {/* The Earth Map — moved to the top of the page (Jason,
+          Dec 4, 2026): the map now rests directly under the hero,
+          so a visitor meets where the Word has landed before
+          anything else below. It stood under the widgets column
+          from its birth until tonight; the section itself is
+          untouched — only its place on the page changed. */}
+      <BodyHeartbeat />
+
       {/* Pick up where you left off (Jason, Nov 11, 2026): the
           returning reader's place, carried to the very top — the
           first thing under the hero, with Read and Listen doors.
-          It renders only for a reader with saved progress; a
-          first visit meets the hero alone. It replaces the old
-          ContinueReading card, which rested deep in the widgets
-          column below. See components/PickupBand.tsx. */}
+          (Dec 4, 2026: the Earth map moved in above it, directly
+          under the hero; the band now rests under the map, still
+          directly on top of Global Bible Month, where Jason set
+          the pair tonight.) It renders only for a reader with
+          saved progress; a first visit meets the hero alone. It
+          replaces the old ContinueReading card, which rested
+          deep in the widgets column below. See
+          components/PickupBand.tsx. */}
       <PickupBand />
 
       {/* Global Bible Month — the month's thirty day doors,
           resting directly under the hero (Jason, Nov 9, 2026).
+          (Dec 4, 2026: the Earth map and the pickup band now rest
+          between the hero and this section — the month stands
+          directly under "Pick up where you left off," as Jason
+          ordered tonight.)
           Added, not rearranged: the hero keeps its whole first
           screen, the welcome film still leads the river below,
           and the Earth map and the books stand exactly where they
@@ -364,13 +380,12 @@ export default function Home() {
         <HighlightsCard />
       </div>
 
-      {/* The Body, Reading — the Bible Heartbeat */}
-      <BodyHeartbeat />
-
       {/* Partner with us — the Give door's home-page rest
           (Jason, Dec 2, 2026 — "both spots"): directly under the
           map, so a reader first sees where the Word has landed,
-          then meets the door. It moved here, and into the header
+          then meets the door. (Dec 4, 2026: the map itself moved
+          to the top of the page, directly under the hero; this
+          card did not move — its rest here stands.) It moved here, and into the header
           bar, out of the farm menu where it sat tucked away.
           Quiet by design — everything here is free, and giving
           is never expected, only received with thanks. */}
