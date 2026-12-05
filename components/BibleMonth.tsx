@@ -122,6 +122,7 @@ const JOURNEY_WATCH: JourneyWatchEntry[] = [
   { label: "Day 25", id: "31jtvqx2y7E" },
   { label: "Day 26", id: "s6zZesIBXZ8" },
   { label: "Day 27", id: "PqWH0FvtUBw" },
+  { label: "Day 29", id: "j3G8znIoXGE" },
 ];
 
 /** Titles from the checked-in snapshot — the shelf's own fallback
