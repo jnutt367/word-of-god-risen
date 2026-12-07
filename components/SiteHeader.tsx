@@ -43,6 +43,8 @@ const NAV_SECTIONS = [
 // is derived from those sections, and the Give door must not ride
 // back into the top bar with them. Same destination as the
 // home-page "Partner with us" card (components/GiveCard.tsx).
+// Its place in the panel: directly under Watch & Listen since
+// Dec 7, 2026 (Jason's word) — see the panel grid below.
 const SUPPORT_SECTION = {
   heading: "Support",
   items: [{ href: "https://cash.app/$TRUVINE365", label: "Give" }],
@@ -404,53 +406,63 @@ export default function SiteHeader() {
             />
             <span className="wordmark text-base">Word of God Risen</span>
           </div>
-          <div className="grid grid-cols-2 gap-x-8 md:grid-cols-3">
-            {NAV_SECTIONS.map((section) => (
-              <div key={section.heading} className="mt-3 first:mt-1">
-                <p className="px-3 pb-1 text-sm font-semibold tracking-[0.06em] text-gold-400/80">
-                  {section.heading}
-                </p>
-                <ul className="space-y-1">
-                  {section.items.map((item) => (
-                    <li key={item.label}>
-                      <Link
-                        href={item.href}
-                        onClick={() => setOpen(false)}
-                        className="flex min-h-[48px] items-center rounded-lg px-3 py-3 text-lg font-medium text-cream-100 transition-colors hover:bg-vineyard-800 hover:text-gold-300"
-                      >
-                        {item.label}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-
-          {/* Support — the Give door, in its own quiet category
-              under the Bible's own pages (Jason, Dec 3, 2026). An
-              outbound link like the farm doors below, styled like
-              its sibling items here — no emphasis, no badge. */}
-          <div className="mt-3">
-            <p className="px-3 pb-1 text-sm font-semibold tracking-[0.06em] text-gold-400/80">
-              {SUPPORT_SECTION.heading}
-            </p>
-            <ul className="space-y-1">
-              {SUPPORT_SECTION.items.map((item) => (
-                <li key={item.label}>
-                  <a
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => setOpen(false)}
-                    aria-label={`${item.label} (opens in a new tab)`}
-                    className="flex min-h-[48px] items-center rounded-lg px-3 py-3 text-lg font-medium text-cream-100 transition-colors hover:bg-vineyard-800 hover:text-gold-300"
-                  >
-                    {item.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+          <div className="grid grid-flow-dense grid-cols-2 gap-x-8 md:grid-cols-3">
+            {NAV_SECTIONS.flatMap((section) => {
+              const block = (
+                <div key={section.heading} className="mt-3 first:mt-1">
+                  <p className="px-3 pb-1 text-sm font-semibold tracking-[0.06em] text-gold-400/80">
+                    {section.heading}
+                  </p>
+                  <ul className="space-y-1">
+                    {section.items.map((item) => (
+                      <li key={item.label}>
+                        <Link
+                          href={item.href}
+                          onClick={() => setOpen(false)}
+                          className="flex min-h-[48px] items-center rounded-lg px-3 py-3 text-lg font-medium text-cream-100 transition-colors hover:bg-vineyard-800 hover:text-gold-300"
+                        >
+                          {item.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+              if (section.heading !== "Watch & Listen") return [block];
+              // Support — the Give door, in its own quiet category
+              // directly under Watch & Listen (Jason, Dec 7, 2026:
+              // "right up underneath Parables," not at the bottom of
+              // the menu where it sat below "More"). col-start-2
+              // pins it under Parables/Shorts in both the 2- and
+              // 3-column flows; the grid's dense flow lets "More"
+              // backfill the cell beside it. An outbound link like
+              // the farm doors below, styled like its sibling items
+              // here — no emphasis, no badge.
+              return [
+                block,
+                <div key={SUPPORT_SECTION.heading} className="col-start-2 mt-3">
+                  <p className="px-3 pb-1 text-sm font-semibold tracking-[0.06em] text-gold-400/80">
+                    {SUPPORT_SECTION.heading}
+                  </p>
+                  <ul className="space-y-1">
+                    {SUPPORT_SECTION.items.map((item) => (
+                      <li key={item.label}>
+                        <a
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => setOpen(false)}
+                          aria-label={`${item.label} (opens in a new tab)`}
+                          className="flex min-h-[48px] items-center rounded-lg px-3 py-3 text-lg font-medium text-cream-100 transition-colors hover:bg-vineyard-800 hover:text-gold-300"
+                        >
+                          {item.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>,
+              ];
+            })}
           </div>
 
           {/* More from the farm — every other TruVINE door, below
