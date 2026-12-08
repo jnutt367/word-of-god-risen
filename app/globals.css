@@ -202,6 +202,45 @@ body {
   }
 }
 
+/* The corner spirals' slow turning (Jason, Dec 7, 2026) — the
+ * four gold spirals of the Ferguson sheet's vine border, lifted
+ * out of the baked sheet into their own layers (see
+ * BodyHeartbeat), turn gently in place behind the angels: one
+ * full turn in forty seconds, mirror pairs counter-turning
+ * (NW+SE one way, NE+SW the other), the way the border's curls
+ * themselves lean. Transform only, and it rests entirely for
+ * readers who prefer reduced motion. */
+@keyframes hb-swirl-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes hb-swirl-ccw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+.hb-swirl-cw {
+  animation: hb-swirl-cw 40s linear infinite;
+  will-change: transform;
+}
+.hb-swirl-ccw {
+  animation: hb-swirl-ccw 40s linear infinite;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hb-swirl-cw,
+  .hb-swirl-ccw {
+    animation: none;
+  }
+}
+
 /* The watch bubble's halo (Jason, Oct 31, 2026) — the lights'
  * breathing translated into a gold ring of light around the
  * little play door on Start reading, so the eye is guided to it

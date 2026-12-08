@@ -3905,12 +3905,108 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
           <div className="relative">
             {/* eslint-disable-next-line @next/next/no-img-element -- the crowned frame is one graded still; the image optimizer would recompress the angels' light */}
             <img
-              src="/images/map-corners-frame-ferguson-solid-1584-rimfix-2026-12-04.webp"
+              src="/images/map-corners-frame-ferguson-solid-1584-swirlbase-2026-12-07.webp"
               alt=""
               aria-hidden="true"
               draggable={false}
               className="pointer-events-none block w-full select-none"
             />
+            {/* THE SWIRLS LEARN TO SWIRL (Jason, Dec 7, 2026,
+              evening): "the swirls on the actual app do not
+              move right now I want them to" — the four gold
+              SPIRALS of the sheet's vine border, one curled
+              beside each corner angel (centres at sheet px
+              NW (90,344), NE (1492,344), SW (90,1758),
+              SE (1492,1758)), now turn slowly in place.
+              Nothing was drawn and nothing repainted: each
+              spiral rides its own DISC layer cut whole from
+              the sheet itself — spiral, its painted shade,
+              and the field it sits on, in true colours —
+              under a static INK layer carrying every painted
+              line that crosses the disc (the vine hairline,
+              the neatlines, vines, arcs, dots, leaves), so
+              the border's linework never moves and never
+              loses its seat while the disc turns beneath it.
+              The base sheet is the rimfix sheet byte-for-byte
+              everywhere but the four seats (verified pixel
+              by pixel, alpha included), where each seat is
+              filled with the disc paint's own angular
+              average — seen only through the disc's soft
+              rim. The angels are untouched and unmoved; the
+              spirals turn BEHIND them, one full turn in
+              forty seconds, mirror pairs counter-turning
+              (globals.css .hb-swirl-cw / .hb-swirl-ccw),
+              resting still under prefers-reduced-motion.
+              Fresh addresses per the cache law; the seat is
+              unchanged. Built by build_swirl_layers.py
+              (workspace/map-fix/swirl-anim-2026-12-07);
+              0 generations. */}
+            {/* eslint-disable @next/next/no-img-element -- layer patches cut from the crowned sheet itself; the optimizer would recompress them */}
+            <img
+              src="/images/map-swirl-nw-2026-12-07.png"
+              alt=""
+              aria-hidden="true"
+              draggable={false}
+              className="hb-swirl-cw pointer-events-none absolute h-auto w-[10.101%] select-none"
+              style={{ left: "0.6313%", top: "14.3178%" }}
+            />
+            <img
+              src="/images/map-swirl-ink-nw-2026-12-07.png"
+              alt=""
+              aria-hidden="true"
+              draggable={false}
+              className="pointer-events-none absolute h-auto w-[10.101%] select-none"
+              style={{ left: "0.6313%", top: "14.3178%" }}
+            />
+            <img
+              src="/images/map-swirl-ne-2026-12-07.png"
+              alt=""
+              aria-hidden="true"
+              draggable={false}
+              className="hb-swirl-ccw pointer-events-none absolute h-auto w-[10.101%] select-none"
+              style={{ left: "89.1414%", top: "14.3178%" }}
+            />
+            <img
+              src="/images/map-swirl-ink-ne-2026-12-07.png"
+              alt=""
+              aria-hidden="true"
+              draggable={false}
+              className="pointer-events-none absolute h-auto w-[10.101%] select-none"
+              style={{ left: "89.1414%", top: "14.3178%" }}
+            />
+            <img
+              src="/images/map-swirl-sw-2026-12-07.png"
+              alt=""
+              aria-hidden="true"
+              draggable={false}
+              className="hb-swirl-ccw pointer-events-none absolute h-auto w-[10.101%] select-none"
+              style={{ left: "0.6313%", top: "90.9978%" }}
+            />
+            <img
+              src="/images/map-swirl-ink-sw-2026-12-07.png"
+              alt=""
+              aria-hidden="true"
+              draggable={false}
+              className="pointer-events-none absolute h-auto w-[10.101%] select-none"
+              style={{ left: "0.6313%", top: "90.9978%" }}
+            />
+            <img
+              src="/images/map-swirl-se-2026-12-07.png"
+              alt=""
+              aria-hidden="true"
+              draggable={false}
+              className="hb-swirl-cw pointer-events-none absolute h-auto w-[10.101%] select-none"
+              style={{ left: "89.1414%", top: "90.9978%" }}
+            />
+            <img
+              src="/images/map-swirl-ink-se-2026-12-07.png"
+              alt=""
+              aria-hidden="true"
+              draggable={false}
+              className="pointer-events-none absolute h-auto w-[10.101%] select-none"
+              style={{ left: "89.1414%", top: "90.9978%" }}
+            />
+            {/* eslint-enable @next/next/no-img-element */}
             <div className="absolute left-1/2 top-[57.05%] w-[67.26%] -translate-x-1/2 -translate-y-1/2">
           <div className="relative">
           <svg
