@@ -225,33 +225,37 @@ export default function Home() {
         </div>
       </section>
 
-      {/* The Earth Map — moved to the top of the page (Jason,
-          Dec 4, 2026): the map now rests directly under the hero,
-          so a visitor meets where the Word has landed before
-          anything else below. It stood under the widgets column
-          from its birth until tonight; the section itself is
-          untouched — only its place on the page changed. */}
-      <BodyHeartbeat />
-
       {/* Pick up where you left off (Jason, Nov 11, 2026): the
           returning reader's place, carried to the very top — the
           first thing under the hero, with Read and Listen doors.
-          (Dec 4, 2026: the Earth map moved in above it, directly
-          under the hero; the band now rests under the map, still
-          directly on top of Global Bible Month, where Jason set
-          the pair tonight.) It renders only for a reader with
-          saved progress; a first visit meets the hero alone. It
-          replaces the old ContinueReading card, which rested
+          (Dec 4, 2026: the Earth map moved in above it. Dec 9,
+          2026: Jason put the band right back up where it was
+          before — the first thing under the hero — and left
+          everything else exactly as it stood; the map now rests
+          directly under the band.) It renders only for a reader
+          with saved progress; a first visit meets the hero alone.
+          It replaces the old ContinueReading card, which rested
           deep in the widgets column below. See
           components/PickupBand.tsx. */}
       <PickupBand />
 
+      {/* The Earth Map — moved to the top of the page (Jason,
+          Dec 4, 2026): the map rests near the top, so a visitor
+          meets where the Word has landed early. It stood under
+          the widgets column from its birth until Dec 4; the
+          section itself is untouched — only its place on the
+          page changed. (Dec 9, 2026: "Pick up where you left
+          off" moved back above it, to the first place under the
+          hero, by Jason's word; nothing else moved.) */}
+      <BodyHeartbeat />
+
       {/* Global Bible Month — the month's thirty day doors,
           resting directly under the hero (Jason, Nov 9, 2026).
-          (Dec 4, 2026: the Earth map and the pickup band now rest
-          between the hero and this section — the month stands
-          directly under "Pick up where you left off," as Jason
-          ordered tonight.)
+          (Dec 4, 2026: the Earth map and the pickup band moved
+          in between the hero and this section. Dec 9, 2026: the
+          pickup band went back to the first place under the
+          hero, so the month now stands directly under the Earth
+          map; nothing else moved.)
           Added, not rearranged: the hero keeps its whole first
           screen, the welcome film still leads the river below,
           and the Earth map and the books stand exactly where they
