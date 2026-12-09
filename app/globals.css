@@ -479,3 +479,45 @@ html.motion [data-header-enter] {
     animation: none;
   }
 }
+
+/* The Christmas dressing's two motions (Jason, Dec 9, 2026 —
+ * "All three — section ready too"): the hero's gentle snowfall
+ * and the garland bulbs' soft twinkle, drawn by
+ * components/ChristmasDressing.tsx. Only transform and opacity
+ * ever move. For readers who prefer reduced motion there is no
+ * snowfall at all — the flakes are simply not shown — and the
+ * bulbs rest lit, untwinkling, exactly as the house's other
+ * lights rest. */
+@keyframes xmas-snow-fall {
+  from {
+    transform: translate3d(0, -3vh, 0);
+  }
+  to {
+    transform: translate3d(var(--xmas-sway, 12px), 108vh, 0);
+  }
+}
+.xmas-flake {
+  animation-name: xmas-snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes xmas-twinkle {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.xmas-bulb {
+  animation: xmas-twinkle 2.8s ease-in-out infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) {
+  .xmas-flake {
+    display: none;
+    animation: none;
+  }
+  .xmas-bulb {
+    animation: none;
+  }
+}

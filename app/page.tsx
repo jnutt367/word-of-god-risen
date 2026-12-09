@@ -21,7 +21,9 @@ import TeddyNote from "@/components/TeddyNote";
 import WalkTheFarm from "@/components/WalkTheFarm";
 import PilgrimsRoadCard from "@/components/PilgrimsRoadCard";
 import ArrowTour from "@/components/ArrowTour";
-import { BibleMonthBanner, BibleMonthSection } from "@/components/BibleMonth";
+import ChristmasBanner from "@/components/ChristmasBanner";
+import ChristmasDressing from "@/components/ChristmasDressing";
+import ChristmasSection from "@/components/ChristmasSection";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -35,13 +37,16 @@ export default function Home() {
 
   return (
     <div>
-      {/* Global Bible Month banner (Jason, Nov 9, 2026) — a slim
-          vine-and-gold strip above everything on the page, a door
-          to today's chapter. It lived only for November 2026 and
-          took itself down on December 1; Jason put the month back
-          on Dec 3, 2026, and it now stands year-round in its
-          completed state; see components/BibleMonth.tsx. */}
-      <BibleMonthBanner />
+      {/* The Christmas banner (Jason, Dec 9, 2026) — the season's
+          slim strip above everything on the page: "For unto us a
+          child is born," a door to Isaiah 9. It stands in the
+          place the Global Bible Month banner stood. The month's
+          banner RESTS for the Christmas season by Jason's word
+          tonight — rested by render only: components/BibleMonth.tsx,
+          its data and its wiring are untouched, and the banner
+          returns by restoring its render here. See
+          components/ChristmasBanner.tsx. */}
+      <ChristmasBanner />
 
       {/* Hero */}
       {/* The hero's full stage (Jason, Nov 2, 2026): on desktop
@@ -57,6 +62,16 @@ export default function Home() {
           screen and the film begins beneath it. Below md nothing
           changes: the phone layout stands exactly as graded. */}
       <section className="relative overflow-hidden md:flex md:min-h-[calc(100svh_-_65px)] md:flex-col">
+        {/* The hero's Christmas dressing (Jason, Dec 9, 2026):
+            a garland swag along the hero's top edge and a gentle
+            snowfall over the hero only, drawn by
+            components/ChristmasDressing.tsx. It is a
+            pointer-events-none layer resting over the picture —
+            the cycle, the scrim, the headline, the bubbles and
+            every door work exactly as before, and nothing outside
+            this section wears it. Under reduced motion the snow
+            is not shown and the bulbs rest lit. */}
+        <ChristmasDressing />
         {/* data-hero-enter: the motion layer's one-time load-in
             fade for the picture only (see app/globals.css). It
             wraps the cycle + scrim and nothing else — the
@@ -249,21 +264,20 @@ export default function Home() {
           hero, by Jason's word; nothing else moved.) */}
       <BodyHeartbeat />
 
-      {/* Global Bible Month — the month's thirty day doors,
-          resting directly under the hero (Jason, Nov 9, 2026).
-          (Dec 4, 2026: the Earth map and the pickup band moved
-          in between the hero and this section. Dec 9, 2026: the
-          pickup band went back to the first place under the
-          hero, so the month now stands directly under the Earth
-          map; nothing else moved.)
-          Added, not rearranged: the hero keeps its whole first
-          screen, the welcome film still leads the river below,
-          and the Earth map and the books stand exactly where they
-          stood. The section took itself down on December 1 as
-          built; Jason restored it on Dec 3, 2026, standing
-          year-round in its completed state; see
-          components/BibleMonth.tsx. */}
-      <BibleMonthSection />
+      {/* Christmas at the Farm — the Christmas section, standing
+          for the season in the seat Global Bible Month held
+          directly under the Earth map (Jason, Dec 9, 2026):
+          gold header, and doors opening the story's chapters
+          where the app keeps them. See
+          components/ChristmasSection.tsx.
+          Global Bible Month RESTS for the Christmas season by
+          Jason's word tonight — rested by render only: the
+          section (like the banner above) is simply not rendered
+          here, while components/BibleMonth.tsx, its data and
+          its wiring stand exactly as they stood, and the month
+          returns by restoring its render in this seat. Nothing
+          below this seat moved. */}
+      <ChristmasSection />
 
       {/* The introduction leads the river (Jason, Nov 2, 2026):
           the welcome film spent one morning inside the hero,
