@@ -501,6 +501,25 @@ html.motion [data-header-enter] {
   animation-timing-function: linear;
   animation-iteration-count: infinite;
 }
+/* The true crystals (Jason, Dec 10, 2026 — "make the snow actual
+ * flakes too"): the few large drawn snowflakes drift slower than
+ * the small flakes and turn gently as they fall — the turn is
+ * part of the same transform, so still only transform and opacity
+ * ever move. */
+@keyframes xmas-snow-fall-big {
+  from {
+    transform: translate3d(0, -6vh, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(var(--xmas-sway, 40px), 108vh, 0)
+      rotate(var(--xmas-spin, 180deg));
+  }
+}
+.xmas-flake-big {
+  animation-name: xmas-snow-fall-big;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
 @keyframes xmas-twinkle {
   from {
     opacity: 0.55;
@@ -514,6 +533,10 @@ html.motion [data-header-enter] {
 }
 @media (prefers-reduced-motion: reduce) {
   .xmas-flake {
+    display: none;
+    animation: none;
+  }
+  .xmas-flake-big {
     display: none;
     animation: none;
   }
