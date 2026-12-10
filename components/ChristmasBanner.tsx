@@ -20,13 +20,29 @@ import Link from "next/link";
  * season in the place the Global Bible Month banner stood; the
  * month's banner rests, unedited, in components/BibleMonth.tsx
  * and returns by render (see app/page.tsx).
+ *
+ * Headroom for the House Sound pill (Jason's catch, Dec 10,
+ * 2026): the sound/pulse controls float fixed at the screen's
+ * top right (top 72px, ~46px tall, ~198px wide) — under the
+ * sticky header, over whatever a page puts first. On pages
+ * without this strip that band is harmless, but here it landed
+ * across the headline's right half at phone widths and covered
+ * "…child is born." So below md the strip carries extra top
+ * padding (pt-16): the words rest below the pill's floor
+ * (~118px), and the pill floats over plain green at the strip's
+ * top right. At md and up the centered line already clears the
+ * pill sideways (at 768px: line ends ~527px, pill begins
+ * ~554px), so the strip keeps its slim py-3 there and the
+ * desktop face is unchanged. The pill itself — a crowned
+ * system — is not touched; this strip simply makes room for it,
+ * and only while this banner is the thing standing first.
  */
 export default function ChristmasBanner() {
   return (
     <Link
       href="/book/isaiah/8"
       aria-label="For unto us a child is born — Isaiah 9:6. Open Isaiah chapter 9"
-      className="relative block overflow-hidden border-b-2 border-gold-400 bg-[#183020] px-4 py-3 text-center transition-colors hover:bg-[#1e3a28] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300"
+      className="relative block overflow-hidden border-b-2 border-gold-400 bg-[#183020] px-4 pb-3 pt-16 text-center transition-colors hover:bg-[#1e3a28] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300 md:py-3"
     >
       {/* Star dots — a sparse handful of small gold points resting
           in the green, per the approved concept. Pure decoration;
