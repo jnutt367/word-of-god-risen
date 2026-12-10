@@ -45,6 +45,15 @@ const SOUND_KEY = "wogr:house-sound";
 const PULSE_KEY = "wogr:house-pulse";
 const BED_URL = "/audio/ambient-channel.mp3";
 
+/* Christmas season (Jason's word, Dec 10, 2026): the HOME page alone
+ * sounds a gentle "Joy to the World" through this same system — same
+ * switches, same pulse, same ducking; only the bed's tune changes,
+ * and only on the landing page. Every other page keeps the crowned
+ * bed above, untouched. To restore the crowned bed on the home page
+ * too (January), set SEASONAL_HOME_BED to false — nothing else moves. */
+const SEASONAL_BED_URL = "/audio/joy-to-the-world.mp3";
+const SEASONAL_HOME_BED = true;
+
 /* The game's measured grid and proven mix levels (game.js mixTick):
    full bed 0.9 / layer 0.30; ducked bed 0.35 there — here bed 0.30
    under the spoken Word, layer 0.08, per the ruling's own numbers. */
@@ -78,6 +87,8 @@ declare global {
 export default function HouseSound() {
   const pathname = usePathname();
   const suppressed = !!pathname?.startsWith("/pilgrims-road");
+  const bedUrl =
+    SEASONAL_HOME_BED && pathname === "/" ? SEASONAL_BED_URL : BED_URL;
 
   const [soundOn, setSoundOn] = useState(false);
   const [pulseOn, setPulseOn] = useState(true);
@@ -98,10 +109,12 @@ export default function HouseSound() {
   const wantedRef = useRef(false);
   const pulseRef = useRef(true);
   const duckedRef = useRef(false);
+  const bedUrlRef = useRef(bedUrl);
   useEffect(() => {
     wantedRef.current = soundOn && !suppressed;
     pulseRef.current = pulseOn;
     duckedRef.current = ducked;
+    bedUrlRef.current = bedUrl;
   });
 
   /* ---------------- the layer (ported from game.js) ---------------- */
@@ -209,7 +222,7 @@ export default function HouseSound() {
 
   const ensureEngine = () => {
     if (!bedRef.current) {
-      const bed = new Audio(BED_URL);
+      const bed = new Audio(bedUrlRef.current);
       bed.loop = true;
       bed.preload = "auto";
       bed.volume = 0; // the mix tick fades it in — never a blast
@@ -357,6 +370,22 @@ export default function HouseSound() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [suppressed]);
+
+  /* ---------------- seasonal bed follows the route ------------------
+     The bed element lives for the whole visit; when the listener
+     crosses between the home page and the rest of the app, swap the
+     bed's source to the page's own bed (seasonal on home, crowned
+     elsewhere), keeping the element's volume and play state — the
+     mix tick above keeps governing it exactly as before. */
+
+  useEffect(() => {
+    const bed = bedRef.current;
+    if (!bed || bed.getAttribute("src") === bedUrl) return;
+    const wasPlaying = !bed.paused;
+    bed.src = bedUrl;
+    if (wasPlaying) bed.play().catch(() => armGestureStart());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [bedUrl]);
 
   /* ---------------- diagnostics for the playtest -------------------- */
 
