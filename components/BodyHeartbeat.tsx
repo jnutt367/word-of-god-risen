@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import heartbeat from "@/data/heartbeat.json";
 import worldMap from "@/lib/world-map.json";
 import SeaDisc from "@/components/SeaDisc";
+import MapWreath from "@/components/MapWreath";
 import { SeaRect, SeaStripMedia } from "@/components/SeaMotion";
 import {
   SEA_STILL,
@@ -647,6 +648,16 @@ function subdivisionGlow(total: number): number {
  *  area — and not one light moved: the bleed is the figure's
  *  box, the projection and the single scale are untouched. */
 const MAP_SCALE = 1.09;
+
+/** THE SEASONAL MAP WREATH (Dec 10, 2026 — Jason's word:
+ *  garland around the map, "in place of the ice wall," ❤️ on
+ *  the proposal): while this flag stands, a Christmas garland
+ *  wreath (components/MapWreath.tsx) rings the disc's rim as a
+ *  pure overlay — the map underneath is untouched in every
+ *  particular, and January's removal is this one flip: with it
+ *  off, the disc renders exactly as it did before the wreath
+ *  was built. */
+const SEASONAL_MAP_WREATH = true;
 
 /** A CLOSER LOOK (Oct 29, 2026, Jason's crown — built first as a
  *  picture, prototype v2, and crowned from it the same night): the
@@ -6640,6 +6651,16 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                 too, so the legend is reinforcement, not the sole
                 carrier. */}
           </svg>
+          {/* THE SEASONAL WREATH (Dec 10, 2026) — the garland
+              ring on the disc's rim, a pure overlay seated on
+              this same box (see components/MapWreath.tsx and
+              SEASONAL_MAP_WREATH above). It stands BEFORE the
+              zoom controls in DOM order, so the buttons paint
+              above the greenery; it is pointer-events-none
+              and aria-hidden, and it never zooms — the wreath
+              dresses the disc's rim on the sheet, not the
+              geography inside it. */}
+          {SEASONAL_MAP_WREATH ? <MapWreath /> : null}
           {/* Zoom controls (Nov 6, 2026) — a quiet stack at the
               disc's lower right, in the day-stepping row's own
               styling. The reset appears only while zoomed. The
