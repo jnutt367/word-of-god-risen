@@ -20,6 +20,13 @@ import { onNarrationChange } from "@/lib/narration-bus";
  * element's own clock, and its sparse arpeggio speaks only C-major
  * notes (soft kick, hat ticks, sub pulse).
  *
+ * Trial bed (Jason's ruling, Dec 10, 2026): while TRIAL_BED below
+ * is true, the bed on every page is our own "Amazing Grace" (Gentle
+ * V3), and the pulse re-grids to that song — 72 BPM, 3/4, A major —
+ * its character (kick, sub, hat ticks, sparse arp) unchanged, its
+ * clock married to the tune. Flip the one flag and the crowned bed
+ * and its crowned pulse pairing return exactly as crowned.
+ *
  * The listener's desire governs, exactly as ruled:
  *  - Default OFF. No sound ever starts uninvited; the first start
  *    is the listener's own tap on Sound. A remembered "on" choice
@@ -45,14 +52,27 @@ const SOUND_KEY = "wogr:house-sound";
 const PULSE_KEY = "wogr:house-pulse";
 const BED_URL = "/audio/ambient-channel.mp3";
 
-/* Christmas season (Jason's word, Dec 10, 2026): the HOME page alone
- * sounds a gentle "Joy to the World" through this same system — same
- * switches, same pulse, same ducking; only the bed's tune changes,
- * and only on the landing page. Every other page keeps the crowned
- * bed above, untouched. To restore the crowned bed on the home page
- * too (January), set SEASONAL_HOME_BED to false — nothing else moves. */
-const SEASONAL_BED_URL = "/audio/joy-to-the-world.mp3";
-const SEASONAL_HOME_BED = true;
+/* TRIAL BED — "Amazing Grace", Gentle V3 (Jason's ruling, Dec 10,
+ * 2026: "I like the gentle version 3 — let's replace that for the
+ * music bed"; scope, by his word the same night: EVERYWHERE). While
+ * TRIAL_BED is true, every page sounds Gentle V3 through this same
+ * system — same switches, same ducking, same levels — and the pulse
+ * re-grids to the song (GENTLE_PULSE below). Set TRIAL_BED to false
+ * and the crowned bed + crowned pulse return everywhere, exactly as
+ * crowned Nov 30, 2026 — nothing else moves. The Christmas "Joy to
+ * the World" file stays in public/audio/, unselected, if Jason
+ * wants it back in a seat.
+ *
+ * ONE EXCEPTION, reserved (Jason's standing ruling, Dec 10, 2026):
+ * the birth chapters — Matthew 1–2 and Luke 1–2 (reader routes
+ * /book/matthew/0, /book/matthew/1, /book/luke/0, /book/luke/1) —
+ * belong to the Silent Night bed he has commissioned for them.
+ * Silent Night is not built yet, so nothing is wired today; when a
+ * crowned Silent Night is ready, its route check belongs in the
+ * bedUrl selection below, AHEAD of this trial selection, so the
+ * trial bed never claims those chapters. */
+const TRIAL_BED_URL = "/audio/amazing-grace-gentle-v3.mp3";
+const TRIAL_BED = true;
 
 /* The game's measured grid and proven mix levels (game.js mixTick):
    full bed 0.9 / layer 0.30; ducked bed 0.35 there — here bed 0.30
@@ -64,6 +84,49 @@ const LAYER_FULL = 0.3;
 const BED_DUCKED = 0.3;
 const LAYER_DUCKED = 0.08;
 const ARP_NOTES = [261.63, 329.63, 392.0, 493.88, 587.33]; // C4 E4 G4 B4 D5
+
+/* The pulse takes its clock from the bed it rides. CROWNED_PULSE is
+ * the crowned pairing exactly as shipped Nov 30, 2026 — 79 BPM grid
+ * anchored to the bed element's own clock, sub on the 4-beat bar,
+ * a C-major arp note every 8 beats at offset 6 — and it governs
+ * whenever the crowned bed plays; its numbers are not edited.
+ * GENTLE_PULSE marries the same layer character to Gentle V3,
+ * measured from the delivered file itself: 72 BPM, 3/4, A major;
+ * beat 0 sits at the file's t=0 (the decoded file is exactly
+ * 204 beats = 170.000 s, zero offset from its master, and the
+ * accompaniment's first authored entrance lands at 13.33 s =
+ * beat 16 exactly). The tune opens on a 1-beat pickup, so the
+ * downbeats fall on beats 1, 4, 7, … — the sub speaks A1 there,
+ * the hats tick the off-beats, and the arp offers an A-major note
+ * every 6 beats (two bars) at offset 4. */
+type PulseProfile = {
+  beat: number;
+  barMod: number;
+  barAt: number;
+  arpMod: number;
+  arpAt: number;
+  arpNotes: readonly number[];
+  subFreq: number;
+};
+const CROWNED_PULSE: PulseProfile = {
+  beat: BED_BEAT,
+  barMod: 4,
+  barAt: 0,
+  arpMod: 8,
+  arpAt: 6,
+  arpNotes: ARP_NOTES,
+  subFreq: 65.41, // C2
+};
+const GENTLE_PULSE: PulseProfile = {
+  beat: 60 / 72,
+  barMod: 3,
+  barAt: 1,
+  arpMod: 6,
+  arpAt: 4,
+  arpNotes: [220.0, 277.18, 329.63, 440.0, 493.88], // A3 C#4 E4 A4 B4
+  subFreq: 55.0, // A1
+};
+const PULSE_PROFILE: PulseProfile = TRIAL_BED ? GENTLE_PULSE : CROWNED_PULSE;
 
 declare global {
   interface Window {
@@ -79,6 +142,8 @@ declare global {
         bedVolume: number;
         layerGain: number;
         acState: string;
+        bedUrl: string;
+        pulseBpm: number;
       };
     };
   }
@@ -87,8 +152,11 @@ declare global {
 export default function HouseSound() {
   const pathname = usePathname();
   const suppressed = !!pathname?.startsWith("/pilgrims-road");
-  const bedUrl =
-    SEASONAL_HOME_BED && pathname === "/" ? SEASONAL_BED_URL : BED_URL;
+  // Bed selection. (Reserved, per the ruling noted at TRIAL_BED:
+  // the birth-chapter routes — /book/matthew/0, /book/matthew/1,
+  // /book/luke/0, /book/luke/1 — get their Silent Night check HERE,
+  // ahead of the trial selection, when that bed is crowned + wired.)
+  const bedUrl = TRIAL_BED ? TRIAL_BED_URL : BED_URL;
 
   const [soundOn, setSoundOn] = useState(false);
   const [pulseOn, setPulseOn] = useState(true);
@@ -130,13 +198,14 @@ export default function HouseSound() {
     const layerGain = layerGainRef.current;
     const bed = bedRef.current;
     if (!ac || !layerGain || !bed || bed.paused) return;
-    const base = Math.floor(bed.currentTime / BED_BEAT);
+    const P = PULSE_PROFILE;
+    const base = Math.floor(bed.currentTime / P.beat);
     if (base < layerBeatRef.current - 4) layerBeatRef.current = base - 1; // bed looped; re-anchor
     const ahead = ac.currentTime + 0.3;
     for (let k = 0; k < 8; k++) {
       const idx = base + k;
       if (idx <= layerBeatRef.current) continue;
-      const when = ac.currentTime + (idx * BED_BEAT - bed.currentTime);
+      const when = ac.currentTime + (idx * P.beat - bed.currentTime);
       if (when > ahead) break;
       layerBeatRef.current = idx;
       if (when < ac.currentTime - 0.05) continue;
@@ -153,12 +222,12 @@ export default function HouseSound() {
         o.start(when);
         o.stop(when + 0.22);
       }
-      // sub pulse — the bar's first beat only, C2
-      if (idx % 4 === 0) {
+      // sub pulse — the bar's first beat only, the profile's root
+      if (idx % P.barMod === P.barAt) {
         const o = ac.createOscillator();
         const g = ac.createGain();
         o.type = "sine";
-        o.frequency.value = 65.41;
+        o.frequency.value = P.subFreq;
         envGain(g, when, 0.34, 0.42);
         o.connect(g);
         g.connect(layerGain);
@@ -173,20 +242,20 @@ export default function HouseSound() {
         f.type = "highpass";
         f.frequency.value = 6500;
         const g = ac.createGain();
-        envGain(g, when + BED_BEAT / 2, 0.1, 0.05);
+        envGain(g, when + P.beat / 2, 0.1, 0.05);
         s.connect(f);
         f.connect(g);
         g.connect(layerGain);
-        s.start(when + BED_BEAT / 2);
-        s.stop(when + BED_BEAT / 2 + 0.09);
+        s.start(when + P.beat / 2);
+        s.stop(when + P.beat / 2 + 0.09);
       }
-      // the gated C-major arpeggio — sparse, one note every 8 beats
-      if (idx % 8 === 6) {
+      // the gated arpeggio — sparse, one note per arp cycle
+      if (idx % P.arpMod === P.arpAt) {
         const o = ac.createOscillator();
         const g = ac.createGain();
         o.type = "triangle";
         o.frequency.value =
-          ARP_NOTES[Math.floor(idx / 8) % ARP_NOTES.length];
+          P.arpNotes[Math.floor(idx / P.arpMod) % P.arpNotes.length];
         envGain(g, when, 0.085, 0.5);
         o.connect(g);
         g.connect(layerGain);
@@ -371,12 +440,13 @@ export default function HouseSound() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [suppressed]);
 
-  /* ---------------- seasonal bed follows the route ------------------
-     The bed element lives for the whole visit; when the listener
-     crosses between the home page and the rest of the app, swap the
-     bed's source to the page's own bed (seasonal on home, crowned
-     elsewhere), keeping the element's volume and play state — the
-     mix tick above keeps governing it exactly as before. */
+  /* ---------------- the bed follows the selection ------------------
+     The bed element lives for the whole visit; if the selected bed
+     ever differs by route (today the trial bed is the same on every
+     page; the reserved Silent Night birth-chapter routes will make
+     it differ again), swap the element's source to the page's own
+     bed, keeping its volume and play state — the mix tick above
+     keeps governing it exactly as before. */
 
   useEffect(() => {
     const bed = bedRef.current;
@@ -400,6 +470,8 @@ export default function HouseSound() {
         bedVolume: bedRef.current?.volume ?? 0,
         layerGain: layerGainRef.current?.gain.value ?? 0,
         acState: acRef.current?.state ?? "none",
+        bedUrl: bedUrlRef.current,
+        pulseBpm: Math.round(60 / PULSE_PROFILE.beat),
       }),
     };
   });
