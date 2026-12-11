@@ -34,7 +34,12 @@ import { onNarrationChange } from "@/lib/narration-bus";
  *    not sound a page nobody has touched yet).
  *  - Sound governs bed + layer together. Pulse governs the layer
  *    alone — off, the bed plays pure and untouched, as mastered.
- *  - Both choices persist on the listener's own device.
+ *  - A Volume slider (Jason's ruling, Dec 11, 2026) scales bed and
+ *    layer together — one listener-chosen level under everything,
+ *    ducking included, so the Word's duck is always the same share
+ *    of the level the listener picked. At 100% the mix is exactly
+ *    the crowned levels; the slider only ever turns them down.
+ *  - All three choices persist on the listener's own device.
  *  - Under Scripture the mix ducks (bed ~0.30, layer ~0.08) so the
  *    Word stays intelligible and foremost, and rises again when the
  *    reading ends. The signal comes from lib/narration-bus.ts (the
@@ -50,6 +55,7 @@ import { onNarrationChange } from "@/lib/narration-bus";
 
 const SOUND_KEY = "wogr:house-sound";
 const PULSE_KEY = "wogr:house-pulse";
+const VOLUME_KEY = "wogr:house-volume";
 const BED_URL = "/audio/ambient-channel.mp3";
 
 /* TRIAL BED — "Amazing Grace", Gentle V3 (Jason's ruling, Dec 10,
@@ -141,6 +147,7 @@ declare global {
         bedPlaying: boolean;
         bedVolume: number;
         layerGain: number;
+        volume: number;
         acState: string;
         bedUrl: string;
         pulseBpm: number;
@@ -160,6 +167,7 @@ export default function HouseSound() {
 
   const [soundOn, setSoundOn] = useState(false);
   const [pulseOn, setPulseOn] = useState(true);
+  const [volume, setVolume] = useState(100);
   const [busDuck, setBusDuck] = useState(false);
   const [domDuck, setDomDuck] = useState(false);
   const ducked = busDuck || domDuck;
@@ -177,11 +185,13 @@ export default function HouseSound() {
   const wantedRef = useRef(false);
   const pulseRef = useRef(true);
   const duckedRef = useRef(false);
+  const volumeRef = useRef(1);
   const bedUrlRef = useRef(bedUrl);
   useEffect(() => {
     wantedRef.current = soundOn && !suppressed;
     pulseRef.current = pulseOn;
     duckedRef.current = ducked;
+    volumeRef.current = volume / 100;
     bedUrlRef.current = bedUrl;
   });
 
@@ -275,12 +285,13 @@ export default function HouseSound() {
     const ac = acRef.current;
     const layerGain = layerGainRef.current;
     const wanted = wantedRef.current;
-    const bedT = !wanted ? 0 : duckedRef.current ? BED_DUCKED : BED_FULL;
+    const vol = volumeRef.current;
+    const bedT = !wanted
+      ? 0
+      : (duckedRef.current ? BED_DUCKED : BED_FULL) * vol;
     const layT = !wanted || !pulseRef.current
       ? 0
-      : duckedRef.current
-        ? LAYER_DUCKED
-        : LAYER_FULL;
+      : (duckedRef.current ? LAYER_DUCKED : LAYER_FULL) * vol;
     if (bed && !bed.paused) {
       bed.volume += (bedT - bed.volume) * Math.min(1, 0.1 * 2.5);
     }
@@ -377,12 +388,19 @@ export default function HouseSound() {
   useEffect(() => {
     let sound = false;
     let pulse = true;
+    let vol = 100;
     try {
       sound = localStorage.getItem(SOUND_KEY) === "on";
       pulse = localStorage.getItem(PULSE_KEY) !== "off";
+      const storedVol = Number(localStorage.getItem(VOLUME_KEY));
+      if (Number.isFinite(storedVol) && storedVol >= 0 && storedVol <= 100) {
+        vol = storedVol;
+      }
     } catch {
       /* storage unavailable: defaults stand */
     }
+    setVolume(vol);
+    volumeRef.current = vol / 100;
     setPulseOn(pulse);
     if (sound) {
       setSoundOn(true);
@@ -469,6 +487,7 @@ export default function HouseSound() {
         bedPlaying: !!bedRef.current && !bedRef.current.paused,
         bedVolume: bedRef.current?.volume ?? 0,
         layerGain: layerGainRef.current?.gain.value ?? 0,
+        volume,
         acState: acRef.current?.state ?? "none",
         bedUrl: bedUrlRef.current,
         pulseBpm: Math.round(60 / PULSE_PROFILE.beat),
@@ -526,6 +545,16 @@ export default function HouseSound() {
     }
   };
 
+  const changeVolume = (next: number) => {
+    setVolume(next);
+    volumeRef.current = next / 100;
+    try {
+      localStorage.setItem(VOLUME_KEY, String(next));
+    } catch {
+      /* the choice lives for this visit only */
+    }
+  };
+
   if (suppressed) return null;
 
   const btn =
@@ -539,25 +568,55 @@ export default function HouseSound() {
       role="group"
       aria-label="House sound — the music bed and its pulse"
     >
-      <div className="flex items-center gap-1 rounded-full border border-gold-500/30 bg-vineyard-950/90 p-1 shadow-lg shadow-black/30 backdrop-blur">
-        <button
-          type="button"
-          aria-pressed={soundOn}
-          aria-label="Sound — the house music bed"
-          onClick={toggleSound}
-          className={`${btn} ${soundOn ? onCls : offCls}`}
-        >
-          Sound: {soundOn ? "On" : "Off"}
-        </button>
-        <button
-          type="button"
-          aria-pressed={pulseOn}
-          aria-label="Pulse — the light beat under the bed"
-          onClick={togglePulse}
-          className={`${btn} ${pulseOn ? onCls : offCls}`}
-        >
-          Pulse: {pulseOn ? "On" : "Off"}
-        </button>
+      <div
+        className={`flex flex-col gap-1 border border-gold-500/30 bg-vineyard-950/90 p-1 shadow-lg shadow-black/30 backdrop-blur ${
+          soundOn ? "rounded-3xl" : "rounded-full"
+        }`}
+      >
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            aria-pressed={soundOn}
+            aria-label="Sound — the house music bed"
+            onClick={toggleSound}
+            className={`${btn} ${soundOn ? onCls : offCls}`}
+          >
+            Sound: {soundOn ? "On" : "Off"}
+          </button>
+          <button
+            type="button"
+            aria-pressed={pulseOn}
+            aria-label="Pulse — the light beat under the bed"
+            onClick={togglePulse}
+            className={`${btn} ${pulseOn ? onCls : offCls}`}
+          >
+            Pulse: {pulseOn ? "On" : "Off"}
+          </button>
+        </div>
+        {soundOn && (
+          <div className="flex items-center gap-2 px-3 pb-1.5 pt-0.5">
+            <label
+              htmlFor="house-volume"
+              className="text-[12px] font-semibold text-sage-300"
+            >
+              Volume
+            </label>
+            <input
+              id="house-volume"
+              type="range"
+              min={0}
+              max={100}
+              step={1}
+              value={volume}
+              aria-label="Volume — the music bed and its pulse together"
+              onChange={(e) => changeVolume(Number(e.target.value))}
+              className="h-6 w-32 accent-gold-500 sm:w-40"
+            />
+            <span className="min-w-9 text-right text-[12px] font-semibold text-gold-300">
+              {volume}%
+            </span>
+          </div>
+        )}
       </div>
     </div>
   );
