@@ -44,9 +44,15 @@ import { onNarrationChange } from "@/lib/narration-bus";
  *    row in every state, and the slider row opens only while the
  *    listener is using it — a tap on the toggle, a tap anywhere
  *    else, or ~5 idle seconds closes it again. A listener who has
- *    never saved a level stands at the 100% default; the stored
- *    value, when one exists, is the slider's position and the
- *    applied gain alike — the two are one state, never two.
+ *    never saved a level starts at 30% (Jason's ruling, Dec 11,
+ *    2026 — a gentle first level; the crowned full level is one
+ *    drag away at 100%); the stored value, when one exists, is the
+ *    slider's position and the applied gain alike — the two are
+ *    one state, never two. A ~0.7 s hold on the speaker toggle
+ *    opens the slider row too, for thumbs that press instead of
+ *    tap; and the first time a listener ever turns Sound on, a
+ *    small "Hold for volume" hint rides under the pill for a few
+ *    seconds — once per listener, never again.
  *  - All three choices persist on the listener's own device.
  *  - Under Scripture the mix ducks (bed ~0.30, layer ~0.08) so the
  *    Word stays intelligible and foremost, and rises again when the
@@ -64,6 +70,7 @@ import { onNarrationChange } from "@/lib/narration-bus";
 const SOUND_KEY = "wogr:house-sound";
 const PULSE_KEY = "wogr:house-pulse";
 const VOLUME_KEY = "wogr:house-volume";
+const HINT_KEY = "wogr:house-volume-hint";
 const BED_URL = "/audio/ambient-channel.mp3";
 
 /* TRIAL BED — "Amazing Grace", Gentle V3 (Jason's ruling, Dec 10,
@@ -175,8 +182,9 @@ export default function HouseSound() {
 
   const [soundOn, setSoundOn] = useState(false);
   const [pulseOn, setPulseOn] = useState(true);
-  const [volume, setVolume] = useState(100);
+  const [volume, setVolume] = useState(30);
   const [volOpen, setVolOpen] = useState(false);
+  const [showHint, setShowHint] = useState(false);
   const [busDuck, setBusDuck] = useState(false);
   const [domDuck, setDomDuck] = useState(false);
   const ducked = busDuck || domDuck;
@@ -190,13 +198,16 @@ export default function HouseSound() {
   const armedRef = useRef<(() => void) | null>(null);
   const pillRef = useRef<HTMLDivElement | null>(null);
   const volTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const volPressTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const volLongPressedRef = useRef(false);
+  const hintTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Mirrors the engine reads every tick (refs, so the 100 ms mix
   // loop never waits on a render). Synced after every render.
   const wantedRef = useRef(false);
   const pulseRef = useRef(true);
   const duckedRef = useRef(false);
-  const volumeRef = useRef(1);
+  const volumeRef = useRef(0.3);
   const bedUrlRef = useRef(bedUrl);
   useEffect(() => {
     wantedRef.current = soundOn && !suppressed;
@@ -399,13 +410,14 @@ export default function HouseSound() {
   useEffect(() => {
     let sound = false;
     let pulse = true;
-    let vol = 100;
+    let vol = 30;
     try {
       sound = localStorage.getItem(SOUND_KEY) === "on";
       pulse = localStorage.getItem(PULSE_KEY) !== "off";
-      // A missing key must mean "never chosen" — the 100% default —
-      // never 0: Number(null) is 0, which once silently stood a
-      // listener who had never touched the slider at 0%.
+      // A missing key must mean "never chosen" — the 30% default a
+      // new listener starts at — never 0: Number(null) is 0, which
+      // once silently stood a listener who had never touched the
+      // slider at 0%. A saved level, when one exists, always wins.
       const rawVol = localStorage.getItem(VOLUME_KEY);
       if (rawVol !== null) {
         const storedVol = Number(rawVol);
@@ -584,8 +596,26 @@ export default function HouseSound() {
     } catch {
       /* ignore */
     }
-    if (next) startAudio();
-    else {
+    if (next) {
+      // The first-run hint: the first time this listener ever turns
+      // Sound on, show "Hold for volume" under the pill for a few
+      // seconds — and mark it seen in the same breath, so it can
+      // never show again. If storage cannot be read, treat the hint
+      // as seen: better silent than nagging.
+      let hintSeen = true;
+      try {
+        hintSeen = localStorage.getItem(HINT_KEY) === "seen";
+        if (!hintSeen) localStorage.setItem(HINT_KEY, "seen");
+      } catch {
+        /* storage unavailable: the hint stays home */
+      }
+      if (!hintSeen) {
+        setShowHint(true);
+        if (hintTimerRef.current) clearTimeout(hintTimerRef.current);
+        hintTimerRef.current = setTimeout(() => setShowHint(false), 4000);
+      }
+      startAudio();
+    } else {
       setVolOpen(false);
       stopAudio();
     }
@@ -612,7 +642,33 @@ export default function HouseSound() {
     }
   };
 
+  /* The speaker toggle takes a tap or a hold alike. The tap
+   * toggles the row, exactly as shipped; a ~0.7 s hold opens it —
+   * and the click that trails the hold is swallowed, so the row
+   * the hold just opened is not instantly toggled shut by its own
+   * release. */
+  const clearVolPress = () => {
+    if (volPressTimerRef.current) {
+      clearTimeout(volPressTimerRef.current);
+      volPressTimerRef.current = null;
+    }
+  };
+
+  const onVolPointerDown = () => {
+    volLongPressedRef.current = false;
+    clearVolPress();
+    volPressTimerRef.current = setTimeout(() => {
+      volPressTimerRef.current = null;
+      volLongPressedRef.current = true;
+      setVolOpen(true);
+    }, 700);
+  };
+
   const toggleVolumeRow = () => {
+    if (volLongPressedRef.current) {
+      volLongPressedRef.current = false;
+      return;
+    }
     setVolOpen((open) => !open);
   };
 
@@ -663,6 +719,11 @@ export default function HouseSound() {
             aria-expanded={volOpen}
             aria-controls="house-volume-row"
             onClick={toggleVolumeRow}
+            onPointerDown={onVolPointerDown}
+            onPointerUp={clearVolPress}
+            onPointerLeave={clearVolPress}
+            onPointerCancel={clearVolPress}
+            onContextMenu={(e) => e.preventDefault()}
             className={`${btn} px-2.5 ${volOpen ? onCls : offCls}`}
           >
             <svg
@@ -709,6 +770,14 @@ export default function HouseSound() {
           </div>
         )}
       </div>
+      {showHint && (
+        <div
+          aria-hidden="true"
+          className="mt-1 rounded-full border border-gold-500/30 bg-vineyard-950/90 px-2.5 py-1 text-right text-[11px] font-semibold text-gold-300 shadow-lg shadow-black/30 backdrop-blur"
+        >
+          Hold for volume
+        </div>
+      )}
     </div>
   );
 }
