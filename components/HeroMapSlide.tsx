@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import worldMap from "@/lib/world-map.json";
-import SeaDisc from "@/components/SeaDisc";
+import { SeaVideo } from "@/components/SeaDisc";
 import { SEA_STILL, SEA_VIDEO } from "@/lib/sea-assets";
 import {
   EMBER_FILL_OPACITY,
@@ -1329,7 +1329,7 @@ function HeroMapDayLayer({
 
   return (
     <div
-      className={`absolute inset-0 transition-opacity duration-[1200ms] ease-in-out ${
+      className={`absolute inset-0 transition-opacity duration-[1200ms] ease-in-out [container-type:size] ${
         shown ? "opacity-100" : "opacity-0"
       }`}
       style={{
@@ -1349,6 +1349,67 @@ function HeroMapDayLayer({
           "radial-gradient(130% 105% at 50% 38%, #35799f 0%, #256a90 46%, #1b527a 78%, #174a73 100%)",
       }}
     >
+      {/* THE SEA SANDWICH (Dec 12, 2026 — the iOS fix; the
+          layer law lives in components/SeaDisc.tsx): the
+          living water used to ride INSIDE the portrait SVG
+          below, in a <foreignObject>, which iOS Safari
+          renders unclipped at its unscaled size — the sea
+          ballooned out of the disc on a real iPhone. The
+          water now rides as three plain stacked layers, the
+          painting unchanged: (1) this underlay SVG — the
+          sea's gradient ground and its still frame, native
+          SVG, in the portrait's own meet-fitted geometry;
+          (2) the HTML video layer — a square the size of
+          the disc the meet fit draws (the smaller of this
+          layer's own width and height, via container
+          units), centered and lifted the same 4% the SVGs
+          are, clipped to the face by a CSS circle; (3) the
+          portrait SVG itself above both. The gradient and
+          the face clip live in the underlay now — their
+          only painters moved with them. On a browser too
+          old for container units the video layer simply
+          never sizes, and the underlay's still carries the
+          sea, exactly the reduced-motion portrait. */}
+      <svg
+        viewBox={world.viewBox}
+        aria-hidden="true"
+        focusable="false"
+        preserveAspectRatio="xMidYMid meet"
+        className="pointer-events-none absolute inset-0 h-full w-full -translate-y-[4%]"
+      >
+        <defs>
+          <radialGradient id="hero-map-sea" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#2a7ab0" />
+            <stop offset="55%" stopColor="#1f6395" />
+            <stop offset="100%" stopColor="#174a73" />
+          </radialGradient>
+          <clipPath id="hero-map-disc-face">
+            <circle cx="500" cy="500" r="497" />
+          </clipPath>
+        </defs>
+        <circle cx="500" cy="500" r="497" fill="url(#hero-map-sea)" />
+        <image
+          href={SEA_STILL}
+          x="0"
+          y="0"
+          width="1000"
+          height="1000"
+          clipPath="url(#hero-map-disc-face)"
+          preserveAspectRatio="none"
+        />
+      </svg>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-1/2 aspect-square overflow-hidden"
+        style={{
+          width: "min(100cqw, 100cqh)",
+          transform: "translate(-50%, -50%) translateY(-4cqh)",
+          clipPath: "circle(49.7% at 50% 50%)",
+          WebkitClipPath: "circle(49.7% at 50% 50%)",
+        }}
+      >
+        <SeaVideo still={SEA_STILL} video={SEA_VIDEO} className="h-full w-full" />
+      </div>
       <svg
         viewBox={world.viewBox}
         aria-hidden="true"
@@ -1369,43 +1430,24 @@ function HeroMapDayLayer({
           <filter id="hero-map-bow" x="-40%" y="-40%" width="180%" height="180%">
             <feGaussianBlur stdDeviation="10" />
           </filter>
-          {/* the disc's face — the sea gradient of the real map:
-              since Nov 1, 2026 (the lighter-sea pass) the very
-              same stops the section map wears, #2a7ab0 at the
-              heart → #1f6395 → #174a73 at the rim, so both
-              maps are the same world */}
-          <radialGradient id="hero-map-sea" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#2a7ab0" />
-            <stop offset="55%" stopColor="#1f6395" />
-            <stop offset="100%" stopColor="#174a73" />
-          </radialGradient>
-          {/* the painted sea's clip — the disc's face itself
-              (Dec 4, 2026, the painted water pass; see
-              BodyHeartbeat's sea note) */}
-          <clipPath id="hero-map-disc-face">
-            <circle cx="500" cy="500" r="497" />
-          </clipPath>
+          {/* the disc's face — the sea gradient of the real map
+              (hero-map-sea: since Nov 1, 2026, the very same
+              stops the section map wears, #2a7ab0 at the heart
+              → #1f6395 → #174a73 at the rim, so both maps are
+              the same world) and the disc's face clip
+              (hero-map-disc-face) live in the underlay SVG
+              above this one now (Dec 12, 2026, the iOS fix —
+              see the sea sandwich note there); their painters
+              moved with them. */}
         </defs>
-        {/* the disc, held in a soft gold rim light */}
-        <circle cx="500" cy="500" r="497" fill="url(#hero-map-sea)" />
-        {/* the painted water (Dec 4, 2026; refined later the
-            same day, turned a bit more blue than green
-            after that, and finally toward Jason's swirl
-            sphere — vivid azure, bold foam curls — and
-            finally merged with the painting's teal into
-            real, transparent-looking water, graded by its
-            distance from the coasts — see BodyHeartbeat's
-            sea note): the
-            same texture the section map wears, over this
-            gradient and under the land, so both maps stay
-            the same world — sea only; inside the coastline's
-            preserve band the texture is the blue gradient
-            itself, so the countries render exactly as they
-            did. (And last, the real water — Dec 4, 2026:
-            the hero wears the same living sea as the
-            section map, footage as shot under the same
-            land; see lib/sea-assets.ts.) */}
-        <SeaDisc still={SEA_STILL} video={SEA_VIDEO} clipId="hero-map-disc-face" />
+        {/* the disc's sea — gradient, still, and the living
+            footage — paints in the underlay SVG and the HTML
+            layer beneath this SVG now (Dec 12, 2026, the iOS
+            fix; see the sea sandwich note above). The water's
+            whole story — the painted passes of Dec 4, 2026
+            and the real water that ended them — still lives
+            in BodyHeartbeat's sea note and lib/sea-assets.ts.
+            This SVG carries the rim light and the land. */}
         <circle
           cx="500"
           cy="500"

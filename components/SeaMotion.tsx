@@ -24,6 +24,15 @@ import { useEffect, useRef, useState } from "react";
  *
  * The hook below is the SeaDisc pattern kept beside it rather
  * than inside it, so the crowned disc's own file is untouched.
+ *
+ * (Dec 12, 2026 — the iOS fix: this file's SeaRect, which
+ * carried the US panel's video in an SVG <foreignObject>,
+ * is retired. iOS Safari cannot be trusted with HTML inside
+ * SVG — see the layer law in components/SeaDisc.tsx. The
+ * panel's water now rides the plain HTML SeaVideo layer
+ * between an underlay SVG and the panel's main SVG, exactly
+ * as the disc's does. The legend strip below was always
+ * plain HTML and never carried the bug.)
  */
 function useSeaMotion(video: string) {
   const [motion, setMotion] = useState(false);
@@ -69,75 +78,6 @@ function useSeaMotion(video: string) {
   };
   const stop = () => setMotion(false);
   return { motion, setVideoRef, stop };
-}
-
-/**
- * The panel's sea: the still as an SVG image, and — for
- * readers who allow motion — the loop itself over it inside
- * the panel's own clip and coordinates, the SeaDisc pattern
- * in a rectangle. The states render above both, opaque; the
- * water lives only in the panel's water.
- */
-export function SeaRect({
-  still,
-  video,
-  x,
-  y,
-  width,
-  height,
-  clipId,
-}: {
-  still: string;
-  video: string;
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-  clipId: string;
-}) {
-  const { motion, setVideoRef, stop } = useSeaMotion(video);
-  return (
-    <>
-      <image
-        href={still}
-        x={x}
-        y={y}
-        width={width}
-        height={height}
-        clipPath={`url(#${clipId})`}
-        preserveAspectRatio="none"
-      />
-      {motion ? (
-        <foreignObject
-          x={x}
-          y={y}
-          width={width}
-          height={height}
-          clipPath={`url(#${clipId})`}
-        >
-          <div style={{ width: "100%", height: "100%", overflow: "hidden" }}>
-            <video
-              ref={setVideoRef}
-              src={video}
-              poster={still}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="auto"
-              onError={stop}
-              style={{
-                display: "block",
-                width: "100%",
-                height: "100%",
-                objectFit: "cover",
-              }}
-            />
-          </div>
-        </foreignObject>
-      ) : null}
-    </>
-  );
 }
 
 /**

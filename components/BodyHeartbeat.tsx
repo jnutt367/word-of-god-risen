@@ -3,9 +3,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import heartbeat from "@/data/heartbeat.json";
 import worldMap from "@/lib/world-map.json";
-import SeaDisc from "@/components/SeaDisc";
+import { SeaVideo } from "@/components/SeaDisc";
 import MapWreath from "@/components/MapWreath";
-import { SeaRect, SeaStripMedia } from "@/components/SeaMotion";
+import { SeaStripMedia } from "@/components/SeaMotion";
 import {
   SEA_STILL,
   SEA_STRIP_STILL,
@@ -4020,6 +4020,74 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
             {/* eslint-enable @next/next/no-img-element */}
             <div className="absolute left-1/2 top-[57.05%] w-[67.26%] -translate-x-1/2 -translate-y-1/2">
           <div className="relative">
+          {/* THE SEA SANDWICH (Dec 12, 2026 — the iOS fix; the
+              layer law lives in components/SeaDisc.tsx): the
+              living water used to ride INSIDE the world SVG
+              below, in a <foreignObject>. iOS Safari renders
+              HTML-in-SVG at its unscaled size and drops the
+              clip, so on a real iPhone the sea ballooned out
+              of the disc and covered the page. The water now
+              rides as three plain stacked layers, and nothing
+              painted has changed: (1) this underlay SVG —
+              the sea's gradient ground and its still frame,
+              native SVG, clipped to the disc's face as
+              always; (2) the HTML video layer — the footage
+              in a world-sized frame (sized and offset by the
+              same pan/zoom the viewBox carries, so it zooms
+              with the map exactly as before), clipped to the
+              face by a CSS circle; (3) the world SVG itself,
+              given position so it paints above both. The
+              gradient and the face clip live in the underlay
+              now — their only painters moved with them. */}
+          <svg
+            viewBox={mapViewBox}
+            aria-hidden="true"
+            focusable="false"
+            className="pointer-events-none absolute inset-0 h-full w-full"
+          >
+            <defs>
+              <radialGradient id="hb-sea" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stopColor="#2a7ab0" />
+                <stop offset="55%" stopColor="#1f6395" />
+                <stop offset="100%" stopColor="#174a73" />
+              </radialGradient>
+              <clipPath id="hb-disc-face">
+                <circle cx="500" cy="500" r="497" />
+              </clipPath>
+            </defs>
+            <circle cx="500" cy="500" r="497" fill="url(#hb-sea)" />
+            <image
+              href={SEA_STILL}
+              x="0"
+              y="0"
+              width="1000"
+              height="1000"
+              clipPath="url(#hb-disc-face)"
+              preserveAspectRatio="none"
+            />
+          </svg>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 overflow-hidden"
+          >
+            <div
+              className="absolute overflow-hidden"
+              style={{
+                width: `${zoom * 100}%`,
+                height: `${zoom * 100}%`,
+                left: `${(-pan.x * zoom) / 10}%`,
+                top: `${(-pan.y * zoom) / 10}%`,
+                clipPath: "circle(49.7% at 50% 50%)",
+                WebkitClipPath: "circle(49.7% at 50% 50%)",
+              }}
+            >
+              <SeaVideo
+                still={SEA_STILL}
+                video={SEA_VIDEO}
+                className="h-full w-full"
+              />
+            </div>
+          </div>
           <svg
             viewBox={mapViewBox}
             aria-hidden="true"
@@ -4036,7 +4104,7 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
             // remain the sure zoom routes. A committed sideways pan
             // still works: pan-y yields vertical scroll to the page
             // and leaves horizontal drags to the page's own handlers.
-            className="w-full select-none"
+            className="relative w-full select-none"
             style={{
               touchAction: "pan-y",
             }}
@@ -4250,17 +4318,12 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   reign ends with honor: it guarded the land
                   through every painted pass, and the land it
                   guarded is the land that stands. */}
-              <radialGradient id="hb-sea" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stopColor="#2a7ab0" />
-                <stop offset="55%" stopColor="#1f6395" />
-                <stop offset="100%" stopColor="#174a73" />
-              </radialGradient>
-              {/* the painted sea's clip — the disc's face
-                  itself, so the texture can never paint past
-                  the rim (Dec 4, 2026) */}
-              <clipPath id="hb-disc-face">
-                <circle cx="500" cy="500" r="497" />
-              </clipPath>
+              {/* the sea's gradient (hb-sea) and the disc's
+                  face clip (hb-disc-face) live in the underlay
+                  SVG above this one now (Dec 12, 2026, the iOS
+                  fix — see the sea sandwich note there); the
+                  long sea story above still tells their whole
+                  history, and their painters moved with them. */}
               {/* the breathing shores' sea mask (Dec 4,
                   2026): a white disc with the land itself
                   cut black, so the shore shimmer can only
@@ -4292,16 +4355,13 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                 (lifted a touch, 0.18 → 0.25, in the Nov 1, 2026
                 presence pass below, so the disc reads as a disc
                 at phone width) */}
-            <circle cx="500" cy="500" r="497" fill="url(#hb-sea)" />
-            {/* the real water (Dec 4, 2026 — see the sea
-                note in defs and lib/sea-assets.ts): a still
-                frame of the footage stands over the gradient,
-                and the footage itself plays over the still,
-                under every land and light; it zooms with the
-                disc because it lives in the disc's own
-                coordinates, and the gradient beneath shows
-                until it loads */}
-            <SeaDisc still={SEA_STILL} video={SEA_VIDEO} clipId="hb-disc-face" />
+            {/* the sea itself — gradient, still, and the
+                living footage — paints in the underlay SVG
+                and the HTML layer beneath this SVG now
+                (Dec 12, 2026, the iOS fix; the sea's whole
+                story still lives in the note in defs above
+                and in lib/sea-assets.ts). This SVG carries
+                the rim and the world above the water. */}
             <circle
               cx="500"
               cy="500"
@@ -6720,6 +6780,57 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
           </div>
             </div>
           </div>
+          {/* Day stepping (Oct 24, 2026) — one slim row in the
+              card's own language: step back a day, step forward,
+              and a quiet way home to today. It renders only while
+              the live record is flowing and holds more than today
+              alone; the map above answers each step from that
+              day's own rows in the history. (Moved Dec 12, 2026
+              — Jason: the row stood under the caption, where by
+              the time a reader reached it the map was already
+              scrolled past; it stands directly under the framed
+              map now, in the map's own moment. The phone zoom
+              row below follows it, ahead of the words.) */}
+          {browsingAvailable && (
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+              <button
+                type="button"
+                onClick={() => stepDay(-1)}
+                disabled={!canStepBack}
+                aria-label="Show the previous day on the map"
+                className="min-h-11 rounded-full border border-gold-500/25 bg-vineyard-950/60 px-4 py-2 text-sm text-cream-100 transition-colors hover:border-gold-400/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300 disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                ‹ Previous day
+              </button>
+              <span
+                aria-live="polite"
+                className="min-w-44 text-center text-sm font-semibold text-cream-50"
+              >
+                {browsedDay
+                  ? `${weekdayOf(shownDate)}, ${longDate(shownDate)}`
+                  : `Today — ${weekdayOf(shownDate)}, ${longDate(shownDate)}`}
+              </span>
+              <button
+                type="button"
+                onClick={() => stepDay(1)}
+                disabled={!canStepForward}
+                aria-label="Show the next day on the map"
+                className="min-h-11 rounded-full border border-gold-500/25 bg-vineyard-950/60 px-4 py-2 text-sm text-cream-100 transition-colors hover:border-gold-400/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300 disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                Next day ›
+              </button>
+              {browsedDay && (
+                <button
+                  type="button"
+                  onClick={() => setSelectedDate(null)}
+                  aria-label="Return the map to today"
+                  className="min-h-11 rounded-full border border-cream-100/20 px-4 py-2 text-sm text-sage-300 transition-colors hover:border-gold-400/60 hover:text-cream-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300"
+                >
+                  Today
+                </button>
+              )}
+            </div>
+          )}
           {/* Zoom controls, phone seat (Dec 1, 2026 — Jason, on
               his phone: the overlay stack "kind of cover[s] up
               the map" when he shows the app to people). On phone
@@ -6889,52 +7000,6 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               ? " A warm, candle-like light rests on the Philippines — praying for you: it marks prayer, not a count."
               : ""}
           </p>
-          {/* Day stepping (Oct 24, 2026) — one slim row under the
-              caption, in the card's own language: step back a day,
-              step forward, and a quiet way home to today. It renders
-              only while the live record is flowing and holds more
-              than today alone; the map above answers each step from
-              that day's own rows in the history. */}
-          {browsingAvailable && (
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-              <button
-                type="button"
-                onClick={() => stepDay(-1)}
-                disabled={!canStepBack}
-                aria-label="Show the previous day on the map"
-                className="min-h-11 rounded-full border border-gold-500/25 bg-vineyard-950/60 px-4 py-2 text-sm text-cream-100 transition-colors hover:border-gold-400/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300 disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                ‹ Previous day
-              </button>
-              <span
-                aria-live="polite"
-                className="min-w-44 text-center text-sm font-semibold text-cream-50"
-              >
-                {browsedDay
-                  ? `${weekdayOf(shownDate)}, ${longDate(shownDate)}`
-                  : `Today — ${weekdayOf(shownDate)}, ${longDate(shownDate)}`}
-              </span>
-              <button
-                type="button"
-                onClick={() => stepDay(1)}
-                disabled={!canStepForward}
-                aria-label="Show the next day on the map"
-                className="min-h-11 rounded-full border border-gold-500/25 bg-vineyard-950/60 px-4 py-2 text-sm text-cream-100 transition-colors hover:border-gold-400/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300 disabled:cursor-not-allowed disabled:opacity-40"
-              >
-                Next day ›
-              </button>
-              {browsedDay && (
-                <button
-                  type="button"
-                  onClick={() => setSelectedDate(null)}
-                  aria-label="Return the map to today"
-                  className="min-h-11 rounded-full border border-cream-100/20 px-4 py-2 text-sm text-sage-300 transition-colors hover:border-gold-400/60 hover:text-cream-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300"
-                >
-                  Today
-                </button>
-              )}
-            </div>
-          )}
           {/* The tending note (Jason, Oct 23, 2026): while the live
               count is unreachable and the card stands on its resting
               snapshot, readers are told plainly that the lights are
@@ -7226,40 +7291,87 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
             A closer look: the United States
           </h3>
           <figure role="img" aria-label={closerLookLabel} className="mt-4">
+            {/* THE PANEL'S SEA SANDWICH (Dec 12, 2026 — the
+                iOS fix, the disc's own pattern; the layer law
+                lives in components/SeaDisc.tsx): the panel's
+                water used to ride inside the SVG below in a
+                <foreignObject> (SeaRect), which iOS Safari
+                renders unclipped at its unscaled size. The
+                panel now stacks the same three plain layers:
+                this underlay SVG (the panel's gradient and
+                still, native SVG), the HTML video layer, and
+                the states' SVG above, given position so it
+                paints last. The gradient and the sea clip
+                live in the underlay — their only painters
+                moved with them. Nothing painted has changed.
+                The three layers ride in their own relative
+                wrapper, so the absolute layers size to the
+                panel's box alone — never to the figure,
+                whose figcaption stands below the panel. */}
+            <div className="relative">
             <svg
               viewBox={US_PANEL_VIEWBOX}
               aria-hidden="true"
               focusable="false"
-              className="w-full"
+              className="pointer-events-none absolute inset-0 h-full w-full"
             >
               <defs>
-                <filter id="hb-soft-us" x="-40%" y="-40%" width="180%" height="180%">
-                  <feGaussianBlur stdDeviation="7" />
-                </filter>
-                {/* the panel's own sea (third pass, Nov 1,
-                    2026): the disc's ocean gradient — the same
-                    three stops, #2a7ab0 at the heart → #1f6395
-                    → #174a73 at the rim — expressed in the
-                    panel's own coordinates (userSpaceOnUse,
-                    centered on the viewBox, r=94 so the corners
-                    reach the rim stop and meet the panel's
-                    rim-blue ground without a seam) */}
                 <radialGradient id="hb-sea-us" gradientUnits="userSpaceOnUse" cx="345.5" cy="476" r="94">
                   <stop offset="0%" stopColor="#2a7ab0" />
                   <stop offset="55%" stopColor="#1f6395" />
                   <stop offset="100%" stopColor="#174a73" />
                 </radialGradient>
-                {/* the painted sea's clip for the panel — the
-                    sea rect itself, so the texture can never
-                    paint past the map's edge (Dec 4, 2026) */}
                 <clipPath id="hb-us-sea-clip">
                   <rect x="267" y="426" width="157" height="100" />
                 </clipPath>
               </defs>
-              {/* the ocean inside the panel's map — an
-                  unrotated rect in panel space behind the
-                  rotated states (third pass, Nov 1, 2026) */}
               <rect x="267" y="426" width="157" height="100" fill="url(#hb-sea-us)" />
+              <image
+                href={SEA_US_STILL}
+                x="267"
+                y="426"
+                width="157"
+                height="100"
+                clipPath="url(#hb-us-sea-clip)"
+                preserveAspectRatio="none"
+              />
+            </svg>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 overflow-hidden"
+            >
+              <SeaVideo
+                still={SEA_US_STILL}
+                video={SEA_US_VIDEO}
+                className="h-full w-full"
+              />
+            </div>
+            <svg
+              viewBox={US_PANEL_VIEWBOX}
+              aria-hidden="true"
+              focusable="false"
+              className="relative w-full"
+            >
+              <defs>
+                <filter id="hb-soft-us" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="7" />
+                </filter>
+                {/* the panel's own sea gradient (hb-sea-us —
+                    the disc's ocean gradient in the panel's
+                    own coordinates, third pass, Nov 1, 2026)
+                    and the sea clip (hb-us-sea-clip) live in
+                    the underlay SVG above this one now
+                    (Dec 12, 2026, the iOS fix — see the sea
+                    sandwich note there); their painters moved
+                    with them. */}
+              </defs>
+              {/* the ocean inside the panel's map — the
+                  gradient rect, the still, and (since later
+                  Dec 4, 2026) the moving water — paints in
+                  the underlay SVG and the HTML layer beneath
+                  this SVG now (Dec 12, 2026, the iOS fix; see
+                  the sea sandwich note above the figure). The
+                  painted water's own history stands below. */}
               {/* the painted water in the panel (Dec 4, 2026 —
                   Jason: "make the water the same on the US
                   version"): the disc's refined painted sea,
@@ -7303,15 +7415,11 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                   — the water lives only in the panel's
                   water, and no state ever shows it
                   through.) */}
-              <SeaRect
-                still={SEA_US_STILL}
-                video={SEA_US_VIDEO}
-                x={267}
-                y={426}
-                width={157}
-                height={100}
-                clipId="hb-us-sea-clip"
-              />
+              {/* (Dec 12, 2026: the SeaRect that stood here —
+                  the still and the loop inside this SVG — is
+                  retired with the iOS fix; both paint beneath
+                  this SVG now, in the underlay and the HTML
+                  layer. The states above never moved.) */}
               <g transform={US_PANEL_TRANSFORM}>
                 {/* every mainland state + DC, quiet — the same
                     dark earth the disc's land wears (third
@@ -7608,6 +7716,7 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                     drawing is gone. */}
               </g>
             </svg>
+            </div>
             <figcaption className="mt-3 text-center text-sm text-sage-300">
               The same states, closer — recorded state by state.
             </figcaption>
