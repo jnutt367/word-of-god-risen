@@ -38,7 +38,15 @@ import { onNarrationChange } from "@/lib/narration-bus";
  *    layer together — one listener-chosen level under everything,
  *    ducking included, so the Word's duck is always the same share
  *    of the level the listener picked. At 100% the mix is exactly
- *    the crowned levels; the slider only ever turns them down.
+ *    the crowned levels; the slider only ever turns them down. The
+ *    slider itself lives behind a small speaker toggle in the pill
+ *    (Jason's fix, Dec 11, 2026): the pill's idle face is one slim
+ *    row in every state, and the slider row opens only while the
+ *    listener is using it — a tap on the toggle, a tap anywhere
+ *    else, or ~5 idle seconds closes it again. A listener who has
+ *    never saved a level stands at the 100% default; the stored
+ *    value, when one exists, is the slider's position and the
+ *    applied gain alike — the two are one state, never two.
  *  - All three choices persist on the listener's own device.
  *  - Under Scripture the mix ducks (bed ~0.30, layer ~0.08) so the
  *    Word stays intelligible and foremost, and rises again when the
@@ -168,6 +176,7 @@ export default function HouseSound() {
   const [soundOn, setSoundOn] = useState(false);
   const [pulseOn, setPulseOn] = useState(true);
   const [volume, setVolume] = useState(100);
+  const [volOpen, setVolOpen] = useState(false);
   const [busDuck, setBusDuck] = useState(false);
   const [domDuck, setDomDuck] = useState(false);
   const ducked = busDuck || domDuck;
@@ -179,6 +188,8 @@ export default function HouseSound() {
   const layerBeatRef = useRef(-1);
   const intervalsRef = useRef<ReturnType<typeof setInterval>[]>([]);
   const armedRef = useRef<(() => void) | null>(null);
+  const pillRef = useRef<HTMLDivElement | null>(null);
+  const volTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Mirrors the engine reads every tick (refs, so the 100 ms mix
   // loop never waits on a render). Synced after every render.
@@ -392,9 +403,15 @@ export default function HouseSound() {
     try {
       sound = localStorage.getItem(SOUND_KEY) === "on";
       pulse = localStorage.getItem(PULSE_KEY) !== "off";
-      const storedVol = Number(localStorage.getItem(VOLUME_KEY));
-      if (Number.isFinite(storedVol) && storedVol >= 0 && storedVol <= 100) {
-        vol = storedVol;
+      // A missing key must mean "never chosen" — the 100% default —
+      // never 0: Number(null) is 0, which once silently stood a
+      // listener who had never touched the slider at 0%.
+      const rawVol = localStorage.getItem(VOLUME_KEY);
+      if (rawVol !== null) {
+        const storedVol = Number(rawVol);
+        if (Number.isFinite(storedVol) && storedVol >= 0 && storedVol <= 100) {
+          vol = storedVol;
+        }
       }
     } catch {
       /* storage unavailable: defaults stand */
@@ -475,6 +492,42 @@ export default function HouseSound() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [bedUrl]);
 
+  /* ---------------- the volume row's brief visit --------------------
+     The slider row is an overlay errand, never a resident: while it
+     is open, a tap anywhere outside the pill closes it, and ~5
+     seconds without a touch inside the pill closes it too (any
+     touch inside — a drag of the slider included — restarts the
+     clock; see the controls below). The pill is fixed, so opening
+     or closing the row never moves the page under it. */
+
+  const clearVolTimer = () => {
+    if (volTimerRef.current) {
+      clearTimeout(volTimerRef.current);
+      volTimerRef.current = null;
+    }
+  };
+
+  const armVolTimer = () => {
+    clearVolTimer();
+    volTimerRef.current = setTimeout(() => setVolOpen(false), 5000);
+  };
+
+  useEffect(() => {
+    if (!volOpen) return;
+    armVolTimer();
+    const onDown = (e: PointerEvent) => {
+      if (pillRef.current && !pillRef.current.contains(e.target as Node)) {
+        setVolOpen(false);
+      }
+    };
+    document.addEventListener("pointerdown", onDown, true);
+    return () => {
+      document.removeEventListener("pointerdown", onDown, true);
+      clearVolTimer();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [volOpen]);
+
   /* ---------------- diagnostics for the playtest -------------------- */
 
   useEffect(() => {
@@ -532,7 +585,10 @@ export default function HouseSound() {
       /* ignore */
     }
     if (next) startAudio();
-    else stopAudio();
+    else {
+      setVolOpen(false);
+      stopAudio();
+    }
   };
 
   const togglePulse = () => {
@@ -548,11 +604,16 @@ export default function HouseSound() {
   const changeVolume = (next: number) => {
     setVolume(next);
     volumeRef.current = next / 100;
+    armVolTimer(); // a drag is a touch — the row stays while it is used
     try {
       localStorage.setItem(VOLUME_KEY, String(next));
     } catch {
       /* the choice lives for this visit only */
     }
+  };
+
+  const toggleVolumeRow = () => {
+    setVolOpen((open) => !open);
   };
 
   if (suppressed) return null;
@@ -564,13 +625,17 @@ export default function HouseSound() {
 
   return (
     <div
+      ref={pillRef}
       className="fixed right-3 top-[4.5rem] z-40 sm:right-4"
       role="group"
       aria-label="House sound — the music bed and its pulse"
+      onPointerDown={() => {
+        if (volOpen) armVolTimer();
+      }}
     >
       <div
         className={`flex flex-col gap-1 border border-gold-500/30 bg-vineyard-950/90 p-1 shadow-lg shadow-black/30 backdrop-blur ${
-          soundOn ? "rounded-3xl" : "rounded-full"
+          volOpen ? "rounded-3xl" : "rounded-full"
         }`}
       >
         <div className="flex items-center gap-1">
@@ -592,9 +657,35 @@ export default function HouseSound() {
           >
             Pulse: {pulseOn ? "On" : "Off"}
           </button>
+          <button
+            type="button"
+            aria-label="Volume"
+            aria-expanded={volOpen}
+            aria-controls="house-volume-row"
+            onClick={toggleVolumeRow}
+            className={`${btn} px-2.5 ${volOpen ? onCls : offCls}`}
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className="h-[18px] w-[18px]"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none" />
+              <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+              <path d="M18.4 5.6a9 9 0 0 1 0 12.8" />
+            </svg>
+          </button>
         </div>
-        {soundOn && (
-          <div className="flex items-center gap-2 px-3 pb-1.5 pt-0.5">
+        {volOpen && (
+          <div
+            id="house-volume-row"
+            className="flex items-center gap-2 px-3 pb-1.5 pt-0.5"
+          >
             <label
               htmlFor="house-volume"
               className="text-[12px] font-semibold text-sage-300"
