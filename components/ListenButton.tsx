@@ -165,6 +165,13 @@ export default function ListenButton({
     }
   };
   const panelRef = useRef<HTMLDivElement>(null);
+  // Mirror of `status` for the once-attached audio element handlers:
+  // they must read the CURRENT status, never the render that created
+  // them (same pattern as chapterRef / endedRef above).
+  const statusRef = useRef<Status>("idle");
+  useEffect(() => {
+    statusRef.current = status;
+  }, [status]);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const ambientRef = useRef<HTMLAudioElement | null>(null);
   // Bible Heartbeat "listened through": the stretch of the chapter
@@ -471,9 +478,38 @@ export default function ListenButton({
     }
     audioRef.current = null;
     stopAmbient();
+    // The phone's own media controls (lock screen, notification,
+    // headset) let go too — a stopped chapter leaves nothing behind
+    // for them to act on.
+    clearMediaSession();
     setStatus("idle");
     setProgress(0);
     endedRef.current?.(false);
+  };
+
+  /** Release the phone's media-control surface (see the Media
+   *  Session block below). Guarded and silent: it is a courtesy
+   *  surface, and its absence must never break stopping. */
+  const clearMediaSession = () => {
+    try {
+      if (typeof navigator === "undefined" || !("mediaSession" in navigator))
+        return;
+      const ms = navigator.mediaSession;
+      ms.playbackState = "none";
+      ms.metadata = null;
+      for (const action of [
+        "play",
+        "pause",
+        "stop",
+        "seekto",
+        "seekbackward",
+        "seekforward",
+      ] as const) {
+        ms.setActionHandler(action, null);
+      }
+    } catch {
+      /* media controls are a courtesy — never break stopping */
+    }
   };
 
   /* ---------------- warm ambient bed ---------------- */
@@ -551,6 +587,7 @@ export default function ListenButton({
       a.onloadedmetadata = () => setDuration(a!.duration || 0);
       a.ontimeupdate = () => {
         setProgress(a!.currentTime || 0);
+        syncMsPosition(a!);
         // Bible Heartbeat "listened through": follow the playhead as
         // one continuous segment. While it advances at the speed of
         // real time it is genuinely sounding. A jump the clock cannot
@@ -607,6 +644,27 @@ export default function ListenButton({
       a.onpause = () => {
         // The sound stopped here — close the segment where it stopped.
         flushRef.current(a!.currentTime || 0);
+        // Keep the buttons honest (Dec 12, 2026): if the element was
+        // paused from OUTSIDE this player — the phone's own media
+        // controls, a headset, an interruption — the status follows
+        // the sound, so the button never says "Pause" over silence
+        // (tapping it then would pause a paused element and leave the
+        // listener with no working control). Our own pause sets the
+        // status first, so this only fires for outside pauses. The
+        // audioRef guard keeps stopAll's teardown pause (which nulls
+        // the ref) from resurrecting a "paused" state over "idle".
+        if (audioRef.current === a && statusRef.current === "playing") {
+          ambientPause();
+          setStatus("paused");
+        }
+      };
+      a.onplaying = () => {
+        // The mirror image: an outside resume (media controls again)
+        // while our status still says paused — follow the sound.
+        if (audioRef.current === a && statusRef.current === "paused") {
+          ambientPlay();
+          setStatus("playing");
+        }
       };
       a.onended = () => {
         setStatus("idle");
@@ -665,7 +723,46 @@ export default function ListenButton({
     if (!a) return;
     a.currentTime = Math.min(Math.max(0, to), a.duration || to);
     setProgress(a.currentTime);
+    syncMsPosition(a);
   };
+
+  /* ---------------- the phone's own media controls ----------------
+   * Media Session (Dec 12, 2026): while a chapter sounds, the phone
+   * itself offers the controls — lock screen, notification shade,
+   * headset buttons. Without this the listener truly had NO control
+   * once the screen slept or they stepped away from the page: the
+   * only buttons lived on a web page they could no longer see. The
+   * handlers call this player's own toggle / stop / seek (through a
+   * ref, so they never act on a stale render), and the position
+   * state below keeps the phone's own scrub bar honest. MP3 path
+   * only — the device-voice fallback has no seekable element. */
+  const msPosSecRef = useRef(-1);
+  const syncMsPosition = (a: HTMLAudioElement) => {
+    try {
+      if (typeof navigator === "undefined" || !("mediaSession" in navigator))
+        return;
+      const d = a.duration;
+      if (!isFinite(d) || d <= 0) return;
+      const sec = Math.floor(a.currentTime);
+      if (sec === msPosSecRef.current) return; // once a second is plenty
+      msPosSecRef.current = sec;
+      navigator.mediaSession.setPositionState({
+        duration: d,
+        position: Math.min(Math.max(0, a.currentTime), d),
+        playbackRate: a.playbackRate && a.playbackRate > 0 ? a.playbackRate : 1,
+      });
+    } catch {
+      /* position state is a courtesy — never break playback */
+    }
+  };
+  /** The control surface the Media Session handlers act through —
+   *  refreshed every render so the phone's buttons always reach the
+   *  current chapter's player. */
+  const mediaCtlRef = useRef<{
+    toggle: () => void;
+    stop: () => void;
+    seekBy: (delta: number) => void;
+  }>({ toggle: () => {}, stop: () => {}, seekBy: () => {} });
 
   /* ---------------- TTS fallback path ---------------- */
 
@@ -868,6 +965,55 @@ export default function ListenButton({
   // so the button is never missing. If TTS is unsupported and there's no
   // MP3, render nothing (previous behavior).
   const useMp3 = typeof mp3Url === "string";
+
+  const toggle = () => (useMp3 ? toggleMp3(mp3Url as string) : toggleTts());
+
+  // Keep the phone's media controls aimed at this chapter's player.
+  // (Declared above the early return below — hooks must run on every
+  // render, in the same order, even while the manifest is loading.)
+  useEffect(() => {
+    mediaCtlRef.current = {
+      toggle,
+      stop: stopAll,
+      seekBy: (delta: number) => {
+        const a = audioRef.current;
+        if (a) seekMp3((a.currentTime || 0) + delta);
+      },
+    };
+  });
+
+  // Publish the chapter to the phone's media controls while it is
+  // the sounding (or paused) chapter; stopAll clears the surface.
+  useEffect(() => {
+    if (!useMp3 || status === "idle") return;
+    if (typeof navigator === "undefined" || !("mediaSession" in navigator))
+      return;
+    const ms = navigator.mediaSession;
+    try {
+      ms.metadata = new MediaMetadata({
+        title: `${bookTitle} ${chapterNum}`,
+        artist: "Grandpa Teddy",
+        album: "Word of God Risen",
+      });
+      ms.playbackState = status === "playing" ? "playing" : "paused";
+      ms.setActionHandler("play", () => mediaCtlRef.current.toggle());
+      ms.setActionHandler("pause", () => mediaCtlRef.current.toggle());
+      ms.setActionHandler("stop", () => mediaCtlRef.current.stop());
+      ms.setActionHandler("seekto", (details) => {
+        if (typeof details.seekTime === "number") seekMp3(details.seekTime);
+      });
+      ms.setActionHandler("seekbackward", (details) =>
+        mediaCtlRef.current.seekBy(-(details.seekOffset || 10))
+      );
+      ms.setActionHandler("seekforward", (details) =>
+        mediaCtlRef.current.seekBy(details.seekOffset || 10)
+      );
+    } catch {
+      /* media controls are a courtesy — never break listening */
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [useMp3, status, bookTitle, chapterNum]);
+
   if (!useMp3 && !canListen) return null;
 
   const btn =
@@ -875,7 +1021,6 @@ export default function ListenButton({
   const label =
     status === "playing" ? "Pause" : status === "paused" ? "Resume" : "Listen";
   const icon = status === "playing" ? "⏸" : status === "paused" ? "▶" : "🔊";
-  const toggle = () => (useMp3 ? toggleMp3(mp3Url as string) : toggleTts());
 
   const listenAriaLabel =
     status === "playing"
@@ -1039,6 +1184,31 @@ export default function ListenButton({
                 className="h-1 min-w-0 flex-1 cursor-pointer appearance-none rounded-full bg-[var(--reader-line)] accent-[var(--reader-verse-num)]"
               />
               <span aria-hidden="true" className="text-base leading-none">🔊</span>
+            </div>
+          )}
+          {/* The chapter's seek bar, kept in reach (Dec 12, 2026):
+              the same slider the top-of-page cluster carries, in the
+              bar that stays with the reader — until now a listener
+              scrolled into the chapter had no way to move within the
+              reading or even see where they were in it. */}
+          {useMp3 && status !== "idle" && duration > 0 && (
+            <div className="flex w-full items-center gap-2.5 rounded-full border border-[var(--reader-line)] bg-[var(--reader-card)] px-4 py-2.5 shadow-lg">
+              <span className="tabular-nums text-xs text-[var(--reader-muted)]">
+                {fmt(progress)}
+              </span>
+              <input
+                type="range"
+                min={0}
+                max={duration}
+                step={0.5}
+                value={Math.min(progress, duration)}
+                onChange={(e) => seekMp3(parseFloat(e.target.value))}
+                aria-label="Seek"
+                className="h-1 min-w-0 flex-1 cursor-pointer appearance-none rounded-full bg-[var(--reader-line)] accent-[var(--reader-verse-num)]"
+              />
+              <span className="tabular-nums text-xs text-[var(--reader-muted)]">
+                {fmt(duration)}
+              </span>
             </div>
           )}
           <div className="flex w-full items-center gap-2">

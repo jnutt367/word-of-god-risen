@@ -447,11 +447,16 @@ export default function AskTeddy() {
   const chrome = TEDDY_FACES[chromeFace];
 
   return (
-    /* On reader pages Teddy lifts his bubble (bottom-32) so he never
-     * sits on the floating Listen bar at the foot of the chapter. */
+    /* On reader pages Teddy lifts his bubble so he never sits on
+     * the floating Listen bar at the foot of the chapter. The lift
+     * clears the bar at its TALLEST — while a chapter plays it
+     * stands ~272px (volume row, seek row, buttons, helper links);
+     * the old bottom-32 lift was measured against the idle bar and
+     * left Teddy's bubble covering the bar's Music button whenever
+     * the reading played (Dec 12, 2026). */
     <div
       className={`pointer-events-none fixed right-5 z-50 flex flex-col items-end gap-3 ${
-        onReaderPage ? "bottom-32" : "bottom-5"
+        onReaderPage ? "bottom-[18rem]" : "bottom-5"
       }`}
     >
       {/* Chat panel — the open marker below is how the homepage's
