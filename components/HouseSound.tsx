@@ -26,6 +26,12 @@ import { onNarrationChange } from "@/lib/narration-bus";
  * its character (kick, sub, hat ticks, sparse arp) unchanged, its
  * clock married to the tune. Flip the one flag and the crowned bed
  * and its crowned pulse pairing return exactly as crowned.
+ * (Dec 13, 2026: Jason moved the trial seat itself to the 1995
+ * U.S. Air Force Concert Band + Pipe Band "Amazing Grace" — a
+ * public-domain federal recording — with the pulse kept and
+ * re-gridded to the band; see the seat constants and USAF_PULSE
+ * below. Gentle V3 steps aside, its file kept, and returns to the
+ * seat on the documented revert.)
  *
  * The listener's desire governs, exactly as ruled:
  *  - Default OFF. No sound ever starts uninvited; the first start
@@ -73,16 +79,39 @@ const VOLUME_KEY = "wogr:house-volume";
 const HINT_KEY = "wogr:house-volume-hint";
 const BED_URL = "/audio/ambient-channel.mp3";
 
-/* TRIAL BED — "Amazing Grace", Gentle V3 (Jason's ruling, Dec 10,
- * 2026: "I like the gentle version 3 — let's replace that for the
- * music bed"; scope, by his word the same night: EVERYWHERE). While
- * TRIAL_BED is true, every page sounds Gentle V3 through this same
- * system — same switches, same ducking, same levels — and the pulse
- * re-grids to the song (GENTLE_PULSE below). Set TRIAL_BED to false
- * and the crowned bed + crowned pulse return everywhere, exactly as
- * crowned Nov 30, 2026 — nothing else moves. The Christmas "Joy to
- * the World" file stays in public/audio/, unselected, if Jason
- * wants it back in a seat.
+/* TRIAL BED — the seat, its occupants, and the way back.
+ *
+ * First occupant (Jason's ruling, Dec 10, 2026: "I like the gentle
+ * version 3 — let's replace that for the music bed"; scope, by his
+ * word the same night: EVERYWHERE): our own "Amazing Grace"
+ * (Gentle V3). While TRIAL_BED is true, every page sounds the
+ * trial bed through this same system — same switches, same
+ * ducking, same levels — and the pulse re-grids to the bed in the
+ * seat (its profile below). The Christmas "Joy to the World" file
+ * stays in public/audio/, unselected, if Jason wants it back in
+ * a seat.
+ *
+ * Second occupant (Jason's ruling, Dec 13, 2026: "Let's use the
+ * third one — that third one sounds marvelous for the app", and
+ * the Pulse stays, adding behind it): the U.S. Air Force Concert
+ * Band + Pipe Band "Amazing Grace" (1995; bagpipe soloist SrA
+ * John Davis) — a public-domain U.S. federal recording, verified
+ * clean end to end (no jet, no rumble). The asset in
+ * public/audio/amazing-grace-usaf-1995.mp3 is the whole
+ * performance built into a seamless loop of exactly 231 beats
+ * (77 bars, 225.100 s): the solo-pipes opening stands intact at
+ * the top, the full band swells through the middle, the solo tail
+ * decays to silence and breathes back into the opening, and the
+ * file is levelled to Gentle V3's own working level (−14.1 LUFS;
+ * V3 measures −14.0). Gentle V3's file stays in public/audio/,
+ * unselected — it stepped aside; it was not deleted.
+ *
+ * THE WAY BACK, in order: (1) Gentle V3's seat — set TRIAL_BED_URL
+ * back to GENTLE_BED_URL below and the PULSE_PROFILE trial arm
+ * back to GENTLE_PULSE; the seat stands exactly as it stood
+ * Dec 10–13, 2026. (2) The crowned state — set TRIAL_BED to
+ * false; the crowned bed + crowned pulse return everywhere,
+ * exactly as crowned Nov 30, 2026 — nothing else moves.
  *
  * ONE EXCEPTION, reserved (Jason's standing ruling, Dec 10, 2026):
  * the birth chapters — Matthew 1–2 and Luke 1–2 (reader routes
@@ -92,7 +121,9 @@ const BED_URL = "/audio/ambient-channel.mp3";
  * crowned Silent Night is ready, its route check belongs in the
  * bedUrl selection below, AHEAD of this trial selection, so the
  * trial bed never claims those chapters. */
-const TRIAL_BED_URL = "/audio/amazing-grace-gentle-v3.mp3";
+const GENTLE_BED_URL = "/audio/amazing-grace-gentle-v3.mp3";
+const USAF_BED_URL = "/audio/amazing-grace-usaf-1995.mp3";
+const TRIAL_BED_URL = USAF_BED_URL;
 const TRIAL_BED = true;
 
 /* The game's measured grid and proven mix levels (game.js mixTick):
@@ -147,7 +178,40 @@ const GENTLE_PULSE: PulseProfile = {
   arpNotes: [220.0, 277.18, 329.63, 440.0, 493.88], // A3 C#4 E4 A4 B4
   subFreq: 55.0, // A1
 };
-const PULSE_PROFILE: PulseProfile = TRIAL_BED ? GENTLE_PULSE : CROWNED_PULSE;
+/* USAF_PULSE marries the same layer character to the 1995 Air
+ * Force band, measured from the recording itself (Dec 13, 2026):
+ * 61.573 BPM, 3/4, B-flat major — the pipes' own key (chroma
+ * correlation 0.92+ in every section). The performance is human
+ * and breathes: per-beat intervals hold within ~16 ms, but the
+ * band leans ahead through the great climax (~100–155 s) and
+ * settles back, so no fixed grid can be everywhere at once. The
+ * grid is therefore fitted weighted to the exposed solo pipes —
+ * the head and the tail, where the pulse is most heard — where it
+ * sits within ~0.15 s of the piper's beat; in the climax, where
+ * the offset grows toward ~0.5 s, the full band's own drums mask
+ * the soft layer. The loop file is built on this grid: a 0.300 s
+ * head pad places the performance's tracked beats on the grid
+ * beats, the downbeats (strongest bass-drum class, the band
+ * section measured) fall on beats 2, 5, 8, …, the sub speaks B♭1
+ * there, the hats tick the off-beats, and the arp offers a
+ * B♭-major note every 6 beats (two bars) on the second bar's
+ * downbeat — the same musical choice GENTLE_PULSE made for the
+ * same hymn. The file is exactly 231 beats long, so the grid
+ * crosses the loop wrap unbroken. */
+const USAF_PULSE: PulseProfile = {
+  beat: 60 / 61.5726,
+  barMod: 3,
+  barAt: 2,
+  arpMod: 6,
+  arpAt: 5,
+  arpNotes: [233.08, 293.66, 349.23, 466.16, 523.25], // Bb3 D4 F4 Bb4 C5
+  subFreq: 58.27, // Bb1
+};
+/* The trial arm follows the seat: USAF_PULSE while the Air Force
+ * band holds it. On the documented revert to Gentle V3's seat,
+ * this arm returns to GENTLE_PULSE beside TRIAL_BED_URL's return
+ * to GENTLE_BED_URL. */
+const PULSE_PROFILE: PulseProfile = TRIAL_BED ? USAF_PULSE : CROWNED_PULSE;
 
 declare global {
   interface Window {
