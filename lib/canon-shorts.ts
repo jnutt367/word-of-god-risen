@@ -59,6 +59,7 @@ export const CANON_SHORT_IDS: readonly string[] = [
   "cCTtwhthMgU", // Jesus Heals a Leper | Mark 1:40-42 (Film Clip)
   "h4o3LHT0YWU", // The Baptism of Jesus | Mark 1:9-11 (Film Clip)
   "1L4wwXMXBm0", // Jesus Calls His First Disciples | Mark 1:16-18 (Film Clip)
+  "WCWv1YzgdLA", // The Promise | Isaiah 9:6 — Christmas at the Farm (published Dec 14, 2026; the first Christmas door; English and Cebuano caption tracks verified serving before the public flip)
 ];
 
 const CANON_SET = new Set(CANON_SHORT_IDS);

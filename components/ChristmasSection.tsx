@@ -103,6 +103,30 @@ export default function ChristmasSection() {
             before its film is live (a tile for an unpublished
             film would be a lie, the same law the Bible Month
             watch row keeps). */}
+
+        {/* The Promise — the first Christmas film, published
+            Dec 14, 2026; its Short door, in the same card style. */}
+        <Link
+          href="https://www.youtube.com/shorts/WCWv1YzgdLA"
+          aria-label="The Promise — watch the film"
+          className="flex items-center gap-4 rounded-2xl border border-gold-400/60 bg-vineyard-900 px-5 py-5 transition-colors hover:border-gold-300 hover:bg-vineyard-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300 sm:gap-5 sm:px-6"
+        >
+          <Image
+            src="/images/truvine-emblem.png"
+            alt=""
+            width={249}
+            height={192}
+            className="h-11 w-auto shrink-0 sm:h-12"
+          />
+          <span>
+            <span className="block font-display text-xl leading-snug text-cream-50 sm:text-2xl">
+              The Promise
+            </span>
+            <span className="mt-0.5 block text-sm text-sage-300">
+              Isaiah 9:6 — watch the film
+            </span>
+          </span>
+        </Link>
       </div>
     </section>
   );
