@@ -718,7 +718,27 @@ const MAP_SCALE = 1.09;
  *  ≈ 65 sheet px from rim to the wreath's body, the
  *  farthest coast ≈ 100 sheet px from the needles, no
  *  land covered. The ring's geometry and the sheet
- *  measurements stand in components/MapWreath.tsx. */
+ *  measurements stand in components/MapWreath.tsx.
+ *
+ *  THE ROUND WREATH (Dec 15, 2026, later still — Jason
+ *  named the two faults himself, on his own phone
+ *  screenshot of the padded build: "the top and bottom
+ *  edges of this wreath are clipped off so it looks
+ *  like it got cut off with scissors, and the inner
+ *  ring between the actual map and the wreath is still
+ *  green — fill that with the map"): the pole cap is
+ *  retired — the ring is round on every ray, sized and
+ *  seated to FIT the panel space between the cartouche
+ *  and the paragraph instead of being flattened into
+ *  it — and the seat widens once more (w-[49.9%] →
+ *  w-[51.5%], centre unmoved) until the disc's rim
+ *  meets the wreath's inner edge all the way around:
+ *  no sheet shows between the map and the greenery,
+ *  the ocean runs right up to the pine, and the
+ *  greenery's body still starts ≈ 28 sheet px beyond
+ *  the farthest coast, so no land is covered. The
+ *  ring's geometry and the sheet measurements stand
+ *  in components/MapWreath.tsx. */
 const SEASONAL_MAP_WREATH = true;
 
 /** A CLOSER LOOK (Oct 29, 2026, Jason's crown — built first as a
@@ -4080,7 +4100,7 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               style={{ left: "89.1414%", top: "90.9978%" }}
             />
             {/* eslint-enable @next/next/no-img-element */}
-            <div className="absolute left-1/2 top-[57.05%] w-[49.9%] -translate-x-1/2 -translate-y-1/2">
+            <div className="absolute left-1/2 top-[57.05%] w-[51.5%] -translate-x-1/2 -translate-y-1/2">
           <div className="relative">
           {/* THE SEA SANDWICH (Dec 12, 2026 — the iOS fix; the
               layer law lives in components/SeaDisc.tsx): the

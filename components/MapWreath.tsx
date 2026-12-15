@@ -30,7 +30,12 @@ import type { CSSProperties } from "react";
  * re-proportioning of the same extraction —
  * map-wreath-photo-ring-padded-2026-12-15.webp — its
  * opening widened a step more and its top and bottom arcs
- * drawn in clear of the sheet's words.
+ * drawn in clear of the sheet's words. Since THE ROUND
+ * WREATH (below) the overlay serves a radial-only
+ * re-proportioning of the same extraction —
+ * map-wreath-photo-ring-round-2026-12-15.webp — round on
+ * every ray, its opening sized so the grown disc's rim
+ * meets the greenery all the way around.
  *
  * THE MAP UNDERNEATH IS UNTOUCHED. This component is a pure
  * overlay: one absolutely-positioned image over the disc's
@@ -260,6 +265,66 @@ import type { CSSProperties } from "react";
  * and no text moved: the padding is the ring's own
  * geometry, bought entirely from the wreath's arcs.
  *
+ * THE ROUND WREATH (Dec 15, 2026, later still — Jason,
+ * looking at the padded build on his own phone, named
+ * the two faults himself: "the top and bottom edges of
+ * this wreath are clipped off so it looks like it got
+ * cut off with scissors, and the inner ring between the
+ * actual map and the wreath is still green — fill that
+ * with the map"). He was right on both. (1) THE
+ * SCISSORED EDGES were the padding's own pole cap: it
+ * drew the top and bottom arcs in until they ran flat
+ * (outer contour r = 433 / 421 image px against the
+ * sides' 519–524), and flat arcs read as slices. The
+ * cap is retired. The new asset is ONE clean radial
+ * warp of the original extraction — source radii
+ * 285–525 render at 390–525, the same proportion on
+ * every ray, no cap — so the ring is a natural round
+ * wreath, and it is SIZED AND SEATED to fit the panel
+ * instead of being flattened into it: its frame spans
+ * 1094.4 sheet px (134.16% of the disc box, left/top
+ * −17.08%), putting the fade's outer end at r ≈ 532
+ * sheet px on every side. The words keep their
+ * protection by fit, not by flattening: the top fade
+ * ends at sheet y ≈ 520, ≈ 30 sheet px (≈ 7 px on a
+ * phone) below the cartouche's lowest ink (y ≈ 490);
+ * the bottom body ends at y ≈ 1580 and its last fade
+ * tips at y ≈ 1584, ≈ 14–18 sheet px (≈ 3–4 px on a
+ * phone) above the paragraph's first line (y ≈ 1598).
+ * No needle, berry, light or wisp touches a letter.
+ * (2) THE GREEN GAP is filled with the map: the disc's
+ * seat widens (w-[49.9%] → w-[51.5%], centre unmoved)
+ * until its rim (r ≈ 405 sheet px) meets the ring's
+ * inner edge all the way around — the tint starts at
+ * r ≈ 396 sheet px, the body at r ≈ 400–401 and the
+ * solid needles at r ≈ 406, so the rim meets the body
+ * head-on, kisses ≈ 5 sheet px into its first needles,
+ * and the map's own ocean runs right up to the pine;
+ * no sheet shows anywhere between the map and the
+ * wreath. The greenery still covers no land: measured
+ * on lib/world-map.json, the farthest coast stands at
+ * r = 456.1 disc units ≈ 372 sheet px at this seat,
+ * ≈ 28 sheet px (≈ 7 px on a phone) inside the body's
+ * inner edge — the annulus the needles kiss is the
+ * rim's own ocean. Measured on the shipped asset
+ * (8 rays): tint 391–392 image px, body 395–396, on
+ * every ray — the opening is round, as is the ring.
+ *
+ * One honest remainder, inherent to the crowned sheet
+ * and not to this ring's placement: the sheet's own
+ * painted ice ring (r ≈ 520–565 sheet px around the
+ * same centre) still shows outside the wreath as a
+ * pale halo ≈ 33 sheet px (≈ 8 px on a phone) wide.
+ * A round ring big enough to swallow it whole
+ * (r ≥ 565) would put greenery over the Revelation
+ * paragraph (its first line stands 546 sheet px below
+ * the centre; the plaque's ink 562 above — a centred
+ * round ring that clears both caps at r ≈ 546), so
+ * the halo stays: the sheet's own ice frame, even all
+ * the way around now that the wreath inside it is
+ * round and whole. The crowned sheet was not
+ * repainted and no text moved.
+ *
  * STEADY, NOT TWINKLING: the photograph is a still; nothing
  * in this component animates, so prefers-reduced-motion has
  * nothing to still, and the phone pays nothing for motion.
@@ -272,11 +337,11 @@ export default function MapWreath() {
     <div
       aria-hidden="true"
       className="pointer-events-none absolute select-none"
-      style={{ left: "-31.51%", top: "-31.51%", width: "163.02%" } as CSSProperties}
+      style={{ left: "-17.08%", top: "-17.08%", width: "134.16%" } as CSSProperties}
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- the crowned wreath is one graded photographic still; the image optimizer would recompress its needles and lights */}
       <img
-        src="/images/map-wreath-photo-ring-padded-2026-12-15.webp"
+        src="/images/map-wreath-photo-ring-round-2026-12-15.webp"
         alt=""
         aria-hidden="true"
         draggable={false}
