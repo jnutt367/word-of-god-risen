@@ -149,10 +149,15 @@ export default function ChristmasDressing() {
           nestled in them, red berries and pinecones riding the
           band, laid wide and shallow as Jason directed. It is
           a still — nothing in it moves, at any width, for any
-          reader. */}
+          reader. The -clean revision (Dec 15, 2026, later) is
+          the same matte with one residue removed: a five-row
+          semi-opaque film the matting had left along the
+          canvas's bottom edge is cleared to true transparency,
+          and the fresh filename keeps any stale cache from
+          serving the earlier file. */}
       {/* eslint-disable-next-line @next/next/no-img-element -- the crowned wreath's greenery is one graded photographic still; the image optimizer would recompress its needles and lights */}
       <img
-        src="/images/hero-garland-photo-wide-transparent-2026-12-15.webp"
+        src="/images/hero-garland-photo-wide-transparent-clean-2026-12-15.webp"
         alt=""
         aria-hidden="true"
         draggable={false}
