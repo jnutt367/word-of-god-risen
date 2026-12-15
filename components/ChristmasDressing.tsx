@@ -152,7 +152,7 @@ export default function ChristmasDressing() {
           reader. */}
       {/* eslint-disable-next-line @next/next/no-img-element -- the crowned wreath's greenery is one graded photographic still; the image optimizer would recompress its needles and lights */}
       <img
-        src="/images/hero-garland-photo-wide-2026-12-15.webp"
+        src="/images/hero-garland-photo-wide-transparent-2026-12-15.webp"
         alt=""
         aria-hidden="true"
         draggable={false}
