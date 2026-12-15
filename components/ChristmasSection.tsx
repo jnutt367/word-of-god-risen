@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import ChristmasShortsGrid from "./ChristmasShortsGrid";
 
 /**
  * Christmas at the Farm — the Christmas section, standing for the
@@ -19,6 +20,13 @@ import Link from "next/link";
  * doors use): /book/isaiah/8 is Isaiah chapter 9, /book/luke/0
  * is Luke chapter 1, and so on — the chapter named on the card
  * is the chapter that opens.
+ *
+ * Under the chapter doors stands the season's Shorts shelf —
+ * the thumbnail grid in components/ChristmasShortsGrid.tsx,
+ * modeled on Global Bible Month's grid (Jason, Dec 15, 2026):
+ * one tile per Christmas Short, a published film's treated
+ * thumbnail on its tile, and a door tile holding the place of
+ * each film still to come.
  *
  * The month rests, it is not removed: components/BibleMonth.tsx,
  * its data and its wiring stand untouched, and the section
@@ -97,37 +105,14 @@ export default function ChristmasSection() {
           </Link>
         ))}
 
-        {/* The Christmas Shorts doors slot in here, in this same
-            card style, as the Christmas films publish — one entry
-            per film, appended below the chapter doors, never
-            before its film is live (a tile for an unpublished
-            film would be a lie, the same law the Bible Month
-            watch row keeps). */}
-
-        {/* The Promise — the first Christmas film, published
-            Dec 14, 2026; its Short door, in the same card style. */}
-        <Link
-          href="https://www.youtube.com/shorts/WCWv1YzgdLA"
-          aria-label="The Promise — watch the film"
-          className="flex items-center gap-4 rounded-2xl border border-gold-400/60 bg-vineyard-900 px-5 py-5 transition-colors hover:border-gold-300 hover:bg-vineyard-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300 sm:gap-5 sm:px-6"
-        >
-          <Image
-            src="/images/truvine-emblem.png"
-            alt=""
-            width={249}
-            height={192}
-            className="h-11 w-auto shrink-0 sm:h-12"
-          />
-          <span>
-            <span className="block font-display text-xl leading-snug text-cream-50 sm:text-2xl">
-              The Promise
-            </span>
-            <span className="mt-0.5 block text-sm text-sage-300">
-              Isaiah 9:6 — watch the film
-            </span>
-          </span>
-        </Link>
       </div>
+
+      {/* The Christmas Shorts shelf — the thumbnail grid modeled
+          on Global Bible Month's (components/ChristmasShortsGrid
+          .tsx): The Promise's treated thumbnail stands on its
+          tile today, and the other four films hold their places
+          as door tiles until each publishes. */}
+      <ChristmasShortsGrid />
     </section>
   );
 }
