@@ -21,7 +21,11 @@ import type { CSSProperties } from "react";
  * profile photograph (public/images/map-wreath-photo-ring-
  * 2026-12-15.webp, 1080 × 1080, alpha throughout; the photo
  * itself was generated once for the Page, Dec 14 — this
- * component fetches a still, it generates nothing).
+ * component fetches a still, it generates nothing). Since
+ * THE CORRECTION (below) the overlay serves that same
+ * extraction re-proportioned —
+ * map-wreath-photo-ring-wide-2026-12-15.webp — its opening
+ * widened so the whole disc face shows inside it.
  *
  * THE MAP UNDERNEATH IS UNTOUCHED. This component is a pure
  * overlay: one absolutely-positioned image over the disc's
@@ -142,6 +146,58 @@ import type { CSSProperties } from "react";
  * The angels'-feet permission was again not needed —
  * the ring's footprint on the sheet never moved.
  *
+ * THE CORRECTION (Dec 15, 2026, later still — Jason's own
+ * phone screenshot judged the second breathing room: the
+ * disc had grown, but because the ring's footprint was
+ * held, its OPENING never did — "the circle inside got
+ * smaller and the continents are clipped off at the
+ * edges... did we go bigger with the wreath and make it
+ * smaller on the interior circumference?"). He was right:
+ * measured on the asset, the decoupled ring's first tint
+ * stood at r ≈ 467 units and its body at r ≈ 479 —
+ * INSIDE the face edge (497) — so the greenery washed
+ * over the disc's rim and the farthest coasts (r = 456.1)
+ * stood only ≈ 4 px from the needles at phone width.
+ * The room he asked for has to be VISIBLE SEA: a clear
+ * ocean margin between every coast and the greenery.
+ *
+ * Pure geometry cannot give it: scaling the ring until
+ * its body clears the rim by ≈ 16 phone px (r = 589
+ * units) needs 2.007 units per image px, which walks
+ * the body's outer edge to r ≈ 763 sheet px — over the
+ * cartouche, the side engravings and the Revelation
+ * block (their nearest ink, measured on the sheet
+ * itself: subtitle's lowest strokes r ≈ 565 sheet px,
+ * Revelation block's top r ≈ 625, angels' feet
+ * r ≈ 800). The sheet has no room for a thicker-scaled
+ * ring; the ring itself had to change proportion. So
+ * the asset was re-proportioned, not re-seated: a radial
+ * warp of the same crowned extraction
+ * (public/images/map-wreath-photo-ring-wide-2026-12-15
+ * .webp) carries the band's inner edge outward — source
+ * radii 285–525 image px now render at 356–525 (the
+ * band compressed to 70.4% of its radial thickness, the
+ * outer edge unmoved) — while this overlay's CSS
+ * geometry is UNCHANGED (frame 175.69%, left/top
+ * −37.845%), so the ring's footprint on the sheet, and
+ * every lettering clearance the earlier builds proved,
+ * stands exactly as it was. Nothing was trimmed: every
+ * berry, light and pinecone of the crowned wreath is
+ * still present, carried outward by the warp; the
+ * crowned sheet was not repainted, and the text-up
+ * permission was again not needed.
+ *
+ * Measured on the shipped asset (720 rays): the first
+ * tint now stands at r ≈ 578 units, the body at
+ * r ≈ 588, the solid at r ≈ 600 — the whole disc face
+ * (rim 497) shows inside the opening with the full
+ * ≈ 16 px of breathing room at phone width between the
+ * rim and the greenery's body (91 units ≈ 15.9 px), and
+ * the farthest coast stands 132 units (≈ 23 px) of sea
+ * and rim from the needles. No land under greenery
+ * anywhere — the annulus the greenery vacated is the
+ * disc's own ocean rim and the sheet beyond it.
+ *
  * STEADY, NOT TWINKLING: the photograph is a still; nothing
  * in this component animates, so prefers-reduced-motion has
  * nothing to still, and the phone pays nothing for motion.
@@ -158,7 +214,7 @@ export default function MapWreath() {
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- the crowned wreath is one graded photographic still; the image optimizer would recompress its needles and lights */}
       <img
-        src="/images/map-wreath-photo-ring-2026-12-15.webp"
+        src="/images/map-wreath-photo-ring-wide-2026-12-15.webp"
         alt=""
         aria-hidden="true"
         draggable={false}
