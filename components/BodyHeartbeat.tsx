@@ -683,6 +683,23 @@ const MAP_SCALE = 1.09;
  *  measured on the sheet itself, a wider seat walks the
  *  ring's needle tips up into the cartouche's subtitle
  *  script. The recomputed clearances stand in
+ *  components/MapWreath.tsx.
+ *
+ *  THE SECOND BREATHING ROOM (Dec 15, 2026, later still —
+ *  Jason, on the first adjustment live: "I think we need
+ *  to increase that to about 16 pixels"): the seat widens
+ *  again (w-[43.5%] → w-[46.3%], centre unmoved) and the
+ *  disc reaches ≈ 172 px across on a 390 px phone — the
+ *  full ≈ 16 px of room over the 42% seat he asked for.
+ *  The ring does NOT grow with it this time: MapWreath
+ *  holds the ring's footprint on the sheet where the
+ *  43.5% build proved it, so the lettering clearances
+ *  stand unchanged and the growth is paid for by the
+ *  ring's inner fade washing over the disc's outer ocean
+ *  rim — open sea only; no land vertex on the disc
+ *  stands beyond r = 456.1 of 497 units. Jason's offered
+ *  nudge of the "Word of God Risen" text upward was not
+ *  needed. The full math stands in
  *  components/MapWreath.tsx. */
 const SEASONAL_MAP_WREATH = true;
 
@@ -4045,7 +4062,7 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               style={{ left: "89.1414%", top: "90.9978%" }}
             />
             {/* eslint-enable @next/next/no-img-element */}
-            <div className="absolute left-1/2 top-[57.05%] w-[43.5%] -translate-x-1/2 -translate-y-1/2">
+            <div className="absolute left-1/2 top-[57.05%] w-[46.3%] -translate-x-1/2 -translate-y-1/2">
           <div className="relative">
           {/* THE SEA SANDWICH (Dec 12, 2026 — the iOS fix; the
               layer law lives in components/SeaDisc.tsx): the

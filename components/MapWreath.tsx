@@ -107,6 +107,41 @@ import type { CSSProperties } from "react";
  * outside the ring; his permission over their feet was not
  * needed.
  *
+ * THE SECOND BREATHING ROOM (Dec 15, 2026, later still —
+ * Jason, on the first adjustment live: "I think we need
+ * to increase that to about 16 pixels"). The total room
+ * is now ≈ 16 px at phone width, and it is won by
+ * DECOUPLING this ring from the seat: the seat widens to
+ * w-[46.3%] (the disc ≈ 172 px across on a 390 px phone —
+ * +16 px on the 42% seat's 156.2 px, +10 on the 43.5%
+ * seat's 161.8 px), while this overlay no longer scales
+ * with the disc. Its frame is sized to hold the ring's
+ * footprint on the sheet exactly where the 43.5% build
+ * proved it — frame 1288.5 sheet px, dense body to
+ * r ≈ 561 sheet px, outermost fade to r ≈ 633 — so every
+ * lettering clearance from that build stands unchanged:
+ * the cartouche subtitle (lowest strokes r ≈ 604 sheet
+ * px) is touched at its feet only by the same sparse
+ * wisps Jason has already seen live; the engraving
+ * (≈ 625), the Revelation block (≈ 698) and the angels
+ * (≈ 997) stand exactly as clear as before. Jason
+ * offered to move the "Word of God Risen" text up a tad
+ * if the script blocked the growth — it was not needed,
+ * and the crowned sheet is untouched. In the disc's own
+ * units the ring's scale is now 1756.9 / 1080 = 1.6268
+ * units per image px (frame width 175.69% of the box,
+ * left/top −37.845%): the greenery's first tint stands
+ * at r ≈ 467 units and its solid body begins at
+ * r ≈ 504 — just outside the face edge (497) — so the
+ * ring's inner fade washes over the disc's outer ocean
+ * rim (r 467–497) and nothing else. Measured on
+ * lib/world-map.json itself, NO land vertex on the disc
+ * stands beyond r = 456.1 units (the far south of South
+ * America), so the whole annulus the fade crosses is
+ * open sea, and every light sits on land, untouched.
+ * The angels'-feet permission was again not needed —
+ * the ring's footprint on the sheet never moved.
+ *
  * STEADY, NOT TWINKLING: the photograph is a still; nothing
  * in this component animates, so prefers-reduced-motion has
  * nothing to still, and the phone pays nothing for motion.
@@ -119,7 +154,7 @@ export default function MapWreath() {
     <div
       aria-hidden="true"
       className="pointer-events-none absolute select-none"
-      style={{ left: "-43.5%", top: "-43.5%", width: "187%" } as CSSProperties}
+      style={{ left: "-37.845%", top: "-37.845%", width: "175.69%" } as CSSProperties}
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- the crowned wreath is one graded photographic still; the image optimizer would recompress its needles and lights */}
       <img
