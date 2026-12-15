@@ -700,7 +700,25 @@ const MAP_SCALE = 1.09;
  *  stands beyond r = 456.1 of 497 units. Jason's offered
  *  nudge of the "Word of God Risen" text upward was not
  *  needed. The full math stands in
- *  components/MapWreath.tsx. */
+ *  components/MapWreath.tsx.
+ *
+ *  THE PADDING (Dec 15, 2026, later still — Jason: the
+ *  wreath needs "padding on the top and bottom... so
+ *  that the words don't get covered up of the text —
+ *  the other padding that's inside I mean — and make
+ *  the map fill the rest of the green space that was
+ *  created by that padding"; confirmed by his tap
+ *  before building): the ring's top and bottom arcs are
+ *  drawn in clear of the cartouche and the Revelation
+ *  paragraph (a visible band of open sheet at both, no
+ *  greenery touching any letter), and the seat widens
+ *  into the room (w-[46.3%] → w-[49.9%], centre
+ *  unmoved; the disc ≈ 186 px across on a 390 px
+ *  phone) with the correction's sea margins held —
+ *  ≈ 65 sheet px from rim to the wreath's body, the
+ *  farthest coast ≈ 100 sheet px from the needles, no
+ *  land covered. The ring's geometry and the sheet
+ *  measurements stand in components/MapWreath.tsx. */
 const SEASONAL_MAP_WREATH = true;
 
 /** A CLOSER LOOK (Oct 29, 2026, Jason's crown — built first as a
@@ -4062,7 +4080,7 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               style={{ left: "89.1414%", top: "90.9978%" }}
             />
             {/* eslint-enable @next/next/no-img-element */}
-            <div className="absolute left-1/2 top-[57.05%] w-[46.3%] -translate-x-1/2 -translate-y-1/2">
+            <div className="absolute left-1/2 top-[57.05%] w-[49.9%] -translate-x-1/2 -translate-y-1/2">
           <div className="relative">
           {/* THE SEA SANDWICH (Dec 12, 2026 — the iOS fix; the
               layer law lives in components/SeaDisc.tsx): the

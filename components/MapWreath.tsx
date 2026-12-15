@@ -25,7 +25,12 @@ import type { CSSProperties } from "react";
  * THE CORRECTION (below) the overlay serves that same
  * extraction re-proportioned —
  * map-wreath-photo-ring-wide-2026-12-15.webp — its opening
- * widened so the whole disc face shows inside it.
+ * widened so the whole disc face shows inside it. Since
+ * THE PADDING (below) the overlay serves a further
+ * re-proportioning of the same extraction —
+ * map-wreath-photo-ring-padded-2026-12-15.webp — its
+ * opening widened a step more and its top and bottom arcs
+ * drawn in clear of the sheet's words.
  *
  * THE MAP UNDERNEATH IS UNTOUCHED. This component is a pure
  * overlay: one absolutely-positioned image over the disc's
@@ -198,6 +203,63 @@ import type { CSSProperties } from "react";
  * anywhere — the annulus the greenery vacated is the
  * disc's own ocean rim and the sheet beyond it.
  *
+ * THE PADDING (Dec 15, 2026, later still — Jason, on the
+ * corrected build: "we just need to have padding on the
+ * top and bottom of the wreath so that the words don't
+ * get covered up of the text — the other padding that's
+ * INSIDE I mean — and make the map fill the rest of the
+ * green space that was created by that padding"; played
+ * back to him and confirmed by his tap before building).
+ * He was right about the contact, and the sheet itself
+ * proves it: measured on the sheet, the cartouche's
+ * lowest ink (its bottom border, y ≈ 490 of 1844) stands
+ * 562 px above the disc's centre, and the Revelation
+ * paragraph's first line (y ≈ 1598) stands 546 px below
+ * it — while the correction's ring let its bottom sector
+ * stand DENSE (alpha > 200 over 90% of its mass) out to
+ * r ≈ 614 sheet px, hanging over the paragraph's first
+ * lines, and its top fade crossed the cartouche's radius.
+ * The words were being touched; the standard now is a
+ * visible band of open sheet between the greenery and
+ * any letter, top and bottom.
+ *
+ * The build answers both halves of his sentence. (1)
+ * THE PADDING: the new asset is one clean warp of the
+ * ORIGINAL extraction (not a warp of a warp): a base
+ * radial warp carries source radii 285–525 out to
+ * 380–525, and a pole cap then draws the top and bottom
+ * arcs in — along any ray, radii past a cap that follows
+ * the words' own straight lines (dy ≤ 427 image px
+ * upward, ≤ 415 downward) are compressed to 6% of their
+ * excess, so the ring's top and bottom contours run
+ * flatter, parallel to the cartouche and the paragraph,
+ * while the side arcs keep the crowned wreath's full
+ * depth. Measured on the shipped asset: top body ends at
+ * r = 429 image px, bottom body at r = 420 — on the
+ * sheet, the greenery's edge stands at y ≈ 537 at the
+ * top and y ≈ 1554 at the bottom: ≈ 47 sheet px of open
+ * sheet above it before the cartouche's border (≈ 11 px
+ * on a phone), ≈ 44 below it before the paragraph's
+ * first line (≈ 10 px on a phone). No needle, berry,
+ * light or wisp touches a letter. (2) THE MAP FILLS THE
+ * REST: the disc's seat widens again (w-[46.3%] →
+ * w-[49.9%], centre unmoved) into the room the wider
+ * opening creates — ≈ 186 px across on a 390 px phone —
+ * and the correction's sea is NOT spent to buy it: the
+ * ring's body still begins at r ≈ 460 sheet px, so the
+ * rim-to-body margin holds at ≈ 65 sheet px (≈ 15 phone
+ * px) and the farthest coast (r = 456.1 disc units,
+ * 360 sheet px at this seat) still stands ≈ 100 sheet
+ * px (≈ 23 phone px) of sea and rim from the needles.
+ * No land under greenery anywhere. This overlay's frame
+ * is re-derived for the new seat: the ring's footprint
+ * on the sheet is unchanged in width (1288.5 sheet px —
+ * side fade r ≈ 626 sheet px, as the correction left
+ * it), so the frame is 163.02% of the wider disc box,
+ * left/top −31.51%. The crowned sheet was not repainted
+ * and no text moved: the padding is the ring's own
+ * geometry, bought entirely from the wreath's arcs.
+ *
  * STEADY, NOT TWINKLING: the photograph is a still; nothing
  * in this component animates, so prefers-reduced-motion has
  * nothing to still, and the phone pays nothing for motion.
@@ -210,11 +272,11 @@ export default function MapWreath() {
     <div
       aria-hidden="true"
       className="pointer-events-none absolute select-none"
-      style={{ left: "-37.845%", top: "-37.845%", width: "175.69%" } as CSSProperties}
+      style={{ left: "-31.51%", top: "-31.51%", width: "163.02%" } as CSSProperties}
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- the crowned wreath is one graded photographic still; the image optimizer would recompress its needles and lights */}
       <img
-        src="/images/map-wreath-photo-ring-wide-2026-12-15.webp"
+        src="/images/map-wreath-photo-ring-padded-2026-12-15.webp"
         alt=""
         aria-hidden="true"
         draggable={false}
