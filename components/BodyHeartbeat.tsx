@@ -4014,7 +4014,7 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                 cleanbox-plaque-2026-12-15.webp. 0 generations. */}
             {/* eslint-disable-next-line @next/next/no-img-element -- the crowned frame is one graded still; the image optimizer would recompress the angels' light */}
             <img
-              src="/images/map-corners-frame-ferguson-solid-1584-cleanbox-2026-12-15.webp"
+              src="/images/map-corners-frame-ferguson-solid-1584-unified-2026-12-15.webp"
               alt=""
               aria-hidden="true"
               draggable={false}
