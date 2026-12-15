@@ -666,7 +666,24 @@ const MAP_SCALE = 1.09;
  *  unmoved) so the thicker wreath keeps clear of the sheet's
  *  lettering — the full seat math lives in
  *  components/MapWreath.tsx. The seat width is a plain
- *  layout value: it stands whether or not the flag stands. */
+ *  layout value: it stands whether or not the flag stands.
+ *
+ *  THE BREATHING ROOM (Dec 15, 2026, later — Jason, having
+ *  seen the wreath live on his phone: "it looks really nice,
+ *  it's just that the map needs a little bit more room —
+ *  just a few pixels really... widen the inner circle,
+ *  pushing out the wreath a little bit so that it's almost
+ *  covering the ice wall"): the seat widens one step back
+ *  (w-[42%] → w-[43.5%], centre unmoved). The ring is sized
+ *  from the disc's box, so it rides outward with the disc —
+ *  its inner edge still seated exactly on the face edge, no
+ *  land covered — and its dense body now covers the sheet's
+ *  ice band, as he asked. The disc gains ~5–6px across on
+ *  a phone. The step stops there, not at the range's top:
+ *  measured on the sheet itself, a wider seat walks the
+ *  ring's needle tips up into the cartouche's subtitle
+ *  script. The recomputed clearances stand in
+ *  components/MapWreath.tsx. */
 const SEASONAL_MAP_WREATH = true;
 
 /** A CLOSER LOOK (Oct 29, 2026, Jason's crown — built first as a
@@ -4028,7 +4045,7 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               style={{ left: "89.1414%", top: "90.9978%" }}
             />
             {/* eslint-enable @next/next/no-img-element */}
-            <div className="absolute left-1/2 top-[57.05%] w-[42%] -translate-x-1/2 -translate-y-1/2">
+            <div className="absolute left-1/2 top-[57.05%] w-[43.5%] -translate-x-1/2 -translate-y-1/2">
           <div className="relative">
           {/* THE SEA SANDWICH (Dec 12, 2026 — the iOS fix; the
               layer law lives in components/SeaDisc.tsx): the

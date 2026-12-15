@@ -66,7 +66,7 @@ import type { CSSProperties } from "react";
  * So the disc itself was given room: its seat on the sheet
  * narrows from w-[67.26%] to w-[42%] (BodyHeartbeat; the
  * seat's centre, top-[57.05%], does not move, and the
- * sheet, angels and swirls are untouched). In the new seat
+ * sheet, angels and swirls are untouched). In that seat
  * one disc unit = 0.665 sheet px, the engraving stands at
  * r ≈ 939 units, and the wreath's outermost fade lands at
  * r ≈ 918 — inside every protected mark, with the dense
@@ -75,6 +75,37 @@ import type { CSSProperties } from "react";
  * outside the ring. The map renders smaller on the sheet
  * than it did — that is the room Jason traded for the full
  * wreath, crowned from the preview that showed exactly it.
+ *
+ * THE BREATHING ROOM (Dec 15, 2026, later — Jason, on the
+ * live phone view: the wreath "looks really nice," but the
+ * map needs "a little bit more room — just a few pixels
+ * really"; widen the ring's inner circle, push the wreath
+ * out until it is "almost covering the ice wall," and a
+ * slight kiss over the angels' feet is permitted, "but not
+ * anything crazy"). The seat widens one step (w-[42%] →
+ * w-[43.5%]); this overlay is sized from the disc's box, so
+ * the ring rides outward with the disc, its inner edge
+ * still seated exactly on the face edge (r = 497 units) —
+ * no land, sea, light or marker covered, as ever. In the
+ * new seat one disc unit = 0.689 sheet px: the disc gains
+ * ≈ 24 sheet px across (≈ 5–6 px on a phone), and the
+ * dense body ends at r ≈ 814 units ≈ 561 sheet px — past
+ * the ice band (r ≈ 518–552 sheet px, measured on the
+ * sheet itself), so the greenery covers the ice wall as he
+ * asked, while staying clear of the engraving (≈ 625 sheet
+ * px), the Revelation block (≈ 698) and the angels
+ * (≈ 997). Only the outermost fade (r ≈ 918 units ≈ 633
+ * sheet px), where the photograph has faded to its last
+ * sparse tips, reaches the cartouche subtitle's radius
+ * band — the step stops at 43.5% for exactly that reason:
+ * measured on the sheet, the subtitle's lowest strokes
+ * stand at r ≈ 604 sheet px and its main body at
+ * r ≈ 612–646, and a wider seat (44% was tried and
+ * measured) walks real needle sprays up through the
+ * script. At 43.5% the script stands readable and clear,
+ * touched at its feet only by wisps. The angels remain far
+ * outside the ring; his permission over their feet was not
+ * needed.
  *
  * STEADY, NOT TWINKLING: the photograph is a still; nothing
  * in this component animates, so prefers-reduced-motion has
