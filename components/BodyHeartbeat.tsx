@@ -656,7 +656,17 @@ const MAP_SCALE = 1.09;
  *  pure overlay — the map underneath is untouched in every
  *  particular, and January's removal is this one flip: with it
  *  off, the disc renders exactly as it did before the wreath
- *  was built. */
+ *  was built.
+ *
+ *  THE REAL-PINE WREATH (Dec 15, 2026 — Jason crowned the
+ *  full photographic wreath from its preview: "Full wreath —
+ *  give the map room for it"): the drawn garland is replaced
+ *  by the real-pine photographic ring, and the disc's seat
+ *  on the sheet is narrowed (w-[67.26%] → w-[42%], centre
+ *  unmoved) so the thicker wreath keeps clear of the sheet's
+ *  lettering — the full seat math lives in
+ *  components/MapWreath.tsx. The seat width is a plain
+ *  layout value: it stands whether or not the flag stands. */
 const SEASONAL_MAP_WREATH = true;
 
 /** A CLOSER LOOK (Oct 29, 2026, Jason's crown — built first as a
@@ -4018,7 +4028,7 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               style={{ left: "89.1414%", top: "90.9978%" }}
             />
             {/* eslint-enable @next/next/no-img-element */}
-            <div className="absolute left-1/2 top-[57.05%] w-[67.26%] -translate-x-1/2 -translate-y-1/2">
+            <div className="absolute left-1/2 top-[57.05%] w-[42%] -translate-x-1/2 -translate-y-1/2">
           <div className="relative">
           {/* THE SEA SANDWICH (Dec 12, 2026 — the iOS fix; the
               layer law lives in components/SeaDisc.tsx): the
