@@ -4136,12 +4136,33 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               face by a CSS circle; (3) the world SVG itself,
               given position so it paints above both. The
               gradient and the face clip live in the underlay
-              now — their only painters moved with them. */}
+              now — their only painters moved with them.
+              THE ROUND WINDOW (Dec 15, 2026, later — Jason:
+              "the map when it gets closer should have the
+              circular shape and not expand to show its edges
+              outside of the wreath"). The zoom works by
+              cropping the viewBox, so a zoomed layer paints
+              the disc box's whole SQUARE — corners and all —
+              and the map spilled past the circle and the
+              wreath. Each of the three layers now also wears
+              a CSS circle fence at the face's own radius
+              (49.7% of the square box, the video frame's own
+              measure) in ELEMENT-box coordinates, which never
+              zoom: at every zoom and pan the map ends exactly
+              at the circle, and looking closer is looking
+              through a round window — the map grows inside
+              the circle, the circle never grows. The wreath
+              and the zoom controls stand outside the fenced
+              layers (later siblings), untouched. */}
           <svg
             viewBox={mapViewBox}
             aria-hidden="true"
             focusable="false"
             className="pointer-events-none absolute inset-0 h-full w-full"
+            style={{
+              clipPath: "circle(49.7% at 50% 50%)",
+              WebkitClipPath: "circle(49.7% at 50% 50%)",
+            }}
           >
             <defs>
               <radialGradient id="hb-sea" cx="50%" cy="50%" r="50%">
@@ -4167,6 +4188,10 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 overflow-hidden"
+            style={{
+              clipPath: "circle(49.7% at 50% 50%)",
+              WebkitClipPath: "circle(49.7% at 50% 50%)",
+            }}
           >
             <div
               className="absolute overflow-hidden"
@@ -4205,6 +4230,8 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
             className="relative w-full select-none"
             style={{
               touchAction: "pan-y",
+              clipPath: "circle(49.7% at 50% 50%)",
+              WebkitClipPath: "circle(49.7% at 50% 50%)",
             }}
             onTouchStart={onMapTouchStart}
             onTouchMove={onMapTouchMove}
