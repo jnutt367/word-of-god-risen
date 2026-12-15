@@ -3685,6 +3685,15 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
             </p>
           </div>
         ) : null}
+        {/* THE EARTH MAP, AS REAL TEXT (Dec 15, 2026): Jason
+            chose the title as live type above the rebuilt
+            clean box — the new sheet carries no baked-in
+            lettering anywhere — set in the same gold,
+            letter-spaced display idiom as the Revelation
+            citation below the panel. */}
+        <h3 className="mt-8 text-center font-display text-lg font-semibold tracking-[0.35em] text-gold-300 sm:text-xl">
+          THE EARTH MAP
+        </h3>
         <figure role="img" aria-label={figureLabel + prayerAria + cornersAria} className="-mx-6 mt-6 sm:mx-auto sm:max-w-3xl">
           {/* THE GENESIS CORNERS (Dec 1, 2026 — Jason's crown):
               the disc rests on the crowned sheet — a square
@@ -3996,9 +4005,16 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               build_ferguson_solid_1584_rimfix.py; 0
               generations. */}
           <div className="relative">
+            {/* THE CLEAN BOX (Dec 15, 2026): rebuilt from the
+                crowned sheet's own clean ground and grain with
+                no lettering composed anywhere; the four corner
+                angels' pixels were protected and carried over
+                unchanged. The empty-plaque alternate is staged
+                at map-corners-frame-ferguson-solid-1584-
+                cleanbox-plaque-2026-12-15.webp. 0 generations. */}
             {/* eslint-disable-next-line @next/next/no-img-element -- the crowned frame is one graded still; the image optimizer would recompress the angels' light */}
             <img
-              src="/images/map-corners-frame-ferguson-solid-1584-swirlbase-2026-12-15.webp"
+              src="/images/map-corners-frame-ferguson-solid-1584-cleanbox-2026-12-15.webp"
               alt=""
               aria-hidden="true"
               draggable={false}
