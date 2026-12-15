@@ -21,14 +21,20 @@
  * garland that served from Dec 9 — layered bough shapes with the
  * bulbs, cones and berries riding it as spans — is retired: the
  * strip across the top is now one photographic still
- * (public/images/hero-garland-photo-2026-12-15.webp, 2400 × 344,
- * alpha throughout), derived from the crowned wreath photograph
- * itself — the same fir, warm lights, red berries and pinecones
- * that ring the emblem and the Earth map. Its three swags are
- * the wreath's own bottom arc, re-composed at three seats across
- * the width (the middle seat mirrored), so the greenery is
- * literally the crowned greenery, draped as the drawn garland
- * draped. This component fetches a still; it generates nothing.
+ * (public/images/hero-garland-photo-wide-2026-12-15.webp,
+ * 3390 × 250, alpha throughout), derived from the crowned
+ * wreath photograph itself — the same fir, warm lights, red
+ * berries and pinecones that ring the emblem and the Earth
+ * map. Its five seats are the wreath's own bottom arc,
+ * polar-unwrapped at true scale (no vertical squash) and laid
+ * side by side (the second and fourth mirrored), so the
+ * greenery is literally the crowned greenery, draped as the
+ * drawn garland draped. The first strip (2400 × 344, three
+ * seats) read too tall; Jason, Dec 15, 2026: "make the top
+ * garland a lot less tall and more wide even if there needs
+ * to be expanded" — this wider, shallower band (its rendered
+ * height is about half the first strip's) is that word.
+ * This component fetches a still; it generates nothing.
  * The lights in the photograph rest as they are — the drawn
  * bulbs and their twinkle went with the drawn boughs.
  *
@@ -137,16 +143,16 @@ export default function ChristmasDressing() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 z-10 overflow-hidden"
     >
-      {/* The garland — three swags of the crowned wreath's own
+      {/* The garland — five seats of the crowned wreath's own
           fir across the hero's top edge, one photographic still
           (see the header note): real boughs, the warm lights
-          nestled in them, red berries and a pinecone to a swag,
-          the drape sagging between its anchors as a real garland
-          sags. It is a still — nothing in it moves, at any width,
-          for any reader. */}
+          nestled in them, red berries and pinecones riding the
+          band, laid wide and shallow as Jason directed. It is
+          a still — nothing in it moves, at any width, for any
+          reader. */}
       {/* eslint-disable-next-line @next/next/no-img-element -- the crowned wreath's greenery is one graded photographic still; the image optimizer would recompress its needles and lights */}
       <img
-        src="/images/hero-garland-photo-2026-12-15.webp"
+        src="/images/hero-garland-photo-wide-2026-12-15.webp"
         alt=""
         aria-hidden="true"
         draggable={false}

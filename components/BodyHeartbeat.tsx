@@ -3998,7 +3998,7 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
           <div className="relative">
             {/* eslint-disable-next-line @next/next/no-img-element -- the crowned frame is one graded still; the image optimizer would recompress the angels' light */}
             <img
-              src="/images/map-corners-frame-ferguson-solid-1584-swirlbase-2026-12-07.webp"
+              src="/images/map-corners-frame-ferguson-solid-1584-swirlbase-2026-12-15.webp"
               alt=""
               aria-hidden="true"
               draggable={false}
@@ -4100,7 +4100,7 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               style={{ left: "89.1414%", top: "90.9978%" }}
             />
             {/* eslint-enable @next/next/no-img-element */}
-            <div className="absolute left-1/2 top-[57.05%] w-[51.5%] -translate-x-1/2 -translate-y-1/2">
+            <div className="absolute left-1/2 top-[57.05%] w-[54.4%] -translate-x-1/2 -translate-y-1/2">
           <div className="relative">
           {/* THE SEA SANDWICH (Dec 12, 2026 — the iOS fix; the
               layer law lives in components/SeaDisc.tsx): the
@@ -7097,6 +7097,38 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
             </p>
           )}
         </figure>
+
+        {/* THE PARAGRAPH, IN LIVE TEXT (Dec 15, 2026 — Jason):
+            the Revelation passage that stood lettered on the
+            sheet's bottom band was, in his words, "already kind
+            of blurry and we can put that somewhere it can be
+            read more clearly." The sheet was re-issued with
+            that band restored to plain deep-green ground, and
+            the same words stand here as real text directly
+            below the panel — crisp at every size. The wording
+            is transcribed verbatim from the sheet itself,
+            including its "ascend" (the sheet's own reading,
+            kept as it stood). */}
+        <div className="mx-auto mt-8 max-w-2xl px-2 text-center">
+          <p className="font-body text-base leading-relaxed text-cream-100/90 sm:text-lg">
+            After this, I saw four angels standing at the four
+            corners of the earth, holding the four winds of the
+            earth, so that no wind would blow on the earth, or on
+            the sea, or on any tree. I saw another angel ascend
+            from the sunrise, having the seal of the living God.
+            He cried with a loud voice to the four angels to whom
+            it was given to harm the earth and the sea, saying,
+            “Don’t harm the earth, the sea, or the trees, until
+            we have sealed the bondservants of our God on their
+            foreheads!”
+          </p>
+          <p className="mt-4 font-display text-sm tracking-[0.3em] text-cream-100 sm:text-base">
+            REVELATION 7:1–3
+          </p>
+          <p className="mt-2 font-display text-base italic text-gold-300 sm:text-lg">
+            Scripture that supports this Earth Model.
+          </p>
+        </div>
 
         {/* THE LEGEND STRIP (Oct 29, 2026) — the map's key,
             standing in its own deep-sea panel directly beneath

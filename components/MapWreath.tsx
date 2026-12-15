@@ -325,6 +325,42 @@ import type { CSSProperties } from "react";
  * round and whole. The crowned sheet was not
  * repainted and no text moved.
  *
+ * THE ENLARGEMENT (Dec 15, 2026, later — Jason, of the
+ * round ring above: "it looks perfect but needs to be
+ * larger covering the ice wall but the circle of the map
+ * and the edges of the wreath on the inside are as we
+ * want them connected like that"). The whole disc +
+ * wreath assembly grew by k = 1.0564 from the same
+ * centre (sheet circle centre 792/1052): the disc seat
+ * in BodyHeartbeat is now w-[54.4%] and this overlay's
+ * CSS is UNCHANGED (134.16%, left/top −17.08%), because
+ * disc and ring scale together — the inner connection
+ * is the shipped round's own, preserved by construction:
+ * rim at 430.9 sheet px meeting the greenery body
+ * (α > 128 from 427.1, solid from 431.4), ocean to the
+ * pine, no land covered. The ring's outermost wisp now
+ * ends at r = 562 sheet px: the painted ice ring
+ * (r ≈ 520–566) is covered to α ≥ 40 at r 557.7, and
+ * only scattered ice-peak tips at r 563–566 (≤ 4 sheet
+ * px, ≈ 1 px on a phone) stand past the last wisp.
+ * At the top, visible greenery (α > 40) stops at sheet
+ * y ≈ 494.3, ≈ 4.3 sheet px below the cartouche's
+ * lowest ink — the plaque stands untouched. The old
+ * bottom constraint is gone by Jason's own word the
+ * same hour: the Revelation paragraph that stood
+ * lettered on the sheet's bottom band was, in his
+ * words, "already kind of blurry," so it moved off the
+ * sheet into live text directly below the map panel
+ * (see BodyHeartbeat, after the map figure), and the
+ * sheet was re-issued as map-corners-frame-ferguson-
+ * solid-1584-swirlbase-2026-12-15.webp with that band
+ * restored to the panel's plain deep-green ground
+ * (letter-masked diffusion inpaint from the sheet's own
+ * ground, angels/staff/vine/wall protected; 0
+ * generations). The greenery's bottom now ends at
+ * sheet y ≈ 1614 over blank ground. The seasonal flip
+ * (SEASONAL_MAP_WREATH) is untouched.
+ *
  * STEADY, NOT TWINKLING: the photograph is a still; nothing
  * in this component animates, so prefers-reduced-motion has
  * nothing to still, and the phone pays nothing for motion.
