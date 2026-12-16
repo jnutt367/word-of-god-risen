@@ -3594,9 +3594,14 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
           plus the section's own 24px top padding above the card,
           so the view settled a little above the map. On the card
           with a 72px margin (the header + a breath of air), the
-          landing settles on the panel: heading and disc in frame. */}
+          landing settles on the panel: heading and disc in frame.
+          The card also wears tabIndex={-1} (Dec 15, 2026): the
+          hero's Earth Map door glides the reader here itself and
+          lands focus on the card, so keyboard and screen-reader
+          readers arrive where sighted readers do. */}
       <div
         id="earth-map"
+        tabIndex={-1}
         className="scroll-mt-[4.5rem] overflow-hidden rounded-2xl border border-gold-500/15 bg-vineyard-900 px-6 py-10 sm:px-10"
       >
         <p className="text-center text-xs font-semibold uppercase tracking-[0.18em] text-gold-400">

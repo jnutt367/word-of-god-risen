@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { TEDDY_FACES, type TeddyFaceKey } from "@/lib/teddy-faces";
 import { askTeddyStartArrowTour } from "@/lib/arrow-tour";
+import { EARTH_MAP_JOURNEY_EVENT } from "@/lib/earth-map";
 
 /** Teddy's homepage welcome — the reader's own browser only.
  * v1 (batch #2) was a single "seen" note. v2 gives the welcome ONE
@@ -284,6 +285,30 @@ export default function AskTeddy() {
   const [playingId, setPlayingId] = useState<string | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  /* The Earth Map door's bell (Dec 15, 2026): when a reader
+   * takes the trip to the map, Teddy closes his panel if it
+   * stands open, so the welcome never rides over the arriving
+   * map — the same courtesy the arrow tour shows him (it waits
+   * for his panel before it speaks), returned the other way.
+   * The bell also stands the pending welcome down for the rest
+   * of the sitting: the glide itself scrolls the page, and the
+   * welcome's own scroll trigger would otherwise open it
+   * mid-journey, onto the map it was meant to clear. A reader
+   * who chose the map has given Teddy his answer for now; the
+   * bubble still stands if she wants him, and the welcome may
+   * offer itself on a later visit as its rules allow. */
+  const journeyRef = useRef(false);
+  useEffect(() => {
+    const onJourney = () => {
+      journeyRef.current = true;
+      setOpen(false);
+    };
+    window.addEventListener(EARTH_MAP_JOURNEY_EVENT, onJourney);
+    return () =>
+      window.removeEventListener(EARTH_MAP_JOURNEY_EVENT, onJourney);
+  }, []);
 
   useEffect(() => {
     scrollRef.current?.scrollTo({
@@ -358,7 +383,22 @@ export default function AskTeddy() {
    * auto-open). Two auto-opens in all, ever; the moment she truly
    * meets him, or after the second showing, he never pops up again.
    * Not a modal — the page stays fully usable beside him — and
-   * silent, as always: no audio ever plays uninvited. */
+   * silent, as always: no audio ever plays uninvited.
+   *
+   * THE DOORS COME FIRST (Dec 15, 2026): the open panel is tall,
+   * and at phone widths it stretched clear across the hero's
+   * doors row — the Earth Map pill inside its footprint — so a
+   * tap meant for a door landed in Teddy's messages and the
+   * door read as dead (Jason's report). So the welcome yields
+   * the way the arrow tour yields to Teddy: if the panel WOULD
+   * stand on the doors row (measured against the Earth Map
+   * pill, found the way the tour finds it, against the footprint
+   * the panel will occupy when open), it does not open yet. The
+   * scroll listener keeps the offer warm, and the moment the
+   * reader's scrolling carries the doors clear of the panel's
+   * ground, he opens as he always did. A reader who never
+   * scrolls keeps a clean hero and can still tap his bubble;
+   * the showing is only counted once he truly opens. */
   useEffect(() => {
     if (!onHome) return;
     const state = readWelcomeState();
@@ -376,9 +416,27 @@ export default function AskTeddy() {
     ) {
       return;
     }
+    /* Would the open panel stand on the hero's doors row? The
+     * closed panel rests at scale-90 about its bottom-right
+     * corner, so its open footprint is its resting box grown
+     * back out from that corner. The doors are clear when the
+     * pill stands wholly above or wholly beside that ground. */
+    const doorsClear = () => {
+      const pill = document.querySelector('a[href="#earth-map"]');
+      const panel = panelRef.current;
+      if (!pill || !panel) return true;
+      const pr = panel.getBoundingClientRect();
+      if (pr.height === 0 || pr.width === 0) return true;
+      const openTop = pr.bottom - pr.height / 0.9;
+      const openLeft = pr.right - pr.width / 0.9;
+      const r = pill.getBoundingClientRect();
+      return r.bottom + 12 <= openTop || r.right <= openLeft;
+    };
     let fired = false;
     const fire = () => {
       if (fired) return;
+      if (journeyRef.current) return; // she chose the map — Teddy stands down
+      if (!doorsClear()) return; // Teddy waits; the scroll below re-offers
       fired = true;
       try {
         // One offer per sitting at most — claim this session before
@@ -464,6 +522,7 @@ export default function AskTeddy() {
           wait its turn instead of pointing over him (Jason,
           Nov 11, 2026). */}
       <div
+        ref={panelRef}
         data-ask-teddy-open={open ? "true" : undefined}
         className={`askteddy-panel w-[min(92vw,380px)] overflow-hidden rounded-2xl border border-gold-500/40 bg-cream-50 shadow-2xl shadow-black/40 transition-all duration-300 origin-bottom-right ${
           open

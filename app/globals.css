@@ -145,6 +145,37 @@ body {
   }
 }
 
+/* The Earth Map door's arrival (Dec 15, 2026): when the hero's
+ * Earth Map door glides a reader to the map, the card breathes
+ * ONCE — a soft gold glow blooms around it and eases away, with
+ * a barely-there settle of scale — so the eye knows it has
+ * arrived, and then everything rests. One breath, never a loop,
+ * never a flash; readers who prefer reduced motion get no
+ * breath at all (their door jumps plainly instead — see
+ * components/EarthMapDoor.tsx). */
+@keyframes earth-map-arrive {
+  0% {
+    box-shadow: 0 0 0 0 rgba(228, 185, 92, 0);
+    transform: scale(1);
+  }
+  30% {
+    box-shadow: 0 0 46px 8px rgba(228, 185, 92, 0.26);
+    transform: scale(1.0035);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(228, 185, 92, 0);
+    transform: scale(1);
+  }
+}
+.earth-map-arrive {
+  animation: earth-map-arrive 1.9s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .earth-map-arrive {
+    animation: none;
+  }
+}
+
 .reader-theme.lamp {
   --reader-bg: #f3ead3;
   --reader-ink: #2b2318;
