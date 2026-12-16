@@ -4009,7 +4009,37 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               Built by build_ferguson_solid_rimfix.py and
               build_ferguson_solid_1584_rimfix.py; 0
               generations. */}
-          <div className="relative">
+          {/* THE BLACK CAP, CLIPPED (Dec 15, 2026, late —
+              Jason, on his phone: "there's some black space on
+              top of the map... some kind of green stuff coming
+              up from the top of the angels"). He was right, and
+              it is in the sheet's own canvas: the crowned
+              unified painting stands 1584x1844, and its top
+              260 rows are a black cap — pure black to y≈99,
+              then the two top angels' light columns standing
+              in the black as a pair of dark-green pillars
+              (measured on the asset: near-black runs y 0–259
+              across 90% of the width, the pillars the rest;
+              the sheet's own top edge, full-width green with
+              its neatline, begins at y=260; the bottom of the
+              canvas carries no such band). The dressed sheets
+              before it spilled that light through a
+              TRANSPARENT zone, so it faded over the card; the
+              unified export painted the zone black instead.
+              THE FIX IS A WINDOW, NOT A REPAINT: the asset
+              file is untouched, and this overflow-hidden
+              wrapper simply starts the visible canvas at the
+              sheet's own top edge — the sheet stack inside
+              (sheet, swirls, disc, wreath, controls) rides up
+              by exactly those 260 rows (260/1584 = 16.4141%
+              of the width, as a negative top margin), every
+              layer together, so the disc's seat, the zoom
+              fence and every crowned registration stand
+              exactly as measured. Nothing of the sheet
+              itself is hidden: the crop ends where the sheet
+              begins. */}
+          <div className="overflow-hidden">
+          <div className="relative" style={{ marginTop: "-16.4141%" }}>
             {/* THE CLEAN BOX (Dec 15, 2026): rebuilt from the
                 crowned sheet's own clean ground and grain with
                 no lettering composed anywhere; the four corner
@@ -6909,6 +6939,7 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
           </p>
           </div>
             </div>
+          </div>
           </div>
           {/* Day stepping (Oct 24, 2026) — one slim row in the
               card's own language: step back a day, step forward,
