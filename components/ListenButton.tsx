@@ -781,6 +781,10 @@ export default function ListenButton({
     fired: boolean;
     active: boolean;
     sawActivity: boolean;
+    /** True once any utterance's onstart has fired this session —
+     *  the failed-start guard's proof that speech truly began
+     *  (Dec 16, 2026). */
+    started: boolean;
     /** Watchdog ticks (800 ms each) since this session started —
      *  the drain fallback's startup grace, counted in ticks so no
      *  clock read is needed here. */
@@ -804,6 +808,31 @@ export default function ListenButton({
     beatListenComplete(bookSlug, chapterNum);
     endedRef.current?.(true);
   };
+  /** A start that never sounds (Dec 16, 2026 — Jeremiah 24/25 flag):
+   *  the device-voice fallback could fail in total silence while the
+   *  button claimed "playing" — errors had no handler, and nothing
+   *  confirmed speech had begun. A failed start now ends honestly:
+   *  the queue is cleared, the player returns to idle, and the same
+   *  kindness note the recording path uses says what happened, out
+   *  loud on the bar, so the reader can simply tap Listen again.
+   *  Fire-once per session, like completion. */
+  const failTtsStart = (mySession: number) => {
+    const st = ttsStateRef.current;
+    if (!st || st.session !== mySession || st.fired) return;
+    if (session.current !== mySession) return; // stale session guard
+    st.fired = true;
+    st.active = false;
+    stopTtsWatchdog();
+    try {
+      window.speechSynthesis.cancel();
+    } catch {
+      /* the failure is already being surfaced — never throw here */
+    }
+    setStatus("idle");
+    setNotice(
+      "The reading couldn't start just now. Check your sound is turned up, then tap Listen again."
+    );
+  };
   const startTtsWatchdog = (mySession: number) => {
     stopTtsWatchdog();
     ttsWatchdogRef.current = setInterval(() => {
@@ -815,6 +844,16 @@ export default function ListenButton({
       }
       if (!st.active) return; // paused — the queue is held, not drained
       st.ticks += 1;
+      // Failed-start guard (Dec 16, 2026): ticks are 800 ms, so by
+      // the third tick ~2.4 s have passed since the start — if no
+      // utterance has actually begun sounding by then, the start
+      // failed (a queue swallowed by the cancel, a synthesizer left
+      // paused, an engine with no usable voice). Declare it and
+      // return to idle instead of showing "playing" over silence.
+      if (!st.started && st.ticks >= 3) {
+        failTtsStart(mySession);
+        return;
+      }
       const synth = window.speechSynthesis;
       if (synth.speaking || synth.pending) {
         st.sawActivity = true;
@@ -833,9 +872,14 @@ export default function ListenButton({
 
   const english = voices.filter((v) => v.lang?.startsWith("en"));
 
-  /** Default: prefer a male English voice. */
-  const defaultVoice = (): SpeechSynthesisVoice | null => {
-    if (!english.length) return null;
+  /** Default: prefer a male English voice. Takes the list to pick
+   *  from — the render's English voices normally, or a freshly
+   *  loaded list when a start had to wait for voiceschanged
+   *  (Dec 16, 2026). */
+  const defaultVoice = (
+    list: SpeechSynthesisVoice[] = english
+  ): SpeechSynthesisVoice | null => {
+    if (!list.length) return null;
     const maleHints = [
       "david",
       "daniel",
@@ -852,14 +896,14 @@ export default function ListenButton({
     ];
     const lowered = (v: SpeechSynthesisVoice) => v.name.toLowerCase();
     return (
-      english.find((v) => maleHints.some((h) => lowered(v).includes(h))) ??
-      english.find(
+      list.find((v) => maleHints.some((h) => lowered(v).includes(h))) ??
+      list.find(
         (v) =>
           !/female|samantha|zira|jenny|aria|michelle|emma|olivia|karen|tessa|serena|veena|jane/i.test(
             v.name
           )
       ) ??
-      english[0]
+      list[0]
     );
   };
 
@@ -887,57 +931,112 @@ export default function ListenButton({
   const startTts = () => {
     const synth = window.speechSynthesis;
     synth.cancel();
+    // A synthesizer left paused by an interruption (a call, a
+    // notification, an earlier pause) swallows a fresh queue whole
+    // while the button claims "playing" — resume first, so the new
+    // reading can actually sound (Dec 16, 2026, Jeremiah 24/25 flag).
+    synth.resume();
     session.current += 1;
     const mySession = session.current;
-    const voice = activeVoice;
+    setNotice(null);
     const parts = [`${bookTitle}, chapter ${chapterNum}.`];
     for (const v of verses) {
       const t = v.text.trim();
       if (t) parts.push(t);
     }
-    // Count completions as they arrive (Oct 27, 2026 fix): EVERY
-    // utterance reports, and the chapter completes when the count
-    // reaches the final part under this session — no dependence on
-    // one fragile last-callback. If the platform drops end signals
-    // altogether, the watchdog's queue-drain fallback fires instead.
-    stopTtsWatchdog();
-    ttsStateRef.current = {
-      session: mySession,
-      total: parts.length,
-      done: 0,
-      fired: false,
-      active: true,
-      sawActivity: false,
-      ticks: 0,
+    // The enqueue itself is deferred past the cancel above (see the
+    // bottom of this function) and runs under this session guard.
+    const enqueue = (voice: SpeechSynthesisVoice | null) => {
+      if (session.current !== mySession) return; // superseded waiting
+      // Count completions as they arrive (Oct 27, 2026 fix): EVERY
+      // utterance reports, and the chapter completes when the count
+      // reaches the final part under this session — no dependence on
+      // one fragile last-callback. If the platform drops end signals
+      // altogether, the watchdog's queue-drain fallback fires instead.
+      stopTtsWatchdog();
+      ttsStateRef.current = {
+        session: mySession,
+        total: parts.length,
+        done: 0,
+        fired: false,
+        active: true,
+        sawActivity: false,
+        started: false,
+        ticks: 0,
+      };
+      parts.forEach((text) => {
+        const u = new SpeechSynthesisUtterance(text);
+        if (voice) u.voice = voice;
+        u.rate = rate;
+        // Jason's standing preference (Oct 22, 2026): the device-voice
+        // fallback should sound like a man. Many phones (esp. Android)
+        // offer only unnamed voices the name-hints above can't sort, so
+        // the narration is also deepened toward a man's register.
+        u.pitch = 0.8;
+        u.volume = volumeRef.current;
+        u.onstart = () => {
+          const st = ttsStateRef.current;
+          if (st && st.session === mySession) {
+            st.sawActivity = true;
+            st.started = true;
+          }
+        };
+        u.onend = () => {
+          const st = ttsStateRef.current;
+          if (!st || st.session !== mySession) return;
+          if (session.current !== mySession) return; // stale session
+          st.done += 1;
+          if (st.done >= st.total) fireTtsComplete(mySession);
+        };
+        // Until Dec 16, 2026 no utterance carried an error handler,
+        // so an Android TTS refusal died invisibly — no sound, no
+        // message, a button claiming "playing". The first real
+        // error of a session now ends it honestly. "canceled" /
+        // "interrupted" are our own stops and supersedes, not
+        // failures, and they arrive under a dead session anyway.
+        u.onerror = (e) => {
+          if (e.error === "canceled" || e.error === "interrupted") return;
+          failTtsStart(mySession);
+        };
+        synth.speak(u);
+      });
+      startTtsWatchdog(mySession);
+      ambientPlay();
+      setStatus("playing");
+      endedRef.current?.(false);
+      beatListenStart(bookSlug, chapterNum);
     };
-    parts.forEach((text) => {
-      const u = new SpeechSynthesisUtterance(text);
-      if (voice) u.voice = voice;
-      u.rate = rate;
-      // Jason's standing preference (Oct 22, 2026): the device-voice
-      // fallback should sound like a man. Many phones (esp. Android)
-      // offer only unnamed voices the name-hints above can't sort, so
-      // the narration is also deepened toward a man's register.
-      u.pitch = 0.8;
-      u.volume = volumeRef.current;
-      u.onstart = () => {
-        const st = ttsStateRef.current;
-        if (st && st.session === mySession) st.sawActivity = true;
+    // Chrome/Android can discard a queue enqueued in the same task
+    // as the cancel() above — give the cancel a beat (50 ms) to land
+    // before the first utterance is queued (Dec 16, 2026).
+    const begin = (voice: SpeechSynthesisVoice | null) => {
+      window.setTimeout(() => enqueue(voice), 50);
+    };
+    if (synth.getVoices().length === 0) {
+      // Android often reports no voices at all until voiceschanged
+      // fires; utterances sent voiceless can fail silently on
+      // devices whose engine has no usable default. Wait for the
+      // list once — up to ~1 s — then pick from what arrived
+      // (falling back to voiceless, as before, if none ever do).
+      let waited = false;
+      const proceed = () => {
+        if (waited) return;
+        waited = true;
+        synth.removeEventListener("voiceschanged", proceed);
+        const fresh = synth
+          .getVoices()
+          .filter((v) => v.lang?.startsWith("en"));
+        const picked =
+          fresh.find((v) => v.voiceURI === voiceURI) ??
+          defaultVoice(fresh) ??
+          activeVoice;
+        begin(picked);
       };
-      u.onend = () => {
-        const st = ttsStateRef.current;
-        if (!st || st.session !== mySession) return;
-        if (session.current !== mySession) return; // stale session
-        st.done += 1;
-        if (st.done >= st.total) fireTtsComplete(mySession);
-      };
-      synth.speak(u);
-    });
-    startTtsWatchdog(mySession);
-    ambientPlay();
-    setStatus("playing");
-    endedRef.current?.(false);
-    beatListenStart(bookSlug, chapterNum);
+      synth.addEventListener("voiceschanged", proceed);
+      window.setTimeout(proceed, 1000);
+    } else {
+      begin(activeVoice);
+    }
   };
 
   const toggleTts = () => {
@@ -1152,6 +1251,18 @@ export default function ListenButton({
             for you to hear.
           </p>
         </div>
+      )}
+      {/* The couldn't-start note also belongs to the inline cluster:
+          until Dec 16, 2026 it rendered only inside the floating
+          bar, so a non-floating instance could set it and never
+          show it. Same words, same kindness copy. */}
+      {notice && (
+        <p
+          role="status"
+          className="basis-full rounded-xl border border-[var(--reader-line)] bg-[var(--reader-card)] px-4 py-3 text-sm text-[var(--reader-ink)]"
+        >
+          {notice}
+        </p>
       )}
     </span>
 
