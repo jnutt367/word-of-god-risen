@@ -377,7 +377,7 @@ export default function MapWreath() {
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- the crowned wreath is one graded photographic still; the image optimizer would recompress its needles and lights */}
       <img
-        src="/images/map-wreath-photo-ring-round-2026-12-15.webp"
+        src="/images/map-wreath-photo-ring-round-transparent-2026-12-15.webp"
         alt=""
         aria-hidden="true"
         draggable={false}
