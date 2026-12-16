@@ -13,6 +13,7 @@ import RegisterSW from "@/components/RegisterSW";
 import MotionReveal from "@/components/MotionReveal";
 import { ProgressProvider } from "@/components/ProgressProvider";
 import { PlanProvider } from "@/components/PlanProvider";
+import PageTransition from "@/components/PageTransition";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -128,7 +129,9 @@ export default function RootLayout({
           <PlanProvider>
             <SiteHeader />
             <HouseSound />
-            <main className="flex-1">{children}</main>
+            <main className="flex-1">
+              <PageTransition>{children}</PageTransition>
+            </main>
             <SiteFooter />
             <AskTeddy />
           </PlanProvider>

@@ -544,3 +544,62 @@ html.motion [data-header-enter] {
     animation: none;
   }
 }
+
+/* Page transitions (Jason, Dec 15, 2026) — one motion language for
+   every navigation in the app, driven by <PageTransition> (React's
+   <ViewTransition> keyed by pathname in the root layout).
+   Leaving is a quick, quiet fade (150ms); arriving is a soft fade-in
+   (~300ms) with a slight rise that settles — calm and premium, never
+   bouncy, nothing looping, transform/opacity only so a modest phone
+   GPU never breaks a sweat. The header, footer and house controls
+   live in the root snapshot and are held perfectly still, so only the
+   page content itself travels. */
+::view-transition {
+  /* The animation decorates navigation, it never gates it: clicks
+     pass straight through the snapshot overlay to the live page. */
+  pointer-events: none;
+}
+::view-transition-group(root) {
+  animation: none;
+}
+::view-transition-old(root) {
+  display: none;
+}
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-old(.page-exit) {
+  animation: 150ms ease-in both page-fade reverse;
+}
+::view-transition-new(.page-enter) {
+  animation:
+    300ms ease-out both page-fade,
+    340ms cubic-bezier(0.22, 1, 0.36, 1) both page-rise;
+}
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes page-rise {
+  from {
+    transform: translateY(10px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+/* Readers who ask for reduced motion get no movement at all: every
+   view-transition duration collapses to zero and pages simply change,
+   exactly as they did before transitions existed. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
