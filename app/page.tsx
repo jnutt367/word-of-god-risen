@@ -25,6 +25,7 @@ import EarthMapDoor from "@/components/EarthMapDoor";
 import ChristmasBanner from "@/components/ChristmasBanner";
 import ChristmasDressing from "@/components/ChristmasDressing";
 import ChristmasSection from "@/components/ChristmasSection";
+import PromiseFeature from "@/components/PromiseFeature";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -218,6 +219,25 @@ export default function Home() {
             </Link>
           </p>
         </div>
+      </section>
+
+      {/* The Christmas film at the top of the app (Jason,
+          Dec 15, 2026, late: "don't you think we should have
+          the Christmas video up at the top of the app") — The
+          Promise (Isaiah 9:6), the season's first published
+          Christmas at the Farm film, featured directly under
+          the hero, before the PickupBand and the Earth map:
+          a centred portrait player wearing the Christmas
+          dressing's gold. It stands for the season alongside
+          the banner and the Christmas section below (whose
+          grid keeps its own tile for the same film — this is
+          a featured placement, not a move). See
+          components/PromiseFeature.tsx. */}
+      <section
+        aria-label="The Promise — the featured Christmas film"
+        className="mx-auto max-w-4xl px-4 pt-10 sm:px-6 sm:pt-12"
+      >
+        <PromiseFeature />
       </section>
 
       {/* Pick up where you left off (Jason, Nov 11, 2026): the
