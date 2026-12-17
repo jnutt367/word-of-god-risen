@@ -27,6 +27,7 @@ import ChristmasDressing from "@/components/ChristmasDressing";
 import ChristmasSection from "@/components/ChristmasSection";
 import PromiseFeature from "@/components/PromiseFeature";
 import BibleMonthCarousel from "@/components/BibleMonthCarousel";
+import PraiseWorshipCarousel from "@/components/PraiseWorshipCarousel";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -293,6 +294,18 @@ export default function Home() {
           to its own seat in January; nothing else on the page
           moved. See components/BibleMonthCarousel.tsx. */}
       <BibleMonthCarousel />
+
+      {/* The Praise & Worship shelf (Jason, Dec 17, 2026: "we
+          need a praise and worship section on the app that
+          features the shorts that these people used to love
+          to see") — directly under the Bible Month carousel:
+          the worship-verse Shorts of TruVINE's first season,
+          the ones many of the family first subscribed for,
+          gathered on the app so their worship is here too.
+          The new branded praise & worship series joins this
+          same shelf as it publishes. Nothing above it moved.
+          See components/PraiseWorshipCarousel.tsx. */}
+      <PraiseWorshipCarousel />
 
       {/* The introduction leads the river (Jason, Nov 2, 2026):
           the welcome film spent one morning inside the hero,
