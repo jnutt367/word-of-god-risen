@@ -88,12 +88,16 @@ const DAYS: BibleMonthDay[] = Array.from({ length: 30 }, (_, i) => {
  * can never drift from the shelf's real titles. An entry whose id
  * resolves to no title in either source simply doesn't render.
  */
-interface JourneyWatchEntry {
+export interface JourneyWatchEntry {
   label: string;
   id: string;
 }
 
-const JOURNEY_WATCH: JourneyWatchEntry[] = [
+/** Exported (Dec 16, 2026) so the homepage's mini carousel
+ * (components/BibleMonthCarousel.tsx) reads the SAME one list —
+ * the month's videos are named in exactly one place, and a day
+ * joins both rows the night it publishes by appending here. */
+export const JOURNEY_WATCH: JourneyWatchEntry[] = [
   { label: "Day 1 · Introduction", id: "8HU2j8BNS-Q" },
   { label: "Day 1 · Mark 1", id: "rBf6RS0zTkE" },
   { label: "Day 2", id: "1u9emv-xPqI" },

@@ -26,6 +26,7 @@ import ChristmasBanner from "@/components/ChristmasBanner";
 import ChristmasDressing from "@/components/ChristmasDressing";
 import ChristmasSection from "@/components/ChristmasSection";
 import PromiseFeature from "@/components/PromiseFeature";
+import BibleMonthCarousel from "@/components/BibleMonthCarousel";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -278,6 +279,20 @@ export default function Home() {
           returns by restoring its render in this seat. Nothing
           below this seat moved. */}
       <ChristmasSection />
+
+      {/* The Global Bible Month mini carousel (Jason,
+          Dec 16, 2026: "a little mini carousel on the app so
+          that people can still see global Bible month
+          videos") — while the Christmas dressing leads the
+          page and the full Bible Month section rests for
+          January, the month's daily Shorts stay one swipe
+          away on this compact shelf directly under the
+          Christmas section: every published day's film, real
+          thumbnails, the app's one video door on every card.
+          The full section above it is untouched and returns
+          to its own seat in January; nothing else on the page
+          moved. See components/BibleMonthCarousel.tsx. */}
+      <BibleMonthCarousel />
 
       {/* The introduction leads the river (Jason, Nov 2, 2026):
           the welcome film spent one morning inside the hero,
