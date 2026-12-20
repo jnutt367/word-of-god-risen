@@ -721,16 +721,20 @@ export function watchHonorPlaces(
  *  history's per-place `bibles` fields, the lifetimeOpens
  *  pattern), never one day's row.
  *
- *  THE NAMING THRESHOLD (the anti-identification rule, and it
- *  is a hard rule, not a garnish): a completion is rare and
- *  singular, and naming a small place the moment it happens
- *  could point at one household. So a place is NAMED for the
- *  crown only when it holds TWO OR MORE all-time completions.
- *  Below that, the honor rolls up to the country: a lone
- *  Florida completion stands inside the United States' count,
- *  and the line reads "a reader in the United States" until
- *  Florida itself has company. The lifetime total counts every
- *  completion from the first; only the NAMING waits.
+ *  THE NAMING (Jason's ruling, Dec 20, 2026, later the same
+ *  day — "Florida shows the crown because Florida just read
+ *  the entire Bible… this is the only logical way to build
+ *  it"): a place is NAMED for the crown from its FIRST all-time
+ *  completion. As first built, the crown waited for two
+ *  completions before naming a place (an anti-identification
+ *  caution: a completion is rare, and naming a small place the
+ *  moment it happens could point at one household). Jason
+ *  retired that threshold the day the honor shipped, standing
+ *  on the completion itself: Florida finished the whole Bible,
+ *  so Florida wears the crown and is named — from one. The
+ *  anonymity that matters is untouched: the count names a
+ *  PLACE, never a person, and surfaces in daily batches only —
+ *  never a live ping, never a time of day.
  *
  *  COUNTING HONESTY, the scroll's own: a bible beat increments
  *  BOTH its country row and its subdivision row, so the two
@@ -744,7 +748,10 @@ export function watchHonorPlaces(
  *  the same finishes. Places are returned most completions
  *  first. Pure function — the component renders what this
  *  decides. */
-export const BIBLE_CROWN_THRESHOLD = 2;
+/** The naming threshold: ONE all-time completion (Jason's
+ *  ruling, Dec 20, 2026 — see THE NAMING above). Kept as a
+ *  named constant so the rule stands in one place. */
+export const BIBLE_CROWN_THRESHOLD = 1;
 
 /** The crown's own color — WHITE-GOLD (#fdf3d0): brighter than
  *  the lights' gold (#e4b95c, the hundredfold's ring and the

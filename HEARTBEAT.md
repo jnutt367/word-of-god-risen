@@ -2316,19 +2316,28 @@ a person.
   (live) into `data/heartbeat.json` by max, with a never-shrink
   floor: a counts file that predates the event cannot un-finish
   a Bible. The milestones page carries the lifetime line —
-  "Whole Bibles completed by readers: N" — read from the
-  snapshot, never hand-typed.
-- **The anti-identification rule (hard).** A completion is
-  rare and singular; naming a small place the moment it happens
-  could point at one household. So: completions surface in
-  daily batches only (the evening report, the next day's map
-  data) — never a live ping, never a time of day. And a place
-  is NAMED only at **two or more all-time completions**
-  (`BIBLE_CROWN_THRESHOLD` in `lib/heartbeat-display.ts`);
-  below that, its completions stand inside its country's count
-  and the line reads "a reader in the United States". The
-  lifetime total counts every completion from the first; only
-  the naming waits for company.
+  "Whole Bibles completed by readers: N" — read from the LIVE
+  store at request time (the same counters `/api/heartbeat`
+  serves; the snapshot stands as floor and fallback), never
+  hand-typed. (As first built it read the snapshot and lagged
+  a day behind the first completion; Jason's ruling below
+  moved it to the live store.)
+- **The naming (Jason's ruling, Dec 20, 2026, later the same
+  day).** As first built, a place was named for the crown only
+  at two or more all-time completions — an anti-identification
+  caution, since a completion is rare and naming a small place
+  the moment it happens could point at one household. Jason
+  retired the threshold the day the honor shipped: "Florida
+  shows the crown because Florida just read the entire Bible…
+  this is the only logical way to build it." So a place is
+  NAMED from its **first** all-time completion
+  (`BIBLE_CROWN_THRESHOLD = 1` in
+  `lib/heartbeat-display.ts`), at the finest geography that
+  carries it — a subdivision in its own name; the country only
+  when no subdivision of it carries the completion. What
+  stays hard: completions surface in daily batches only (the
+  evening report, the map) — never a live ping, never a time
+  of day — and the count names a PLACE, never a person.
 - **The mark — the Bible crown.** Decided in ONE place:
   `bibleCrownPlaces()` + the `BIBLE_CROWN` constant in
   `lib/heartbeat-display.ts`, rendered by `BibleCrownMark` in

@@ -2,6 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import CarvedDivider from "@/components/CarvedDivider";
 import heartbeatSnapshot from "@/data/heartbeat.json";
+import { readCounters } from "@/lib/heartbeat-store";
+
+// The "Whole Bibles completed by readers" line below reads the
+// LIVE heartbeat counters at request time (see
+// wholeBiblesCompleted), so this page renders per request
+// rather than at build time.
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Ministry Milestones",
@@ -29,17 +36,41 @@ const MILESTONES = {
 
 // Whole Bibles completed by readers (Dec 20, 2026) — a LIVE
 // count, not one of the monthly numbers above: it reads the
-// heartbeat snapshot the daily roll-up maintains
-// (data/heartbeat.json), the same record the map's totals keep,
-// so this line is never hand-typed and never stale by more than
-// the roll-up's own day. A completion is counted on the reader's
-// own device (its read∪listened sets covering all 1,189 canon
-// chapters) and arrives as one anonymous beat — totals only,
-// no reader named, ever. See HEARTBEAT.md, "The whole Bible".
-const WHOLE_BIBLES_COMPLETED =
+// live heartbeat store at request time — the same counters
+// /api/heartbeat serves (lib/heartbeat-store.ts) — so the tile
+// shows the count as it stands NOW, not as of the last daily
+// roll-up. (As first built it read the roll-up's snapshot,
+// data/heartbeat.json, and so lagged a day behind the first
+// completion; Jason's ruling the same day — "Milestones shows
+// the one now" — moved it to the live store.) The checked-in
+// snapshot stands as the floor and the fallback, in the
+// never-shrink discipline: if the store is unreachable the
+// snapshot answers, and the number shown is never below either
+// record. A completion is counted on the reader's own device
+// (its read∪listened sets covering all 1,189 canon chapters)
+// and arrives as one anonymous beat — totals only, no reader
+// named, ever. See HEARTBEAT.md, "The whole Bible".
+const WHOLE_BIBLES_SNAPSHOT =
   (heartbeatSnapshot.totals as { biblesFinished?: number }).biblesFinished ?? 0;
 
-export default function MilestonesPage() {
+async function liveWholeBiblesCompleted(): Promise<number> {
+  try {
+    const loaded = await readCounters();
+    if (loaded) {
+      return Math.max(
+        loaded.counters.totals.biblesFinished ?? 0,
+        WHOLE_BIBLES_SNAPSHOT
+      );
+    }
+  } catch {
+    // The snapshot keeps the page whole; the store failure is
+    // the API route's to log on its own path.
+  }
+  return WHOLE_BIBLES_SNAPSHOT;
+}
+
+export default async function MilestonesPage() {
+  const wholeBiblesCompleted = await liveWholeBiblesCompleted();
   const { subscribers, subscriberGoal, history, videosPublished, shortsPublished, booksWithOverviews, parableShorts, audioChapters } = MILESTONES;
   const progress = Math.round((subscribers / subscriberGoal) * 100);
   const remaining = subscriberGoal - subscribers;
@@ -122,7 +153,7 @@ export default function MilestonesPage() {
             <p className="mt-1 text-xs text-sage-400">Books in the reader</p>
           </div>
           <div className="rounded-xl border border-gold-500/10 bg-vineyard-900/60 p-4">
-            <p className="font-display text-3xl text-cream-50">{WHOLE_BIBLES_COMPLETED.toLocaleString()}</p>
+            <p className="font-display text-3xl text-cream-50">{wholeBiblesCompleted.toLocaleString()}</p>
             <p className="mt-1 text-xs text-sage-400">Whole Bibles completed by readers</p>
           </div>
         </div>

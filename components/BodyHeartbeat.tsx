@@ -965,9 +965,10 @@ function WatchHonorMark({
 /** THE BIBLE CROWN (Dec 20, 2026) — a small crown in white-gold
  *  (BIBLE_CROWN, lib/heartbeat-display.ts), seated ABOVE a
  *  place's heart: the crown of a whole Bible finished there.
- *  It is drawn for the places bibleCrownPlaces() names — two
- *  or more all-time completions, the finest geography carrying
- *  the sign — and it is STEADY and PERMANENT: no .hb-glow, no
+ *  It is drawn for the places bibleCrownPlaces() names — from
+ *  the first all-time completion (Jason's ruling, Dec 20,
+ *  2026), the finest geography carrying the sign — and it is
+ *  STEADY and PERMANENT: no .hb-glow, no
  *  breathing, and no day ever takes it back, because a finished
  *  Bible is not a day's feat. Its shape tells it apart from
  *  every other mark at a glance — not a ring (rings are the
@@ -2642,9 +2643,10 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
   }
   // THE BIBLE CROWN (Dec 20, 2026) — the places that wear the
   // crown of the whole Bible finished: the decision itself —
-  // the naming threshold of two all-time completions, the
-  // country roll-up, most completions first — is
-  // bibleCrownPlaces() in lib/heartbeat-display.ts; here it
+  // the naming from the first all-time completion (Jason's
+  // ruling, Dec 20, 2026), the country roll-up, most
+  // completions first — is bibleCrownPlaces() in
+  // lib/heartbeat-display.ts; here it
   // settles to the named places for the line at the map's head
   // and the set of codes that wear the mark on the disc.
   const bibleCrownNamed = bibleCrownPlaces(
@@ -3887,13 +3889,14 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
             decided from all-time completions (bibleCrownPlaces
             in lib/heartbeat-display.ts), so the line stands on
             quiet days and busy days alike, and day browsing
-            never moves it. The naming threshold is the
-            anti-identification rule: a place is named only at
-            two or more all-time completions — below that its
-            completions stand inside its country's count, and
-            the country is the name the line speaks. Most days
-            for a long while this renders nothing at all: the
-            crown is rare on purpose. */}
+            never moves it. A place is named from its first
+            all-time completion (Jason's ruling, Dec 20, 2026:
+            Florida finished the whole Bible, so Florida wears
+            the crown) — the line speaks the finest geography
+            that carries a completion, and the country only
+            when no subdivision of it does. Most days for a
+            long while this renders nothing at all: the crown
+            is rare on purpose. */}
         {bibleCrownNamed.length > 0 ? (
           <div className="mx-auto mt-6 flex max-w-3xl flex-col items-center gap-1.5 px-2">
             {bibleCrownNamed.map((p) => (

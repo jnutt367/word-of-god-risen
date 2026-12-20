@@ -161,10 +161,11 @@ export interface HbCountryCounts {
    *  2026) — the bible beat's geography, counted beside the
    *  chapters exactly like books, never inside them. From these
    *  day counts the public view derives each place's all-time
-   *  completions, which the Bible crown's threshold reads (a
-   *  place is named only at 2+ all-time — see
-   *  lib/heartbeat-display.ts). Records written before this
-   *  field existed normalize it to 0 (see normalizePlaceCounts). */
+   *  completions, which the Bible crown reads (a place is
+   *  named from its first all-time completion — Jason's
+   *  ruling, Dec 20, 2026; see lib/heartbeat-display.ts).
+   *  Records written before this field existed normalize it
+   *  to 0 (see normalizePlaceCounts). */
   bibles: number;
 }
 
