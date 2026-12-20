@@ -56,6 +56,25 @@ function ambientUrlFor(slug: string): string {
 /** Channel bed sits well under narration without fighting it (house recipe). */
 const AMBIENT_VOL = 0.12;
 
+/** Named HTML entities the spoken-text decoder (in startTts) knows —
+ *  the small set a scraped chapter file can plausibly carry. Numeric
+ *  entities (&#039;, &#x27;) are handled arithmetically there. */
+const NAMED_ENTITIES: Record<string, string> = {
+  amp: "&",
+  lt: "<",
+  gt: ">",
+  quot: '"',
+  apos: "'",
+  nbsp: " ",
+  lsquo: "‘",
+  rsquo: "’",
+  ldquo: "“",
+  rdquo: "”",
+  ndash: "–",
+  mdash: "—",
+  hellip: "…",
+};
+
 /** Fetched once per manifest file, then reused for every chapter. */
 const manifestPromises = new Map<string, Promise<Record<string, string>>>();
 function loadManifest(url: string = MANIFEST_URL): Promise<Record<string, string>> {
@@ -928,6 +947,32 @@ export default function ListenButton({
     }
   };
 
+  /** Spoken text must never carry literal HTML entities (Dec 20,
+   *  2026 — Jasher 2). The Book of Jasher's scraped text holds
+   *  "&#039;" for an apostrophe — 526 times across 80 of its 91
+   *  chapters; every other book's file carries the real characters.
+   *  Fed raw to the device voice, an entity-bearing utterance is
+   *  refused by the phone's speech engine, and the failed-start
+   *  guard then ends the whole reading with the couldn't-start note
+   *  — the chapter "will not play at all", however often the reader
+   *  taps Listen, while clean chapters on the same phone speak
+   *  fine. Decode entities in the SPOKEN parts only; the reading
+   *  surface keeps the text exactly as it stands. */
+  const decodeEntities = (text: string): string =>
+    text.replace(
+      /&(#x?[0-9a-fA-F]+|[a-zA-Z]+);/g,
+      (whole, body: string) => {
+        if (body.startsWith("#")) {
+          const isHex = body[1] === "x" || body[1] === "X";
+          const code = parseInt(body.slice(isHex ? 2 : 1), isHex ? 16 : 10);
+          return Number.isFinite(code) && code > 0
+            ? String.fromCodePoint(code)
+            : whole;
+        }
+        return NAMED_ENTITIES[body] ?? whole;
+      }
+    );
+
   const startTts = () => {
     const synth = window.speechSynthesis;
     synth.cancel();
@@ -939,9 +984,9 @@ export default function ListenButton({
     session.current += 1;
     const mySession = session.current;
     setNotice(null);
-    const parts = [`${bookTitle}, chapter ${chapterNum}.`];
+    const parts = [decodeEntities(`${bookTitle}, chapter ${chapterNum}.`)];
     for (const v of verses) {
-      const t = v.text.trim();
+      const t = decodeEntities(v.text).trim();
       if (t) parts.push(t);
     }
     // The enqueue itself is deferred past the cancel above (see the
