@@ -23,6 +23,7 @@ heartbeat operator through the Vercel connector:
 | `chapter_listen_start` | Chapter playback begins (Teddy MP3 or device TTS), from idle | once per browser session per chapter |
 | `chapter_listen_complete` | The listener has heard the chapter **through**: accumulated genuinely played time crosses a multiple of 80% of the chapter (played seconds only — seeks never count — and repeats add, so a second listen-through counts again). Device TTS offers no played-proportion signal, so its completion stays the final utterance's end | once per 80% crossing per browser session per chapter (TTS: once per session per chapter) |
 | `book_complete` | Marked-read chapters complete a whole book | once per device per book |
+| `bible_complete` | The device's own read∪listened sets cover all 1,189 canon chapters (see "The whole Bible") | once per device, ever |
 | `chapter_listened_marked` | The reader taps "✓ I listened to this chapter" — their own word, counted in its OWN total (`listensMarked`), never folded into the measured `chapter_listen_complete` count (see "The reader's own word") | once per browser session per chapter |
 | `video_watched` | A video actually starts playing in the app — a book overview, a parable film, the welcome film, the featured film, a Short — fired from the shared player's PLAYING state, never on a page view or a door tap alone (see "The video-watch heart") | once per browser session per video |
 
@@ -2264,3 +2265,87 @@ sun burst looking thingy can be to the left of that?"
   2026-12-01). The disc's own rendering is untouched; the
   change is the frame around it, the acknowledgment line,
   and one aria sentence.
+
+## The whole Bible — a Bible finished, and the crown (Dec 20, 2026)
+
+Jason, finishing Ezekiel — the last of the Bible he had left —
+asked whether the app could show, for a reader who completes
+the whole Bible on their device, that someone in their state or
+country did it. Anonymous, as everything here is: a place, never
+a person.
+
+- **Detection is on the device, because that is the only place
+  it can be.** The server holds no device identity and no
+  per-device chapter set — deliberately. Each device's own
+  lifetime stores hold its set: the read set
+  (`wogr_progress_v2`) and the listened set
+  (`wogr_listened_v1`). `lib/bible-complete.ts` computes their
+  union against the canon inventory and
+  `components/ProgressProvider.tsx` runs the check once when the
+  stores load and after every write to either store. The
+  load-time run is what counts a completion that already
+  happened before this shipped, the next time that device opens
+  the app — Jason's own included, if his local sets stand.
+- **The bar is the canon: 1,189 chapters.** The 66 books of
+  `data/books.ts` whose testament is old or new (929 + 260),
+  derived from the inventory, never hand-typed. NOT the 78-book
+  library (the 12 extra books are a further honor, not part of
+  "the whole Bible") and NOT the Teddy audio manifest, which is
+  an availability index that moves with the repair program. A
+  chapter counts in the read set OR the listened set; the two
+  mix freely. The "I listened" tap does not count — it leaves
+  no per-chapter record on the device, so there is nothing
+  exact to count; a pure device-TTS listener who only ever taps
+  is undercounted, and that cost is named rather than hidden.
+- **The beat.** When the union first covers the canon, ONE
+  anonymous beat fires through both doors —
+  `track("bible_complete")` and `POST /api/heartbeat
+  {"type":"bible"}` — guarded once EVER per device
+  (`hb:bibledone:` in `lib/heartbeat.ts`; the flag is written
+  before firing, so a lost beat never double-pays and the count
+  stays a floor). The body is the kind and nothing else.
+- **The counting.** The store counts it exactly like `book`:
+  a lifetime total (`biblesFinished` beside `booksFinished` in
+  `hb:totals`) plus the finish's place in the day geo record
+  (a sixth field, `bibles`, beside read/heard/opens/books/
+  watches — counted beside the chapters, never inside them, so
+  a completion is never chapter activity anywhere). The public
+  view carries per-row `bibles` + `bibleFinishedOn`, per-day
+  `biblesFinished`, and the lifetime total. The daily roll-up
+  merges `bible_complete` (Analytics) and `biblesFinished`
+  (live) into `data/heartbeat.json` by max, with a never-shrink
+  floor: a counts file that predates the event cannot un-finish
+  a Bible. The milestones page carries the lifetime line —
+  "Whole Bibles completed by readers: N" — read from the
+  snapshot, never hand-typed.
+- **The anti-identification rule (hard).** A completion is
+  rare and singular; naming a small place the moment it happens
+  could point at one household. So: completions surface in
+  daily batches only (the evening report, the next day's map
+  data) — never a live ping, never a time of day. And a place
+  is NAMED only at **two or more all-time completions**
+  (`BIBLE_CROWN_THRESHOLD` in `lib/heartbeat-display.ts`);
+  below that, its completions stand inside its country's count
+  and the line reads "a reader in the United States". The
+  lifetime total counts every completion from the first; only
+  the naming waits for company.
+- **The mark — the Bible crown.** Decided in ONE place:
+  `bibleCrownPlaces()` + the `BIBLE_CROWN` constant in
+  `lib/heartbeat-display.ts`, rendered by `BibleCrownMark` in
+  `components/BodyHeartbeat.tsx`. A small crown in white-gold
+  (#fdf3d0), seated above the place's heart, with its line at
+  the map's head: "{Place} — a reader finished the whole
+  Bible." Distinct on purpose: not gold (gold is the lights'
+  own, the hundredfold's ring, and the finished book's halo),
+  not vine green (the finished book's ring), not blue (the
+  films'), not a heart (the lights' cores) — a crown, for the
+  crown of life (James 1:12; Revelation 2:10). And unlike every
+  day honor, it does NOT fade: the decision reads all-time
+  counts and the disc seats resolve against the vendored
+  geography itself, so a crowned place wears its crown every
+  day once earned. Candidate marks considered: the white-gold
+  crown (chosen), a standing ivory ring that never fades, and
+  a white-gold star (Daniel 12:3) — samples stand in the build
+  report (workspace, bible-completion-feasibility-2026-12-20).
+  If Jason re-rules the mark, it changes at the one constant
+  and the one glyph, nowhere else.

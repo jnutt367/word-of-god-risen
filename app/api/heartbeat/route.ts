@@ -19,8 +19,13 @@ import snapshot from "@/data/heartbeat.json";
  *        depends on the store.
  * POST → one anonymous beat: { "type": "read" | "listen" |
  *        "listen_complete" | "book" | "listened_marked" |
- *        "open" | "watch" }. The body carries nothing else — no
- *        book, no chapter, no identity. "open" is the app itself
+ *        "open" | "watch" | "bible" }. The body carries nothing
+ *        else — no book, no chapter, no identity. "bible" is a
+ *        whole Bible completed (Dec 20, 2026): the reader's own
+ *        device found its read∪listened sets covering all 1,189
+ *        canon chapters and fired once, ever — counted exactly
+ *        like "book" (a lifetime total plus the finish's place
+ *        in the day record), never as chapter activity. "open" is the app itself
  *        being opened (Oct 27, 2026) — its own count beside
  *        read/heard, never inside them; a place whose only beats
  *        are opens rests on the map as an ember.
@@ -57,6 +62,7 @@ const KINDS = new Set<BeatKind>([
   "listened_marked",
   "open",
   "watch",
+  "bible",
 ]);
 
 interface SnapshotShape {
@@ -66,6 +72,8 @@ interface SnapshotShape {
     chaptersHeard: number;
     listensCompleted: number;
     booksFinished: number;
+    /** The checked-in snapshot predates the whole-Bible count. */
+    biblesFinished?: number;
     /** The checked-in snapshot predates the marked count. */
     listensMarked?: number;
     /** The checked-in snapshot predates the opens count. */
@@ -91,6 +99,7 @@ function snapshotFallback() {
       since: snap.since,
       totals: {
         ...snap.totals,
+        biblesFinished: snap.totals.biblesFinished ?? 0,
         listensMarked: snap.totals.listensMarked ?? 0,
         opens: snap.totals.opens ?? 0,
         videosWatched: snap.totals.videosWatched ?? 0,
@@ -100,6 +109,8 @@ function snapshotFallback() {
         listensMarked: 0,
         opens: snap.today.opens ?? 0,
         videosWatched: snap.today.videosWatched ?? 0,
+        booksFinished: 0,
+        biblesFinished: 0,
       },
       countries: [],
       subdivisions: [],

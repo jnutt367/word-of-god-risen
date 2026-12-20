@@ -703,3 +703,103 @@ export function watchHonorPlaces(
     (a, b) => b.watches - a.watches || a.name.localeCompare(b.name)
   );
 }
+
+/** THE BIBLE CROWN (Dec 20, 2026 — Jason's request: "is there
+ *  anything that we can do to show a person like that they
+ *  completed a Bible on their device… it'll show on their state
+ *  or country someone completed the whole Bible"): when a
+ *  reader's device finds its own read∪listened sets covering
+ *  all 1,189 canon chapters, it fires ONE bible beat, once ever
+ *  (lib/bible-complete.ts). The completions gather here into
+ *  the map's highest honor — and its most guarded one.
+ *
+ *  NOT A DAY HONOR. A finished book wears its ring for a day
+ *  and settles back; a finished BIBLE is a life's milestone, so
+ *  the crown reads ALL-TIME counts and, once earned, a place
+ *  keeps it. The trigger is the place's all-time completions
+ *  summed over the whole kept record (the component sums the
+ *  history's per-place `bibles` fields, the lifetimeOpens
+ *  pattern), never one day's row.
+ *
+ *  THE NAMING THRESHOLD (the anti-identification rule, and it
+ *  is a hard rule, not a garnish): a completion is rare and
+ *  singular, and naming a small place the moment it happens
+ *  could point at one household. So a place is NAMED for the
+ *  crown only when it holds TWO OR MORE all-time completions.
+ *  Below that, the honor rolls up to the country: a lone
+ *  Florida completion stands inside the United States' count,
+ *  and the line reads "a reader in the United States" until
+ *  Florida itself has company. The lifetime total counts every
+ *  completion from the first; only the NAMING waits.
+ *
+ *  COUNTING HONESTY, the scroll's own: a bible beat increments
+ *  BOTH its country row and its subdivision row, so the two
+ *  row sets are never summed here. Subdivisions at the
+ *  threshold carry the crown in their own names — the finest
+ *  geography carries the sign, as it carries the light. A
+ *  country carries it when its own all-time count stands at
+ *  the threshold AND no subdivision of it carries it: the
+ *  roll-up seat, so a completion is never announced twice —
+ *  once Florida is named, the United States is not named for
+ *  the same finishes. Places are returned most completions
+ *  first. Pure function — the component renders what this
+ *  decides. */
+export const BIBLE_CROWN_THRESHOLD = 2;
+
+/** The crown's own color — WHITE-GOLD (#fdf3d0): brighter than
+ *  the lights' gold (#e4b95c, the hundredfold's ring and the
+ *  finished book's halo), because this honor stands above
+ *  them; not blue (blue belongs to the films watched here);
+ *  not green (the vine green is the finished book's ring);
+ *  not a heart (hearts are the lights' own cores). The crown
+ *  is told apart by its SHAPE first — a crown, the crown of
+ *  life promised to those who endure (James 1:12; Revelation
+ *  2:10) — and by this pale white-gold at rest. One constant,
+ *  one place: if the crown is ever re-ruled, it changes here
+ *  and nowhere else. */
+export const BIBLE_CROWN = "#fdf3d0";
+
+export interface BibleCrownPlace {
+  /** The row's own code — a country code ("US") or a full
+   *  ISO 3166-2 subdivision code ("US-FL"). */
+  code: string;
+  name: string;
+  /** The place's ALL-TIME whole-Bible completions. */
+  bibles: number;
+}
+
+export function bibleCrownPlaces(
+  countries: readonly { code: string; name?: string; biblesAllTime?: number }[],
+  subdivisions: readonly {
+    country: string;
+    code?: string;
+    name?: string;
+    biblesAllTime?: number;
+  }[]
+): BibleCrownPlace[] {
+  const subs = subdivisions.filter(
+    (s) => (s.biblesAllTime ?? 0) >= BIBLE_CROWN_THRESHOLD
+  );
+  const crownedCountries = new Set(
+    subs.map((s) => (s.country || "").toUpperCase())
+  );
+  const places: BibleCrownPlace[] = subs.map((s) => ({
+    code: s.code ?? "",
+    name: s.name ?? s.code ?? "",
+    bibles: s.biblesAllTime ?? 0,
+  }));
+  for (const c of countries) {
+    const bibles = c.biblesAllTime ?? 0;
+    if (bibles < BIBLE_CROWN_THRESHOLD) continue;
+    const code = (c.code || "").toUpperCase();
+    // The roll-up seat: the country is named only when none of
+    // its own places carries the crown — the completion is
+    // announced once, at the finest geography that has earned
+    // the naming.
+    if (crownedCountries.has(code)) continue;
+    places.push({ code: c.code, name: c.name ?? c.code, bibles });
+  }
+  return places.sort(
+    (a, b) => b.bibles - a.bibles || a.name.localeCompare(b.name)
+  );
+}

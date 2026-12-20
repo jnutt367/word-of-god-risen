@@ -42,7 +42,11 @@
  *                 A watch is not a chapter read or heard: it
  *                 counts beside the chapters exactly like opens
  *                 and books do, never inside them, and on the map
- *                 it wears a gold heart, never a light.
+ *                 it wears a gold heart, never a light. Since
+ *                 Dec 20, 2026 a sixth field, bibles, counts
+ *                 WHOLE BIBLES completed in the place that day —
+ *                 the bible beat's geography, counted beside the
+ *                 chapters exactly like books, never inside them.
  * A day is assembled into hb:days when it closes (the first beat of
  * a later day rolls it over), so a read assembles the public view
  * from a flat handful of commands however long the history grows —
@@ -96,13 +100,21 @@ export type BeatKind =
   | "book"
   | "listened_marked"
   | "open"
-  | "watch";
+  | "watch"
+  | "bible";
 
 export interface HbTotals {
   chaptersRead: number;
   chaptersHeard: number;
   listensCompleted: number;
   booksFinished: number;
+  /** Whole Bibles completed (Dec 20, 2026): a reader's device
+   *  found its own read∪listened sets covering all 1,189 canon
+   *  chapters and fired ONE bible beat, once ever per device.
+   *  Counted exactly like booksFinished — a lifetime total plus
+   *  the finish's place in the day geo record — and never folded
+   *  into any chapter count. See HEARTBEAT.md, "The whole Bible". */
+  biblesFinished: number;
   /** The reader's own word: chapters a listener marked "I listened"
    *  by tapping the button (Oct 20, 2026). A SEPARATE count from the
    *  measured listensCompleted — a tap is a testimony, not a
@@ -145,6 +157,15 @@ export interface HbCountryCounts {
    *  written before this field existed normalize it to 0 (see
    *  normalizePlaceCounts). */
   watches: number;
+  /** Whole Bibles completed in this place that day (Dec 20,
+   *  2026) — the bible beat's geography, counted beside the
+   *  chapters exactly like books, never inside them. From these
+   *  day counts the public view derives each place's all-time
+   *  completions, which the Bible crown's threshold reads (a
+   *  place is named only at 2+ all-time — see
+   *  lib/heartbeat-display.ts). Records written before this
+   *  field existed normalize it to 0 (see normalizePlaceCounts). */
+  bibles: number;
 }
 
 export interface HbDay {
@@ -226,14 +247,16 @@ export function seedCounters(): HbCounters {
  * data by hand.
  */
 /** Place records written before Oct 27, 2026 carry no `opens`
- *  field, those before Oct 28, 2026 carry no `books` field, and
- *  those before Oct 29, 2026 carry no `watches` field — default
- *  all three wherever a stored record is read back. */
+ *  field, those before Oct 28, 2026 carry no `books` field,
+ *  those before Oct 29, 2026 carry no `watches` field, and
+ *  those before Dec 20, 2026 carry no `bibles` field — default
+ *  all four wherever a stored record is read back. */
 function normalizePlaceCounts(rec: Record<string, HbCountryCounts>): void {
   for (const v of Object.values(rec)) {
     v.opens ??= 0;
     v.books ??= 0;
     v.watches ??= 0;
+    v.bibles ??= 0;
   }
 }
 
@@ -243,6 +266,7 @@ function normalizeCounters(c: HbCounters): HbCounters {
   c.totals.listensMarked ??= 0;
   c.totals.opens ??= 0;
   c.totals.videosWatched ??= 0;
+  c.totals.biblesFinished ??= 0;
   for (const day of c.days) {
     day.countries ??= {};
     day.subdivisions ??= {};
@@ -293,7 +317,8 @@ function dayFromHashes(
       which !== "heard" &&
       which !== "opens" &&
       which !== "books" &&
-      which !== "watches"
+      which !== "watches" &&
+      which !== "bibles"
     )
       continue;
     const rec =
@@ -304,6 +329,7 @@ function dayFromHashes(
             opens: 0,
             books: 0,
             watches: 0,
+            bibles: 0,
           })
         : scope === "s"
           ? (day.subdivisions[code] ??= {
@@ -312,6 +338,7 @@ function dayFromHashes(
               opens: 0,
               books: 0,
               watches: 0,
+              bibles: 0,
             })
           : null;
     if (rec) rec[which] = toInt(value);
@@ -332,12 +359,14 @@ function addDayInto(target: HbDay, add: HbDay): void {
       opens: 0,
       books: 0,
       watches: 0,
+      bibles: 0,
     });
     t.read += v.read;
     t.heard += v.heard;
     t.opens += v.opens ?? 0;
     t.books += v.books ?? 0;
     t.watches += v.watches ?? 0;
+    t.bibles += v.bibles ?? 0;
   }
   for (const [code, v] of Object.entries(add.subdivisions)) {
     const t = (target.subdivisions[code] ??= {
@@ -346,12 +375,14 @@ function addDayInto(target: HbDay, add: HbDay): void {
       opens: 0,
       books: 0,
       watches: 0,
+      bibles: 0,
     });
     t.read += v.read;
     t.heard += v.heard;
     t.opens += v.opens ?? 0;
     t.books += v.books ?? 0;
     t.watches += v.watches ?? 0;
+    t.bibles += v.bibles ?? 0;
   }
 }
 
@@ -365,7 +396,8 @@ function flattenCounts(
       `${code}:heard`, v.heard,
       `${code}:opens`, v.opens ?? 0,
       `${code}:books`, v.books ?? 0,
-      `${code}:watches`, v.watches ?? 0
+      `${code}:watches`, v.watches ?? 0,
+      `${code}:bibles`, v.bibles ?? 0
     );
   }
   return out;
@@ -397,6 +429,8 @@ function seedCommands(c: HbCounters): RedisCommand[] {
       c.totals.listensCompleted,
       "booksFinished",
       c.totals.booksFinished,
+      "biblesFinished",
+      c.totals.biblesFinished ?? 0,
       "listensMarked",
       c.totals.listensMarked,
       "opens",
@@ -471,7 +505,8 @@ async function loadCounters(cfg: RedisConfig): Promise<HbCounters> {
       which !== "heard" &&
       which !== "opens" &&
       which !== "books" &&
-      which !== "watches"
+      which !== "watches" &&
+      which !== "bibles"
     )
       continue;
     (subdivisionTotals[code] ??= {
@@ -480,6 +515,7 @@ async function loadCounters(cfg: RedisConfig): Promise<HbCounters> {
       opens: 0,
       books: 0,
       watches: 0,
+      bibles: 0,
     })[which] = toInt(value);
   }
   const seed = seedCounters();
@@ -490,6 +526,7 @@ async function loadCounters(cfg: RedisConfig): Promise<HbCounters> {
       chaptersHeard: toInt(totalsRec.chaptersHeard),
       listensCompleted: toInt(totalsRec.listensCompleted),
       booksFinished: toInt(totalsRec.booksFinished),
+      biblesFinished: toInt(totalsRec.biblesFinished),
       listensMarked: toInt(totalsRec.listensMarked),
       opens: toInt(totalsRec.opens),
       videosWatched: toInt(totalsRec.videosWatched),
@@ -589,6 +626,7 @@ export async function incrementCounters(
     listen: "chaptersHeard",
     listen_complete: "listensCompleted",
     book: "booksFinished",
+    bible: "biblesFinished",
     listened_marked: "listensMarked",
     open: "opens",
     watch: "videosWatched",
@@ -614,7 +652,8 @@ export async function incrementCounters(
     kind === "listen" ||
     kind === "open" ||
     kind === "book" ||
-    kind === "watch"
+    kind === "watch" ||
+    kind === "bible"
   ) {
     const field =
       kind === "read"
@@ -625,7 +664,9 @@ export async function incrementCounters(
             ? "opens"
             : kind === "book"
               ? "books"
-              : "watches";
+              : kind === "watch"
+                ? "watches"
+                : "bibles";
     if (country) {
       commands.push(["HINCRBY", geoKey(today), `c:${country}:${field}`, 1]);
     }
@@ -684,6 +725,26 @@ export function publicView(c: HbCounters) {
   };
   const countryFinish = lastFinishDates((d) => d.countries ?? {});
   const subdivisionFinish = lastFinishDates((d) => d.subdivisions ?? {});
+  /** Each place's LAST whole-Bible completion date in the record
+   *  (Dec 20, 2026) — the bible twin of lastFinishDates above,
+   *  derived the same way from the day geo counts' `bibles`
+   *  field, and carried on the place's rows as `bibleFinishedOn`
+   *  (null when no completion stands in the record for it). */
+  const lastBibleDates = (
+    pick: (d: HbDay) => Record<string, HbCountryCounts>
+  ): Map<string, string> => {
+    const map = new Map<string, string>();
+    for (const d of c.days) {
+      for (const [code, v] of Object.entries(pick(d))) {
+        if ((v.bibles ?? 0) > 0 && (map.get(code) ?? "") < d.date) {
+          map.set(code, d.date);
+        }
+      }
+    }
+    return map;
+  };
+  const countryBibleFinish = lastBibleDates((d) => d.countries ?? {});
+  const subdivisionBibleFinish = lastBibleDates((d) => d.subdivisions ?? {});
   /** Whole books finished on a day, summed over its COUNTRY rows
    *  only (Oct 31, 2026): a beat increments its country and its
    *  subdivision both, so the subdivisions are a breakdown of the
@@ -696,9 +757,18 @@ export function publicView(c: HbCounters) {
       (s, v) => s + (v.books ?? 0),
       0
     );
+  /** Whole Bibles completed on a day (Dec 20, 2026), summed over
+   *  its COUNTRY rows only, exactly as dayBooks sums finishes —
+   *  the subdivisions are a breakdown, never an addition. */
+  const dayBibles = (d: HbDay) =>
+    Object.values(d.countries ?? {}).reduce(
+      (s, v) => s + (v.bibles ?? 0),
+      0
+    );
   const rows = (
     rec: Record<string, HbCountryCounts>,
-    finish: Map<string, string>
+    finish: Map<string, string>,
+    bibleFinish: Map<string, string>
   ) =>
     Object.entries(rec)
       .map(([code, v]) => ({
@@ -708,8 +778,10 @@ export function publicView(c: HbCounters) {
         opens: v.opens ?? 0,
         watches: v.watches ?? 0,
         books: v.books ?? 0,
+        bibles: v.bibles ?? 0,
         total: v.read + v.heard,
         bookFinishedOn: finish.get(code) ?? null,
+        bibleFinishedOn: bibleFinish.get(code) ?? null,
       }))
       // A row stands when the place has ANY activity — chapters,
       // opens alone (Oct 27, 2026: an opens-only place rests on
@@ -724,7 +796,7 @@ export function publicView(c: HbCounters) {
           b.total - a.total || b.opens - a.opens || b.watches - a.watches
       );
   const namedSubdivisions = (rec: Record<string, HbCountryCounts>) =>
-    rows(rec, subdivisionFinish).map((r) => {
+    rows(rec, subdivisionFinish, subdivisionBibleFinish).map((r) => {
       const parts = splitSubdivision(r.code);
       return {
         ...r,
@@ -746,8 +818,9 @@ export function publicView(c: HbCounters) {
       opens: today.opens ?? 0,
       videosWatched: today.videosWatched ?? 0,
       booksFinished: dayBooks(today),
+      biblesFinished: dayBibles(today),
     },
-    countries: rows(today.countries, countryFinish),
+    countries: rows(today.countries, countryFinish, countryBibleFinish),
     subdivisions: namedSubdivisions(today.subdivisions ?? {}),
     /** The day-by-day record (Oct 21, 2026) — the same aggregates
      *  the store keeps per day: counts plus the place rows that lit
@@ -764,7 +837,8 @@ export function publicView(c: HbCounters) {
       opens: d.opens ?? 0,
       videosWatched: d.videosWatched ?? 0,
       booksFinished: dayBooks(d),
-      countries: rows(d.countries ?? {}, countryFinish),
+      biblesFinished: dayBibles(d),
+      countries: rows(d.countries ?? {}, countryFinish, countryBibleFinish),
       subdivisions: namedSubdivisions(d.subdivisions ?? {}),
     })),
   };

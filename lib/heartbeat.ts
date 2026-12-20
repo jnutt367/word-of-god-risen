@@ -21,8 +21,9 @@ import { bookCreditDecision } from "@/lib/book-credit";
 
 const SESSION_PREFIX = "hb:";
 const BOOK_DONE_KEY = "hb:bookdone:";
+const BIBLE_DONE_KEY = "hb:bibledone:";
 
-type BeatKind = "read" | "listen" | "listen_complete" | "book" | "listened_marked" | "open" | "watch";
+type BeatKind = "read" | "listen" | "listen_complete" | "book" | "listened_marked" | "open" | "watch" | "bible";
 
 /** Fire-and-forget beat to the live counter. The body is the beat kind
  *  and nothing else — no book, no chapter, no identity. */
@@ -460,4 +461,39 @@ export function beatBookComplete(bookSlug: string): void {
     /* ignore */
   }
   beatLive("book");
+}
+
+/**
+ * The reader's marked-read and listened chapters now cover the
+ * WHOLE BIBLE — all 1,189 canon chapters (Dec 20, 2026, Jason's
+ * request: show, by place only, that someone finished). The
+ * detection lives in lib/bible-complete.ts, computed on the
+ * device from the device's own lifetime sets — nothing about
+ * which chapters, or who, ever leaves the device; the beat
+ * itself is the kind and nothing else, exactly like "book".
+ *
+ * The guard is ONCE EVER per device (unlike the book beat's
+ * once-a-day): the honor is a life's milestone, and the map's
+ * crown reads all-time counts, so a second read-through does
+ * not mint a second completion here. The flag is written BEFORE
+ * firing, so a beat lost in transit can never double-pay on a
+ * later check — the count stays a floor, as every count here is.
+ */
+export function beatBibleComplete(): void {
+  try {
+    if (localStorage.getItem(BIBLE_DONE_KEY) === "1") return;
+    try {
+      localStorage.setItem(BIBLE_DONE_KEY, "1");
+    } catch {
+      /* a failed write only means the guard may ask again later */
+    }
+  } catch {
+    /* if storage is unavailable, fall through and count it */
+  }
+  try {
+    track("bible_complete");
+  } catch {
+    /* ignore */
+  }
+  beatLive("bible");
 }

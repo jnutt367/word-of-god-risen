@@ -48,6 +48,7 @@ import {
   type HighlightStore,
   type PhraseHighlight,
 } from "@/lib/highlights";
+import { checkBibleComplete } from "@/lib/bible-complete";
 
 interface ProgressCtx {
   map: ProgressMap;
@@ -118,6 +119,11 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     phrases: [],
   });
 
+  // Whether the lifetime stores have been read from disk yet —
+  // the whole-Bible check below must never run against the
+  // empty first-paint state and mistake it for a real set.
+  const storesLoadedRef = useRef(false);
+
   useEffect(() => {
     setMap(loadProgress());
     setListened(loadListened());
@@ -126,7 +132,20 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     activityRef.current = loadedActivity;
     setActivity(loadedActivity);
     setHighlights(loadHighlights());
+    storesLoadedRef.current = true;
   }, []);
+
+  // THE WHOLE BIBLE (Dec 20, 2026): whenever the read or
+  // listened set changes — and once when the stores first load,
+  // which is what counts a completion that already happened
+  // before this shipped — ask the device's own sets whether
+  // they cover all 1,189 canon chapters. The check is exact and
+  // on-device (lib/bible-complete.ts); the beat it may fire is
+  // once-ever and carries nothing but its kind.
+  useEffect(() => {
+    if (!storesLoadedRef.current) return;
+    checkBibleComplete(map, listened);
+  }, [map, listened]);
 
   const persist = useCallback((next: ProgressMap) => {
     setMap(next);

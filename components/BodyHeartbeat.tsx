@@ -26,6 +26,8 @@ import {
   STILL_KNOCKING_GLOW,
   WATCH_HONOR_BLUE,
   WORLD_GLOW_STOPS,
+  BIBLE_CROWN,
+  bibleCrownPlaces,
   bookHaloOn,
   countryBookHaloOn,
   countryChaptersRecorded,
@@ -342,6 +344,12 @@ interface HbTotals {
   chaptersHeard: number;
   listensCompleted: number;
   booksFinished: number;
+  /** Whole Bibles completed (Dec 20, 2026) — additive in the
+   *  payload; the tiles never show it (the milestones page
+   *  carries the lifetime line), and it is never folded into
+   *  read/heard. The map's crown reads the per-place record,
+   *  not this total. */
+  biblesFinished?: number;
   /** App opens (Oct 27, 2026) — additive in the payload; the
    *  tiles never show it and it is never folded into read/heard. */
   opens?: number;
@@ -375,6 +383,14 @@ interface HbCountryRow {
    *  (Oct 31, 2026) — the honor chip counts them ("· 2 books
    *  finished") instead of only naming the honor. */
   books?: number;
+  /** The place's last whole-Bible completion date (Dec 20,
+   *  2026), or null — live rows carry it from the payload; the
+   *  snapshot's rows predate it and leave it undefined. */
+  bibleFinishedOn?: string | null;
+  /** Whole Bibles completed in this place in the shown day
+   *  (Dec 20, 2026) — summed over the record by the crown's
+   *  all-time decision (bibleCrownPlaces). */
+  bibles?: number;
 }
 
 interface HbSnapshotCountry {
@@ -432,6 +448,14 @@ interface LiveCountRow {
    *  (Oct 31, 2026) — the count the honor chip speaks; present
    *  in live payloads since the books fix shipped. */
   books?: number;
+  /** The place's last whole-Bible completion date (Dec 20,
+   *  2026) — present in live payloads since the bible beat
+   *  shipped; older payloads and fixtures omit it. */
+  bibleFinishedOn?: string | null;
+  /** Whole Bibles completed in this place in the shown day
+   *  (Dec 20, 2026) — present in live payloads since the bible
+   *  beat shipped; older payloads and fixtures omit it. */
+  bibles?: number;
 }
 
 /** One live subdivision row from GET /api/heartbeat (v3.1) — `code`
@@ -454,6 +478,7 @@ interface LiveDay {
   opens?: number;
   videosWatched?: number;
   booksFinished?: number;
+  biblesFinished?: number;
   countries: LiveCountRow[];
   subdivisions?: LiveSubdivisionRow[];
 }
@@ -469,6 +494,7 @@ export interface LiveData {
     chaptersHeard: number;
     opens?: number;
     booksFinished?: number;
+    biblesFinished?: number;
   };
   countries: LiveCountRow[];
   /** Today's subdivision rows (v3.1), keyed by ISO 3166-2 code. */
@@ -933,6 +959,80 @@ function WatchHonorMark({
         fill="#10281c"
       />
     </g>
+  );
+}
+
+/** THE BIBLE CROWN (Dec 20, 2026) — a small crown in white-gold
+ *  (BIBLE_CROWN, lib/heartbeat-display.ts), seated ABOVE a
+ *  place's heart: the crown of a whole Bible finished there.
+ *  It is drawn for the places bibleCrownPlaces() names — two
+ *  or more all-time completions, the finest geography carrying
+ *  the sign — and it is STEADY and PERMANENT: no .hb-glow, no
+ *  breathing, and no day ever takes it back, because a finished
+ *  Bible is not a day's feat. Its shape tells it apart from
+ *  every other mark at a glance — not a ring (rings are the
+ *  hundredfold's and the finished book's), not a badge (badges
+ *  are the films'), not a heart (hearts are the lights' own
+ *  cores): a crown, for the crown of life. A soft white-gold
+ *  halo rests behind it and a deep-vineyard rim keeps it
+ *  readable where it stands on gold light itself. One render
+ *  constant decides its color — BIBLE_CROWN — so a re-ruling
+ *  changes it in exactly one place. */
+function BibleCrownMark({
+  cx,
+  cy,
+  label,
+}: {
+  cx: number;
+  cy: number;
+  label?: string;
+}) {
+  // The crown sits above the heart, centered on its seat.
+  const bx = cx;
+  const by = cy - 12.5;
+  return (
+    <g>
+      {label ? <title>{label}</title> : null}
+      <circle cx={bx} cy={by} r="8.6" fill={BIBLE_CROWN} opacity="0.2" />
+      <path
+        d={`M ${bx - 7.2} ${by + 3.4} L ${bx - 7.2} ${by - 3.8} L ${bx - 3.4} ${by - 0.4} L ${bx} ${by - 5.2} L ${bx + 3.4} ${by - 0.4} L ${bx + 7.2} ${by - 3.8} L ${bx + 7.2} ${by + 3.4} Z`}
+        fill={BIBLE_CROWN}
+        stroke="#0c1f16"
+        strokeWidth="1.1"
+        strokeOpacity="0.85"
+        strokeLinejoin="round"
+      />
+      <path
+        d={`M ${bx - 7.2} ${by + 3.4} L ${bx + 7.2} ${by + 3.4}`}
+        stroke="#0c1f16"
+        strokeWidth="1.1"
+        strokeOpacity="0.85"
+      />
+    </g>
+  );
+}
+
+/** The crown as a small inline glyph for the line at the map's
+ *  head — the same white-gold crown the disc wears, at type
+ *  size. */
+function BibleCrownGlyph() {
+  return (
+    <svg
+      width="18"
+      height="14"
+      viewBox="0 0 24 18"
+      aria-hidden="true"
+      className="shrink-0"
+    >
+      <path
+        d="M 2.8 14.6 L 2.8 5.4 L 8 9.4 L 12 3.2 L 16 9.4 L 21.2 5.4 L 21.2 14.6 Z"
+        fill={BIBLE_CROWN}
+        stroke="#0c1f16"
+        strokeWidth="1.4"
+        strokeOpacity="0.55"
+        strokeLinejoin="round"
+      />
+    </svg>
   );
 }
 
@@ -2406,6 +2506,8 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
         watches: c.watches ?? 0,
         books: c.books ?? 0,
         bookFinishedOn: c.bookFinishedOn ?? null,
+        bibles: c.bibles ?? 0,
+        bibleFinishedOn: c.bibleFinishedOn ?? null,
       }))
       // A place stands in the rows on ANY activity: chapters,
       // opens alone (Oct 27, 2026 — it rests on the map as an
@@ -2454,6 +2556,8 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
           watches: s.watches ?? 0,
           books: s.books ?? 0,
           bookFinishedOn: s.bookFinishedOn ?? null,
+          bibles: s.bibles ?? 0,
+          bibleFinishedOn: s.bibleFinishedOn ?? null,
           country: (s.country || code.split("-")[0] || "").toUpperCase(),
           geo,
           heart: geo ? { cx: geo.cx, cy: geo.cy } : null,
@@ -2497,6 +2601,91 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
     Math.max(c.opens, lifetimeOpensByCountry.get(c.code) ?? 0);
   const allTimeOpensOfSubdivision = (s: HbCountryRow): number =>
     Math.max(s.opens, lifetimeOpensBySubdivision.get(s.code) ?? 0);
+  // ALL-TIME whole-Bible completions per place (Dec 20, 2026) —
+  // the Bible crown's raw material, gathered exactly as the
+  // lifetime opens above are: the sum of a place's `bibles`
+  // counts across every day in the history (the history
+  // includes today, so these sums are true all-time completions
+  // within the kept record). A bible beat increments BOTH its
+  // country row and its subdivision row, so the country sums
+  // and the subdivision sums are two views of the same
+  // completions, never added together — bibleCrownPlaces()
+  // holds the counting honesty. Subdivision names and parent
+  // countries are remembered from whichever day's row carried
+  // them (today's live rows win). Fixture/snapshot payloads
+  // carry no history — the crown then stands nowhere, which is
+  // honest: the honor lives in the live record.
+  const lifetimeBiblesByCountry = new Map<string, number>();
+  const lifetimeBiblesBySubdivision = new Map<string, number>();
+  const subdivisionMeta = new Map<string, { name: string; country: string }>();
+  if (liveActive && live?.history) {
+    for (const d of live.history) {
+      for (const c of d.countries ?? []) {
+        const code = (c.code || "").toUpperCase();
+        if (code) lifetimeBiblesByCountry.set(code, (lifetimeBiblesByCountry.get(code) ?? 0) + (c.bibles ?? 0));
+      }
+      for (const s of d.subdivisions ?? []) {
+        const code = (s.code || "").toUpperCase();
+        if (!code) continue;
+        lifetimeBiblesBySubdivision.set(code, (lifetimeBiblesBySubdivision.get(code) ?? 0) + (s.bibles ?? 0));
+        if (!subdivisionMeta.has(code)) {
+          subdivisionMeta.set(code, {
+            name: s.name || code,
+            country: (s.country || code.split("-")[0] || "").toUpperCase(),
+          });
+        }
+      }
+    }
+    for (const s of liveSubdivisionRows) {
+      subdivisionMeta.set(s.code, { name: s.name, country: s.country });
+    }
+  }
+  // THE BIBLE CROWN (Dec 20, 2026) — the places that wear the
+  // crown of the whole Bible finished: the decision itself —
+  // the naming threshold of two all-time completions, the
+  // country roll-up, most completions first — is
+  // bibleCrownPlaces() in lib/heartbeat-display.ts; here it
+  // settles to the named places for the line at the map's head
+  // and the set of codes that wear the mark on the disc.
+  const bibleCrownNamed = bibleCrownPlaces(
+    [...lifetimeBiblesByCountry.entries()].map(([code, biblesAllTime]) => ({
+      code,
+      name: regionName(code),
+      biblesAllTime,
+    })),
+    [...lifetimeBiblesBySubdivision.entries()].map(([code, biblesAllTime]) => ({
+      code,
+      name: subdivisionMeta.get(code)?.name ?? code,
+      country: subdivisionMeta.get(code)?.country ?? code.split("-")[0] ?? "",
+      biblesAllTime,
+    }))
+  );
+  const bibleCrownSet = new Set(bibleCrownNamed.map((p) => p.code));
+  // The crown's seats on the disc, resolved against the vendored
+  // geography directly (the knocking/answered pattern), NOT
+  // against the shown day's rows: the crown is not a day honor,
+  // so a crowned place wears its mark even on a day it reads
+  // nothing. A US state's crown rides the panel-seated heart
+  // when today's rows carry one, the vendored heart otherwise.
+  const bibleCrownMarks: { code: string; name: string; cx: number; cy: number }[] = [];
+  for (const p of bibleCrownNamed) {
+    if (p.code.includes("-")) {
+      const geo = world.subdivisions?.[p.code] ?? null;
+      if (!geo) continue;
+      const heart = liveSubdivisionRows.find((r) => r.code === p.code)?.heart ?? {
+        cx: geo.cx,
+        cy: geo.cy,
+      };
+      bibleCrownMarks.push({ code: p.code, name: p.name, cx: heart.cx, cy: heart.cy });
+    } else {
+      const geo = world.countries[p.code] ?? null;
+      const extra = geo ? null : world.extraCentroids?.[p.code] ?? null;
+      const cx = geo?.cx ?? extra?.cx;
+      const cy = geo?.cy ?? extra?.cy;
+      if (cx === undefined || cy === undefined) continue;
+      bibleCrownMarks.push({ code: p.code, name: p.name, cx, cy });
+    }
+  }
   // The day words below speak for the SHOWN day (see day browsing):
   // at the live default `shownWhen` is "today" and every phrase is
   // word-for-word what it has always been; while browsing a past
@@ -3688,6 +3877,40 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                 {answeredNames.join(" · ")}
               </span>
             </p>
+          </div>
+        ) : null}
+        {/* THE BIBLE CROWN, IN WORDS (Dec 20, 2026): the
+            whole-Bible honor's line at the map's head, beside
+            the answered line — one line per place the crown
+            names, in the crown's own white-gold. PERMANENT,
+            unlike every day honor above it: the places are
+            decided from all-time completions (bibleCrownPlaces
+            in lib/heartbeat-display.ts), so the line stands on
+            quiet days and busy days alike, and day browsing
+            never moves it. The naming threshold is the
+            anti-identification rule: a place is named only at
+            two or more all-time completions — below that its
+            completions stand inside its country's count, and
+            the country is the name the line speaks. Most days
+            for a long while this renders nothing at all: the
+            crown is rare on purpose. */}
+        {bibleCrownNamed.length > 0 ? (
+          <div className="mx-auto mt-6 flex max-w-3xl flex-col items-center gap-1.5 px-2">
+            {bibleCrownNamed.map((p) => (
+              <p
+                key={`bible-crown-line-${p.code}`}
+                className="inline-flex items-center gap-2 text-center text-sm font-medium text-cream-100/90 sm:text-[15px]"
+              >
+                <BibleCrownGlyph />
+                <span>
+                  {p.name} —{" "}
+                  <span className="font-semibold" style={{ color: BIBLE_CROWN }}>
+                    a reader finished the whole Bible
+                  </span>
+                  .
+                </span>
+              </p>
+            ))}
           </div>
         ) : null}
         {/* THE EARTH MAP, AS REAL TEXT (Dec 15, 2026): Jason
@@ -5380,6 +5603,24 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
                 />
               ) : null
             )}
+            {/* THE BIBLE CROWN (Dec 20, 2026) — drawn with the
+                honors, above the lights it crowns: a small
+                white-gold crown seated over the heart of every
+                place bibleCrownPlaces() names. NOT a day honor:
+                the seats resolve against the vendored geography
+                itself, not the shown day's rows, so the crown
+                stands on the disc every day once earned — a
+                finished Bible does not fade when the day turns.
+                Steady, as every honor is; it moves no light and
+                claims no ground — a crown kept at the place. */}
+            {bibleCrownMarks.map((m) => (
+              <BibleCrownMark
+                key={`bible-crown-${m.code}`}
+                cx={m.cx}
+                cy={m.cy}
+                label={`${m.name} — a reader finished the whole Bible`}
+              />
+            ))}
             {/* PRAYER ANSWERED (Nov 2, 2026) — drawn last,
                 over the lights it celebrates, as the ivory
                 rings are drawn over theirs: on the first day

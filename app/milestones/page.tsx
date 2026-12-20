@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import CarvedDivider from "@/components/CarvedDivider";
+import heartbeatSnapshot from "@/data/heartbeat.json";
 
 export const metadata: Metadata = {
   title: "Ministry Milestones",
@@ -25,6 +26,18 @@ const MILESTONES = {
   parableShorts: 17,
   audioChapters: 1503,
 };
+
+// Whole Bibles completed by readers (Dec 20, 2026) — a LIVE
+// count, not one of the monthly numbers above: it reads the
+// heartbeat snapshot the daily roll-up maintains
+// (data/heartbeat.json), the same record the map's totals keep,
+// so this line is never hand-typed and never stale by more than
+// the roll-up's own day. A completion is counted on the reader's
+// own device (its read∪listened sets covering all 1,189 canon
+// chapters) and arrives as one anonymous beat — totals only,
+// no reader named, ever. See HEARTBEAT.md, "The whole Bible".
+const WHOLE_BIBLES_COMPLETED =
+  (heartbeatSnapshot.totals as { biblesFinished?: number }).biblesFinished ?? 0;
 
 export default function MilestonesPage() {
   const { subscribers, subscriberGoal, history, videosPublished, shortsPublished, booksWithOverviews, parableShorts, audioChapters } = MILESTONES;
@@ -107,6 +120,10 @@ export default function MilestonesPage() {
           <div className="rounded-xl border border-gold-500/10 bg-vineyard-900/60 p-4">
             <p className="font-display text-3xl text-cream-50">78</p>
             <p className="mt-1 text-xs text-sage-400">Books in the reader</p>
+          </div>
+          <div className="rounded-xl border border-gold-500/10 bg-vineyard-900/60 p-4">
+            <p className="font-display text-3xl text-cream-50">{WHOLE_BIBLES_COMPLETED.toLocaleString()}</p>
+            <p className="mt-1 text-xs text-sage-400">Whole Bibles completed by readers</p>
           </div>
         </div>
       </div>

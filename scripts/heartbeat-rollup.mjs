@@ -15,7 +15,8 @@
  *       "chapter_read": 128,
  *       "chapter_listen_start": 74,
  *       "chapter_listen_complete": 51,
- *       "book_complete": 3
+ *       "book_complete": 3,
+ *       "bible_complete": 0
  *     },
  *     "today": { "date": "2026-10-16", "chapter_read": 12, "chapter_listen_start": 5 },
  *     "countries": [
@@ -94,11 +95,23 @@ if (!input.through || !input.totals) {
 
 const num = (v) => (Number.isFinite(v) && v >= 0 ? Math.floor(v) : 0);
 
+// Whole Bibles completed (Dec 20, 2026): the analytics door
+// hears "bible_complete" (fired once ever per device by
+// lib/bible-complete.ts) and the live door counts the same beat
+// as totals.biblesFinished. Unlike the fields above — rebuilt
+// from the counts file wholesale — this one NEVER shrinks: a
+// counts file that predates the event (or a query that missed
+// it) must not un-finish a Bible, so the snapshot's standing
+// value is a floor the analytics count can only raise, and the
+// live merge below raises it further by the same max rule.
+const prevBiblesFinished = num(snap.totals.biblesFinished);
+
 snap.totals = {
   chaptersRead: num(input.totals.chapter_read),
   chaptersHeard: num(input.totals.chapter_listen_start),
   listensCompleted: num(input.totals.chapter_listen_complete),
   booksFinished: num(input.totals.book_complete),
+  biblesFinished: Math.max(num(input.totals.bible_complete), prevBiblesFinished),
 };
 
 if (input.today?.date) {
@@ -123,6 +136,7 @@ if (input.live?.totals) {
       num(lt.listensCompleted)
     ),
     booksFinished: Math.max(snap.totals.booksFinished, num(lt.booksFinished)),
+    biblesFinished: Math.max(snap.totals.biblesFinished, num(lt.biblesFinished)),
   };
   if (input.live.today?.date && input.live.today.date === snap.today?.date) {
     snap.today = {
@@ -167,5 +181,6 @@ console.log(
   `heartbeat.json → through ${snap.updatedThrough}: ` +
     `${snap.totals.chaptersRead} read · ${snap.totals.chaptersHeard} heard · ` +
     `${snap.totals.booksFinished} books finished · ` +
+    `${snap.totals.biblesFinished} whole Bibles finished · ` +
     `${snap.countries?.length ?? 0} countries (${snap.countriesWindow || "no window label"})`
 );
