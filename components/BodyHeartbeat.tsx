@@ -3777,7 +3777,7 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
   return (
     <section
       aria-labelledby="heartbeat-heading"
-      className="mx-auto max-w-6xl px-2 pb-4 pt-6 sm:px-6"
+      className="mx-auto max-w-6xl px-0 pb-4 pt-6 sm:px-6"
     >
       {/* The #earth-map anchor lands on the card itself (Oct 30,
           2026): on the section, the jump stopped at an 80px scroll
@@ -3820,6 +3820,23 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
             note: on phone widths this figure bleeds 16px toward
             the card's edges, -mx-4, and the column widens to
             max-w-3xl from sm up.) */}
+        {/* (Third size pass, Dec 20, 2026 — Jason: "increase
+            the height of the map so that we can see it a little
+            bit better — I'm not sure anyone can tell what's
+            happening there unless they're like us and know
+            what's going on, so we should help with that." The
+            sheet's proportions are crowned and untouchable, so
+            the map grows the only way it honestly can: WIDER,
+            and the height follows the sheet's own aspect. The
+            map column — this figure, the honor lines at its
+            head, the legend strip and the closer-look panel
+            below — widens from max-w-3xl to max-w-4xl from sm
+            up (+128px of width, and the same proportion of
+            height), and on phones the section's own side
+            padding (px-2) rests at zero so the card, and with
+            it the figure, takes the screen's whole width.
+            Nothing inside the sheet moved: no seat, scale,
+            mark, or color changed — the same map, bigger.) */}
         {/* THE GOLDEN SCROLL (Nov 3, 2026) — the honor stands
             ABOVE the disc, outside the legend, exactly where
             Jason placed it: the legend below the disc is not
@@ -3835,7 +3852,7 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
             books in one place in one day, and the scroll is
             rare on purpose. */}
         {scrollPlaces.length > 0 ? (
-          <div className="mx-auto mt-6 flex max-w-3xl flex-col items-center gap-1.5 px-2">
+          <div className="mx-auto mt-6 flex max-w-4xl flex-col items-center gap-1.5 px-2">
             {scrollPlaces.map((p) => (
               <p
                 key={`${p.name}-${p.books}`}
@@ -3871,7 +3888,7 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
             pill, the names in the lights' gold; when no
             prayer was answered today it renders nothing. */}
         {answeredNames.length > 0 ? (
-          <div className="mx-auto mt-6 flex max-w-3xl items-center justify-center gap-2.5 px-2">
+          <div className="mx-auto mt-6 flex max-w-4xl items-center justify-center gap-2.5 px-2">
             <AnsweredSunGlyph />
             <p className="text-center text-sm font-medium text-cream-100/90 sm:text-[15px]">
               Prayed for — and then they read:{" "}
@@ -3898,7 +3915,7 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
             long while this renders nothing at all: the crown
             is rare on purpose. */}
         {bibleCrownNamed.length > 0 ? (
-          <div className="mx-auto mt-6 flex max-w-3xl flex-col items-center gap-1.5 px-2">
+          <div className="mx-auto mt-6 flex max-w-4xl flex-col items-center gap-1.5 px-2">
             {bibleCrownNamed.map((p) => (
               <p
                 key={`bible-crown-line-${p.code}`}
@@ -3925,7 +3942,7 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
         <h3 className="mt-8 text-center font-display text-lg font-semibold tracking-[0.35em] text-gold-300 sm:text-xl">
           THE EARTH MAP
         </h3>
-        <figure role="img" aria-label={figureLabel + prayerAria + cornersAria} className="-mx-6 mt-6 sm:mx-auto sm:max-w-3xl">
+        <figure role="img" aria-label={figureLabel + prayerAria + cornersAria} className="-mx-6 mt-6 sm:mx-auto sm:max-w-4xl">
           {/* THE GENESIS CORNERS (Dec 1, 2026 — Jason's crown):
               the disc rests on the crowned sheet — a square
               dark-green sheet in the manner of Ferguson's 1893
@@ -7525,9 +7542,19 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
             key's words never shift (components/
             SeaMotion.tsx); the still stands as poster,
             reduced-motion sea and fallback, and the
-            flat #174a73 still waits beneath all of it.) */}
+            flat #174a73 still waits beneath all of it.)
+            (Dec 20, 2026: an eleventh row — the Bible crown,
+            the honor that shipped this morning, keyed at last:
+            the white-gold crown itself in miniature, seated
+            with the reading feats in the story's own ascent —
+            a book finished, a hundred chapters, two hundred,
+            and now the whole Bible — while the two prayer rows
+            still close the key. The same day's third size pass
+            widens the strip with the whole map column,
+            max-w-3xl → max-w-4xl from sm up, so the key keeps
+            standing at the column's full width under the disc.) */}
         <div
-          className="relative -mx-4 mt-6 overflow-hidden rounded-2xl border border-transparent sm:mx-auto sm:max-w-3xl"
+          className="relative -mx-4 mt-6 overflow-hidden rounded-2xl border border-transparent sm:mx-auto sm:max-w-4xl"
           style={{ backgroundColor: "#174a73" }}
         >
           <SeaStripMedia still={SEA_STRIP_STILL} video={SEA_STRIP_VIDEO} />
@@ -7609,6 +7636,40 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
               </svg>
               <span className="text-[15px] leading-snug text-[#f6efdb]">
                 The hundredfold, twice — 200 chapters in a day
+              </span>
+            </li>
+            {/* THE CROWN ROW (Dec 20, 2026): the whole-Bible
+                honor keyed in the map's own key — the crown
+                itself in miniature (BibleCrownMark's own
+                geometry and its one color constant, BIBLE_CROWN),
+                seated with the reading feats in their ascent.
+                No "today" in its line: the crown reads all-time
+                completions and, once earned, a place keeps it. */}
+            <li className="flex items-center gap-3">
+              <svg
+                viewBox="0 0 26 26"
+                aria-hidden="true"
+                focusable="false"
+                className="h-[26px] w-[26px] shrink-0"
+              >
+                <circle cx="13" cy="13" r="8.6" fill={BIBLE_CROWN} opacity="0.2" />
+                <path
+                  d="M 5.8 16.4 L 5.8 9.2 L 9.6 12.6 L 13 7.8 L 16.4 12.6 L 20.2 9.2 L 20.2 16.4 Z"
+                  fill={BIBLE_CROWN}
+                  stroke="#0c1f16"
+                  strokeWidth="1.1"
+                  strokeOpacity="0.85"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M 5.8 16.4 L 20.2 16.4"
+                  stroke="#0c1f16"
+                  strokeWidth="1.1"
+                  strokeOpacity="0.85"
+                />
+              </svg>
+              <span className="text-[15px] leading-snug text-[#f6efdb]">
+                Whole Bible finished here
               </span>
             </li>
             <li className="flex items-center gap-3">
@@ -7721,7 +7782,7 @@ export default function BodyHeartbeat({ fixture }: BodyHeartbeatProps = {}) {
             states wear the disc's new dark earth too — see
             the ground layer's dark-earth note.) */}
         <div
-          className="mx-auto mt-10 max-w-3xl rounded-2xl border border-gold-500/25 px-4 py-6 sm:px-6"
+          className="mx-auto mt-10 max-w-4xl rounded-2xl border border-gold-500/25 px-4 py-6 sm:px-6"
           style={{ backgroundColor: "#174a73" }}
         >
           <h3 className="text-center font-display text-xl text-cream-50">
