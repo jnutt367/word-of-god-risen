@@ -60,6 +60,7 @@ export const CANON_SHORT_IDS: readonly string[] = [
   "h4o3LHT0YWU", // The Baptism of Jesus | Mark 1:9-11 (Film Clip)
   "1L4wwXMXBm0", // Jesus Calls His First Disciples | Mark 1:16-18 (Film Clip)
   "WCWv1YzgdLA", // The Promise | Isaiah 9:6 — Christmas at the Farm (published Dec 14, 2026; the first Christmas door; English and Cebuano caption tracks verified serving before the public flip)
+  "fs8evLegInQ", // The Blessing of Enoch | 1 Enoch 1:1–7 — Part 1 of the 1 Enoch series (published Dec 20, 2026; crowned cast — Enoch and the holy ones of the locked package; 1 Enoch is an ancient book the app carries alongside Scripture, quoted by Jude 14–15, presented honestly as itself and never as Scripture)
 ];
 
 const CANON_SET = new Set(CANON_SHORT_IDS);
