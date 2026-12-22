@@ -228,15 +228,24 @@ export async function loadEveryLight(): Promise<EveryLightData | null> {
       });
     }
   }
-  for (const place of places) {
-    if (place.tier === "crown" && place.bibleOn) {
-      milestones.push({
-        label: "The Crown of Light",
-        detail: `A reader in ${place.name} finished the whole Bible`,
-        date: place.bibleOn,
-        code: place.code,
-      });
-    }
+  // Crown moments speak at the finest geography that carries
+  // them: a completion increments its country and its state
+  // both, so when a state wears the Crown the country row
+  // above it does not repeat the honor.
+  const crownedSubs = places.filter(
+    (p) => p.kind === "subdivision" && p.tier === "crown" && p.bibleOn
+  );
+  const crowned =
+    crownedSubs.length > 0
+      ? crownedSubs
+      : places.filter((p) => p.tier === "crown" && p.bibleOn);
+  for (const place of crowned) {
+    milestones.push({
+      label: "The Crown of Light",
+      detail: `A reader in ${place.name} finished the whole Bible`,
+      date: place.bibleOn!,
+      code: place.code,
+    });
   }
   milestones.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
 

@@ -259,9 +259,18 @@ export default function EveryLightExplorer({
           />
           An ember — the app opened there; the light is still knocking
         </p>
-        {data.places
-          .filter((p) => p.tier === "crown" && p.bibleOn)
-          .map((place) => (
+        {/* The Crown speaks at the finest geography that carries
+            it — a completion counts for its country and its
+            state both, and the state tells the story. */}
+        {(data.places.some(
+          (p) => p.kind === "subdivision" && p.tier === "crown" && p.bibleOn
+        )
+          ? data.places.filter(
+              (p) =>
+                p.kind === "subdivision" && p.tier === "crown" && p.bibleOn
+            )
+          : data.places.filter((p) => p.tier === "crown" && p.bibleOn)
+        ).map((place) => (
             <p key={place.code}>
               <span
                 aria-hidden="true"
