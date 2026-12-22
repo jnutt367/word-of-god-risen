@@ -61,6 +61,7 @@ export const CANON_SHORT_IDS: readonly string[] = [
   "1L4wwXMXBm0", // Jesus Calls His First Disciples | Mark 1:16-18 (Film Clip)
   "WCWv1YzgdLA", // The Promise | Isaiah 9:6 — Christmas at the Farm (published Dec 14, 2026; the first Christmas door; English and Cebuano caption tracks verified serving before the public flip)
   "fs8evLegInQ", // The Blessing of Enoch | 1 Enoch 1:1–7 — Part 1 of the 1 Enoch series (published Dec 20, 2026; crowned cast — Enoch and the holy ones of the locked package; 1 Enoch is an ancient book the app carries alongside Scripture, quoted by Jude 14–15, presented honestly as itself and never as Scripture)
+  "x2JBB-ytKiw", // Our God Is an Awesome God | Isaiah 40:3 — Praise & Worship series pilot (published Dec 21, 2026; crowned cast — Isaiah and John the Baptist, that Scripture's own speakers; Phil Wickham's "What an Awesome God" bought and mixed in by Judah, writers credited)
 ];
 
 const CANON_SET = new Set(CANON_SHORT_IDS);
