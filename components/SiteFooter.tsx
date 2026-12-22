@@ -28,6 +28,9 @@ export default function SiteFooter() {
             <Link href="/pilgrims-road" className="inline-block py-2 text-sage-300 hover:text-gold-300">
               The Pilgrim&rsquo;s Road
             </Link>
+            <Link href="/every-light" className="inline-block py-2 text-sage-300 hover:text-gold-300">
+              Every Light
+            </Link>
             <Link
               href="/accessibility"
               className="inline-block py-2 text-sage-300 hover:text-gold-300"

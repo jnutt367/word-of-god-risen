@@ -28,6 +28,7 @@ const NAV_SECTIONS = [
     items: [
       { href: "/", label: "Home" },
       { href: "/characters", label: "Characters" },
+      { href: "/every-light", label: "Every Light" },
       { href: "/plans", label: "Plans" },
       { href: "/search", label: "Search" },
       { href: "/about", label: "About" },

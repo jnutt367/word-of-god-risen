@@ -1,0 +1,385 @@
+{
+  "_about": "The prayer for every light (Dec 21, 2026). One entry per place where a chapter has been opened, keyed by place code (country ISO code, or ISO 3166-2 subdivision). provenance: 'posted' = the locked text posted and verified on the TruVINE Community tab the day the place lit (Brazil's entry is its verbatim posted variant); 'combined' = named in the family's combined prayer of December 1, 2026 (text in the locked format); 'presented' = the locked-format prayer prepared and presented the day it lit, public posting unconfirmed; 'written' = written in the locked format for this page, the place's original text not on record. Embers (opens only, no chapter yet) have no entry — by Jason's Oct 27, 2026 ruling their prayer waits until a chapter opens there. NEW LIGHTS: when a place first opens a chapter, add its entry here the same day with the prayer as prayed; the /every-light page reads this file at request time.",
+  "prayers": {
+    "AL": {
+      "name": "Albania",
+      "prayer": "Father, thank You that God's Word reached Albania today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "AT": {
+      "name": "Austria",
+      "prayer": "Father, thank You that God's Word reached Austria today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "combined"
+    },
+    "AU": {
+      "name": "Australia",
+      "prayer": "Father, thank You that God's Word reached Australia today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "BE": {
+      "name": "Belgium",
+      "prayer": "Father, thank You that God's Word reached Belgium today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "BG": {
+      "name": "Bulgaria",
+      "prayer": "Father, thank You that God's Word reached Bulgaria today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "combined"
+    },
+    "BR": {
+      "name": "Brazil",
+      "prayer": "Father, thank You that Your Word reached Brazil today. Bless the home that opened it — let Your Word take deep root there, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "posted"
+    },
+    "BS": {
+      "name": "Bahamas",
+      "prayer": "Father, thank You that God's Word reached Bahamas today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "BY": {
+      "name": "Belarus",
+      "prayer": "Father, thank You that God's Word reached Belarus today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "CA": {
+      "name": "Canada",
+      "prayer": "Father, thank You that God's Word reached Canada today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "combined"
+    },
+    "CH": {
+      "name": "Switzerland",
+      "prayer": "Father, thank You that God's Word reached Switzerland today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "combined"
+    },
+    "DE": {
+      "name": "Germany",
+      "prayer": "Father, thank You that God's Word reached Germany today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "combined"
+    },
+    "EE": {
+      "name": "Estonia",
+      "prayer": "Father, thank You that God's Word reached Estonia today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "combined"
+    },
+    "ES": {
+      "name": "Spain",
+      "prayer": "Father, thank You that God's Word reached Spain today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "combined"
+    },
+    "FR": {
+      "name": "France",
+      "prayer": "Father, thank You that God's Word reached France today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "GB": {
+      "name": "United Kingdom",
+      "prayer": "Father, thank You that God's Word reached United Kingdom today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "combined"
+    },
+    "GH": {
+      "name": "Ghana",
+      "prayer": "Father, thank You that God's Word reached Ghana today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "GR": {
+      "name": "Greece",
+      "prayer": "Father, thank You that God's Word reached Greece today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "HK": {
+      "name": "Hong Kong",
+      "prayer": "Father, thank You that God's Word reached Hong Kong today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "ID": {
+      "name": "Indonesia",
+      "prayer": "Father, thank You that God's Word reached Indonesia today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "presented"
+    },
+    "IE": {
+      "name": "Ireland",
+      "prayer": "Father, thank You that God's Word reached Ireland today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "combined"
+    },
+    "IN": {
+      "name": "India",
+      "prayer": "Father, thank You that God's Word reached India today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "IT": {
+      "name": "Italy",
+      "prayer": "Father, thank You that God's Word reached Italy today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "combined"
+    },
+    "LT": {
+      "name": "Lithuania",
+      "prayer": "Father, thank You that God's Word reached Lithuania today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "combined"
+    },
+    "LU": {
+      "name": "Luxembourg",
+      "prayer": "Father, thank You that God's Word reached Luxembourg today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "combined"
+    },
+    "MK": {
+      "name": "North Macedonia",
+      "prayer": "Father, thank You that God's Word reached North Macedonia today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "combined"
+    },
+    "MX": {
+      "name": "Mexico",
+      "prayer": "Father, thank You that God's Word reached Mexico today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "NL": {
+      "name": "Netherlands",
+      "prayer": "Father, thank You that God's Word reached Netherlands today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "combined"
+    },
+    "PE": {
+      "name": "Peru",
+      "prayer": "Father, thank You that God's Word reached Peru today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "presented"
+    },
+    "PH": {
+      "name": "Philippines",
+      "prayer": "Father, thank You that God's Word reached Philippines today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "PL": {
+      "name": "Poland",
+      "prayer": "Father, thank You that God's Word reached Poland today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "combined"
+    },
+    "PT": {
+      "name": "Portugal",
+      "prayer": "Father, thank You that God's Word reached Portugal today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "combined"
+    },
+    "PY": {
+      "name": "Paraguay",
+      "prayer": "Father, thank You that God's Word reached Paraguay today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "RU": {
+      "name": "Russia",
+      "prayer": "Father, thank You that God's Word reached Russia today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "posted"
+    },
+    "SE": {
+      "name": "Sweden",
+      "prayer": "Father, thank You that God's Word reached Sweden today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "SG": {
+      "name": "Singapore",
+      "prayer": "Father, thank You that God's Word reached Singapore today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "TW": {
+      "name": "Taiwan",
+      "prayer": "Father, thank You that God's Word reached Taiwan today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "UA": {
+      "name": "Ukraine",
+      "prayer": "Father, thank You that God's Word reached Ukraine today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "US": {
+      "name": "United States",
+      "prayer": "Father, thank You that God's Word reached United States today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "US-AL": {
+      "name": "Alabama",
+      "prayer": "Father, thank You that God's Word reached Alabama today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "posted"
+    },
+    "US-AZ": {
+      "name": "Arizona",
+      "prayer": "Father, thank You that God's Word reached Arizona today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "US-CA": {
+      "name": "California",
+      "prayer": "Father, thank You that God's Word reached California today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "US-CO": {
+      "name": "Colorado",
+      "prayer": "Father, thank You that God's Word reached Colorado today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "posted"
+    },
+    "US-DC": {
+      "name": "District of Columbia",
+      "prayer": "Father, thank You that God's Word reached District of Columbia today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "US-FL": {
+      "name": "Florida",
+      "prayer": "Father, thank You that God's Word reached Florida today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "US-GA": {
+      "name": "Georgia",
+      "prayer": "Father, thank You that God's Word reached Georgia today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "US-IA": {
+      "name": "Iowa",
+      "prayer": "Father, thank You that God's Word reached Iowa today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "US-ID": {
+      "name": "Idaho",
+      "prayer": "Father, thank You that God's Word reached Idaho today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "presented"
+    },
+    "US-IL": {
+      "name": "Illinois",
+      "prayer": "Father, thank You that God's Word reached Illinois today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "posted"
+    },
+    "US-IN": {
+      "name": "Indiana",
+      "prayer": "Father, thank You that God's Word reached Indiana today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "US-KS": {
+      "name": "Kansas",
+      "prayer": "Father, thank You that God's Word reached Kansas today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "US-LA": {
+      "name": "Louisiana",
+      "prayer": "Father, thank You that God's Word reached Louisiana today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "US-MA": {
+      "name": "Massachusetts",
+      "prayer": "Father, thank You that God's Word reached Massachusetts today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "combined"
+    },
+    "US-MI": {
+      "name": "Michigan",
+      "prayer": "Father, thank You that God's Word reached Michigan today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "US-MN": {
+      "name": "Minnesota",
+      "prayer": "Father, thank You that God's Word reached Minnesota today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "US-NC": {
+      "name": "North Carolina",
+      "prayer": "Father, thank You that God's Word reached North Carolina today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "US-ND": {
+      "name": "North Dakota",
+      "prayer": "Father, thank You that God's Word reached North Dakota today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "US-NJ": {
+      "name": "New Jersey",
+      "prayer": "Father, thank You that God's Word reached New Jersey today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "US-NM": {
+      "name": "New Mexico",
+      "prayer": "Father, thank You that God's Word reached New Mexico today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "presented"
+    },
+    "US-NV": {
+      "name": "Nevada",
+      "prayer": "Father, thank You that God's Word reached Nevada today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "posted"
+    },
+    "US-NY": {
+      "name": "New York",
+      "prayer": "Father, thank You that God's Word reached New York today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "US-OH": {
+      "name": "Ohio",
+      "prayer": "Father, thank You that God's Word reached Ohio today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "posted"
+    },
+    "US-OR": {
+      "name": "Oregon",
+      "prayer": "Father, thank You that God's Word reached Oregon today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "US-PA": {
+      "name": "Pennsylvania",
+      "prayer": "Father, thank You that God's Word reached Pennsylvania today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "US-RI": {
+      "name": "Rhode Island",
+      "prayer": "Father, thank You that God's Word reached Rhode Island today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "US-SC": {
+      "name": "South Carolina",
+      "prayer": "Father, thank You that God's Word reached South Carolina today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "US-SD": {
+      "name": "South Dakota",
+      "prayer": "Father, thank You that God's Word reached South Dakota today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "posted"
+    },
+    "US-TN": {
+      "name": "Tennessee",
+      "prayer": "Father, thank You that God's Word reached Tennessee today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "US-TX": {
+      "name": "Texas",
+      "prayer": "Father, thank You that God's Word reached Texas today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "US-UT": {
+      "name": "Utah",
+      "prayer": "Father, thank You that God's Word reached Utah today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "US-VA": {
+      "name": "Virginia",
+      "prayer": "Father, thank You that God's Word reached Virginia today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "US-WA": {
+      "name": "Washington",
+      "prayer": "Father, thank You that God's Word reached Washington today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "US-WI": {
+      "name": "Wisconsin",
+      "prayer": "Father, thank You that God's Word reached Wisconsin today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "US-WV": {
+      "name": "West Virginia",
+      "prayer": "Father, thank You that God's Word reached West Virginia today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "US-WY": {
+      "name": "Wyoming",
+      "prayer": "Father, thank You that God's Word reached Wyoming today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "VN": {
+      "name": "Vietnam",
+      "prayer": "Father, thank You that God's Word reached Vietnam today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    },
+    "ZA": {
+      "name": "South Africa",
+      "prayer": "Father, thank You that God's Word reached South Africa today. Bless every home there that opened it — plant it deep, let it grow strong roots, and draw hearts closer to Jesus. In Jesus' name, amen. — Jason & the TruVINE family",
+      "provenance": "written"
+    }
+  }
+}

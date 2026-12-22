@@ -266,6 +266,38 @@ export default function Home() {
           hero, by Jason's word; nothing else moved.) */}
       <BodyHeartbeat />
 
+      {/* Every Light That Ever Lit — its home in the app
+          (Jason, Dec 21, 2026: the map "should become a thing
+          of its own"). A quiet door directly under the Earth
+          map it grew from: every place the Word has ever
+          reached, live, with the prayer prayed for each light
+          and the milestone moments honored. See
+          app/every-light/page.tsx. */}
+      <section
+        aria-label="Every Light That Ever Lit"
+        className="mx-auto max-w-4xl px-4 pb-2 pt-2 sm:px-6"
+      >
+        <Link
+          href="/every-light"
+          className="group block rounded-3xl border border-gold-500/25 bg-vineyard-900/80 px-6 py-6 text-center transition-colors hover:border-gold-500/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300"
+        >
+          <span aria-hidden="true" className="text-2xl text-gold-300">
+            ✦
+          </span>
+          <span className="mt-1 block font-display text-2xl text-cream-50">
+            Every Light That Ever Lit
+          </span>
+          <span className="mx-auto mt-2 block max-w-xl leading-relaxed text-cream-100/85">
+            Every place God has reached since the app first lit — nothing
+            faded, nothing forgotten, and the prayer prayed for every
+            light. Tap a light and read its story.
+          </span>
+          <span className="mt-3 inline-block text-sm font-semibold text-gold-300 group-hover:text-gold-400">
+            Walk the map →
+          </span>
+        </Link>
+      </section>
+
       {/* Christmas at the Farm — the Christmas section, standing
           for the season in the seat Global Bible Month held
           directly under the Earth map (Jason, Dec 9, 2026):
