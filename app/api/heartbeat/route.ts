@@ -53,7 +53,12 @@ import snapshot from "@/data/heartbeat.json";
 
 export const dynamic = "force-dynamic";
 
-const NO_STORE = { "Cache-Control": "no-store" };
+const NO_STORE = {
+  "Cache-Control": "no-store",
+  // The heartbeat is public, anonymous, aggregate-only data — let the
+  // Every Light map (jnutt367.github.io) read it live from the browser.
+  "Access-Control-Allow-Origin": "*",
+};
 const KINDS = new Set<BeatKind>([
   "read",
   "listen",
