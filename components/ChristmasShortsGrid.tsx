@@ -61,6 +61,13 @@ const CHRISTMAS_FILMS: ChristmasFilm[] = [
     doorTitle: "The Birth of Our Lord Jesus",
     reference: "Luke 2",
     href: "/book/luke/1",
+    videoId: "pSuDvdbAeMc",
+  },
+  {
+    doorTitle: "Simeon and Anna",
+    reference: "Luke 2",
+    href: "/book/luke/1",
+    videoId: "jiwu2uPb6BI",
   },
   {
     doorTitle: "The Wise Men",
@@ -228,9 +235,9 @@ export default function ChristmasShortsGrid() {
           // thumbnail tile; anything else renders its door tile —
           // the grid never shows a broken or invented tile.
           return film.videoId && title ? (
-            <ChristmasFilmTile key={film.href} film={film} title={title} />
+            <ChristmasFilmTile key={film.videoId ?? film.href} film={film} title={title} />
           ) : (
-            <ChristmasDoorTile key={film.href} film={film} />
+            <ChristmasDoorTile key={film.videoId ?? film.href} film={film} />
           );
         })}
       </div>
