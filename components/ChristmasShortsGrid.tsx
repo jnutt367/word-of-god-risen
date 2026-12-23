@@ -43,6 +43,10 @@ interface ChristmasFilm {
   href: string;
   /** The published film's YouTube id; absent until it publishes. */
   videoId?: string;
+  /** Local treated thumbnail art (public/), preferred over
+   * YouTube's landscape hqdefault crop in this vertical tile. */
+  thumb?: string;
+  thumbAlt?: string;
 }
 
 const CHRISTMAS_FILMS: ChristmasFilm[] = [
@@ -62,12 +66,18 @@ const CHRISTMAS_FILMS: ChristmasFilm[] = [
     reference: "Luke 2",
     href: "/book/luke/1",
     videoId: "pSuDvdbAeMc",
+    thumb: "/images/christmas/luke2-birth-of-jesus-thumb.jpg",
+    thumbAlt:
+      "The Birth of Jesus film art — the angel's good news of great joy over the shepherds' field, Luke 2:1–20",
   },
   {
     doorTitle: "Simeon and Anna",
     reference: "Luke 2",
     href: "/book/luke/1",
     videoId: "jiwu2uPb6BI",
+    thumb: "/images/christmas/luke2-simeon-and-anna-thumb.jpg",
+    thumbAlt:
+      "Simeon and Anna film art — Simeon in the temple, his eyes have seen God's salvation, Luke 2:21–40",
   },
   {
     doorTitle: "The Wise Men",
@@ -116,7 +126,18 @@ function ChristmasFilmTile({
         className="group block w-full cursor-pointer text-left"
       >
         <div className="relative aspect-[9/16] overflow-hidden rounded-xl border border-gold-500/15 bg-vineyard-900">
-          <YouTubeThumb id={id} />
+          {film.thumb ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={film.thumb}
+              alt={film.thumbAlt ?? ""}
+              loading="lazy"
+              draggable={false}
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          ) : (
+            <YouTubeThumb id={id} />
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-vineyard-950/80 via-transparent to-transparent" />
           <span
             aria-hidden="true"
