@@ -111,7 +111,6 @@ const LAST_YEAR_CHRISTMAS: { videoId: string; title: string }[] = [
   { videoId: "uXtHNWY1Zns", title: "Merry Christmas 🎁 Bible Shorts!" },
   { videoId: "V8IxEsdJdeE", title: "The Birth of Jesus | Christmas Bible Story — Luke 2 🎁" },
   { videoId: "xvICH52Ol8o", title: "The birth of Jesus the Messiah" },
-  { videoId: "8Iq2g7qlEZY", title: "Playing with AI tools 💺Merry Christmas 🎁🎄" },
   { videoId: "hfdJvDIlhBE", title: "Away in a manger." },
   { videoId: "8QNQgXA0zTk", title: "Joy to the World. Merry Christmas 🎁" },
   { videoId: "t8TVZ3cffzw", title: "Merry Christmas Enjoy! ⛄" },
