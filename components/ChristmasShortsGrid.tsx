@@ -103,7 +103,6 @@ const CHRISTMAS_FILMS: ChristmasFilm[] = [
  * Dec 24, 2026; thumbnails are YouTube's own (YouTubeThumb).
  */
 const LAST_YEAR_CHRISTMAS: { videoId: string; title: string }[] = [
-  { videoId: "y-rY2BqozUw", title: "Merry Christmas 🎁 free Bible Reading Course🎄" },
   { videoId: "8zdiS9l3xew", title: "Merry Christmas 🎁. The angel Gabriel visits Zacharia." },
   { videoId: "yfwVZsliIcQ", title: "Merry Christmas 🎁 introduction to the book of Luke." },
   { videoId: "lIYtUcS92Ho", title: "Bible Prophecy: The Birth of Jesus Foretold | Christmas Scripture 🙏" },
