@@ -91,6 +91,33 @@ const CHRISTMAS_FILMS: ChristmasFilm[] = [
   },
 ];
 
+/**
+ * Christmas from last year (Jason, Dec 24, 2026: "in the app",
+ * everywhere we can — re-release last year's Christmas Shorts so
+ * everyone can enjoy them for Christmas). These thirteen predate
+ * the canon cast, so they deliberately do NOT join
+ * lib/canon-shorts.ts or the shorts snapshot — the canon shelves
+ * stay canon-only (Oct 28 law); this row is their one app home,
+ * under the Christmas section, by Jason's explicit word. Titles
+ * are the films' real YouTube titles, verified via oEmbed
+ * Dec 24, 2026; thumbnails are YouTube's own (YouTubeThumb).
+ */
+const LAST_YEAR_CHRISTMAS: { videoId: string; title: string }[] = [
+  { videoId: "y-rY2BqozUw", title: "Merry Christmas 🎁 free Bible Reading Course🎄" },
+  { videoId: "8zdiS9l3xew", title: "Merry Christmas 🎁. The angel Gabriel visits Zacharia." },
+  { videoId: "yfwVZsliIcQ", title: "Merry Christmas 🎁 introduction to the book of Luke." },
+  { videoId: "lIYtUcS92Ho", title: "Bible Prophecy: The Birth of Jesus Foretold | Christmas Scripture 🙏" },
+  { videoId: "u9KyfDzX-Qk", title: "Merry Christmas 🎁 Global Bible challenge day 38. Mary's song!" },
+  { videoId: "uXtHNWY1Zns", title: "Merry Christmas 🎁 Bible Shorts!" },
+  { videoId: "V8IxEsdJdeE", title: "The Birth of Jesus | Christmas Bible Story — Luke 2 🎁" },
+  { videoId: "xvICH52Ol8o", title: "The birth of Jesus the Messiah" },
+  { videoId: "8Iq2g7qlEZY", title: "Playing with AI tools 💺Merry Christmas 🎁🎄" },
+  { videoId: "hfdJvDIlhBE", title: "Away in a manger." },
+  { videoId: "8QNQgXA0zTk", title: "Joy to the World. Merry Christmas 🎁" },
+  { videoId: "t8TVZ3cffzw", title: "Merry Christmas Enjoy! ⛄" },
+  { videoId: "MUSU8xw96s8", title: "God rest ye Merry Gentlemen. #christmas" },
+];
+
 /** Titles from the checked-in snapshot — the shelf's own fallback
  * source (ShortsGrid reads the same file), so a film tile renders
  * its true title even before the feed answers. */
@@ -261,6 +288,29 @@ export default function ChristmasShortsGrid() {
             <ChristmasDoorTile key={film.videoId ?? film.href} film={film} />
           );
         })}
+      </div>
+
+      <h3 className="mt-12 text-center text-sm font-semibold uppercase tracking-[0.22em] text-gold-300">
+        Christmas from last year
+      </h3>
+      <p className="mx-auto mt-3 max-w-xl text-center text-sm text-sage-300">
+        Last Christmas&rsquo;s films, gathered here to watch again
+        in the app — Joy to the World, Away in a Manger, Mary&rsquo;s
+        Song, and the whole story told again.
+      </p>
+      <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+        {LAST_YEAR_CHRISTMAS.map((film) => (
+          <ChristmasFilmTile
+            key={film.videoId}
+            film={{
+              doorTitle: "Christmas 2025",
+              reference: "",
+              href: "",
+              videoId: film.videoId,
+            }}
+            title={film.title}
+          />
+        ))}
       </div>
     </>
   );
