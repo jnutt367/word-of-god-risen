@@ -109,6 +109,9 @@ const LAST_YEAR_CHRISTMAS: { videoId: string; title: string }[] = [
   { videoId: "8QNQgXA0zTk", title: "Joy to the World. Merry Christmas 🎁" },
   { videoId: "t8TVZ3cffzw", title: "Merry Christmas Enjoy! ⛄" },
   { videoId: "MUSU8xw96s8", title: "God rest ye Merry Gentlemen. #christmas" },
+  { videoId: "DfC5iLVCrWg", title: "The gift of Jesus 🎁" },
+  { videoId: "SW-dGWi9cYI", title: "Mary did you know?" },
+  { videoId: "zxkS40Iv-P0", title: "Jesus birth." },
 ];
 
 /** Titles from the checked-in snapshot — the shelf's own fallback
