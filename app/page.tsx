@@ -242,6 +242,22 @@ export default function Home() {
         <PromiseFeature />
       </section>
 
+      {/* Christmas at the Farm — the Christmas section, moved
+          up to the top for the season (Jason, Dec 24, 2026:
+          "move the Christmas stuff up to the top logically"):
+          directly under the Promise feature, before the
+          PickupBand and the Earth map. Gold header, and doors
+          opening the story's chapters where the app keeps
+          them. See components/ChristmasSection.tsx.
+          Global Bible Month RESTS for the Christmas season by
+          Jason's word tonight — rested by render only: the
+          section (like the banner above) is simply not rendered
+          here, while components/BibleMonth.tsx, its data and
+          its wiring stand exactly as they stood, and the month
+          returns by restoring its render in this seat. Nothing
+          below this seat moved. */}
+      <ChristmasSection />
+
       {/* Pick up where you left off (Jason, Nov 11, 2026): the
           returning reader's place, carried to the very top — the
           first thing under the hero, with Read and Listen doors.
@@ -298,20 +314,6 @@ export default function Home() {
         </Link>
       </section>
 
-      {/* Christmas at the Farm — the Christmas section, standing
-          for the season in the seat Global Bible Month held
-          directly under the Earth map (Jason, Dec 9, 2026):
-          gold header, and doors opening the story's chapters
-          where the app keeps them. See
-          components/ChristmasSection.tsx.
-          Global Bible Month RESTS for the Christmas season by
-          Jason's word tonight — rested by render only: the
-          section (like the banner above) is simply not rendered
-          here, while components/BibleMonth.tsx, its data and
-          its wiring stand exactly as they stood, and the month
-          returns by restoring its render in this seat. Nothing
-          below this seat moved. */}
-      <ChristmasSection />
 
       {/* The Global Bible Month mini carousel (Jason,
           Dec 16, 2026: "a little mini carousel on the app so
@@ -319,8 +321,8 @@ export default function Home() {
           videos") — while the Christmas dressing leads the
           page and the full Bible Month section rests for
           January, the month's daily Shorts stay one swipe
-          away on this compact shelf directly under the
-          Christmas section: every published day's film, real
+          away on this compact shelf in the seat the
+          Christmas section held until Dec 24: every published day's film, real
           thumbnails, the app's one video door on every card.
           The full section above it is untouched and returns
           to its own seat in January; nothing else on the page
