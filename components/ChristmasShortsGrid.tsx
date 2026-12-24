@@ -94,7 +94,9 @@ const CHRISTMAS_FILMS: ChristmasFilm[] = [
 /**
  * Christmas from last year (Jason, Dec 24, 2026: "in the app",
  * everywhere we can — re-release last year's Christmas Shorts so
- * everyone can enjoy them for Christmas). These thirteen predate
+ * everyone can enjoy them for Christmas). Jason's Dec 24 trim:
+ * only the animated scripture-type films, not him talking — four
+ * remain. These predate
  * the canon cast, so they deliberately do NOT join
  * lib/canon-shorts.ts or the shorts snapshot — the canon shelves
  * stay canon-only (Oct 28 law); this row is their one app home,
@@ -103,13 +105,6 @@ const CHRISTMAS_FILMS: ChristmasFilm[] = [
  * Dec 24, 2026; thumbnails are YouTube's own (YouTubeThumb).
  */
 const LAST_YEAR_CHRISTMAS: { videoId: string; title: string }[] = [
-  { videoId: "8zdiS9l3xew", title: "Merry Christmas 🎁. The angel Gabriel visits Zacharia." },
-  { videoId: "yfwVZsliIcQ", title: "Merry Christmas 🎁 introduction to the book of Luke." },
-  { videoId: "lIYtUcS92Ho", title: "Bible Prophecy: The Birth of Jesus Foretold | Christmas Scripture 🙏" },
-  { videoId: "u9KyfDzX-Qk", title: "Merry Christmas 🎁 Global Bible challenge day 38. Mary's song!" },
-  { videoId: "uXtHNWY1Zns", title: "Merry Christmas 🎁 Bible Shorts!" },
-  { videoId: "V8IxEsdJdeE", title: "The Birth of Jesus | Christmas Bible Story — Luke 2 🎁" },
-  { videoId: "xvICH52Ol8o", title: "The birth of Jesus the Messiah" },
   { videoId: "hfdJvDIlhBE", title: "Away in a manger." },
   { videoId: "8QNQgXA0zTk", title: "Joy to the World. Merry Christmas 🎁" },
   { videoId: "t8TVZ3cffzw", title: "Merry Christmas Enjoy! ⛄" },
