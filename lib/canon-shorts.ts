@@ -65,6 +65,7 @@ export const CANON_SHORT_IDS: readonly string[] = [
   "pSuDvdbAeMc", // The Birth of Jesus | Luke 2:1–20 — Christmas Shorts (published Dec 23, 2026; crowned by Jason that morning; whole chapter told in two Shorts, clean sound recipe, anatomy-censused)
   "jiwu2uPb6BI", // Simeon and Anna | Luke 2:21–40 — Christmas Shorts (published Dec 23, 2026; second half of the whole Luke 2 chapter)
   "yK-4gZZj1Sw", // A Living Sacrifice | Romans 12:1 — Christmas to the New Year (published Dec 25, 2026 Christmas night; Jason's surrender prayer; widescreen LM-1LI_6loE)
+  "kHsZ-nhthV8", // The Wise Men | Matthew 2:1-12 — Christmas Shorts (published Dec 25, 2026 Christmas night, crowned by Jason; widescreen 9S1TDO7kpGY)
   "utdU-RAgEik", // The Angel's News | Luke 1 — Christmas Shorts (published Dec 25, 2026; crowned by Jason Christmas Day; whole Luke 1:5–38, EN + Cebuano-under-Filipino captions)
 ];
 

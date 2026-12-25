@@ -87,6 +87,10 @@ const CHRISTMAS_FILMS: ChristmasFilm[] = [
     doorTitle: "The Wise Men",
     reference: "Matthew 2",
     href: "/book/matthew/1",
+    videoId: "kHsZ-nhthV8",
+    thumb: "/images/christmas/matthew2-wise-men-thumb.jpg",
+    thumbAlt:
+      "The Wise Men film art — wise men from the east follow his star to worship the young child, Matthew 2:1–12",
   },
   {
     doorTitle: "A Living Sacrifice",
