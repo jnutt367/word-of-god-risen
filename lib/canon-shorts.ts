@@ -64,6 +64,7 @@ export const CANON_SHORT_IDS: readonly string[] = [
   "x2JBB-ytKiw", // Our God Is an Awesome God | Isaiah 40:3 — Praise & Worship series pilot (published Dec 21, 2026; crowned cast — Isaiah and John the Baptist, that Scripture's own speakers; Phil Wickham's "What an Awesome God" bought and mixed in by Judah, writers credited)
   "pSuDvdbAeMc", // The Birth of Jesus | Luke 2:1–20 — Christmas Shorts (published Dec 23, 2026; crowned by Jason that morning; whole chapter told in two Shorts, clean sound recipe, anatomy-censused)
   "jiwu2uPb6BI", // Simeon and Anna | Luke 2:21–40 — Christmas Shorts (published Dec 23, 2026; second half of the whole Luke 2 chapter)
+  "utdU-RAgEik", // The Angel's News | Luke 1 — Christmas Shorts (published Dec 25, 2026; crowned by Jason Christmas Day; whole Luke 1:5–38, EN + Cebuano-under-Filipino captions)
 ];
 
 const CANON_SET = new Set(CANON_SHORT_IDS);

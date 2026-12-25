@@ -60,6 +60,10 @@ const CHRISTMAS_FILMS: ChristmasFilm[] = [
     doorTitle: "The Angel's News",
     reference: "Luke 1",
     href: "/book/luke/0",
+    videoId: "utdU-RAgEik",
+    thumb: "/images/christmas/luke1-angels-news-thumb.jpg",
+    thumbAlt:
+      "The Angel's News film art — Gabriel brings God's good news to Mary in Nazareth, Luke 1:5–38",
   },
   {
     doorTitle: "The Birth of Our Lord Jesus",
