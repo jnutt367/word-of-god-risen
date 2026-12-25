@@ -89,6 +89,15 @@ const CHRISTMAS_FILMS: ChristmasFilm[] = [
     href: "/book/matthew/1",
   },
   {
+    doorTitle: "A Living Sacrifice",
+    reference: "Romans 12:1",
+    href: "/book/romans/11",
+    videoId: "yK-4gZZj1Sw",
+    thumb: "/images/christmas/surrender-living-sacrifice-thumb.jpg",
+    thumbAlt:
+      "A Living Sacrifice film art — families offering their lives to God at sunrise, Romans 12:1",
+  },
+  {
     doorTitle: "The Word Became Flesh",
     reference: "John 1",
     href: "/book/john/0",
