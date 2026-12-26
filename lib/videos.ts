@@ -8,6 +8,9 @@ export interface ChapterVideo {
   id: string; // YouTube video id
   title: string;
   verse: string;
+  /** Local treated thumbnail art (public/), when the film carries it. */
+  thumb?: string;
+  thumbAlt?: string;
 }
 
 type VideosMap = Record<string, Record<string, ChapterVideo[]>>;

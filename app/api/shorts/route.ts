@@ -11,6 +11,27 @@ interface ShortItem {
   id: string;
   title: string;
   published: string;
+  thumb?: string;
+  thumbAlt?: string;
+}
+
+/** Local treated art by video id, from the checked-in snapshot —
+ * a film that carries its own art keeps it on the shelf even
+ * when the live feed answers. */
+const LOCAL_ART: Record<string, { thumb?: string; thumbAlt?: string }> =
+  Object.fromEntries(
+    (
+      snapshot as {
+        items: { id: string; thumb?: string; thumbAlt?: string }[];
+      }
+    ).items
+      .filter((s) => s.thumb)
+      .map((s) => [s.id, { thumb: s.thumb, thumbAlt: s.thumbAlt }]),
+  );
+
+function withLocalArt<T extends { id: string }>(item: T): T {
+  const art = LOCAL_ART[item.id];
+  return art ? { ...item, ...art } : item;
 }
 
 function decodeEntities(s: string): string {
@@ -57,14 +78,27 @@ export async function GET() {
   try {
     const items = (await fromRss())
       .filter((i) => isCanonShort(i.id))
-      .sort((a, b) => canonShortRank(a.id) - canonShortRank(b.id));
+      .sort((a, b) => canonShortRank(a.id) - canonShortRank(b.id))
+      .map(withLocalArt);
     return NextResponse.json({ items, live: true });
   } catch {
-    const items = (snapshot as { items: { id: string; title: string }[] }).items
+    const items = (
+      snapshot as {
+        items: { id: string; title: string; thumb?: string; thumbAlt?: string }[];
+      }
+    ).items
       .filter((s) => isCanonShort(s.id))
       .sort((a, b) => canonShortRank(a.id) - canonShortRank(b.id))
       .slice(0, 15)
-      .map((s) => ({ id: s.id, title: s.title, published: "" }));
+      .map((s) =>
+        withLocalArt({
+          id: s.id,
+          title: s.title,
+          published: "",
+          thumb: s.thumb,
+          thumbAlt: s.thumbAlt,
+        }),
+      );
     return NextResponse.json({ items, live: false });
   }
 }

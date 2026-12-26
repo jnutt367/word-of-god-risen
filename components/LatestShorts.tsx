@@ -8,6 +8,8 @@ interface ShortItem {
   id: string;
   title: string;
   published: string;
+  thumb?: string;
+  thumbAlt?: string;
 }
 
 /**
@@ -27,7 +29,7 @@ function ShortShelfItem({ v }: { v: ShortItem }) {
         className="group block w-40 shrink-0 cursor-pointer text-left"
       >
         <div className="relative aspect-[9/16] overflow-hidden rounded-xl border border-gold-500/15 bg-vineyard-900">
-          <YouTubeThumb id={v.id} />
+          <YouTubeThumb id={v.id} thumb={v.thumb} thumbAlt={v.thumbAlt} />
           <div className="absolute inset-0 bg-gradient-to-t from-vineyard-950/80 via-transparent to-transparent" />
           {/* The one play mark (Jason, Nov 2, 2026): the gold
               glowing circle at the thumbnail's top right — the

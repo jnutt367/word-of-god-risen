@@ -25,7 +25,7 @@ function WatchCardItem({ video }: { video: ChapterVideo }) {
         className="group flex w-full cursor-pointer gap-4 overflow-hidden rounded-xl border border-[var(--reader-line)] bg-[var(--reader-card)] p-3 text-left transition-colors hover:border-[var(--reader-verse-num)]/50"
       >
         <div className="relative h-24 w-16 shrink-0 overflow-hidden rounded-lg">
-          <YouTubeThumb id={video.id} />
+          <YouTubeThumb id={video.id} thumb={video.thumb} thumbAlt={video.thumbAlt} />
           {/* The one play mark (Jason, Nov 2, 2026): the gold
               glowing circle at the thumbnail's top right — the
               WatchBubble treatment every video surface in the app
