@@ -67,6 +67,8 @@ export const CANON_SHORT_IDS: readonly string[] = [
   "yK-4gZZj1Sw", // A Living Sacrifice | Romans 12:1 — Christmas to the New Year (published Dec 25, 2026 Christmas night; Jason's surrender prayer; widescreen LM-1LI_6loE)
   "kHsZ-nhthV8", // The Wise Men | Matthew 2:1-12 — Christmas Shorts (published Dec 25, 2026 Christmas night, crowned by Jason; widescreen 9S1TDO7kpGY)
   "utdU-RAgEik", // The Angel's News | Luke 1 — Christmas Shorts (published Dec 25, 2026; crowned by Jason Christmas Day; whole Luke 1:5–38, EN + Cebuano-under-Filipino captions)
+  "kzeQLqN9kIQ", // The Word Became Flesh | John 1:1–14 — Christmas Shorts (published Dec 25, 2026 Christmas night, crowned by Jason; widescreen tF5VedBhjL0)
+  "rCadDxbIVAE", // Merry Christmas, Singapore! A Blessing for You | Numbers 6:24-26 — Christmas blessing (published Dec 25, 2026 Christmas night; widescreen 1uesj2kNyh8)
 ];
 
 const CANON_SET = new Set(CANON_SHORT_IDS);

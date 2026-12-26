@@ -51,6 +51,15 @@ interface ChristmasFilm {
 
 const CHRISTMAS_FILMS: ChristmasFilm[] = [
   {
+    doorTitle: "A Blessing for Singapore 🇸🇬",
+    reference: "Numbers 6:24–26",
+    href: "/book/numbers/5",
+    videoId: "rCadDxbIVAE",
+    thumb: "/images/christmas/singapore-blessing-thumb.jpg",
+    thumbAlt:
+      "A Blessing for Singapore film art — Marina Bay and the Supertrees lit for Christmas at sunset, Numbers 6:24–26",
+  },
+  {
     doorTitle: "The Promise",
     reference: "Isaiah 9",
     href: "/book/isaiah/8",
@@ -105,6 +114,10 @@ const CHRISTMAS_FILMS: ChristmasFilm[] = [
     doorTitle: "The Word Became Flesh",
     reference: "John 1",
     href: "/book/john/0",
+    videoId: "kzeQLqN9kIQ",
+    thumb: "/images/christmas/john1-word-became-flesh-thumb.jpg",
+    thumbAlt:
+      "The Word Became Flesh film art — Mary and Joseph worship the newborn Jesus in the limestone manger, John 1:1–14",
   },
 ];
 
