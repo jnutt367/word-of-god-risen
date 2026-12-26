@@ -12,6 +12,7 @@ import WatchCard from "@/components/WatchCard";
 import FilmCard from "@/components/FilmCard";
 import DayShortCard from "@/components/DayShortCard";
 import ListenButton from "@/components/ListenButton";
+import CastToTv from "@/components/CastToTv";
 import ListenedMarkButton from "@/components/ListenedMarkButton";
 import AudioReportButton from "@/components/AudioReportButton";
 import ShareChapterButton from "@/components/ShareChapterButton";
@@ -268,6 +269,14 @@ export default function ReaderView({
               autoplay={autoplay}
               floating
               onEndedChange={handleEndedChange}
+            />
+            <CastToTv
+              slug={slug}
+              bookTitle={bookTitle}
+              chapterIdx={chapterIdx}
+              chapterNum={chapterNum}
+              film={film}
+              videos={videos}
             />
             <button
               type="button"

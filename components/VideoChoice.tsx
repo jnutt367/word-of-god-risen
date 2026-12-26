@@ -192,6 +192,11 @@ export function VideoChoiceModal({
               the player's own controls. */}
           <WatchPlayer videoId={videoId} title={title} />
         </div>
+        <p className="mt-2 px-1 text-sm text-sage-300">
+          📺 On a Fire Stick or TV: tap “Open in YouTube,” then
+          YouTube&rsquo;s cast icon, and choose your TV — your phone
+          becomes the remote.
+        </p>
         <div className="mt-3 flex items-center justify-between gap-4 px-1 pb-1">
           <p className="min-w-0 truncate text-sm text-sage-300">{title}</p>
           <span className="flex shrink-0 items-center gap-2">
