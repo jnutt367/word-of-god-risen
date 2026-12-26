@@ -63,6 +63,28 @@ async function main() {
     "phone-as-remote explained",
     !!a.host.textContent?.includes("phone becomes the remote")
   );
+  // Dec 26 phone screenshot: panel anchored right-0 to a left-side
+  // button at 92vw clipped off the left edge. On phones it must be
+  // fixed inside both screen edges instead.
+  const panel = a.host.querySelector(
+    '[role="region"][aria-label="Cast this chapter to your TV"]'
+  );
+  check(
+    "phone panel fixed inside screen edges, not button-anchored",
+    !!panel &&
+      panel.className.includes("fixed") &&
+      panel.className.includes("inset-x-4") &&
+      !panel.className.includes("w-[min(92vw")
+  );
+  const closeBtn = a.host.querySelector(
+    'button[aria-label="Close cast panel"]'
+  ) as HTMLButtonElement | null;
+  check("close button renders", !!closeBtn);
+  await act(async () => closeBtn?.click());
+  check(
+    "close button closes the panel",
+    !a.host.querySelector('[role="region"][aria-label="Cast this chapter to your TV"]')
+  );
   await act(async () => a.root.unmount());
 
   // Chapter without a film: honest reading route, no fake cast.

@@ -144,7 +144,13 @@ export default function CastToTv({
       }
       // The browser shows its own device picker; once connected,
       // this phone's play/pause/seek drive the TV.
-      await a.remote?.prompt();
+      if (typeof a.remote?.prompt !== "function") {
+        throw new Error("Remote playback is not available in this browser");
+      }
+      await a.remote.prompt();
+      if (a.remote.state === "disconnected") {
+        throw new Error("No TV connected");
+      }
       await a.play().catch(() => {});
       setNotice(
         "Connected — Grandpa Teddy is reading on the TV. Your phone is the remote."
@@ -182,11 +188,25 @@ export default function CastToTv({
         <div
           role="region"
           aria-label="Cast this chapter to your TV"
-          className="absolute right-0 top-full z-50 mt-2 w-[min(92vw,26rem)] rounded-xl border border-[var(--reader-line)] bg-[var(--reader-card)] p-4 text-left shadow-xl"
+          // Phones: fixed inside the screen edges. The TV button sits
+          // on the left of the toolbar, so a panel anchored to the
+          // button's right edge at 92vw ran off the left of Jason's
+          // phone (Dec 26 screenshot). Desktop keeps the dropdown.
+          className="fixed inset-x-4 top-40 z-50 max-h-[calc(100dvh-11rem)] overflow-y-auto overscroll-contain rounded-xl border border-[var(--reader-line)] bg-[var(--reader-card)] p-4 text-left shadow-xl sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:max-h-[80dvh] sm:w-[26rem]"
         >
-          <p className="text-sm font-semibold text-[var(--reader-ink)]">
-            {bookTitle} {chapterNum} on your TV
-          </p>
+          <div className="flex items-start justify-between gap-3">
+            <p className="text-sm font-semibold text-[var(--reader-ink)]">
+              {bookTitle} {chapterNum} on your TV
+            </p>
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label="Close cast panel"
+              className="-mr-2 -mt-2 flex min-h-11 min-w-11 items-center justify-center rounded-full text-lg text-[var(--reader-muted)] transition-colors hover:text-[var(--reader-verse-num)]"
+            >
+              <span aria-hidden="true">✕</span>
+            </button>
+          </div>
           {castTarget ? (
             <>
               <p className="mt-2 text-sm leading-relaxed text-[var(--reader-muted)]">
