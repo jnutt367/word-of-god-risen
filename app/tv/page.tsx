@@ -49,7 +49,7 @@ const PRAISE: TvCard[] = [
 
 export default function TvHubPage() {
   return (
-    <main data-tv-build="hero-absolute-shelves-over-lower-third-2026-12-27" className="relative mx-auto max-w-[1920px] overflow-x-clip bg-[#0c1f16] pb-14">
+    <main data-tv-build="hero-painterly-canon-2026-12-27" className="relative mx-auto max-w-[1920px] overflow-x-clip bg-[#0c1f16] pb-14">
       {/* Slim streaming-service top bar — no website hero copy.
           The featured film is the first thing a family meets. */}
       <header className="absolute inset-x-0 top-0 z-30 flex items-center gap-3 bg-gradient-to-b from-black/70 to-transparent px-4 pb-10 pt-5 sm:px-10">
@@ -64,7 +64,14 @@ export default function TvHubPage() {
         </p>
       </header>
       <TvHubShelves
-        hero={[{...FILMS[1],heroThumb:"/images/cover-enoch-1.jpg"},{...FILMS[0],heroThumb:"/images/cover-enoch-seven-v2.jpg"},{...FILMS[5],heroThumb:"/images/cover-john-1.jpg"},{...FILMS[4],heroThumb:"/images/cover-luke-nativity.jpg"},{...FILMS[6],heroThumb:"/images/cover-romans.jpg"}]}
+        hero={[
+          {...FILMS[1],heroThumb:"/images/hero-enoch-angels.jpg",heroPos:"50% 32%"},
+          {...FILMS[0],heroThumb:"/images/hero-behold-earth.jpg",heroPos:"42% 42%"},
+          {...FILMS[5],heroThumb:"/images/hero-john-word.jpg",heroPos:"58% 45%"},
+          {...FILMS[4],heroThumb:"/images/hero-matthew-wise-men.jpg",heroPos:"50% 42%"},
+          {...FILMS[6],heroThumb:"/images/hero-romans-surrender.jpg",heroPos:"50% 62%"},
+          {...CHAPTERS[4],title:"The Birth of Jesus — Luke 2",heroThumb:"/images/hero-luke-manger.jpg",heroPos:"55% 55%"},
+        ]}
         shelves={[
           { heading: "Films", cards: FILMS },
           { heading: "Chapters — Read & Hear", cards: CHAPTERS },
