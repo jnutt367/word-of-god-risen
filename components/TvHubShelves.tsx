@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useVideoChoice, VideoChoiceModal } from "./VideoChoice";
 
 /**
@@ -147,7 +147,7 @@ function TvHero({ cards }: { cards: TvCard[] }) {
       ))}
       <div className="absolute inset-0 bg-gradient-to-t from-[#0c1f16] via-black/20 to-black/30" />
       <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/45 to-transparent" />
-      <div key={card.title} className="absolute inset-x-0 bottom-[27svh] p-6 transition-opacity duration-700 sm:px-10 lg:px-16">
+      <div key={card.title} className="absolute inset-x-0 bottom-[36svh] p-6 transition-opacity duration-700 sm:px-10 lg:px-16">
         <p className="text-sm font-bold uppercase tracking-[0.25em] text-gold-300">Featured film · Watch on your TV</p>
         <h2 className="mt-3 max-w-2xl font-display text-4xl text-balance leading-[1.05] tracking-tight text-cream-100 drop-shadow-lg sm:text-6xl">{card.title}</h2>
         <p className="mt-3 max-w-xl text-lg leading-relaxed text-cream-100/90">Plays here in the app — watch on your TV, no searching YouTube.</p>
@@ -166,10 +166,26 @@ export default function TvHubShelves({
   shelves: { heading: string; cards: TvCard[] }[];
   hero?: TvCard[];
 }) {
+  const fingerRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const move = (e: MouseEvent) => {
+      const el = fingerRef.current;
+      if (!el) return;
+      el.style.opacity = "1";
+      el.style.transform = `translate(${e.clientX - 14}px, ${e.clientY - 4}px)`;
+    };
+    const hide = () => { if (fingerRef.current) fingerRef.current.style.opacity = "0"; };
+    window.addEventListener("mousemove", move, { passive: true });
+    document.documentElement.addEventListener("mouseleave", hide);
+    return () => { window.removeEventListener("mousemove", move); document.documentElement.removeEventListener("mouseleave", hide); };
+  }, []);
   return (
     <div className="tv-finger-cursor">
+      <div ref={fingerRef} aria-hidden="true" className="pointer-events-none fixed left-0 top-0 z-[9999] opacity-0 drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)] will-change-transform">
+        <svg width="52" height="52" viewBox="0 0 44 44"><path d="M18 4a4 4 0 0 1 8 0v14l7-3a5 5 0 0 1 6 6l-4 12a10 10 0 0 1-9 7h-5a10 10 0 0 1-8-4L6 25a5 5 0 0 1 8-5l4 4V4z" fill="#fff7d6" stroke="#123" strokeWidth="2.5" strokeLinejoin="round"/></svg>
+      </div>
       {hero && <TvHero cards={hero} />}
-      <div className="relative z-20 -mt-[24svh] px-4 sm:px-10 lg:px-16">
+      <div className="relative z-40 -mt-[30svh] px-4 sm:px-10 lg:px-16">
       {shelves.map((shelf) => (
         <section key={shelf.heading} className="mt-8 first:mt-0">
           <div className="flex items-baseline gap-4">

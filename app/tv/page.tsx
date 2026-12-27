@@ -62,9 +62,6 @@ export default function TvHubPage() {
         <p className="text-lg font-bold uppercase tracking-[0.28em] text-cream-100">
           TruVINE <span className="text-gold-300">TV</span>
         </p>
-        <p className="ml-auto hidden max-w-[46vw] truncate text-right text-sm italic text-sage-300 lg:block">
-          It&rsquo;s not because of what we did — it&rsquo;s because of what He does.
-        </p>
       </header>
       <TvHubShelves
         hero={[FILMS[1], FILMS[0], FILMS[5], FILMS[4], FILMS[6]]}
@@ -76,7 +73,7 @@ export default function TvHubPage() {
       />
       <footer className="mx-4 mt-14 border-t border-cream-100/10 pt-6 text-base leading-relaxed text-sage-300 sm:mx-10">
         <p>
-          <strong className="text-cream-100">Bookmark word-of-god-risen.vercel.app/tv</strong>{" "}
+          <em className="block pb-2">It&rsquo;s not because of what we did — it&rsquo;s because of what He does.</em><strong className="text-cream-100">Bookmark word-of-god-risen.vercel.app/tv</strong>{" "}
           on your Fire Stick or Google TV browser — one tap opens the hub.
           Remote arrows move the gold ring, OK plays, Back returns.
         </p>
