@@ -49,10 +49,10 @@ const PRAISE: TvCard[] = [
 
 export default function TvHubPage() {
   return (
-    <main className="mx-auto max-w-[1600px] px-4 pb-14 pt-5 sm:px-8">
+    <main className="relative mx-auto max-w-[1920px] overflow-x-clip pb-14">
       {/* Slim streaming-service top bar — no website hero copy.
           The featured film is the first thing a family meets. */}
-      <header className="flex items-center gap-3">
+      <header className="absolute inset-x-0 top-0 z-30 flex items-center gap-3 bg-gradient-to-b from-black/70 to-transparent px-4 pb-10 pt-5 sm:px-10">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/images/truvine-emblem-cleaned-transparent.png"
@@ -67,14 +67,14 @@ export default function TvHubPage() {
         </p>
       </header>
       <TvHubShelves
-        hero={FILMS[0]}
+        hero={[FILMS[1], FILMS[0], FILMS[5], FILMS[4], FILMS[6]]}
         shelves={[
           { heading: "Films", cards: FILMS },
           { heading: "Chapters — Read & Hear", cards: CHAPTERS },
           { heading: "Praise & Family", cards: PRAISE },
         ]}
       />
-      <footer className="mt-14 border-t border-cream-100/10 pt-6 text-base leading-relaxed text-sage-300">
+      <footer className="mx-4 mt-14 border-t border-cream-100/10 pt-6 text-base leading-relaxed text-sage-300 sm:mx-10">
         <p>
           <strong className="text-cream-100">Bookmark word-of-god-risen.vercel.app/tv</strong>{" "}
           on your Fire Stick or Google TV browser — one tap opens the hub.

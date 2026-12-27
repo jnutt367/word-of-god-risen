@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { useVideoChoice, VideoChoiceModal } from "./VideoChoice";
 
 /**
@@ -128,54 +129,32 @@ function TvCardItem({ card }: { card: TvCard }) {
 }
 
 
-function TvHero({ card }: { card: TvCard }) {
+function TvHero({ cards }: { cards: TvCard[] }) {
   const choice = useVideoChoice();
-  const thumb =
-    card.thumb ??
-    (card.videoId
-      ? `https://i.ytimg.com/vi/${card.videoId}/maxresdefault.jpg`
-      : undefined);
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  useEffect(() => {
+    if (paused || cards.length < 2) return;
+    const t = setInterval(() => setIndex((i) => (i + 1) % cards.length), 7000);
+    return () => clearInterval(t);
+  }, [paused, cards.length]);
+  const card = cards[index];
   return (
-    <section className="relative mt-5 overflow-hidden rounded-[2rem] bg-vineyard-950 shadow-2xl shadow-black/60 ring-1 ring-cream-100/15">
-      {thumb && (
+    <section onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)} className="relative h-[92svh] min-h-[560px] w-full overflow-hidden bg-vineyard-950">
+      {cards.map((c, i) => (
         // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={thumb}
-          alt={card.thumbAlt ?? `${card.title} — featured film`}
-          className="aspect-video max-h-[70vh] w-full object-cover object-top"
-        />
-      )}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/25 to-black/25" />
+        <img key={c.title} src={c.thumb ?? `https://i.ytimg.com/vi/${c.videoId}/maxresdefault.jpg`} alt={i === index ? (c.thumbAlt ?? `${c.title} — featured film`) : ""} aria-hidden={i !== index} className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-[1600ms] ease-in-out ${i === index ? "opacity-100" : "opacity-0"}`} />
+      ))}
+      <div className="absolute inset-0 bg-gradient-to-t from-[#0c1f16] via-black/20 to-black/30" />
       <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/20 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 p-6 sm:p-12">
-        <p className="text-sm font-bold uppercase tracking-[0.25em] text-gold-300">
-          Featured film
-        </p>
-        <h2 className="mt-3 max-w-3xl font-display text-4xl leading-[1.05] tracking-tight text-cream-100 drop-shadow-lg sm:text-6xl">
-          {card.title}
-        </h2>
+      <div key={card.title} className="absolute inset-x-0 bottom-[24svh] p-6 transition-opacity duration-700 sm:px-10 lg:px-16">
+        <p className="text-sm font-bold uppercase tracking-[0.25em] text-gold-300">Featured film · Watch on your TV</p>
+        <h2 className="mt-3 max-w-3xl font-display text-4xl leading-[1.05] tracking-tight text-cream-100 drop-shadow-lg sm:text-6xl">{card.title}</h2>
         <p className="mt-3 max-w-xl text-lg leading-relaxed text-cream-100/90">{card.note} · Plays here in the app, no searching YouTube.</p>
-        {card.videoId && (
-          <button
-            type="button"
-            onClick={choice.openChoice}
-            aria-haspopup="dialog"
-            aria-label={`Play here in the app — ${card.title}`}
-            className="mt-6 cursor-pointer rounded-full bg-cream-100 px-9 py-4 text-xl font-bold tracking-tight text-vineyard-950 shadow-xl shadow-black/50 transition duration-200 hover:scale-105 hover:bg-gold-300 focus-visible:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300"
-          >
-            ▶ Play
-          </button>
-        )}
+        {card.videoId && <button type="button" onClick={choice.openChoice} aria-haspopup="dialog" aria-label={`Play here in the app — ${card.title}`} className="mt-6 cursor-pointer rounded-full bg-cream-100 px-9 py-4 text-xl font-bold tracking-tight text-vineyard-950 shadow-xl shadow-black/50 transition duration-200 hover:scale-105 hover:bg-gold-300 focus-visible:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">▶ Play</button>}
+        <div className="mt-6 flex gap-2" aria-hidden="true">{cards.map((c,i)=><span key={c.title} className={`h-1.5 rounded-full transition-all ${i===index?"w-10 bg-gold-300":"w-4 bg-cream-100/40"}`} />)}</div>
       </div>
-      {choice.open && card.videoId && (
-        <VideoChoiceModal
-          onClose={choice.closeChoice}
-          videoId={card.videoId}
-          title={card.title}
-          youtubeUrl={`https://www.youtube.com/watch?v=${card.videoId}`}
-          vertical={card.vertical}
-        />
-      )}
+      {choice.open && card.videoId && <VideoChoiceModal onClose={choice.closeChoice} videoId={card.videoId} title={card.title} youtubeUrl={`https://www.youtube.com/watch?v=${card.videoId}`} vertical={card.vertical} />}
     </section>
   );
 }
@@ -185,13 +164,14 @@ export default function TvHubShelves({
   hero,
 }: {
   shelves: { heading: string; cards: TvCard[] }[];
-  hero?: TvCard;
+  hero?: TvCard[];
 }) {
   return (
-    <>
-      {hero && <TvHero card={hero} />}
+    <div className="[&_*]:cursor-[url(data:image/svg+xml;utf8,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%2748%27%20height=%2748%27%20viewBox=%270%200%2048%2048%27%3E%3Ctext%20y=%2738%27%20font-size=%2738%27%3E👆%3C/text%3E%3C/svg%3E)_24_4,pointer]">
+      {hero && <TvHero cards={hero} />}
+      <div className="relative z-20 -mt-[21svh] px-4 sm:px-10 lg:px-16">
       {shelves.map((shelf) => (
-        <section key={shelf.heading} className="mt-10">
+        <section key={shelf.heading} className="mt-8 first:mt-0">
           <div className="flex items-baseline gap-4">
             <h2 className="font-display text-3xl tracking-tight text-cream-100 sm:text-4xl">
               {shelf.heading}
@@ -214,6 +194,7 @@ export default function TvHubShelves({
           </div>
         </section>
       ))}
-    </>
+      </div>
+    </div>
   );
 }
