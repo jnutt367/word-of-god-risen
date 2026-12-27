@@ -80,20 +80,39 @@ export function pickNextIndex(
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), summary, video[controls], [tabindex]:not([tabindex="-1"]), [role="button"]:not([aria-disabled="true"])';
 
+/* Light on weak TV browsers: no getComputedStyle sweep (that
+ * forced a style recalc per control on every arrow press and
+ * could freeze Silk/Google TV). Rects only, and only controls
+ * within about a screen of the viewport are candidates. */
+let cacheAt = 0;
+let cacheEls: HTMLElement[] = [];
 function visibleFocusables(): HTMLElement[] {
+  const now = performance.now();
+  if (now - cacheAt < 300 && cacheEls.length) return cacheEls;
+  const vh = window.innerHeight || 800;
   const els = Array.from(document.querySelectorAll<HTMLElement>(FOCUSABLE));
-  return els.filter((el) => {
+  cacheEls = els.filter((el) => {
     if (el.closest('[hidden], [aria-hidden="true"]')) return false;
     const r = el.getBoundingClientRect();
-    if (r.width <= 0 || r.height <= 0) return false;
-    const style = window.getComputedStyle(el);
-    return style.display !== "none" && style.visibility !== "hidden";
+    return r.width > 0 && r.height > 0 && r.bottom > -vh && r.top < vh * 2;
   });
+  cacheAt = now;
+  return cacheEls;
+}
+export function selectableFrom(target: EventTarget | null): HTMLElement | null {
+  const el = target as HTMLElement | null;
+  return el?.closest?.<HTMLElement>(FOCUSABLE) ?? null;
 }
 
 function focusEl(el: HTMLElement) {
   el.focus({ preventScroll: true });
-  el.scrollIntoView({ block: "center", inline: "nearest", behavior: "smooth" });
+  const r = el.getBoundingClientRect();
+  /* Instant, minimal scroll only when off-screen — smooth
+   * centering on every press is what made the TV feel frozen. */
+  if (r.top < 80 || r.bottom > window.innerHeight - 40) {
+    el.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "auto" });
+    cacheAt = 0;
+  }
 }
 
 /* First sensible landing spot: the first control in <main>
@@ -152,8 +171,9 @@ export default function TvRemoteNav() {
         lastPath = window.location.pathname;
         if (tvRef.current) window.setTimeout(focusFirst, 350);
       }
-    }, 600);
+    }, 1500);
 
+    let lastArrow = 0;
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
       const typing =
@@ -170,12 +190,14 @@ export default function TvRemoteNav() {
       if (dir) {
         if (typing) return; // let text fields keep their arrows
         e.preventDefault();
+        const now = performance.now();
+        if (now - lastArrow < 70) return; // held remote: don't queue work
+        lastArrow = now;
         if (!tvRef.current) {
           enable(false);
           focusFirst();
           return;
         }
-        showHint();
         const active = document.activeElement as HTMLElement | null;
         const all = visibleFocusables();
         if (!active || active === document.body || !all.includes(active)) {
@@ -194,7 +216,7 @@ export default function TvRemoteNav() {
              scroll the page so the Word itself moves. */
           window.scrollBy({
             top: (dir === "down" ? 1 : -1) * window.innerHeight * 0.8,
-            behavior: "smooth",
+            behavior: "auto",
           });
         }
         return;
@@ -232,7 +254,7 @@ export default function TvRemoteNav() {
         e.preventDefault();
         window.scrollBy({
           top: (e.key === "PageDown" ? 1 : -1) * window.innerHeight * 0.85,
-          behavior: "smooth",
+          behavior: "auto",
         });
         return;
       }
@@ -260,9 +282,23 @@ export default function TvRemoteNav() {
       }
     };
 
+    /* Pointer and D-pad share ONE selection: hovering a
+     * selectable control with the TV pointer focuses it (gold
+     * ring + hand cursor), so it feels selectable and OK
+     * presses exactly what the pointer is on. */
+    let hovered: HTMLElement | null = null;
+    const onPointerOver = (e: PointerEvent) => {
+      if (!tvRef.current) return;
+      const el = selectableFrom(e.target);
+      if (!el || el === hovered) return;
+      hovered = el;
+      if (document.activeElement !== el) el.focus({ preventScroll: true });
+    };
     document.addEventListener("keydown", onKey, true);
+    document.addEventListener("pointerover", onPointerOver, true);
     return () => {
       document.removeEventListener("keydown", onKey, true);
+      document.removeEventListener("pointerover", onPointerOver, true);
       window.clearInterval(pathWatch);
       window.clearTimeout(hintTimer.current);
     };

@@ -2,7 +2,7 @@
  * detection and spatial D-pad picking. Run:
  *   npx tsx --import ./tests/setup-dom.ts tests/tv-remote.test.tsx
  */
-import { isTvUserAgent, pickNextIndex, type RectLike } from "../components/TvRemoteNav";
+import { isTvUserAgent, pickNextIndex, selectableFrom, type RectLike } from "../components/TvRemoteNav";
 
 let passed = 0;
 let failed = 0;
@@ -36,5 +36,8 @@ check("left picks nearest in row",
 check("up picks above in column",
   pickNextIndex(r(0, 300), [r(0, 0), r(0, 200), r(200, 200)], "up") === 1);
 
+const btn=document.createElement("button");const inner=document.createElement("span");btn.appendChild(inner);document.body.appendChild(btn);
+check("pointer over inner label selects the button", selectableFrom(inner)===btn);
+check("pointer over plain text selects nothing", selectableFrom(document.body)===null);
 console.log(`\n${passed} passed, ${failed} failed`);
 if (failed) process.exit(1);
