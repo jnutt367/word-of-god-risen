@@ -730,3 +730,21 @@ body.tv-over-clickable,
 body.tv-over-clickable *,
 body.tv-over-clickable *::before,
 body.tv-over-clickable *::after { cursor: none !important; }
+
+/* Shelf scroll arrows (Jason, Dec 27): the TV hover/focus rule
+   above sets position:relative, which outranks Tailwind's
+   .absolute — hovering an arrow flipped it into flow, the row
+   shook like an earthquake, and the press landed on the film
+   underneath. Arrows stay absolute, above the hover-scaled
+   cards, and never move or scale on hover/focus/active. */
+html.tv-mode .tv-shelf-arrow:hover,
+html.tv-mode .tv-shelf-arrow:focus,
+html.tv-mode .tv-shelf-arrow:active,
+.tv-shelf-arrow:hover,
+.tv-shelf-arrow:focus,
+.tv-shelf-arrow:active {
+  position: absolute !important;
+  z-index: 50 !important;
+  transform: translateY(-50%) !important;
+  filter: none;
+}

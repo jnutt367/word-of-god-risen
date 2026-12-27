@@ -183,8 +183,17 @@ function TvShelfRow({ heading, cards }: { heading: string; cards: TvCard[] }) {
     const el = rowRef.current;
     if (el) el.scrollBy({ left: dir * el.clientWidth * 0.85, behavior: "smooth" });
   };
+  // Arrows sit ABOVE the cards (z-50) and never scale/shift on
+  // hover: the card underneath grows on hover, so any arrow
+  // movement reads as an earthquake and the press lands on the
+  // film (Jason, Dec 27). Color-only transition, no transform.
   const arrowCls =
-    "absolute top-1/2 z-30 flex h-14 w-14 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/70 text-3xl font-bold text-cream-100 shadow-xl shadow-black/60 ring-1 ring-cream-100/30 backdrop-blur transition hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300 disabled:pointer-events-none disabled:opacity-0";
+    "tv-shelf-arrow pointer-events-auto absolute top-1/2 z-50 flex h-14 w-14 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/70 text-3xl font-bold text-cream-100 shadow-xl shadow-black/60 ring-1 ring-cream-100/30 backdrop-blur transition-colors duration-150 hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300 disabled:pointer-events-none disabled:opacity-0";
+  const arrowPress = (dir: 1 | -1) => (e: React.SyntheticEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    page(dir);
+  };
   return (
     <section className="relative mt-10 first:mt-0">
       <div className="flex items-baseline gap-4">
@@ -197,8 +206,8 @@ function TvShelfRow({ heading, cards }: { heading: string; cards: TvCard[] }) {
         <span className="text-sm text-sage-300/80" aria-hidden="true">‹ › scroll sideways</span>
       </div>
       <div className="relative">
-        <button type="button" aria-label={`Scroll ${heading} left`} disabled={!canLeft} onClick={() => page(-1)} className={`${arrowCls} left-1`}>‹</button>
-        <button type="button" aria-label={`Scroll ${heading} right`} disabled={!canRight} onClick={() => page(1)} className={`${arrowCls} right-1`}>›</button>
+        <button type="button" aria-label={`Scroll ${heading} left`} disabled={!canLeft} onPointerDown={(e) => e.stopPropagation()} onMouseDown={(e) => e.stopPropagation()} onClick={arrowPress(-1)} className={`${arrowCls} left-1`}>‹</button>
+        <button type="button" aria-label={`Scroll ${heading} right`} disabled={!canRight} onPointerDown={(e) => e.stopPropagation()} onMouseDown={(e) => e.stopPropagation()} onClick={arrowPress(1)} className={`${arrowCls} right-1`}>›</button>
         {/* Sideways row: generous end padding so the last card
             scrolls fully into view, never cut off at the edge. */}
         <div
@@ -252,7 +261,7 @@ export default function TvHubShelves({
     return () => { window.removeEventListener("mousemove", move); document.documentElement.removeEventListener("mouseleave", hide); hide(); };
   }, []);
   return (
-    <div className="tv-finger-cursor relative" data-tv-build="index-finger-pointer-2026-12-27">
+    <div className="tv-finger-cursor relative" data-tv-build="shelf-arrows-fixed-2026-12-27">
       <div ref={fingerRef} aria-hidden="true" className="pointer-events-none fixed left-0 top-0 z-[9999] opacity-0 drop-shadow-[0_1px_3px_rgba(0,0,0,0.55)] transition-opacity duration-150 will-change-transform">
         {/* INDEX pointer, unmistakable (Jason, Dec 27): the tall
             digit is the leftmost finger, thumb angled out to its
