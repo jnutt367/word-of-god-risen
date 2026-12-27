@@ -27,7 +27,7 @@ const FILMS: TvCard[] = [
 ];
 
 const CHAPTERS: TvCard[] = [
-  { href: "/book/genesis/0", thumb: "/images/cover-genesis.jpg", title: "Genesis 1", note: "In the beginning, God created" },
+  { href: "/book/genesis/0", thumb: "/images/cover-genesis.jpg", thumbClassName: "scale-[1.55]", title: "Genesis 1", note: "In the beginning, God created" },
   { href: "/book/psalms/0", thumb: "/images/cover-psalms.jpg", title: "Psalm 1", note: "Blessed is the man" },
   { href: "/book/john/0", thumb: "/images/cover-john-1.jpg", title: "John 1", note: "The Word became flesh" },
   { href: "/book/luke/0", thumb: "/images/cover-luke-field.jpg", title: "Luke 1", note: "The angel's news" },

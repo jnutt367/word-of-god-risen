@@ -34,6 +34,7 @@ async function main() {
   const hub = await render(
     <TvHubShelves shelves={[{ heading: "Films", cards: [
       { videoId: "JD9W1_gy0Hw", title: "Behold the Earth", note: "Widescreen" },
+      { videoId: "utdU-RAgEik", vertical: true, title: "Luke 1 Short", note: "Short" },
       { href: "/book/john/0", title: "John 1", note: "chapter" },
     ] }]} />
   );
@@ -41,6 +42,9 @@ async function main() {
     'button[aria-label="Play here in the app — Behold the Earth"]'
   ) as HTMLButtonElement | null;
   check("hub widescreen card is an in-app play button", !!playBtn);
+  check("all hub card media uniform 16:9 (no portrait heights)",
+    hub.host.querySelectorAll(".aspect-video").length >= 3 &&
+    !hub.host.querySelector('[class*="aspect-[2/3]"]'));
   check("hub film card is not a YouTube link",
     !hub.host.querySelector('a[href*="youtube.com/watch"]'));
   await act(async () => playBtn?.click());

@@ -28,6 +28,8 @@ export type TvCard = {
    *  YouTube thumbnail (shelf crop for Shorts, maxres wide). */
   thumb?: string;
   thumbAlt?: string;
+  /** Extra crop for art with baked-in bars (e.g. Genesis cover). */
+  thumbClassName?: string;
 };
 
 function TvCardItem({ card }: { card: TvCard }) {
@@ -39,24 +41,34 @@ function TvCardItem({ card }: { card: TvCard }) {
       : undefined);
   const inner = (
     <>
-      {thumb && (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src={thumb}
-          alt={card.thumbAlt ?? `${card.title} — film thumbnail`}
-          loading="lazy"
-          onError={(e) => {
-            const img = e.currentTarget;
-            if (card.videoId && !img.src.endsWith("hqdefault.jpg")) {
-              img.src = `https://i.ytimg.com/vi/${card.videoId}/hqdefault.jpg`;
-            }
-          }}
-          className={`block w-full object-cover ${
-            card.vertical ? "aspect-[2/3]" : "aspect-video"
-          }`}
-        />
-      )}
-      <span className="block p-6">
+      {/* Uniform 16:9 media on every card (Netflix rows): portrait
+          Short art center-crops into the same landscape frame as
+          widescreen films, so no row mixes card heights. */}
+      <span className="block aspect-video w-full shrink-0 overflow-hidden bg-vineyard-950">
+        {thumb ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={thumb}
+            alt={card.thumbAlt ?? `${card.title} — film thumbnail`}
+            loading="lazy"
+            onError={(e) => {
+              const img = e.currentTarget;
+              if (card.videoId && !img.src.endsWith("hqdefault.jpg")) {
+                img.src = `https://i.ytimg.com/vi/${card.videoId}/hqdefault.jpg`;
+              }
+            }}
+            className={`block h-full w-full object-cover object-center ${card.thumbClassName ?? ""}`}
+          />
+        ) : (
+          <span
+            aria-hidden="true"
+            className="flex h-full w-full items-center justify-center bg-gradient-to-br from-vineyard-800 via-vineyard-900 to-vineyard-950 text-6xl"
+          >
+            {card.videoId || card.externalHref ? "▶" : "📖"}
+          </span>
+        )}
+      </span>
+      <span className="block flex-1 p-6">
         <span className="text-2xl" aria-hidden="true">
           {card.videoId ? "▶" : card.externalHref ? "▶" : "📖"}
         </span>
@@ -73,7 +85,7 @@ function TvCardItem({ card }: { card: TvCard }) {
     </>
   );
   const cls =
-    "block min-h-32 w-full cursor-pointer overflow-hidden rounded-2xl border border-gold-500/25 bg-vineyard-900/80 text-left transition duration-150 hover:scale-[1.03] hover:border-gold-300 focus-visible:scale-[1.03] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300";
+    "flex h-full min-h-32 w-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-gold-500/25 bg-vineyard-900/80 text-left transition duration-150 hover:scale-[1.03] hover:border-gold-300 focus-visible:scale-[1.03] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300";
 
   if (card.videoId) {
     return (
@@ -133,10 +145,10 @@ function TvHero({ card }: { card: TvCard }) {
         <img
           src={thumb}
           alt={card.thumbAlt ?? `${card.title} — featured film`}
-          className="aspect-video max-h-[70vh] w-full object-cover"
+          className="aspect-video max-h-[70vh] w-full object-cover object-top"
         />
       )}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-black/25" />
       <div className="absolute inset-x-0 bottom-0 p-6 sm:p-10">
         <p className="text-sm font-bold uppercase tracking-[0.25em] text-gold-300">
           Featured film
@@ -185,7 +197,9 @@ export default function TvHubShelves({
           <h2 className="font-display text-3xl text-cream-100 sm:text-4xl">
             {shelf.heading}
           </h2>
-          <div className="-mx-4 mt-5 flex snap-x gap-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6">
+          {/* Edge peek is intentional: the next poster fades at the
+              row edge, Netflix-style, inviting the remote right. */}
+          <div className="-mx-4 mt-5 flex snap-x items-stretch gap-4 overflow-x-auto px-4 pb-4 [mask-image:linear-gradient(to_right,black_0,black_calc(100%-3.5rem),transparent_100%)] sm:-mx-6 sm:px-6">
             {shelf.cards.map((c) => (
               <div
                 key={c.title}
