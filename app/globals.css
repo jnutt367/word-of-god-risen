@@ -748,3 +748,16 @@ html.tv-mode .tv-shelf-arrow:active,
   transform: translateY(-50%) !important;
   filter: none;
 }
+
+/* TruVINE TV cosmic walk (Jason, Dec 27): Enoch walks slowly
+   through the visions; Zotiel passes occasionally, white with
+   blue glow, no wings. Transform/opacity only for Fire Stick. */
+@keyframes tv-enoch-walk{0%{transform:translate(-12vw,0)}50%{transform:translate(46vw,-6px)}100%{transform:translate(104vw,0)}}
+@keyframes tv-enoch-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes tv-zotiel-pass{0%,62%{transform:translate(108vw,0);opacity:0}68%{opacity:.85}82%{opacity:.85}90%,100%{transform:translate(-14vw,-18px);opacity:0}}
+@keyframes tv-vision-pulse{0%,100%{opacity:.25}50%{opacity:.8}}
+.tv-enoch-walk{animation:tv-enoch-walk 110s linear infinite}
+.tv-enoch-bob{animation:tv-enoch-bob 2.6s ease-in-out infinite}
+.tv-zotiel-pass{animation:tv-zotiel-pass 150s linear infinite}
+.tv-vision-pulse{animation:tv-vision-pulse 7s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.tv-enoch-walk,.tv-enoch-bob,.tv-zotiel-pass,.tv-vision-pulse{animation:none}}

@@ -74,7 +74,7 @@ const PRAISE: TvCard[] = [
 
 export default function TvHubPage() {
   return (
-    <main data-tv-build="cosmic-enoch-heavens-2026-12-27" className="relative mx-auto max-w-[1920px] overflow-x-clip bg-[#04101f] pb-14">
+    <main data-tv-build="cosmic-enoch-walk-zotiel-2026-12-27" className="relative mx-auto max-w-[1920px] overflow-x-clip bg-[#04101f] pb-14">
       {/* Cosmic heavens (Jason, Dec 27): what Enoch would see —
           deep azure, stars, reverent gold light. Pure CSS, no
           image weight on the Fire Stick; hero art rides above. */}
@@ -97,6 +97,22 @@ export default function TvHubPage() {
           "radial-gradient(1px 1px at 36% 92%, #fff 50%, transparent 51%),"+
           "radial-gradient(1.5px 1.5px at 54% 52%, #ffe9a8 50%, transparent 51%)",
           backgroundSize:"720px 720px,560px 560px,640px 640px,520px 520px,680px 680px,600px 600px,540px 540px,760px 760px,580px 580px,660px 660px"}} />
+      {/* Enoch walks through the visions, book by book; Zotiel
+          passes occasionally (Jason, Dec 27). Subtle, behind
+          the shelves' reading plane, never over a card. */}
+      <div aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden">
+        {["Genesis","Exodus","Psalms","Isaiah","Daniel","Matthew","John","Romans","Revelation"].map((b,i)=>(
+          <span key={b} className="tv-vision-pulse absolute text-[11px] uppercase tracking-[0.3em] text-gold-300/70"
+            style={{left:`${6+i*11}%`,top:`${58+(i%3)*11}%`,animationDelay:`${i*0.9}s`}}>{b}</span>))}
+        <div className="tv-enoch-walk absolute bottom-[7vh] left-0 opacity-40">
+          <div className="tv-enoch-bob">
+            <svg width="86" height="150" viewBox="0 0 86 150"><circle cx="43" cy="20" r="13" fill="#e8dcc4"/><path d="M43 34 C30 44 26 78 22 146 L64 146 C60 78 56 44 43 34Z" fill="#d9c9a3"/><path d="M43 34 C36 52 34 92 35 146 L51 146 C52 92 50 52 43 34Z" fill="#b49b62"/><rect x="66" y="30" width="4" height="116" rx="2" fill="#8a6d3b"/></svg>
+          </div>
+        </div>
+        <div className="tv-zotiel-pass absolute bottom-[16vh] left-0 opacity-0" style={{filter:"drop-shadow(0 0 18px rgba(96,165,250,.95))"}}>
+          <svg width="76" height="140" viewBox="0 0 86 150"><circle cx="43" cy="20" r="15" fill="#dbeafe" opacity=".55"/><circle cx="43" cy="20" r="11" fill="#f8fafc"/><path d="M43 32 C31 42 27 76 23 146 L63 146 C59 76 55 42 43 32Z" fill="#f8fafc"/></svg>
+        </div>
+      </div>
       {/* Slim streaming-service top bar — no website hero copy.
           The featured film is the first thing a family meets. */}
       <header className="absolute inset-x-0 top-0 z-30 flex items-center gap-3 bg-gradient-to-b from-black/70 to-transparent px-4 pb-10 pt-5 sm:px-10">
