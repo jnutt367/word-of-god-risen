@@ -722,12 +722,11 @@ html.tv-mode *::after {
   backdrop-filter: none !important;
 }
 
-/* Finger pointer that actually renders (Jason Dec 27): inline SVG hand, no emoji font dependency. */
-/* One cursor only on the TV hub: the hand replaces the native
- * pointer EVERYWHERE on the page — header, footer, shelves and
- * any modal — never both at once (Jason, Dec 27). */
-body:has(.tv-finger-cursor),
-body:has(.tv-finger-cursor) *,
-body:has(.tv-finger-cursor) *::before,
-body:has(.tv-finger-cursor) *::after,
-.tv-finger-cursor, .tv-finger-cursor * { cursor: none !important; }
+/* Finger pointer (Jason Dec 27, refined): small elegant hand
+ * ONLY over clickable things; the plain arrow everywhere else.
+ * Native cursor hides only while the finger is showing, so
+ * never both at once. */
+body.tv-over-clickable,
+body.tv-over-clickable *,
+body.tv-over-clickable *::before,
+body.tv-over-clickable *::after { cursor: none !important; }

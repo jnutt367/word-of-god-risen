@@ -232,21 +232,29 @@ export default function TvHubShelves({
 }) {
   const fingerRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
+    // Small elegant finger ONLY over clickable things; the
+    // plain native arrow everywhere else (Jason, Dec 27).
+    const CLICKABLE = 'a[href], button:not([disabled]), [role="button"], input, select, textarea, label[for], summary, [data-tv-clickable]';
     const move = (e: MouseEvent) => {
       const el = fingerRef.current;
       if (!el) return;
-      el.style.opacity = "1";
-      el.style.transform = `translate(${e.clientX - 26}px, ${e.clientY - 5}px)`;
+      const over = !!(e.target as Element | null)?.closest?.(CLICKABLE);
+      document.body.classList.toggle("tv-over-clickable", over);
+      el.style.opacity = over ? "1" : "0";
+      el.style.transform = `translate(${e.clientX - 15}px, ${e.clientY - 3}px) scale(${over ? 1 : 0.85})`;
     };
-    const hide = () => { if (fingerRef.current) fingerRef.current.style.opacity = "0"; };
+    const hide = () => {
+      if (fingerRef.current) fingerRef.current.style.opacity = "0";
+      document.body.classList.remove("tv-over-clickable");
+    };
     window.addEventListener("mousemove", move, { passive: true });
     document.documentElement.addEventListener("mouseleave", hide);
-    return () => { window.removeEventListener("mousemove", move); document.documentElement.removeEventListener("mouseleave", hide); };
+    return () => { window.removeEventListener("mousemove", move); document.documentElement.removeEventListener("mouseleave", hide); hide(); };
   }, []);
   return (
-    <div className="tv-finger-cursor relative">
-      <div ref={fingerRef} aria-hidden="true" style={{ transform: "translate(52vw, 34vh)" }} className="pointer-events-none fixed left-0 top-0 z-[9999] opacity-100 drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)] will-change-transform">
-        <svg data-cursor="single-pointing-finger" width="52" height="52" viewBox="0 0 44 44" fill="#fff7d6" stroke="#123" strokeWidth="2.5" strokeLinejoin="round"><path d="M18 26V7a4 4 0 0 1 8 0v15" /><rect x="14" y="22" width="23" height="19" rx="8" /><circle cx="29" cy="24" r="4" /><circle cx="35" cy="27" r="3.5" /><ellipse cx="13" cy="31" rx="5" ry="8" transform="rotate(-24 13 31)" /></svg>
+    <div className="tv-finger-cursor relative" data-tv-build="finger-clickable-only-2026-12-27">
+      <div ref={fingerRef} aria-hidden="true" className="pointer-events-none fixed left-0 top-0 z-[9999] opacity-0 drop-shadow-[0_1px_3px_rgba(0,0,0,0.55)] transition-opacity duration-150 will-change-transform">
+        <svg data-cursor="single-pointing-finger" width="30" height="30" viewBox="0 0 44 44" fill="#ffffff" stroke="#1a2e22" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round"><path d="M18 26V7a4 4 0 0 1 8 0v15" /><path d="M14 24a4 4 0 0 1 8 0v-2h4a3.5 3.5 0 0 1 3.5 3.5V27a3.5 3.5 0 0 1 7 0v6a9 9 0 0 1-9 9h-2.5a9 9 0 0 1-7.2-3.6l-5-6.7A3.6 3.6 0 0 1 18 27.5V24z" /></svg>
       </div>
       {hero && <TvHero cards={hero} />}
       <div data-shelves-over-hero-lower-third="true" className="relative z-40 px-4 pt-[60svh] sm:px-10 lg:px-16">
