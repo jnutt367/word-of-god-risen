@@ -172,7 +172,7 @@ export default function TvHubShelves({
       const el = fingerRef.current;
       if (!el) return;
       el.style.opacity = "1";
-      el.style.transform = `translate(${e.clientX - 14}px, ${e.clientY - 4}px)`;
+      el.style.transform = `translate(${e.clientX - 26}px, ${e.clientY - 5}px)`;
     };
     const hide = () => { if (fingerRef.current) fingerRef.current.style.opacity = "0"; };
     window.addEventListener("mousemove", move, { passive: true });
@@ -185,11 +185,11 @@ export default function TvHubShelves({
         <svg width="52" height="52" viewBox="0 0 44 44"><path d="M18 4a4 4 0 0 1 8 0v14l7-3a5 5 0 0 1 6 6l-4 12a10 10 0 0 1-9 7h-5a10 10 0 0 1-8-4L6 25a5 5 0 0 1 8-5l4 4V4z" fill="#fff7d6" stroke="#123" strokeWidth="2.5" strokeLinejoin="round"/></svg>
       </div>
       {hero && <TvHero cards={hero} />}
-      <div className="relative z-40 -mt-[30svh] px-4 sm:px-10 lg:px-16">
+      <div className="relative z-40 -mt-[24svh] bg-gradient-to-b from-transparent via-[#0c1f16]/85 to-[#0c1f16] px-4 pt-10 sm:px-10 lg:px-16">
       {shelves.map((shelf) => (
-        <section key={shelf.heading} className="mt-8 first:mt-0">
+        <section key={shelf.heading} className="relative mt-10 first:mt-0">
           <div className="flex items-baseline gap-4">
-            <h2 className="font-display text-3xl tracking-tight text-cream-100 sm:text-4xl">
+            <h2 className="relative z-20 font-display text-3xl tracking-tight text-cream-100 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] sm:text-4xl">
               {shelf.heading}
             </h2>
             <span className="text-sm font-semibold uppercase tracking-[0.18em] text-sage-300">
@@ -198,7 +198,7 @@ export default function TvHubShelves({
           </div>
           {/* Edge peek is intentional: the next poster fades at the
               row edge, Netflix-style, inviting the remote right. */}
-          <div className="-mx-4 mt-5 flex snap-x items-stretch gap-5 overflow-x-auto overflow-y-visible px-4 py-7 [scrollbar-width:none] sm:-mx-6 sm:px-6">
+          <div className="-mx-4 mt-5 flex snap-x items-stretch gap-5 overflow-x-auto overflow-y-hidden px-4 py-7 [scrollbar-width:none] sm:-mx-6 sm:px-6">
             {shelf.cards.map((c) => (
               <div
                 key={c.title}

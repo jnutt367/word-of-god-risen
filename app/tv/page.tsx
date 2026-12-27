@@ -49,7 +49,7 @@ const PRAISE: TvCard[] = [
 
 export default function TvHubPage() {
   return (
-    <main data-tv-build="finger-overlap-2026-12-27" className="relative mx-auto max-w-[1920px] overflow-x-clip pb-14">
+    <main data-tv-build="single-cursor-2026-12-27" className="relative mx-auto max-w-[1920px] overflow-x-clip pb-14">
       {/* Slim streaming-service top bar — no website hero copy.
           The featured film is the first thing a family meets. */}
       <header className="absolute inset-x-0 top-0 z-30 flex items-center gap-3 bg-gradient-to-b from-black/70 to-transparent px-4 pb-10 pt-5 sm:px-10">
@@ -57,7 +57,7 @@ export default function TvHubPage() {
         <img
           src="/images/truvine-emblem-cleaned-transparent.png"
           alt="TruVINE emblem"
-          className="h-9 w-auto shrink-0 p-0.5"
+          className="ml-1 h-12 w-auto shrink-0 overflow-visible object-contain p-1.5"
         />
         <p className="text-lg font-bold uppercase tracking-[0.28em] text-cream-100">
           TruVINE <span className="text-gold-300">TV</span>
