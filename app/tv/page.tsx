@@ -21,7 +21,7 @@ const FILMS: TvCard[] = [
   { videoId: "z9pwCVw7Rf0", thumb: "/images/mark-1-film-thumb.webp", thumbAlt: "The film's thumbnail: Jesus baptized in the Jordan, the Spirit descending like a dove, beneath the title The Gospel of Mark 1", title: "The Gospel of Mark — Chapter 1", note: "Animated film · Teddy reads the whole chapter" },
   { videoId: "utdU-RAgEik", vertical: true, title: "The Angel's News — Luke 1", note: "Gabriel comes to Zacharias and Mary" },
   { videoId: "9S1TDO7kpGY", title: "The Wise Men — Matthew 2", note: "Widescreen · the young child in Bethlehem" },
-  { videoId: "kzeQLqN9kIQ", vertical: true, title: "The Word Became Flesh — John 1", note: "In the beginning was the Word" },
+  { videoId: "7hubg_lmhHs", title: "The Word Became Flesh — John 1", note: "In the beginning was the Word · Widescreen" },
   { videoId: "LM-1LI_6loE", title: "A Living Sacrifice — Romans 12:1", note: "Widescreen · Jason's surrender prayer" },
   { href: "/shorts", title: "All TruVINE Shorts", note: "Every film clip, searchable by word or verse" },
 ];
