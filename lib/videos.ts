@@ -11,6 +11,13 @@ export interface ChapterVideo {
   /** Local treated thumbnail art (public/), when the film carries it. */
   thumb?: string;
   thumbAlt?: string;
+  /**
+   * The widescreen companion (16:9, for the TV), when one is
+   * published. `newVersion` marks the pan-out-and-add standard
+   * (Jason, Dec 26, 2026): cast defaults to it; older widescreens
+   * play in-app but casting still defaults to the Short.
+   */
+  widescreen?: { id: string; title: string; newVersion?: boolean };
 }
 
 type VideosMap = Record<string, Record<string, ChapterVideo[]>>;

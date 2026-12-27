@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import TvHubShelves, { type TvCard } from "@/components/TvHubShelves";
 
 export const metadata: Metadata = {
   title: "TruVINE TV Hub",
@@ -11,22 +11,22 @@ export const metadata: Metadata = {
 /* The TV hub (Jason, Dec 26, 2026): one bookmark on the Fire
    Stick / Google TV browser opens the whole family room —
    films, chapters, praise — in big remote-friendly cards.
-   It is not because of what we did; it is because of what
+   Films play HERE in the app (Dec 27, 2026), widescreen on the
+   big screen just like Shorts in the app; Back returns to the
+   hub. It is not because of what we did; it is because of what
    He does. Bookmark: word-of-god-risen.vercel.app/tv */
 
-type Card = { href: string; title: string; note: string; external?: boolean };
-
-const FILMS: Card[] = [
-  { href: "https://www.youtube.com/watch?v=JD9W1_gy0Hw", title: "Behold the Earth — 1 Enoch 2–4", note: "Widescreen movie · for the whole family", external: true },
-  { href: "https://www.youtube.com/watch?v=z9pwCVw7Rf0", title: "The Gospel of Mark — Chapter 1", note: "Animated film · Teddy reads the whole chapter", external: true },
-  { href: "https://www.youtube.com/watch?v=utdU-RAgEik", title: "The Angel's News — Luke 1", note: "Gabriel comes to Zacharias and Mary", external: true },
-  { href: "https://www.youtube.com/watch?v=9S1TDO7kpGY", title: "The Wise Men — Matthew 2", note: "Widescreen · the young child in Bethlehem", external: true },
-  { href: "https://www.youtube.com/watch?v=kzeQLqN9kIQ", title: "The Word Became Flesh — John 1", note: "In the beginning was the Word", external: true },
-  { href: "https://www.youtube.com/watch?v=LM-1LI_6loE", title: "A Living Sacrifice — Romans 12:1", note: "Widescreen · Jason's surrender prayer", external: true },
+const FILMS: TvCard[] = [
+  { videoId: "JD9W1_gy0Hw", title: "Behold the Earth — 1 Enoch 2–4", note: "Widescreen movie · for the whole family" },
+  { videoId: "z9pwCVw7Rf0", title: "The Gospel of Mark — Chapter 1", note: "Animated film · Teddy reads the whole chapter" },
+  { videoId: "utdU-RAgEik", vertical: true, title: "The Angel's News — Luke 1", note: "Gabriel comes to Zacharias and Mary" },
+  { videoId: "9S1TDO7kpGY", title: "The Wise Men — Matthew 2", note: "Widescreen · the young child in Bethlehem" },
+  { videoId: "kzeQLqN9kIQ", vertical: true, title: "The Word Became Flesh — John 1", note: "In the beginning was the Word" },
+  { videoId: "LM-1LI_6loE", title: "A Living Sacrifice — Romans 12:1", note: "Widescreen · Jason's surrender prayer" },
   { href: "/shorts", title: "All TruVINE Shorts", note: "Every film clip, searchable by word or verse" },
 ];
 
-const CHAPTERS: Card[] = [
+const CHAPTERS: TvCard[] = [
   { href: "/book/genesis/0", title: "Genesis 1", note: "In the beginning, God created" },
   { href: "/book/psalms/0", title: "Psalm 1", note: "Blessed is the man" },
   { href: "/book/john/0", title: "John 1", note: "The Word became flesh" },
@@ -37,41 +37,14 @@ const CHAPTERS: Card[] = [
   { href: "/", title: "Every Book & Chapter", note: "Read free, listen to Teddy, whole Bible" },
 ];
 
-const PRAISE: Card[] = [
-  { href: "https://www.youtube.com/watch?v=x2JBB-ytKiw", title: "Our God Is an Awesome God", note: "Praise & worship · Isaiah 40", external: true },
-  { href: "https://www.youtube.com/watch?v=MD0fQRtrxI0", title: "Awesome God — Worship Verse", note: "Worship · a verse set big", external: true },
-  { href: "https://www.youtube.com/watch?v=TtCQ2MT0W3E", title: "Bless the Lord, O My Soul", note: "Worship · Psalm 103", external: true },
-  { href: "https://www.youtube.com/watch?v=0TOe7t4biaQ", title: "He Is Worthy", note: "Worship the Lamb · Revelation 5:12", external: true },
+const PRAISE: TvCard[] = [
+  { videoId: "x2JBB-ytKiw", vertical: true, title: "Our God Is an Awesome God", note: "Praise & worship · Isaiah 40" },
+  { videoId: "MD0fQRtrxI0", vertical: true, title: "Awesome God — Worship Verse", note: "Worship · a verse set big" },
+  { videoId: "TtCQ2MT0W3E", vertical: true, title: "Bless the Lord, O My Soul", note: "Worship · Psalm 103" },
+  { videoId: "0TOe7t4biaQ", vertical: true, title: "He Is Worthy", note: "Worship the Lamb · Revelation 5:12" },
   { href: "/every-light", title: "Every Light", note: "Where God's Word is being opened" },
-  { href: "https://www.youtube.com/@TruVINE365", title: "TruVINE on YouTube", note: "The whole channel, big screen", external: true },
+  { externalHref: "https://www.youtube.com/@TruVINE365", title: "TruVINE on YouTube", note: "The whole channel, big screen" },
 ];
-
-function Shelf({ heading, cards }: { heading: string; cards: Card[] }) {
-  return (
-    <section className="mt-12">
-      <h2 className="font-display text-3xl text-cream-100 sm:text-4xl">{heading}</h2>
-      <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {cards.map((c) =>
-          c.external ? (
-            <a key={c.href + c.title} href={c.href} target="_blank" rel="noopener noreferrer"
-              className="block min-h-32 rounded-2xl border border-gold-500/25 bg-vineyard-900/80 p-6 hover:border-gold-300">
-              <span className="text-2xl" aria-hidden="true">▶</span>
-              <span className="mt-2 block font-display text-2xl leading-snug text-cream-100">{c.title}</span>
-              <span className="mt-2 block text-base text-sage-300">{c.note}</span>
-            </a>
-          ) : (
-            <Link key={c.href + c.title} href={c.href}
-              className="block min-h-32 rounded-2xl border border-gold-500/25 bg-vineyard-900/80 p-6 hover:border-gold-300">
-              <span className="text-2xl" aria-hidden="true">📖</span>
-              <span className="mt-2 block font-display text-2xl leading-snug text-cream-100">{c.title}</span>
-              <span className="mt-2 block text-base text-sage-300">{c.note}</span>
-            </Link>
-          ),
-        )}
-      </div>
-    </section>
-  );
-}
 
 export default function TvHubPage() {
   return (
@@ -90,12 +63,17 @@ export default function TvHubPage() {
         📺 <strong>Bookmark this page on your Fire Stick or Google TV</strong> —
         open the Silk or TV browser, go to{" "}
         <strong>word-of-god-risen.vercel.app/tv</strong>, and save it as a
-        bookmark/favorite. Next time, one tap opens the hub. Use the remote
-        arrows to move the gold ring, OK to select, Back to return.
+        bookmark/favorite. Next time, one tap opens the hub. Films play
+        right here in the app. Use the remote arrows to move the gold
+        ring, OK to play, Back to return.
       </p>
-      <Shelf heading="🎬 Films" cards={FILMS} />
-      <Shelf heading="📖 Chapters — read & hear" cards={CHAPTERS} />
-      <Shelf heading="🙌 Praise & family" cards={PRAISE} />
+      <TvHubShelves
+        shelves={[
+          { heading: "🎬 Films", cards: FILMS },
+          { heading: "📖 Chapters — read & hear", cards: CHAPTERS },
+          { heading: "🙌 Praise & family", cards: PRAISE },
+        ]}
+      />
     </main>
   );
 }

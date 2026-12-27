@@ -62,10 +62,13 @@ export default function CastToTv({
   const panelRef = useRef<HTMLSpanElement>(null);
   const audioRef = useRef<RemoteAudio | null>(null);
 
-  // The best thing to put on the big screen: the chapter's film
-  // first (made for the TV), then a Short on this chapter.
-  const castTarget = film
-    ? { id: film.id, title: film.title, url: filmUrl(film.id) }
+  // Jason's cast default (Dec 26, 2026): the widescreen when it is
+  // made in the new pan-out version; otherwise the Short. A chapter
+  // film (Mark 1) or an older widescreen is the fallback when the
+  // chapter has no Short to cast.
+  const newWide = videos.find((v) => v.widescreen?.newVersion)?.widescreen;
+  const castTarget = newWide
+    ? { id: newWide.id, title: newWide.title, url: filmUrl(newWide.id) }
     : videos[0]
       ? {
           id: videos[0].id,
@@ -74,7 +77,9 @@ export default function CastToTv({
           // normal video that can be cast to the TV.
           url: `https://www.youtube.com/watch?v=${videos[0].id}`,
         }
-      : null;
+      : film
+        ? { id: film.id, title: film.title, url: filmUrl(film.id) }
+        : null;
 
   const chapterPath = `/book/${slug}/${chapterIdx}`;
   const chapterUrl =

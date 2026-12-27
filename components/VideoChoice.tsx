@@ -143,12 +143,35 @@ export function VideoChoiceModal({
       }
     };
     document.addEventListener("keydown", onKey, true);
+    // Remote Back (Jason, Dec 27, 2026): on the Fire Stick / Google
+    // TV the Back button is browser history, so the open player
+    // takes one history entry — Back closes the film and returns
+    // to the hub/chapter, never leaving the app. Closing any other
+    // way removes that entry again.
+    let popped = false;
+    const onPop = () => {
+      popped = true;
+      onClose();
+    };
+    if (!onWatchHere) {
+      window.history.pushState({ wogrVideoChoice: videoId }, "");
+      window.addEventListener("popstate", onPop);
+    }
     return () => {
       document.removeEventListener("keydown", onKey, true);
+      window.removeEventListener("popstate", onPop);
+      if (
+        !onWatchHere &&
+        !popped &&
+        (window.history.state as { wogrVideoChoice?: string } | null)
+          ?.wogrVideoChoice === videoId
+      ) {
+        window.history.back();
+      }
       setVideoOpen(false);
       root.style.overflow = prevOverflow;
     };
-  }, [onClose]);
+  }, [onClose, onWatchHere, videoId]);
 
   if (onWatchHere) {
     // In-place callers never see the dialog — the tap already
@@ -172,7 +195,7 @@ export function VideoChoiceModal({
         aria-labelledby={titleId}
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
-        className={`relative max-h-[92dvh] w-full overflow-y-auto rounded-2xl border border-gold-500/25 bg-vineyard-900 shadow-[0_24px_60px_rgba(0,0,0,0.6)] ${
+        className={`video-choice-dialog relative max-h-[92dvh] w-full overflow-y-auto rounded-2xl border border-gold-500/25 bg-vineyard-900 shadow-[0_24px_60px_rgba(0,0,0,0.6)] ${
           vertical ? "max-w-sm p-3" : "max-w-3xl p-3"
         }`}
       >

@@ -4,6 +4,7 @@ import YouTubeThumb from "./YouTubeThumb";
 import CarvedDivider from "./CarvedDivider";
 import { useVideoChoice, VideoChoiceModal } from "./VideoChoice";
 import { shortsUrl, type ChapterVideo } from "@/lib/videos";
+import { filmUrl } from "@/lib/films";
 
 /**
  * "Watch from TruVINE" — chapter-specific Shorts from Jason's channel,
@@ -14,9 +15,10 @@ import { shortsUrl, type ChapterVideo } from "@/lib/videos";
  */
 function WatchCardItem({ video }: { video: ChapterVideo }) {
   const choice = useVideoChoice();
+  const wideChoice = useVideoChoice();
 
   return (
-    <>
+    <div className="flex flex-col gap-2">
       <button
         type="button"
         onClick={choice.openChoice}
@@ -67,7 +69,29 @@ function WatchCardItem({ video }: { video: ChapterVideo }) {
           vertical
         />
       )}
-    </>
+      {/* Widescreen companion (Jason, Dec 27, 2026): on the TV the
+          family watches the 16:9 version inside the app, just like
+          the Short — it never carries them off to YouTube. */}
+      {video.widescreen && (
+        <button
+          type="button"
+          onClick={wideChoice.openChoice}
+          aria-haspopup="dialog"
+          aria-label={`Watch the widescreen version here in the app — ${video.widescreen.title}`}
+          className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[var(--reader-line)] bg-[var(--reader-card)] px-4 py-2 text-sm font-semibold text-[var(--reader-ink)] transition-colors hover:border-[var(--reader-verse-num)]/50"
+        >
+          <span aria-hidden="true">📺</span> Watch widescreen here
+        </button>
+      )}
+      {video.widescreen && wideChoice.open && (
+        <VideoChoiceModal
+          onClose={wideChoice.closeChoice}
+          videoId={video.widescreen.id}
+          title={video.widescreen.title}
+          youtubeUrl={filmUrl(video.widescreen.id)}
+        />
+      )}
+    </div>
   );
 }
 

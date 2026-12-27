@@ -688,6 +688,13 @@ html.tv-mode main a,
 html.tv-mode main button {
   scroll-margin-block: 18vh;
 }
+/* In-app film on the TV (Jason, Dec 27, 2026): the widescreen
+ * player fills the big screen inside the app, just like a Short
+ * on the phone — big enough to watch from the couch, with the
+ * gold ring / hand pointer on Close and Open in YouTube. */
+html.tv-mode .video-choice-dialog {
+  max-width: min(96vw, 150dvh);
+}
 /* Lighten the load so weak TV browsers don't freeze: no
  * looping animation, blur, or heavy shadow work in TV mode. */
 html.tv-mode *,
