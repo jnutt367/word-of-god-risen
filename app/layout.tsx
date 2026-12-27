@@ -14,6 +14,7 @@ import MotionReveal from "@/components/MotionReveal";
 import { ProgressProvider } from "@/components/ProgressProvider";
 import { PlanProvider } from "@/components/PlanProvider";
 import PageTransition from "@/components/PageTransition";
+import TvRemoteNav from "@/components/TvRemoteNav";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -140,6 +141,7 @@ export default function RootLayout({
         <SpeedInsights />
         <RegisterSW />
         <MotionReveal />
+        <TvRemoteNav />
       </body>
     </html>
   );
