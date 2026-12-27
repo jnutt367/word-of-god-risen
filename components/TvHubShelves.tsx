@@ -164,6 +164,65 @@ function TvHero({ cards }: { cards: TvCard[] }) {
   );
 }
 
+function TvShelfRow({ heading, cards }: { heading: string; cards: TvCard[] }) {
+  const rowRef = useRef<HTMLDivElement>(null);
+  const [canLeft, setCanLeft] = useState(false);
+  const [canRight, setCanRight] = useState(true);
+  const update = () => {
+    const el = rowRef.current;
+    if (!el) return;
+    setCanLeft(el.scrollLeft > 8);
+    setCanRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 8);
+  };
+  useEffect(() => {
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+  const page = (dir: 1 | -1) => {
+    const el = rowRef.current;
+    if (el) el.scrollBy({ left: dir * el.clientWidth * 0.85, behavior: "smooth" });
+  };
+  const arrowCls =
+    "absolute top-1/2 z-30 flex h-14 w-14 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/70 text-3xl font-bold text-cream-100 shadow-xl shadow-black/60 ring-1 ring-cream-100/30 backdrop-blur transition hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300 disabled:pointer-events-none disabled:opacity-0";
+  return (
+    <section className="relative mt-10 first:mt-0">
+      <div className="flex items-baseline gap-4">
+        <h2 className="relative z-20 font-display text-3xl tracking-tight text-cream-100 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] sm:text-4xl">
+          {heading}
+        </h2>
+        <span className="text-sm font-semibold uppercase tracking-[0.18em] text-sage-300">
+          {cards.length} titles
+        </span>
+        <span className="text-sm text-sage-300/80" aria-hidden="true">‹ › scroll sideways</span>
+      </div>
+      <div className="relative">
+        <button type="button" aria-label={`Scroll ${heading} left`} disabled={!canLeft} onClick={() => page(-1)} className={`${arrowCls} left-1`}>‹</button>
+        <button type="button" aria-label={`Scroll ${heading} right`} disabled={!canRight} onClick={() => page(1)} className={`${arrowCls} right-1`}>›</button>
+        {/* Sideways row: generous end padding so the last card
+            scrolls fully into view, never cut off at the edge. */}
+        <div
+          ref={rowRef}
+          onScroll={update}
+          data-tv-row="sideways-scroll"
+          className="mt-5 flex snap-x snap-mandatory items-stretch gap-5 overflow-x-auto overflow-y-hidden scroll-px-16 px-16 py-7 [scrollbar-width:thin]"
+        >
+          {cards.map((c) => (
+            <div
+              key={c.title}
+              className="w-56 shrink-0 snap-start sm:w-72 lg:w-80"
+              onFocus={(e) => e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" })}
+            >
+              <TvCardItem card={c} />
+            </div>
+          ))}
+          <div aria-hidden="true" className="w-10 shrink-0" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function TvHubShelves({
   shelves,
   hero,
@@ -192,28 +251,7 @@ export default function TvHubShelves({
       {hero && <TvHero cards={hero} />}
       <div data-shelves-over-hero-lower-third="true" className="relative z-40 px-4 pt-[60svh] sm:px-10 lg:px-16">
       {shelves.map((shelf) => (
-        <section key={shelf.heading} className="relative mt-10 first:mt-0">
-          <div className="flex items-baseline gap-4">
-            <h2 className="relative z-20 font-display text-3xl tracking-tight text-cream-100 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] sm:text-4xl">
-              {shelf.heading}
-            </h2>
-            <span className="text-sm font-semibold uppercase tracking-[0.18em] text-sage-300">
-              {shelf.cards.length} titles
-            </span>
-          </div>
-          {/* Edge peek is intentional: the next poster fades at the
-              row edge, Netflix-style, inviting the remote right. */}
-          <div className="-mx-4 mt-5 flex snap-x items-stretch gap-5 overflow-x-auto overflow-y-hidden px-4 py-7 [scrollbar-width:none] sm:-mx-6 sm:px-6">
-            {shelf.cards.map((c) => (
-              <div
-                key={c.title}
-                className="w-56 shrink-0 snap-start sm:w-72 lg:w-80"
-              >
-                <TvCardItem card={c} />
-              </div>
-            ))}
-          </div>
-        </section>
+        <TvShelfRow key={shelf.heading} heading={shelf.heading} cards={shelf.cards} />
       ))}
       </div>
     </div>

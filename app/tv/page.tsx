@@ -20,7 +20,7 @@ const FILMS: TvCard[] = [
   { videoId: "-Z8JhsXdHKs", thumbAlt: "Behold the Earth film art — Enoch in tree shade looking over sunlit hills, 1 Enoch 2–4", title: "Behold the Earth — 1 Enoch 2–4", note: "New clean series widescreen · Watch on your TV" },
   { videoId: "rXzcTiryNhk", thumbAlt: "The Blessing of Enoch film art — light breaking over Mount Sinai, 1 Enoch 1:1–7", title: "The Blessing of Enoch — 1 Enoch 1", note: "New clean series widescreen · Watch on your TV" },
   { videoId: "z9pwCVw7Rf0", thumb: "/images/mark-1-film-thumb.webp", thumbAlt: "The film's thumbnail: Jesus baptized in the Jordan, the Spirit descending like a dove, beneath the title The Gospel of Mark 1", title: "The Gospel of Mark — Chapter 1", note: "Animated film · Teddy reads the whole chapter" },
-  { videoId: "utdU-RAgEik", vertical: true, title: "The Angel's News — Luke 1", note: "Gabriel comes to Zacharias and Mary" },
+  { videoId: "utdU-RAgEik", vertical: true, thumb: "/images/luke1-angels-news-card.jpg", thumbAlt: "I Am Gabriel — Luke 1 film art: Gabriel in white with blue light, head whole, before Zacharias in the temple, title across the frame", title: "The Angel's News — Luke 1", note: "Gabriel comes to Zacharias and Mary" },
   { videoId: "9S1TDO7kpGY", title: "The Wise Men — Matthew 2", note: "Widescreen · the young child in Bethlehem" },
   { videoId: "7hubg_lmhHs", title: "The Word Became Flesh — John 1", note: "In the beginning was the Word · Widescreen" },
   { videoId: "LM-1LI_6loE", title: "A Living Sacrifice — Romans 12:1", note: "Widescreen · Jason's surrender prayer" },
@@ -49,7 +49,7 @@ const PRAISE: TvCard[] = [
 
 export default function TvHubPage() {
   return (
-    <main data-tv-build="hero-painterly-canon-2026-12-27" className="relative mx-auto max-w-[1920px] overflow-x-clip bg-[#0c1f16] pb-14">
+    <main data-tv-build="angels-news-card-rows-scroll-2026-12-27" className="relative mx-auto max-w-[1920px] overflow-x-clip bg-[#0c1f16] pb-14">
       {/* Slim streaming-service top bar — no website hero copy.
           The featured film is the first thing a family meets. */}
       <header className="absolute inset-x-0 top-0 z-30 flex items-center gap-3 bg-gradient-to-b from-black/70 to-transparent px-4 pb-10 pt-5 sm:px-10">
