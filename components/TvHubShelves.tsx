@@ -49,7 +49,7 @@ function TvCardItem({ card }: { card: TvCard }) {
       {/* Uniform 16:9 media on every card (Netflix rows): portrait
           Short art center-crops into the same landscape frame as
           widescreen films, so no row mixes card heights. */}
-      <span className="block aspect-video w-full shrink-0 overflow-hidden bg-vineyard-950">
+      <span className="relative block aspect-video w-full shrink-0 overflow-hidden bg-vineyard-950">
         {thumb ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -72,6 +72,15 @@ function TvCardItem({ card }: { card: TvCard }) {
             {card.videoId || card.externalHref ? "▶" : "📖"}
           </span>
         )}
+        {/* Title treatment like the Enoch cards (Jason, Dec 27):
+            video cards wear their seated treated thumbnail with
+            its title; door/chapter cards get the same gold title
+            laid over the art so every card reads the same way. */}
+        {(thumb && card.thumb && !card.thumb.includes("mark-1-film-thumb") && !card.thumb.includes("luke1-angels-news")) || (!card.videoId && !thumb) ? (
+          <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent px-4 pb-3 pt-10">
+            <span className="block font-serif text-lg font-bold leading-tight text-gold-200" style={{textShadow:"0 2px 10px rgba(0,0,0,.9)"}}>{card.title}</span>
+          </span>
+        ) : null}
       </span>
       <span className="block flex-1 p-5">
         <span className="block text-[11px] font-bold uppercase tracking-[0.22em] text-gold-300">
