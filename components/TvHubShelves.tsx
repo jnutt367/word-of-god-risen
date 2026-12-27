@@ -72,22 +72,22 @@ function TvCardItem({ card }: { card: TvCard }) {
             {card.videoId || card.externalHref ? "▶" : "📖"}
           </span>
         )}
-        {/* Title treatment like the Enoch cards (Jason, Dec 27):
-            video cards wear their seated treated thumbnail with
-            its title; door/chapter cards get the same gold title
-            laid over the art so every card reads the same way. */}
-        {(thumb && card.thumb && !card.thumb.includes("mark-1-film-thumb") && !card.thumb.includes("luke1-angels-news")) || (!card.videoId && !thumb) ? (
-          <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent px-4 pb-3 pt-10">
-            <span className="block font-serif text-lg font-bold leading-tight text-gold-200" style={{textShadow:"0 2px 10px rgba(0,0,0,.9)"}}>{card.title}</span>
-          </span>
-        ) : null}
+        {/* One consistent title look on EVERY card, same as the
+            corrected Enoch cards (Jason, Dec 27): gold serif
+            title over a dark veil at the foot of the art, with
+            the reference as a white letter-spaced subline. No
+            exceptions for baked-in thumbnail titles — consistency
+            across the board is the point. */}
+        <span aria-hidden="true" data-tv-card-title="enoch-consistent" className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent px-4 pb-3 pt-12">
+          <span className="block font-serif text-xl font-bold uppercase leading-tight tracking-wide text-gold-200" style={{textShadow:"0 2px 10px rgba(0,0,0,.95)"}}>{card.title.split(" — ")[0]}</span>
+          {card.title.includes(" — ") && (
+            <span className="mt-0.5 block text-[11px] font-bold uppercase tracking-[0.22em] text-cream-100" style={{textShadow:"0 1px 6px rgba(0,0,0,.95)"}}>{card.title.split(" — ").slice(1).join(" — ")}</span>
+          )}
+        </span>
       </span>
       <span className="block flex-1 p-5">
         <span className="block text-[11px] font-bold uppercase tracking-[0.22em] text-gold-300">
           {card.videoId ? "▶ Play here" : card.externalHref ? "▶ Watch" : "Read & hear"}
-        </span>
-        <span className="mt-2 block text-xl font-semibold leading-snug tracking-tight text-cream-100">
-          {card.title}
         </span>
         <span className="mt-1.5 line-clamp-2 block text-sm leading-relaxed text-sage-300">
           {card.note}
