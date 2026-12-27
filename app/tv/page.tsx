@@ -48,33 +48,38 @@ const PRAISE: TvCard[] = [
 
 export default function TvHubPage() {
   return (
-    <main className="mx-auto max-w-[1600px] px-4 py-10 sm:px-6">
-      <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gold-400">
-        TruVINE · Word of God Risen
-      </p>
-      <h1 className="mt-2 font-display text-5xl text-cream-100 sm:text-6xl">
-        TV <span className="text-truvine-gradient">Hub</span>
-      </h1>
-      <p className="mt-4 max-w-3xl text-xl leading-relaxed text-sage-200">
-        Films, chapters, and praise for the whole family on the big screen.
-        It&rsquo;s not because of what we did — it&rsquo;s because of what He does.
-      </p>
+    <main className="mx-auto max-w-[1600px] px-4 pb-14 pt-5 sm:px-8">
+      {/* Slim streaming-service top bar — no website hero copy.
+          The featured film is the first thing a family meets. */}
+      <header className="flex items-center gap-3">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/truvine-emblem-cleaned-transparent.png"
+          alt="TruVINE emblem"
+          className="h-9 w-auto"
+        />
+        <p className="text-lg font-bold uppercase tracking-[0.28em] text-cream-100">
+          TruVINE <span className="text-gold-300">TV</span>
+        </p>
+        <p className="ml-auto hidden text-sm italic text-sage-300 md:block">
+          It&rsquo;s not because of what we did — it&rsquo;s because of what He does.
+        </p>
+      </header>
       <TvHubShelves
         hero={FILMS[0]}
         shelves={[
-          { heading: "🎬 Films", cards: FILMS },
-          { heading: "📖 Chapters — read & hear", cards: CHAPTERS },
-          { heading: "🙌 Praise & family", cards: PRAISE },
+          { heading: "Films", cards: FILMS },
+          { heading: "Chapters — Read & Hear", cards: CHAPTERS },
+          { heading: "Praise & Family", cards: PRAISE },
         ]}
       />
-      <p className="mt-12 max-w-3xl rounded-2xl border border-gold-500/30 bg-vineyard-900/80 p-5 text-lg leading-relaxed text-cream-100">
-        📺 <strong>Bookmark this page on your Fire Stick or Google TV</strong> —
-        open the Silk or TV browser, go to{" "}
-        <strong>word-of-god-risen.vercel.app/tv</strong>, and save it as a
-        bookmark/favorite. Next time, one tap opens the hub. Films play
-        right here in the app. Use the remote arrows to move the gold
-        ring, OK to play, Back to return.
-      </p>
+      <footer className="mt-14 border-t border-cream-100/10 pt-6 text-base leading-relaxed text-sage-300">
+        <p>
+          <strong className="text-cream-100">Bookmark word-of-god-risen.vercel.app/tv</strong>{" "}
+          on your Fire Stick or Google TV browser — one tap opens the hub.
+          Remote arrows move the gold ring, OK plays, Back returns.
+        </p>
+      </footer>
     </main>
   );
 }
