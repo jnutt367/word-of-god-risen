@@ -134,6 +134,13 @@ export default function ListenButton({
   const [progress, setProgress] = useState(0);
   const [duration, setDuration] = useState(0);
   const [ambientOn, setAmbientOn] = useState(true);
+  // Mirror for the once-attached audio handlers (onended/onpause):
+  // they must read the listener's CURRENT music choice, never the
+  // render that created them, when they keep the bed sounding.
+  const ambientOnRef = useRef(true);
+  useEffect(() => {
+    ambientOnRef.current = ambientOn;
+  }, [ambientOn]);
   const session = useRef(0);
   // Bible Heartbeat: the audio element's handlers are attached once, so
   // they read the current chapter from this ref instead of stale props.
@@ -547,7 +554,7 @@ export default function ListenButton({
   };
 
   const ambientPlay = () => {
-    if (!ambientOn) return;
+    if (!ambientOnRef.current) return;
     // House Sound is the one bed when a listener has it on — this
     // player's own ambient steps aside so the two never double up.
     try {
@@ -586,6 +593,7 @@ export default function ListenButton({
   const toggleAmbientPref = () => {
     const next = !ambientOn;
     setAmbientOn(next);
+    ambientOnRef.current = next;
     try {
       localStorage.setItem(AMBIENT_KEY, next ? "on" : "off");
     } catch {
@@ -672,7 +680,15 @@ export default function ListenButton({
         // status first, so this only fires for outside pauses. The
         // audioRef guard keeps stopAll's teardown pause (which nulls
         // the ref) from resurrecting a "paused" state over "idle".
-        if (audioRef.current === a && statusRef.current === "playing") {
+        // The ended guard (Jason, Dec 27, 2026 — an Enoch chapter's
+        // bed stopped at the end): some browsers fire pause as the
+        // track reaches its natural end. That is not an outside
+        // pause; onended owns it, and the bed must keep playing.
+        if (
+          audioRef.current === a &&
+          statusRef.current === "playing" &&
+          !a!.ended
+        ) {
           ambientPause();
           setStatus("paused");
         }
@@ -697,9 +713,15 @@ export default function ListenButton({
           chapterRef.current.chapterNum,
           a!.duration || 0
         );
-        // Read-only note for the chapter-end line. The ambient bed is
-        // deliberately NOT touched here — it keeps looping after the
-        // Scripture ends (Jason's beloved behavior, preserved exactly).
+        // Read-only note for the chapter-end line. The bed keeps
+        // looping after the Scripture ends (Jason's beloved
+        // behavior, Dec 27, 2026: an Enoch chapter's bed stopped
+        // where the rest of the app's kept playing). Say so out
+        // loud instead of assuming it survived: ambientPlay is a
+        // no-op while the bed already sounds, steps aside for
+        // House Sound, and honors the music-off choice — so this
+        // only ever revives a bed the end itself silenced.
+        ambientPlay();
         endedRef.current?.(true);
       };
       audioRef.current = a;
@@ -825,6 +847,8 @@ export default function ListenButton({
     stopTtsWatchdog();
     setStatus("idle");
     beatListenComplete(bookSlug, chapterNum);
+    // Same chapter-end bed as the MP3 path: keep it playing.
+    ambientPlay();
     endedRef.current?.(true);
   };
   /** A start that never sounds (Dec 16, 2026 — Jeremiah 24/25 flag):
