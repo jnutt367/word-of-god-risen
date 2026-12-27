@@ -21,6 +21,7 @@ const NAV_SECTIONS = [
     items: [
       { href: "/parables", label: "Parables" },
       { href: "/shorts", label: "Shorts" },
+      { href: "/tv", label: "TV Hub" },
     ],
   },
   {
