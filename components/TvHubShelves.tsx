@@ -241,7 +241,7 @@ export default function TvHubShelves({
       const over = !!(e.target as Element | null)?.closest?.(CLICKABLE);
       document.body.classList.toggle("tv-over-clickable", over);
       el.style.opacity = over ? "1" : "0";
-      el.style.transform = `translate(${e.clientX - 15}px, ${e.clientY - 3}px) scale(${over ? 1 : 0.85})`;
+      el.style.transform = `translate(${e.clientX - 10}px, ${e.clientY - 2}px) scale(${over ? 1 : 0.85})`;
     };
     const hide = () => {
       if (fingerRef.current) fingerRef.current.style.opacity = "0";
@@ -252,9 +252,13 @@ export default function TvHubShelves({
     return () => { window.removeEventListener("mousemove", move); document.documentElement.removeEventListener("mouseleave", hide); hide(); };
   }, []);
   return (
-    <div className="tv-finger-cursor relative" data-tv-build="finger-clickable-only-2026-12-27">
+    <div className="tv-finger-cursor relative" data-tv-build="index-finger-pointer-2026-12-27">
       <div ref={fingerRef} aria-hidden="true" className="pointer-events-none fixed left-0 top-0 z-[9999] opacity-0 drop-shadow-[0_1px_3px_rgba(0,0,0,0.55)] transition-opacity duration-150 will-change-transform">
-        <svg data-cursor="single-pointing-finger" width="30" height="30" viewBox="0 0 44 44" fill="#ffffff" stroke="#1a2e22" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round"><path d="M18 26V7a4 4 0 0 1 8 0v15" /><path d="M14 24a4 4 0 0 1 8 0v-2h4a3.5 3.5 0 0 1 3.5 3.5V27a3.5 3.5 0 0 1 7 0v6a9 9 0 0 1-9 9h-2.5a9 9 0 0 1-7.2-3.6l-5-6.7A3.6 3.6 0 0 1 18 27.5V24z" /></svg>
+        {/* INDEX pointer, unmistakable (Jason, Dec 27): the tall
+            digit is the leftmost finger, thumb angled out to its
+            left, middle/ring/pinky curled as low bumps to the
+            right — never a lone center finger. */}
+        <svg data-cursor="index-finger-pointer" width="32" height="32" viewBox="0 0 44 44" fill="#ffffff" stroke="#1a2e22" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round"><path d="M11 20 V34 a6 6 0 0 0 6 6 h10 a7 7 0 0 0 7-7 V21" /><path d="M11.5 27 L5.2 20.8 a3.4 3.4 0 0 1 4.6-4.9 L14 20" /><path d="M11 22 V6.5 a3.5 3.5 0 0 1 7 0 V20" /><path d="M18 20 v-3.2 a3.4 3.4 0 0 1 6.8 0 V20" /><path d="M24.8 20 v-2.2 a3.1 3.1 0 0 1 6.2 0 V21" /><path d="M31 21 v-1 a2.7 2.7 0 0 1 5.4 0 v4" /></svg>
       </div>
       {hero && <TvHero cards={hero} />}
       <div data-shelves-over-hero-lower-third="true" className="relative z-40 px-4 pt-[60svh] sm:px-10 lg:px-16">

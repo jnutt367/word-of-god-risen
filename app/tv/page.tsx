@@ -38,6 +38,31 @@ const CHAPTERS: TvCard[] = [
   { href: "/", title: "Every Book & Chapter", note: "Read free, listen to Teddy, whole Bible" },
 ];
 
+/* Every widescreen book intro/overview still standing (Jason,
+   Dec 27, 2026): gathered here so he can audit each one on the
+   TV and rule which need rebuilding in canon like Genesis
+   (Genesis itself is scrapped/private, remake in canon). */
+const OVERVIEWS: TvCard[] = [
+  { videoId: "ss25lnDTJ4w", thumb: "/images/cover-exodus.jpg", title: "Exodus — Overview", note: "Widescreen intro · audit for rebuild" },
+  { videoId: "4vfVQcsGNcQ", thumb: "/images/cover-leviticus.jpg", title: "Leviticus — Overview", note: "Widescreen intro · audit for rebuild" },
+  { videoId: "fltORYK_p2w", thumb: "/images/cover-numbers.jpg", title: "Numbers — Overview", note: "Widescreen intro · audit for rebuild" },
+  { videoId: "YBff3QHEt78", thumb: "/images/cover-deuteronomy.jpg", title: "Deuteronomy — Overview", note: "Widescreen intro · audit for rebuild" },
+  { videoId: "ZQFSLZv5Wls", thumb: "/images/cover-joshua.jpg", title: "Joshua — Overview", note: "Widescreen intro · audit for rebuild" },
+  { videoId: "kOYy8iCfIJ4", thumb: "/images/cover-judges.jpg", title: "Judges — Overview", note: "Widescreen intro · audit for rebuild" },
+  { videoId: "0h1eoBeR4Jk", thumb: "/images/cover-ruth.jpg", title: "Ruth — Overview", note: "Widescreen intro · audit for rebuild" },
+  { videoId: "_UubBkTvWxA", thumb: "/images/cover-matthew-sermon.jpg", title: "Matthew — Overview", note: "Widescreen intro · audit for rebuild" },
+  { videoId: "QvfQA7chtJA", thumb: "/images/cover-mark-storm-v2.jpg", title: "Mark — Overview", note: "Widescreen intro · audit for rebuild" },
+  { videoId: "--URs_Ua24w", thumb: "/images/cover-luke-field.jpg", title: "Luke — Overview", note: "Widescreen intro · audit for rebuild" },
+  { videoId: "qdNbQKl_B8Q", thumb: "/images/cover-john-vineyard-v2.jpg", title: "John — Overview", note: "Widescreen intro · audit for rebuild" },
+  { videoId: "QCF-t91FnQE", thumb: "/images/cover-parables.jpg", title: "Parables — Why Jesus Spoke in Parables", note: "Widescreen intro · audit for rebuild" },
+  { videoId: "moyHe6xPBrY", thumb: "/images/cover-enoch-seven-v2.jpg", title: "1 Enoch — Reading Introduction", note: "Widescreen intro · audit for rebuild" },
+  { videoId: "8wQ72lt6so4", thumb: "/images/cover-acts-ascension.jpg", title: "Acts — Overview", note: "Widescreen intro · audit for rebuild" },
+  { videoId: "egkl73aftq4", thumb: "/images/cover-romans-dictation.jpg", title: "Romans — Overview", note: "Widescreen intro · audit for rebuild" },
+  { videoId: "xIfwzTDCMZs", thumb: "/images/cover-corinthians-1-table.jpg", title: "1 Corinthians — Overview", note: "Widescreen intro · audit for rebuild" },
+  { videoId: "7HpSEJkWI7Q", thumb: "/images/cover-corinthians-2-letter.jpg", title: "2 Corinthians — Overview", note: "Widescreen intro · audit for rebuild" },
+  { videoId: "9_RMky-_Uzk", thumb: "/images/cover-galatians-table.jpg", title: "Galatians — Overview", note: "Widescreen intro · audit for rebuild" },
+];
+
 const PRAISE: TvCard[] = [
   { videoId: "x2JBB-ytKiw", vertical: true, title: "Our God Is an Awesome God", note: "Praise & worship · Isaiah 40" },
   { videoId: "MD0fQRtrxI0", vertical: true, title: "Awesome God — Worship Verse", note: "Worship · a verse set big" },
@@ -74,6 +99,7 @@ export default function TvHubPage() {
         ]}
         shelves={[
           { heading: "Films", cards: FILMS },
+          { heading: "Book Overviews — Widescreen Intros", cards: OVERVIEWS },
           { heading: "Chapters — Read & Hear", cards: CHAPTERS },
           { heading: "Praise & Family", cards: PRAISE },
         ]}
