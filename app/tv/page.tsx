@@ -74,7 +74,29 @@ const PRAISE: TvCard[] = [
 
 export default function TvHubPage() {
   return (
-    <main data-tv-build="enoch-family-cards-2026-12-27" className="relative mx-auto max-w-[1920px] overflow-x-clip bg-[#0c1f16] pb-14">
+    <main data-tv-build="cosmic-enoch-heavens-2026-12-27" className="relative mx-auto max-w-[1920px] overflow-x-clip bg-[#04101f] pb-14">
+      {/* Cosmic heavens (Jason, Dec 27): what Enoch would see —
+          deep azure, stars, reverent gold light. Pure CSS, no
+          image weight on the Fire Stick; hero art rides above. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0"
+        style={{background:
+          "radial-gradient(1100px 520px at 82% 8%, rgba(212,175,55,.20), transparent 60%),"+
+          "radial-gradient(900px 620px at 8% 42%, rgba(38,110,190,.28), transparent 62%),"+
+          "radial-gradient(1000px 700px at 72% 88%, rgba(20,70,140,.30), transparent 65%),"+
+          "linear-gradient(180deg,#061a33 0%,#04101f 38%,#030b18 100%)"}} />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-90"
+        style={{backgroundImage:
+          "radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%),"+
+          "radial-gradient(1px 1px at 28% 64%, #ffe9a8 50%, transparent 51%),"+
+          "radial-gradient(2px 2px at 44% 26%, #fff 50%, transparent 51%),"+
+          "radial-gradient(1px 1px at 61% 78%, #cfe6ff 50%, transparent 51%),"+
+          "radial-gradient(1.5px 1.5px at 76% 34%, #fff 50%, transparent 51%),"+
+          "radial-gradient(1px 1px at 89% 58%, #ffe9a8 50%, transparent 51%),"+
+          "radial-gradient(1px 1px at 6% 86%, #cfe6ff 50%, transparent 51%),"+
+          "radial-gradient(2px 2px at 94% 12%, #fff 50%, transparent 51%),"+
+          "radial-gradient(1px 1px at 36% 92%, #fff 50%, transparent 51%),"+
+          "radial-gradient(1.5px 1.5px at 54% 52%, #ffe9a8 50%, transparent 51%)",
+          backgroundSize:"720px 720px,560px 560px,640px 640px,520px 520px,680px 680px,600px 600px,540px 540px,760px 760px,580px 580px,660px 660px"}} />
       {/* Slim streaming-service top bar — no website hero copy.
           The featured film is the first thing a family meets. */}
       <header className="absolute inset-x-0 top-0 z-30 flex items-center gap-3 bg-gradient-to-b from-black/70 to-transparent px-4 pb-10 pt-5 sm:px-10">

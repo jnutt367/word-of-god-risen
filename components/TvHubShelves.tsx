@@ -149,7 +149,7 @@ function TvHero({ cards }: { cards: TvCard[] }) {
         // eslint-disable-next-line @next/next/no-img-element
         <img key={c.title} src={c.heroThumb ?? c.thumb ?? `https://i.ytimg.com/vi/${c.videoId}/maxresdefault.jpg`} alt={i === index ? (c.thumbAlt ?? `${c.title} — featured film`) : ""} aria-hidden={i !== index} data-hero-art="clean-no-lettering" style={{ objectPosition: c.heroPos ?? "50% 50%" }} className={`absolute inset-0 h-full w-full object-cover brightness-[.78] saturate-[.95] transition-opacity duration-[1600ms] ease-in-out ${i === index ? "opacity-100" : "opacity-0"}`} />
       ))}
-      <div className="absolute inset-x-0 bottom-0 h-[38svh] bg-gradient-to-t from-[#0c1f16] via-[#0c1f16]/45 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-[38svh] bg-gradient-to-t from-[#04101f] via-[#04101f]/45 to-transparent" />
       <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/45 to-transparent" />
       <div key={card.title} className="absolute inset-x-0 top-[16svh] z-10 p-6 transition-opacity duration-700 sm:px-10 lg:px-16">
         <p className="text-sm font-bold uppercase tracking-[0.25em] text-gold-300">Featured film · Watch on your TV</p>
