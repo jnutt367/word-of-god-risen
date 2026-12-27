@@ -17,7 +17,8 @@ export const metadata: Metadata = {
    He does. Bookmark: word-of-god-risen.vercel.app/tv */
 
 const FILMS: TvCard[] = [
-  { videoId: "d69_gxK3K5A", vertical: true, thumbAlt: "Behold the Earth film art — Enoch lifts his hand toward the stars and moon over the green hills, teaching those seated before him, 1 Enoch 2–4", title: "Behold the Earth — 1 Enoch 2–4", note: "For the whole family" },
+  { videoId: "-Z8JhsXdHKs", thumbAlt: "Behold the Earth film art — Enoch in tree shade looking over sunlit hills, 1 Enoch 2–4", title: "Behold the Earth — 1 Enoch 2–4", note: "New clean series widescreen · Watch on your TV" },
+  { videoId: "rXzcTiryNhk", thumbAlt: "The Blessing of Enoch film art — light breaking over Mount Sinai, 1 Enoch 1:1–7", title: "The Blessing of Enoch — 1 Enoch 1", note: "New clean series widescreen · Watch on your TV" },
   { videoId: "z9pwCVw7Rf0", thumb: "/images/mark-1-film-thumb.webp", thumbAlt: "The film's thumbnail: Jesus baptized in the Jordan, the Spirit descending like a dove, beneath the title The Gospel of Mark 1", title: "The Gospel of Mark — Chapter 1", note: "Animated film · Teddy reads the whole chapter" },
   { videoId: "utdU-RAgEik", vertical: true, title: "The Angel's News — Luke 1", note: "Gabriel comes to Zacharias and Mary" },
   { videoId: "9S1TDO7kpGY", title: "The Wise Men — Matthew 2", note: "Widescreen · the young child in Bethlehem" },
