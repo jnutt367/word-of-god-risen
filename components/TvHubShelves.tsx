@@ -83,7 +83,7 @@ function TvCardItem({ card }: { card: TvCard }) {
     </>
   );
   const cls =
-    "relative flex h-full min-h-32 w-full cursor-pointer flex-col overflow-hidden rounded-xl bg-vineyard-900/90 text-left shadow-lg shadow-black/40 ring-1 ring-cream-100/10 transition duration-200 ease-out hover:z-10 hover:scale-[1.05] hover:shadow-2xl hover:shadow-black/60 hover:ring-2 hover:ring-gold-300 focus-visible:z-10 focus-visible:scale-[1.05] focus-visible:shadow-2xl focus-visible:shadow-black/60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300";
+    "relative flex h-full min-h-32 w-full cursor-pointer flex-col overflow-hidden rounded-xl bg-vineyard-900/90 text-left shadow-lg shadow-black/40 transition duration-200 ease-out hover:z-10 hover:scale-[1.05] hover:shadow-2xl hover:shadow-black/60 focus-visible:z-10 focus-visible:scale-[1.05] focus-visible:shadow-2xl focus-visible:shadow-black/60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300";
 
   if (card.videoId) {
     return (
@@ -143,14 +143,14 @@ function TvHero({ cards }: { cards: TvCard[] }) {
     <section onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)} className="relative h-[92svh] min-h-[560px] w-full overflow-hidden bg-vineyard-950">
       {cards.map((c, i) => (
         // eslint-disable-next-line @next/next/no-img-element
-        <img key={c.title} src={c.thumb ?? `https://i.ytimg.com/vi/${c.videoId}/maxresdefault.jpg`} alt={i === index ? (c.thumbAlt ?? `${c.title} — featured film`) : ""} aria-hidden={i !== index} className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-[1600ms] ease-in-out ${i === index ? "opacity-100" : "opacity-0"}`} />
+        <img key={c.title} src={c.thumb ?? `https://i.ytimg.com/vi/${c.videoId}/maxresdefault.jpg`} alt={i === index ? (c.thumbAlt ?? `${c.title} — featured film`) : ""} aria-hidden={i !== index} className={`absolute inset-0 h-full w-full scale-110 object-cover object-[72%_center] brightness-[.72] saturate-[.9] transition-opacity duration-[1600ms] ease-in-out ${i === index ? "opacity-100" : "opacity-0"}`} />
       ))}
       <div className="absolute inset-0 bg-gradient-to-t from-[#0c1f16] via-black/20 to-black/30" />
-      <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/20 to-transparent" />
-      <div key={card.title} className="absolute inset-x-0 bottom-[24svh] p-6 transition-opacity duration-700 sm:px-10 lg:px-16">
+      <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/45 to-transparent" />
+      <div key={card.title} className="absolute inset-x-0 bottom-[27svh] p-6 transition-opacity duration-700 sm:px-10 lg:px-16">
         <p className="text-sm font-bold uppercase tracking-[0.25em] text-gold-300">Featured film · Watch on your TV</p>
-        <h2 className="mt-3 max-w-3xl font-display text-4xl leading-[1.05] tracking-tight text-cream-100 drop-shadow-lg sm:text-6xl">{card.title}</h2>
-        <p className="mt-3 max-w-xl text-lg leading-relaxed text-cream-100/90">{card.note} · Plays here in the app, no searching YouTube.</p>
+        <h2 className="mt-3 max-w-2xl font-display text-4xl text-balance leading-[1.05] tracking-tight text-cream-100 drop-shadow-lg sm:text-6xl">{card.title}</h2>
+        <p className="mt-3 max-w-xl text-lg leading-relaxed text-cream-100/90">Plays here in the app — watch on your TV, no searching YouTube.</p>
         {card.videoId && <button type="button" onClick={choice.openChoice} aria-haspopup="dialog" aria-label={`Play here in the app — ${card.title}`} className="mt-6 cursor-pointer rounded-full bg-cream-100 px-9 py-4 text-xl font-bold tracking-tight text-vineyard-950 shadow-xl shadow-black/50 transition duration-200 hover:scale-105 hover:bg-gold-300 focus-visible:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">▶ Play</button>}
         <div className="mt-6 flex gap-2" aria-hidden="true">{cards.map((c,i)=><span key={c.title} className={`h-1.5 rounded-full transition-all ${i===index?"w-10 bg-gold-300":"w-4 bg-cream-100/40"}`} />)}</div>
       </div>
@@ -167,9 +167,9 @@ export default function TvHubShelves({
   hero?: TvCard[];
 }) {
   return (
-    <div className="[&_*]:cursor-[url(data:image/svg+xml;utf8,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%2748%27%20height=%2748%27%20viewBox=%270%200%2048%2048%27%3E%3Ctext%20y=%2738%27%20font-size=%2738%27%3E👆%3C/text%3E%3C/svg%3E)_24_4,pointer]">
+    <div className="tv-finger-cursor">
       {hero && <TvHero cards={hero} />}
-      <div className="relative z-20 -mt-[21svh] px-4 sm:px-10 lg:px-16">
+      <div className="relative z-20 -mt-[24svh] px-4 sm:px-10 lg:px-16">
       {shelves.map((shelf) => (
         <section key={shelf.heading} className="mt-8 first:mt-0">
           <div className="flex items-baseline gap-4">
@@ -182,7 +182,7 @@ export default function TvHubShelves({
           </div>
           {/* Edge peek is intentional: the next poster fades at the
               row edge, Netflix-style, inviting the remote right. */}
-          <div className="-mx-4 mt-5 flex snap-x items-stretch gap-5 overflow-x-auto px-4 py-4 [mask-image:linear-gradient(to_right,black_0,black_calc(100%-3.5rem),transparent_100%)] sm:-mx-6 sm:px-6">
+          <div className="-mx-4 mt-5 flex snap-x items-stretch gap-5 overflow-x-auto overflow-y-visible px-4 py-7 [scrollbar-width:none] sm:-mx-6 sm:px-6">
             {shelf.cards.map((c) => (
               <div
                 key={c.title}

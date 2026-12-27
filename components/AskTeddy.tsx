@@ -273,6 +273,7 @@ export default function AskTeddy() {
   const pathname = usePathname();
   const onHome = pathname === "/";
   const onReaderPage = pathname?.startsWith("/book/") ?? false;
+  const onTvHub = pathname === "/tv";
   const [open, setOpen] = useState(false);
   const openRef = useRef(false);
   const greetedRef = useRef(false);
@@ -513,7 +514,7 @@ export default function AskTeddy() {
      * left Teddy's bubble covering the bar's Music button whenever
      * the reading played (Dec 12, 2026). */
     <div
-      className={`pointer-events-none fixed right-5 z-50 flex flex-col items-end gap-3 ${
+      className={`pointer-events-none fixed right-5 z-50 flex flex-col items-end gap-3 ${onTvHub ? "hidden" : ""} ${
         onReaderPage ? "bottom-[18rem]" : "bottom-5"
       }`}
     >

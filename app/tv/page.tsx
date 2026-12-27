@@ -57,12 +57,12 @@ export default function TvHubPage() {
         <img
           src="/images/truvine-emblem-cleaned-transparent.png"
           alt="TruVINE emblem"
-          className="h-9 w-auto"
+          className="h-9 w-auto shrink-0 p-0.5"
         />
         <p className="text-lg font-bold uppercase tracking-[0.28em] text-cream-100">
           TruVINE <span className="text-gold-300">TV</span>
         </p>
-        <p className="ml-auto hidden text-sm italic text-sage-300 md:block">
+        <p className="ml-auto hidden max-w-[46vw] truncate text-right text-sm italic text-sage-300 lg:block">
           It&rsquo;s not because of what we did — it&rsquo;s because of what He does.
         </p>
       </header>
