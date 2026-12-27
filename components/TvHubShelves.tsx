@@ -31,6 +31,8 @@ export type TvCard = {
   thumbAlt?: string;
   /** Extra crop for art with baked-in bars (e.g. Genesis cover). */
   thumbClassName?: string;
+  /** Clean, text-free hero art (never a treated thumbnail). */
+  heroThumb?: string;
 };
 
 function TvCardItem({ card }: { card: TvCard }) {
@@ -140,14 +142,14 @@ function TvHero({ cards }: { cards: TvCard[] }) {
   }, [paused, cards.length]);
   const card = cards[index];
   return (
-    <section onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)} className="relative h-[92svh] min-h-[560px] w-full overflow-hidden bg-vineyard-950">
+    <section onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)} className="absolute inset-x-0 top-0 z-0 h-[100svh] min-h-[560px] w-full overflow-hidden bg-vineyard-950">
       {cards.map((c, i) => (
         // eslint-disable-next-line @next/next/no-img-element
-        <img key={c.title} src={c.thumb ?? `https://i.ytimg.com/vi/${c.videoId}/maxresdefault.jpg`} alt={i === index ? (c.thumbAlt ?? `${c.title} — featured film`) : ""} aria-hidden={i !== index} data-hero-art-crop="lower-right-no-emblem" className={`absolute inset-0 h-full w-full origin-[68%_82%] scale-[1.55] object-cover object-[68%_82%] brightness-[.72] saturate-[.9] transition-opacity duration-[1600ms] ease-in-out ${i === index ? "opacity-100" : "opacity-0"}`} />
+        <img key={c.title} src={c.heroThumb ?? c.thumb ?? `https://i.ytimg.com/vi/${c.videoId}/maxresdefault.jpg`} alt={i === index ? (c.thumbAlt ?? `${c.title} — featured film`) : ""} aria-hidden={i !== index} data-hero-art="clean-no-lettering" className={`absolute inset-0 h-full w-full object-cover object-center brightness-[.78] saturate-[.95] transition-opacity duration-[1600ms] ease-in-out ${i === index ? "opacity-100" : "opacity-0"}`} />
       ))}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0c1f16] via-black/20 to-black/30" />
+      <div className="absolute inset-x-0 bottom-0 h-[38svh] bg-gradient-to-t from-[#0c1f16] via-[#0c1f16]/45 to-transparent" />
       <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/45 to-transparent" />
-      <div key={card.title} className="absolute inset-x-0 bottom-[44svh] p-6 transition-opacity duration-700 sm:px-10 lg:px-16">
+      <div key={card.title} className="absolute inset-x-0 top-[16svh] z-10 p-6 transition-opacity duration-700 sm:px-10 lg:px-16">
         <p className="text-sm font-bold uppercase tracking-[0.25em] text-gold-300">Featured film · Watch on your TV</p>
         <h2 className="mt-3 max-w-2xl font-display text-4xl text-balance leading-[1.05] tracking-tight text-cream-100 drop-shadow-lg sm:text-6xl">{card.title}</h2>
         <p className="mt-3 max-w-xl text-lg leading-relaxed text-cream-100/90">Plays here in the app — watch on your TV, no searching YouTube.</p>
@@ -180,12 +182,12 @@ export default function TvHubShelves({
     return () => { window.removeEventListener("mousemove", move); document.documentElement.removeEventListener("mouseleave", hide); };
   }, []);
   return (
-    <div className="tv-finger-cursor">
-      <div ref={fingerRef} aria-hidden="true" className="pointer-events-none fixed left-0 top-0 z-[9999] opacity-0 drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)] will-change-transform">
+    <div className="tv-finger-cursor relative">
+      <div ref={fingerRef} aria-hidden="true" style={{ transform: "translate(52vw, 34vh)" }} className="pointer-events-none fixed left-0 top-0 z-[9999] opacity-100 drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)] will-change-transform">
         <svg data-cursor="single-pointing-finger" width="52" height="52" viewBox="0 0 44 44" fill="#fff7d6" stroke="#123" strokeWidth="2.5" strokeLinejoin="round"><path d="M18 26V7a4 4 0 0 1 8 0v15" /><rect x="14" y="22" width="23" height="19" rx="8" /><circle cx="29" cy="24" r="4" /><circle cx="35" cy="27" r="3.5" /><ellipse cx="13" cy="31" rx="5" ry="8" transform="rotate(-24 13 31)" /></svg>
       </div>
       {hero && <TvHero cards={hero} />}
-      <div data-shelves-overlap-hero="true" className="relative z-40 -mt-[34svh] bg-gradient-to-b from-transparent via-transparent to-[#0c1f16] px-4 pt-0 sm:px-10 lg:px-16">
+      <div data-shelves-over-hero-lower-third="true" className="relative z-40 px-4 pt-[60svh] sm:px-10 lg:px-16">
       {shelves.map((shelf) => (
         <section key={shelf.heading} className="relative mt-10 first:mt-0">
           <div className="flex items-baseline gap-4">
