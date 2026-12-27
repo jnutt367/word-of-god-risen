@@ -17,8 +17,8 @@ export const metadata: Metadata = {
    He does. Bookmark: word-of-god-risen.vercel.app/tv */
 
 const FILMS: TvCard[] = [
-  { videoId: "JD9W1_gy0Hw", title: "Behold the Earth — 1 Enoch 2–4", note: "Widescreen movie · for the whole family" },
-  { videoId: "z9pwCVw7Rf0", title: "The Gospel of Mark — Chapter 1", note: "Animated film · Teddy reads the whole chapter" },
+  { videoId: "JD9W1_gy0Hw", thumbAlt: "Behold the Earth film art — Enoch lifts his hand toward the stars and moon over the green hills, teaching those seated before him, 1 Enoch 2–4", title: "Behold the Earth — 1 Enoch 2–4", note: "Widescreen movie · for the whole family" },
+  { videoId: "z9pwCVw7Rf0", thumb: "/images/mark-1-film-thumb.webp", thumbAlt: "The film's thumbnail: Jesus baptized in the Jordan, the Spirit descending like a dove, beneath the title The Gospel of Mark 1", title: "The Gospel of Mark — Chapter 1", note: "Animated film · Teddy reads the whole chapter" },
   { videoId: "utdU-RAgEik", vertical: true, title: "The Angel's News — Luke 1", note: "Gabriel comes to Zacharias and Mary" },
   { videoId: "9S1TDO7kpGY", title: "The Wise Men — Matthew 2", note: "Widescreen · the young child in Bethlehem" },
   { videoId: "kzeQLqN9kIQ", vertical: true, title: "The Word Became Flesh — John 1", note: "In the beginning was the Word" },
@@ -27,13 +27,13 @@ const FILMS: TvCard[] = [
 ];
 
 const CHAPTERS: TvCard[] = [
-  { href: "/book/genesis/0", title: "Genesis 1", note: "In the beginning, God created" },
-  { href: "/book/psalms/0", title: "Psalm 1", note: "Blessed is the man" },
-  { href: "/book/john/0", title: "John 1", note: "The Word became flesh" },
-  { href: "/book/luke/0", title: "Luke 1", note: "The angel's news" },
-  { href: "/book/luke/1", title: "Luke 2", note: "The birth of Jesus" },
-  { href: "/book/enoch-1/0", title: "1 Enoch 1", note: "The blessing of Enoch" },
-  { href: "/book/enoch-1/1", title: "1 Enoch 2–4", note: "Behold the earth" },
+  { href: "/book/genesis/0", thumb: "/images/cover-genesis.jpg", title: "Genesis 1", note: "In the beginning, God created" },
+  { href: "/book/psalms/0", thumb: "/images/cover-psalms.jpg", title: "Psalm 1", note: "Blessed is the man" },
+  { href: "/book/john/0", thumb: "/images/cover-john-1.jpg", title: "John 1", note: "The Word became flesh" },
+  { href: "/book/luke/0", thumb: "/images/cover-luke-field.jpg", title: "Luke 1", note: "The angel's news" },
+  { href: "/book/luke/1", thumb: "/images/cover-luke-nativity.jpg", title: "Luke 2", note: "The birth of Jesus" },
+  { href: "/book/enoch-1/0", thumb: "/images/cover-enoch-1.jpg", title: "1 Enoch 1", note: "The blessing of Enoch" },
+  { href: "/book/enoch-1/1", thumb: "/images/cover-enoch-1.jpg", title: "1 Enoch 2–4", note: "Behold the earth" },
   { href: "/", title: "Every Book & Chapter", note: "Read free, listen to Teddy, whole Bible" },
 ];
 
@@ -48,7 +48,7 @@ const PRAISE: TvCard[] = [
 
 export default function TvHubPage() {
   return (
-    <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <main className="mx-auto max-w-[1600px] px-4 py-10 sm:px-6">
       <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gold-400">
         TruVINE · Word of God Risen
       </p>
@@ -59,7 +59,15 @@ export default function TvHubPage() {
         Films, chapters, and praise for the whole family on the big screen.
         It&rsquo;s not because of what we did — it&rsquo;s because of what He does.
       </p>
-      <p className="mt-5 max-w-3xl rounded-2xl border border-gold-500/30 bg-vineyard-900/80 p-5 text-lg leading-relaxed text-cream-100">
+      <TvHubShelves
+        hero={FILMS[0]}
+        shelves={[
+          { heading: "🎬 Films", cards: FILMS },
+          { heading: "📖 Chapters — read & hear", cards: CHAPTERS },
+          { heading: "🙌 Praise & family", cards: PRAISE },
+        ]}
+      />
+      <p className="mt-12 max-w-3xl rounded-2xl border border-gold-500/30 bg-vineyard-900/80 p-5 text-lg leading-relaxed text-cream-100">
         📺 <strong>Bookmark this page on your Fire Stick or Google TV</strong> —
         open the Silk or TV browser, go to{" "}
         <strong>word-of-god-risen.vercel.app/tv</strong>, and save it as a
@@ -67,13 +75,6 @@ export default function TvHubPage() {
         right here in the app. Use the remote arrows to move the gold
         ring, OK to play, Back to return.
       </p>
-      <TvHubShelves
-        shelves={[
-          { heading: "🎬 Films", cards: FILMS },
-          { heading: "📖 Chapters — read & hear", cards: CHAPTERS },
-          { heading: "🙌 Praise & family", cards: PRAISE },
-        ]}
-      />
     </main>
   );
 }
