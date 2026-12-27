@@ -237,7 +237,7 @@ declare global {
 
 export default function HouseSound() {
   const pathname = usePathname();
-  const suppressed = !!pathname?.startsWith("/pilgrims-road");
+  const suppressed = !!pathname?.startsWith("/pilgrims-road") || pathname?.startsWith("/tv");
   // Bed selection. (Reserved, per the ruling noted at TRIAL_BED:
   // the birth-chapter routes — /book/matthew/0, /book/matthew/1,
   // /book/luke/0, /book/luke/1 — get their Silent Night check HERE,

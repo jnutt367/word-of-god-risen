@@ -49,7 +49,7 @@ const PRAISE: TvCard[] = [
 
 export default function TvHubPage() {
   return (
-    <main className="relative mx-auto max-w-[1920px] overflow-x-clip pb-14">
+    <main data-tv-build="finger-overlap-2026-12-27" className="relative mx-auto max-w-[1920px] overflow-x-clip pb-14">
       {/* Slim streaming-service top bar — no website hero copy.
           The featured film is the first thing a family meets. */}
       <header className="absolute inset-x-0 top-0 z-30 flex items-center gap-3 bg-gradient-to-b from-black/70 to-transparent px-4 pb-10 pt-5 sm:px-10">
