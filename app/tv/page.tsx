@@ -18,9 +18,9 @@ export const metadata: Metadata = {
 
 const FILMS: TvCard[] = [
   { videoId: "-Z8JhsXdHKs", thumb: "/images/hero-behold-earth.jpg", thumbAlt: "Behold the Earth film art — Enoch in tree shade looking over sunlit hills, 1 Enoch 2–4", title: "Behold the Earth — 1 Enoch 2–4", note: "New clean series widescreen · Watch on your TV" },
-  { videoId: "rXzcTiryNhk", thumbAlt: "The Blessing of Enoch film art — light breaking over Mount Sinai, 1 Enoch 1:1–7", title: "The Blessing of Enoch — 1 Enoch 1", note: "New clean series widescreen · Watch on your TV" },
-  { videoId: "z9pwCVw7Rf0", thumb: "/images/mark-1-film-thumb.webp", thumbAlt: "The film's thumbnail: Jesus baptized in the Jordan, the Spirit descending like a dove, beneath the title The Gospel of Mark 1", title: "The Gospel of Mark — Chapter 1", note: "Animated film · Teddy reads the whole chapter" },
-  { videoId: "utdU-RAgEik", vertical: true, thumb: "/images/luke1-angels-news-card.jpg", thumbAlt: "I Am Gabriel — Luke 1 film art: Gabriel in white with blue light, head whole, before Zacharias in the temple, title across the frame", title: "The Angel's News — Luke 1", note: "Gabriel comes to Zacharias and Mary" },
+  { videoId: "rXzcTiryNhk", thumb: "/images/hero-enoch-angels.jpg", thumbAlt: "The Blessing of Enoch film art — Enoch with the seven angels in white with blue light, no lettering, 1 Enoch 1", title: "The Blessing of Enoch — 1 Enoch 1", note: "New clean series widescreen · Watch on your TV" },
+  { videoId: "z9pwCVw7Rf0", thumb: "/images/tv-mark1-clean.jpg", thumbAlt: "Jesus baptized in the Jordan, the Spirit descending like a dove, clean art with no lettering", title: "The Gospel of Mark — Chapter 1", note: "Animated film · Teddy reads the whole chapter" },
+  { videoId: "utdU-RAgEik", vertical: true, thumb: "/images/tv-angels-news-clean.jpg", thumbAlt: "Gabriel in white with blue light before Zacharias in the temple, clean art with no lettering", title: "The Angel's News — Luke 1", note: "Gabriel comes to Zacharias and Mary" },
   { videoId: "9S1TDO7kpGY", thumb: "/images/hero-matthew-wise-men.jpg", title: "The Wise Men — Matthew 2", note: "Widescreen · the young child in Bethlehem" },
   { videoId: "7hubg_lmhHs", thumb: "/images/hero-john-word.jpg", title: "The Word Became Flesh — John 1", note: "In the beginning was the Word · Widescreen" },
   { videoId: "LM-1LI_6loE", thumb: "/images/hero-romans-surrender.jpg", title: "A Living Sacrifice — Romans 12:1", note: "Widescreen · Jason's surrender prayer" },
@@ -31,7 +31,7 @@ const CHAPTERS: TvCard[] = [
   { href: "/book/genesis/0", thumb: "/images/tv-genesis.jpg", title: "Genesis 1", note: "In the beginning, God created" },
   { href: "/book/psalms/0", thumb: "/images/tv-psalms.jpg", title: "Psalm 1", note: "Blessed is the man" },
   { href: "/book/john/0", thumb: "/images/hero-john-word.jpg", title: "John 1", note: "The Word became flesh" },
-  { href: "/book/luke/0", thumb: "/images/luke1-angels-news-card.jpg", title: "Luke 1", note: "The angel's news" },
+  { href: "/book/luke/0", thumb: "/images/tv-angels-news-clean.jpg", title: "Luke 1", note: "The angel's news" },
   { href: "/book/luke/1", thumb: "/images/hero-luke-manger.jpg", title: "Luke 2", note: "The birth of Jesus" },
   { href: "/book/enoch-1/0", thumb: "/images/hero-enoch-angels.jpg", title: "1 Enoch 1", note: "The blessing of Enoch" },
   { href: "/book/enoch-1/1", thumb: "/images/hero-behold-earth.jpg", title: "1 Enoch 2–4", note: "Behold the earth" },
@@ -51,8 +51,8 @@ const OVERVIEWS: TvCard[] = [
   { videoId: "kOYy8iCfIJ4", thumb: "/images/tv-judges.jpg", title: "Judges — Overview", note: "Widescreen intro · audit for rebuild" },
   { videoId: "0h1eoBeR4Jk", thumb: "/images/tv-ruth.jpg", title: "Ruth — Overview", note: "Widescreen intro · audit for rebuild" },
   { videoId: "_UubBkTvWxA", thumb: "/images/hero-matthew-wise-men.jpg", title: "Matthew — Overview", note: "Widescreen intro · audit for rebuild" },
-  { videoId: "QvfQA7chtJA", thumb: "/images/mark-1-film-thumb.webp", title: "Mark — Overview", note: "Widescreen intro · audit for rebuild" },
-  { videoId: "--URs_Ua24w", thumb: "/images/luke1-angels-news-card.jpg", title: "Luke — Overview", note: "Widescreen intro · audit for rebuild" },
+  { videoId: "QvfQA7chtJA", thumb: "/images/cover-mark-storm-v2.jpg", title: "Mark — Overview", note: "Widescreen intro · audit for rebuild" },
+  { videoId: "--URs_Ua24w", thumb: "/images/hero-luke-manger.jpg", title: "Luke — Overview", note: "Widescreen intro · audit for rebuild" },
   { videoId: "qdNbQKl_B8Q", thumb: "/images/hero-john-word.jpg", title: "John — Overview", note: "Widescreen intro · audit for rebuild" },
   { videoId: "QCF-t91FnQE", thumb: "/images/cover-parables.jpg", title: "Parables — Why Jesus Spoke in Parables", note: "Widescreen intro · audit for rebuild" },
   { videoId: "moyHe6xPBrY", thumb: "/images/cover-enoch-seven-v2.jpg", title: "1 Enoch — Reading Introduction", note: "Widescreen intro · audit for rebuild" },
@@ -64,17 +64,17 @@ const OVERVIEWS: TvCard[] = [
 ];
 
 const PRAISE: TvCard[] = [
-  { videoId: "x2JBB-ytKiw", vertical: true, title: "Our God Is an Awesome God", note: "Praise & worship · Isaiah 40" },
-  { videoId: "MD0fQRtrxI0", vertical: true, title: "Awesome God — Worship Verse", note: "Worship · a verse set big" },
-  { videoId: "TtCQ2MT0W3E", vertical: true, title: "Bless the Lord, O My Soul", note: "Worship · Psalm 103" },
-  { videoId: "0TOe7t4biaQ", vertical: true, title: "He Is Worthy", note: "Worship the Lamb · Revelation 5:12" },
+  { videoId: "x2JBB-ytKiw", vertical: true, thumb: "/images/tv-awesome-god-clean.jpg", title: "Our God Is an Awesome God", note: "Praise & worship · Isaiah 40" },
+  { videoId: "MD0fQRtrxI0", vertical: true, thumb: "/images/tv-worship-verse-clean.jpg", title: "Awesome God — Worship Verse", note: "Worship · a verse set big" },
+  { videoId: "TtCQ2MT0W3E", vertical: true, thumb: "/images/tv-psalms.jpg", title: "Bless the Lord, O My Soul", note: "Worship · Psalm 103" },
+  { videoId: "0TOe7t4biaQ", vertical: true, thumb: "/images/cover-revelation-city.jpg", title: "He Is Worthy", note: "Worship the Lamb · Revelation 5:12" },
   { href: "/every-light", thumb: "/images/hero-behold-earth.jpg", title: "Every Light", note: "Where God's Word is being opened" },
   { externalHref: "https://www.youtube.com/@TruVINE365", thumb: "/images/hero-enoch-angels.jpg", title: "TruVINE on YouTube", note: "The whole channel, big screen" },
 ];
 
 export default function TvHubPage() {
   return (
-    <main data-tv-build="consistent-enoch-card-titles-2026-12-27" className="relative mx-auto max-w-[1920px] overflow-x-clip bg-[#04101f] pb-14">
+    <main data-tv-build="gold-titles-clean-art-2026-12-27" className="relative mx-auto max-w-[1920px] overflow-x-clip bg-[#04101f] pb-14">
       {/* Heavens Enoch saw (Jason, Dec 27): really good art
           depicting the heavens of his visions — no Enoch figure,
           no walking character. Fixed art behind the shelves with
