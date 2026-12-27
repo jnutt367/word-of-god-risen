@@ -52,6 +52,7 @@ export function loadYouTubeApi(): Promise<void> {
 interface YtPlayer {
   destroy: () => void;
   getIframe: () => HTMLIFrameElement;
+  playVideo?: () => void;
 }
 
 export default function WatchPlayer({
@@ -96,13 +97,35 @@ export default function WatchPlayer({
         width: "100%",
         height: "100%",
         videoId,
-        playerVars: { autoplay: autoplay ? 1 : 0, rel: 0, playsinline: 1 },
+        playerVars: {
+          autoplay: autoplay ? 1 : 0,
+          rel: 0,
+          playsinline: 1,
+          fs: 1,
+        },
         events: {
           onReady: (e: { target: YtPlayer }) => {
             // The API's iframe carries no title of its own; give
             // it the video's, so the player is named for everyone.
             try {
-              e.target.getIframe().title = title;
+              const iframe = e.target.getIframe();
+              iframe.title = title;
+              // Explicit pixel-filling size (Jason, Dec 27, 2026):
+              // width/height="100%" attributes alone left some TV
+              // browsers with an unsized/black pop-out player that
+              // only showed picture in fullscreen. Style it to
+              // fill its aspect-ratio host, and grant the
+              // permissions fullscreen/autoplay need.
+              iframe.style.display = "block";
+              iframe.style.width = "100%";
+              iframe.style.height = "100%";
+              iframe.style.border = "0";
+              iframe.setAttribute(
+                "allow",
+                "accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen"
+              );
+              iframe.setAttribute("allowfullscreen", "true");
+              if (autoplay) e.target.playVideo?.();
             } catch {
               /* a title is a kindness, never a reason to break */
             }
@@ -121,5 +144,5 @@ export default function WatchPlayer({
     };
   }, [videoId, title, autoplay]);
 
-  return <div ref={hostRef} className="h-full w-full" />;
+  return <div ref={hostRef} className="block h-full min-h-px w-full" />;
 }

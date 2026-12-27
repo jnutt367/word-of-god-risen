@@ -205,8 +205,8 @@ export function VideoChoiceModal({
         <div
           className={
             vertical
-              ? "mx-auto aspect-[9/16] w-[min(84vw,42dvh)] overflow-hidden rounded-xl bg-vineyard-950"
-              : "aspect-video w-full overflow-hidden rounded-xl bg-vineyard-950"
+              ? "mx-auto aspect-[9/16] w-[min(84vw,42dvh)] bg-black"
+              : "aspect-video w-full bg-black"
           }
         >
           {/* The player is WatchPlayer, not a plain iframe, so a

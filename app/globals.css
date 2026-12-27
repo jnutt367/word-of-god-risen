@@ -655,7 +655,7 @@ html.tv-mode select {
   cursor: pointer;
   transition: outline-color 90ms linear, background-color 90ms linear, filter 90ms linear;
 }
-html.tv-mode :focus,
+html.tv-mode :focus:not(.video-choice-dialog),
 html.tv-mode a[href]:hover,
 html.tv-mode button:not([disabled]):hover,
 html.tv-mode [role="button"]:hover,
@@ -694,6 +694,24 @@ html.tv-mode main button {
  * gold ring / hand pointer on Close and Open in YouTube. */
 html.tv-mode .video-choice-dialog {
   max-width: min(96vw, 150dvh);
+}
+/* Black-screen-with-audio fix (Jason, Dec 27, 2026): a CSS filter
+   on ANY ancestor of the cross-origin YouTube iframe makes TV
+   browsers (Fire Stick Silk) composite the video as black while
+   audio plays; fullscreen escapes the ancestor, so the picture
+   only appeared there. The dialog takes focus on open, and the
+   TV focus rule above brightens with filter — so the player and
+   everything wrapping it are explicitly filter-free, always. */
+.video-choice-dialog,
+.video-choice-dialog *,
+.video-choice-dialog iframe {
+  filter: none !important;
+}
+.video-choice-dialog iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 /* Lighten the load so weak TV browsers don't freeze: no
  * looping animation, blur, or heavy shadow work in TV mode. */
