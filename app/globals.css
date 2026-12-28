@@ -526,8 +526,18 @@ html.motion [data-header-enter] {
   animation-timing-function: linear;
   animation-iteration-count: infinite;
 }
+@keyframes vine-border-sway {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); }
+  to { transform: translate3d(0, 2px, 0) rotate(0.12deg); }
+}
+.vine-border-sway {
+  transform-origin: 50% 0;
+  animation: vine-border-sway 9s ease-in-out infinite alternate;
+  will-change: transform;
+}
 @media (prefers-reduced-motion: reduce) {
   .vine-mote { display: none; animation: none; }
+  .vine-border-sway { animation: none; }
 }
 
 /* Page transitions (Jason, Dec 15, 2026) — one motion language for
