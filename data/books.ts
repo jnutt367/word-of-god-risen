@@ -48,7 +48,7 @@ export const BOOKS: BookMeta[] = [
   { slug: 'joel', title: 'Joel', testament: 'old', description: 'Read Joel online — the day of the Lord and the promise of the Spirit', image: '/images/cover-joel.jpg', mood: 'warm', chapters: 3 },
   { slug: 'amos', title: 'Amos', testament: 'old', description: 'Read Amos online — the shepherd-prophet’s cry for justice', image: '/images/cover-amos.jpg', mood: 'warm', chapters: 9 },
   { slug: 'obadiah', title: 'Obadiah', testament: 'old', description: 'Read Obadiah online — judgment on Edom’s pride', image: '/images/cover-obadiah.jpg', mood: 'warm', chapters: 1 },
-  { slug: 'jonah', title: 'Jonah', testament: 'old', description: 'Read Jonah online — the reluctant prophet and the great fish', image: '/images/cover-jonah.jpg', mood: 'warm', chapters: 4 },
+  { slug: 'jonah', title: 'Jonah', testament: 'old', description: 'Read Jonah online — the reluctant prophet and the great fish', image: '/images/cover-jonah-canon-b2-2026-12-28.jpg', mood: 'warm', chapters: 4 },
   { slug: 'micah', title: 'Micah', testament: 'old', description: 'Read Micah online — do justice, love mercy, walk humbly with God', image: '/images/cover-micah.jpg', mood: 'warm', chapters: 7 },
   { slug: 'nahum', title: 'Nahum', testament: 'old', description: 'Read Nahum online — the fall of Nineveh foretold', image: '/images/cover-nahum.jpg', mood: 'warm', chapters: 3 },
   { slug: 'habakkuk', title: 'Habakkuk', testament: 'old', description: 'Read Habakkuk online — from questioning to rejoicing: the just shall live by faith', image: '/images/cover-habakkuk.jpg', mood: 'warm', chapters: 3 },
