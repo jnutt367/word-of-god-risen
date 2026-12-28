@@ -90,7 +90,10 @@ const SLIDES: { desktop: string; mobile: string; mobilePos?: string }[] = [
   { desktop: "/images/hero-cycle/slide-05-desktop.jpg", mobile: "/images/hero-cycle/slide-05-mobile-native.jpg" },
   { desktop: "/images/hero-cycle/slide-06-desktop.jpg", mobile: "/images/hero-cycle/slide-06-mobile-native.jpg" },
   { desktop: "/images/hero-cycle/slide-07-desktop.jpg", mobile: "/images/hero-cycle/slide-07-mobile-native.jpg" },
-  { desktop: "/images/hero-cycle/slide-08-desktop.jpg", mobile: "/images/hero-cycle/slide-08-mobile-native.jpg" },
+  // Jason, Dec 28, 2026: the family-in-the-field picture is out;
+  // the heavens stand in its place — azure clouds and light, no
+  // people, no angels, no text.
+  { desktop: "/images/hero-cycle/slide-heavens-desktop-2026-12-28.jpg", mobile: "/images/hero-cycle/slide-heavens-mobile-2026-12-28.jpg" },
   // The eighth picture is the vineyard-crosses hero itself,
   // served from its own long-standing files — no copy, no
   // re-encode.
@@ -220,7 +223,9 @@ export default function HeroCycle() {
                 ? "The empty tomb at sunrise — the stone rolled away, warm light shining from the open doorway"
                 : i === 1
                   ? "The angel at the tomb at dawn — seated on the stone rolled away from the empty tomb, his face turned away"
-                  : ""
+                  : i === 6
+                    ? "The heavens in azure and gold — clouds, stars, and radiant light over distant mountains"
+                    : ""
             }
             fill
             preload={i === 0}
