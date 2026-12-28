@@ -17,6 +17,16 @@ const nextConfig: NextConfig = {
         destination: "/characters/:slug",
         permanent: true,
       },
+      // TruVINE TV short address (Jason, Dec 28, 2026): the root of
+      // truvinetv.vercel.app lands straight on the TV hub, so families
+      // never type the awkward truvinetv.vercel.app/tv. Host-scoped:
+      // every other address keeps its root exactly as before.
+      {
+        source: "/",
+        has: [{ type: "host", value: "truvinetv.vercel.app" }],
+        destination: "/tv",
+        permanent: false,
+      },
     ];
   },
   // Walk the Farm (Gather the Flock) is a self-contained static page
