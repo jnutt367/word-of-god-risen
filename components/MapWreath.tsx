@@ -3,6 +3,26 @@
 import type { CSSProperties } from "react";
 
 /**
+ * THE VINE WREATH (Dec 28, 2026 — Jason: "replace the wreath
+ * with something that looks like the Vine on the top as a
+ * wreath"). The Christmas pine ring below is retired from
+ * this seat; the map now wears a grapevine wreath in the
+ * TruVINE realistic illustrated border style (deep-green
+ * veined leaves, brown-gold woody stems, curling tendrils,
+ * small purple grape clusters, warm gold rim light — no
+ * pine, berries, pinecones, or lights), one generation
+ * matted to true transparency and radial-warped to the
+ * EXACT geometry measured below (1080 frame, inner body
+ * r ≈ 390–400, outer fade by r ≈ 528, hard-cleared inside
+ * r 378 and outside r 538), so every seat, clearance, and
+ * no-land-covered proof in this file stands unchanged.
+ * Asset: public/images/map-vine-wreath-ring-2026-12-28.webp;
+ * source + previews in ~/workspace/truvine-shorts/brand/
+ * vine-wreath-2026-12-28/. Decorative: aria-hidden, alt="",
+ * pointer-events-none, still (reduced-motion has nothing
+ * to still). The pine history follows for the record and
+ * for next Christmas.
+ *
  * THE MAP WREATH — THE REAL-PINE WREATH (Dec 15, 2026 —
  * Jason, on the Page profile wreath he had just crowned:
  * "can you make the same style on the Garland on the app
@@ -375,9 +395,9 @@ export default function MapWreath() {
       className="pointer-events-none absolute select-none"
       style={{ left: "-17.08%", top: "-17.08%", width: "134.16%" } as CSSProperties}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element -- the crowned wreath is one graded photographic still; the image optimizer would recompress its needles and lights */}
+      {/* eslint-disable-next-line @next/next/no-img-element -- the vine wreath is one graded photographic still; the image optimizer would recompress its leaves and tendrils */}
       <img
-        src="/images/map-wreath-photo-ring-round-transparent-2026-12-15.webp"
+        src="/images/map-vine-wreath-ring-2026-12-28.webp"
         alt=""
         aria-hidden="true"
         draggable={false}
