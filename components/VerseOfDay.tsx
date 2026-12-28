@@ -13,7 +13,9 @@ import { dailyVerse, type DailyVerse } from "@/lib/daily-verses";
  * calendar date (see lib/daily-verses), so every visitor sees the same
  * verse on the same day — no randomness, no external fetch.
  *
- * The whole card is a door: tapping it opens that verse's chapter.
+ * The whole card is a door: tapping it opens the Verse of the Day
+ * page (phase one, Dec 28, 2026), where the verse opens into its
+ * whole chapter — heard or read — with share and pin doors.
  *
  * The card also RESERVES its settled height from first paint (the
  * min-heights on the section below). The shell that paints first is
@@ -87,8 +89,8 @@ export default function VerseOfDay() {
 
       {verse ? (
         <Link
-          href={verse.href}
-          aria-label={`Verse of the day, ${verse.ref}. Read ${verse.book} chapter ${verse.chapter}.`}
+          href="/verse-of-the-day"
+          aria-label={`Verse of the day, ${verse.ref}. Open today's verse page to hear or read ${verse.book} chapter ${verse.chapter}.`}
           className="relative my-auto block px-6 py-8 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gold-300 sm:px-10 sm:py-10"
         >
           <Image
@@ -108,7 +110,7 @@ export default function VerseOfDay() {
             {verse.ref}
           </p>
           <p className="mt-5 text-xs font-medium uppercase tracking-[0.16em] text-cream-100/70">
-            Read {verse.book} {verse.chapter}{" "}
+            Open today&rsquo;s verse{" "}
             <span aria-hidden="true">&rarr;</span>
           </p>
         </Link>

@@ -352,3 +352,49 @@ export function dailyVerse(d: Date): { verse: DailyVerse; background: string } {
   const i = ((n % DAILY_VERSES.length) + DAILY_VERSES.length) % DAILY_VERSES.length;
   return { verse: DAILY_VERSES[i], background: BACKGROUNDS[i % BACKGROUNDS.length] };
 }
+
+/** "2026-12-28" for a calendar date's local components. */
+export function dateKey(d: Date): string {
+  const p = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+}
+
+/** Parse a strict YYYY-MM-DD key, or null when it is not a real date. */
+export function parseDateKey(key: string | undefined): Date | null {
+  if (!key || !/^\d{4}-\d{2}-\d{2}$/.test(key)) return null;
+  const [y, m, d] = key.split("-").map(Number);
+  const date = new Date(y, m - 1, d);
+  return dateKey(date) === key ? date : null;
+}
+
+/** Shift a YYYY-MM-DD key by whole days (yesterday / tomorrow doors). */
+export function shiftDateKey(key: string, days: number): string {
+  const date = parseDateKey(key) ?? new Date();
+  date.setDate(date.getDate() + days);
+  return dateKey(date);
+}
+
+/** Today's key in Jason's home timezone, so the page's "today" is the
+ * family's today wherever the server happens to sit. */
+export function todayKeyEastern(now: Date = new Date()): string {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/New_York",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(now);
+  const get = (t: string) => parts.find((p) => p.type === t)?.value ?? "";
+  return `${get("year")}-${get("month")}-${get("day")}`;
+}
+
+/** Plain-words date for the page hero, e.g. "Monday, December 28, 2026". */
+export function plainDate(key: string): string {
+  const date = parseDateKey(key);
+  if (!date) return key;
+  return date.toLocaleDateString("en-US", {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
+}
