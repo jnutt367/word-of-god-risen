@@ -512,69 +512,22 @@ html.motion [data-header-enter] {
   }
 }
 
-/* The Christmas dressing's two motions (Jason, Dec 9, 2026 —
- * "All three — section ready too"): the hero's gentle snowfall
- * and the garland bulbs' soft twinkle, drawn by
- * components/ChristmasDressing.tsx. Only transform and opacity
- * ever move. For readers who prefer reduced motion there is no
- * snowfall at all — the flakes are simply not shown — and the
- * bulbs rest lit, untwinkling, exactly as the house's other
- * lights rest. */
-@keyframes xmas-snow-fall {
-  from {
-    transform: translate3d(0, -3vh, 0);
-  }
-  to {
-    transform: translate3d(var(--xmas-sway, 12px), 108vh, 0);
-  }
+/* Year-round hero dressing (Jason, Dec 28, 2026): golden light
+ * motes drifting slowly upward over the hero, drawn by
+ * components/VineDressing.tsx, replacing the Christmas snowfall;
+ * the vine border rests still. Only transform and opacity move.
+ * Reduced motion: motes are not shown at all. */
+@keyframes vine-mote-rise {
+  from { transform: translate3d(0, 4vh, 0); }
+  to { transform: translate3d(var(--vine-sway, 16px), -108vh, 0); }
 }
-.xmas-flake {
-  animation-name: xmas-snow-fall;
+.vine-mote {
+  animation-name: vine-mote-rise;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
-}
-/* The true crystals (Jason, Dec 10, 2026 — "make the snow actual
- * flakes too"): the few large drawn snowflakes drift slower than
- * the small flakes and turn gently as they fall — the turn is
- * part of the same transform, so still only transform and opacity
- * ever move. */
-@keyframes xmas-snow-fall-big {
-  from {
-    transform: translate3d(0, -6vh, 0) rotate(0deg);
-  }
-  to {
-    transform: translate3d(var(--xmas-sway, 40px), 108vh, 0)
-      rotate(var(--xmas-spin, 180deg));
-  }
-}
-.xmas-flake-big {
-  animation-name: xmas-snow-fall-big;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-}
-@keyframes xmas-twinkle {
-  from {
-    opacity: 0.55;
-  }
-  to {
-    opacity: 1;
-  }
-}
-.xmas-bulb {
-  animation: xmas-twinkle 2.8s ease-in-out infinite alternate;
 }
 @media (prefers-reduced-motion: reduce) {
-  .xmas-flake {
-    display: none;
-    animation: none;
-  }
-  .xmas-flake-big {
-    display: none;
-    animation: none;
-  }
-  .xmas-bulb {
-    animation: none;
-  }
+  .vine-mote { display: none; animation: none; }
 }
 
 /* Page transitions (Jason, Dec 15, 2026) — one motion language for

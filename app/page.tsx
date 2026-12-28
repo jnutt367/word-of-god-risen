@@ -23,7 +23,7 @@ import PilgrimsRoadCard from "@/components/PilgrimsRoadCard";
 import ArrowTour from "@/components/ArrowTour";
 import EarthMapDoor from "@/components/EarthMapDoor";
 import ChristmasBanner from "@/components/ChristmasBanner";
-import ChristmasDressing from "@/components/ChristmasDressing";
+import VineDressing from "@/components/VineDressing";
 import ChristmasSection from "@/components/ChristmasSection";
 import PromiseFeature from "@/components/PromiseFeature";
 import BibleMonthCarousel from "@/components/BibleMonthCarousel";
@@ -66,16 +66,11 @@ export default function Home() {
           screen and the film begins beneath it. Below md nothing
           changes: the phone layout stands exactly as graded. */}
       <section className="relative overflow-hidden md:flex md:min-h-[calc(100svh_-_65px)] md:flex-col">
-        {/* The hero's Christmas dressing (Jason, Dec 9, 2026):
-            a garland swag along the hero's top edge and a gentle
-            snowfall over the hero only, drawn by
-            components/ChristmasDressing.tsx. It is a
-            pointer-events-none layer resting over the picture —
-            the cycle, the scrim, the headline, the bubbles and
-            every door work exactly as before, and nothing outside
-            this section wears it. Under reduced motion the snow
-            is not shown and the bulbs rest lit. */}
-        <ChristmasDressing />
+        {/* Year-round hero dressing (Jason, Dec 28, 2026):
+            golden light motes rising and a subtle vine border,
+            drawn by components/VineDressing.tsx. Decorative,
+            pointer-events-none; reduced motion stills it. */}
+        <VineDressing />
         {/* data-hero-enter: the motion layer's one-time load-in
             fade for the picture only (see app/globals.css). It
             wraps the cycle + scrim and nothing else — the
