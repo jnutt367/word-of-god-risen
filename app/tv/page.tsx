@@ -80,7 +80,7 @@ const PRAISE: TvCard[] = [
 
 export default function TvHubPage() {
   return (
-    <main data-tv-build="tv-library-continue-countdown-search-details-favorites-2026-12-28" className="relative mx-auto max-w-[1920px] overflow-x-clip bg-[#04101f] pb-14">
+    <main data-tv-build="tv-remote-fast-forward-rewind-seek-2026-12-28" className="relative mx-auto max-w-[1920px] overflow-x-clip bg-[#04101f] pb-14">
       {/* Heavens Enoch saw (Jason, Dec 27): really good art
           depicting the heavens of his visions — no Enoch figure,
           no walking character. Fixed art behind the shelves with

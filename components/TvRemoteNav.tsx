@@ -268,6 +268,11 @@ export default function TvRemoteNav() {
         });
         return;
       }
+      /* While a film stands open with our seek controls
+       * (Jason, Dec 28, 2026 — fast forward on the TV app),
+       * the player owns the remote's media keys; the ambient
+       * bed behind it must never be what ⏩ seeks. */
+      if (document.querySelector("[data-tv-seek-controls]")) return;
       if (
         ["MediaPlayPause", "MediaPlay", "MediaPause"].includes(e.key)
       ) {
@@ -320,7 +325,7 @@ export default function TvRemoteNav() {
       role="status"
       className="fixed bottom-6 left-1/2 z-[90] -translate-x-1/2 rounded-full border border-gold-400/60 bg-vineyard-900/95 px-6 py-3 text-lg font-semibold text-cream-100 shadow-2xl"
     >
-      📺 Remote: arrows move · OK selects · Back returns
+      📺 Remote: arrows move · OK selects · ⏪ ⏩ seek · Back returns
     </div>
   );
 }

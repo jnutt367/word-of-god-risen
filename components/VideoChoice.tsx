@@ -260,7 +260,7 @@ export function VideoChoiceModal({
               watch here can be counted — its PLAYING fire stands
               behind the tap's beat as a backstop. Full-screen rides
               the player's own controls. */}
-          <WatchPlayer key={current.videoId} videoId={current.videoId} title={current.title} startSeconds={current.videoId === videoId ? startSeconds : undefined} onProgress={onProgress ? (pos, dur) => onProgress(current.videoId, pos, dur) : undefined} onEnded={() => { onEnded?.(current.videoId); if (endCard && current.videoId !== endCard.videoId) { setEnded(true); setCountdown(10); } }} />
+          <WatchPlayer seekControls key={current.videoId} videoId={current.videoId} title={current.title} startSeconds={current.videoId === videoId ? startSeconds : undefined} onProgress={onProgress ? (pos, dur) => onProgress(current.videoId, pos, dur) : undefined} onEnded={() => { onEnded?.(current.videoId); if (endCard && current.videoId !== endCard.videoId) { setEnded(true); setCountdown(10); } }} />
           {ended && endCard && current.videoId !== endCard.videoId && (
             <div data-tv-end-card="next-in-series" className="absolute inset-0 z-20 flex items-center justify-center bg-black/75 p-4">
               <div className="w-full max-w-md overflow-hidden rounded-xl bg-vineyard-900 shadow-2xl ring-1 ring-gold-300/40">

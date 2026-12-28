@@ -17,9 +17,13 @@ const ytPlayers: any[] = [];
     opts: any; iframe = document.createElement("iframe");
     constructor(_el: HTMLElement, opts: any) { this.opts = opts; ytPlayers.push(this); opts.events?.onReady?.({ target: this }); }
     getIframe() { return this.iframe; }
-    playVideo() {}
+    time = 95; state = 1; seekedTo: number | null = null;
+    playVideo() { this.state = 1; }
+    pauseVideo() { this.state = 2; }
+    seekTo(t: number) { this.seekedTo = t; this.time = t; }
+    getPlayerState() { return this.state; }
     destroy() {}
-    getCurrentTime() { return 95; }
+    getCurrentTime() { return this.time; }
     getDuration() { return 300; }
   },
 };
@@ -109,6 +113,42 @@ async function main() {
   await act(async () => { await new Promise((r) => setTimeout(r, 0)); });
   const player = [...ytPlayers].reverse().find((p) => p.opts.videoId === "rXzcTiryNhk");
   check("resume start second passed to player", player?.opts.playerVars?.start === 95);
+  // Remote transport (Jason, Dec 28, 2026): fast forward /
+  // rewind buttons, seek bar, and the remote's media keys.
+  check("seek controls stand in the hero player",
+    !!hub.host.querySelector('[data-tv-seek-controls="true"]') &&
+    !!hub.host.querySelector('button[data-tv-seek-forward="true"]') &&
+    !!hub.host.querySelector('button[data-tv-seek-back="true"]') &&
+    !!hub.host.querySelector('input[data-tv-seek-bar="true"]'));
+  const ff = hub.host.querySelector('button[data-tv-seek-forward="true"]') as HTMLButtonElement;
+  const rw = hub.host.querySelector('button[data-tv-seek-back="true"]') as HTMLButtonElement;
+  await act(async () => ff.click());
+  check("fast forward seeks +15s", player?.seekedTo === 110);
+  await act(async () => ff.click());
+  check("repeated fast forward accumulates", player?.seekedTo === 125);
+  await act(async () => rw.click());
+  check("rewind seeks -15s", player?.seekedTo === 110);
+  await act(async () => {
+    document.dispatchEvent(new window.KeyboardEvent("keydown", { key: "MediaFastForward", bubbles: true }));
+  });
+  check("remote MediaFastForward key seeks", player?.seekedTo === 125);
+  await act(async () => {
+    document.dispatchEvent(new window.KeyboardEvent("keydown", { key: "MediaRewind", bubbles: true }));
+  });
+  check("remote MediaRewind key seeks back", player?.seekedTo === 110);
+  const bar = hub.host.querySelector('input[data-tv-seek-bar="true"]') as HTMLInputElement;
+  await setInput(bar, "200");
+  check("seek bar scrubs to the chosen second", player?.seekedTo === 200);
+  const playBtn = hub.host.querySelector('button[data-tv-seek-play="true"]') as HTMLButtonElement;
+  await act(async () => playBtn.click());
+  check("pause button pauses the film", player?.state === 2);
+  await act(async () => {
+    document.dispatchEvent(new window.KeyboardEvent("keydown", { key: "MediaPlayPause", bubbles: true }));
+  });
+  check("remote MediaPlayPause resumes", player?.state === 1);
+  const { seekTarget, SEEK_STEP_SECONDS } = await import("../components/WatchPlayer");
+  check("seek clamps at start and near end",
+    SEEK_STEP_SECONDS === 15 && seekTarget(5, -15, 300) === 0 && seekTarget(295, 15, 300) === 299);
   await act(async () => player?.opts.events?.onStateChange?.({ data: 0 }));
   const countdown = hub.host.querySelector('[data-tv-end-card-countdown="true"]');
   check("end card countdown stands", !!countdown && !!countdown.textContent?.includes("Playing next in 10"));

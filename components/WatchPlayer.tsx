@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { formatClock } from "@/lib/tv-library";
 import { beatWatch } from "@/lib/heartbeat";
 
 /**
@@ -53,8 +54,22 @@ interface YtPlayer {
   destroy: () => void;
   getIframe: () => HTMLIFrameElement;
   playVideo?: () => void;
+  pauseVideo?: () => void;
+  seekTo?: (seconds: number, allowSeekAhead: boolean) => void;
   getCurrentTime?: () => number;
   getDuration?: () => number;
+  getPlayerState?: () => number;
+}
+
+/** One press of the remote's rewind / fast-forward (Jason,
+ *  Dec 28, 2026: "there's no way to fast forward on the TV
+ *  app"). Repeated presses accumulate from the pending target,
+ *  so three quick presses really move 45 seconds even while
+ *  the player is still buffering to the first one. */
+export const SEEK_STEP_SECONDS = 15;
+export function seekTarget(current: number, delta: number, duration: number): number {
+  const max = duration > 0 ? Math.max(0, duration - 1) : Number.POSITIVE_INFINITY;
+  return Math.min(max, Math.max(0, current + delta));
 }
 
 export default function WatchPlayer({
@@ -64,6 +79,7 @@ export default function WatchPlayer({
   onEnded,
   startSeconds,
   onProgress,
+  seekControls = false,
 }: {
   videoId: string;
   title: string;
@@ -78,6 +94,14 @@ export default function WatchPlayer({
    *  Parables films) wait for their own tap, as they always have. */
   autoplay?: boolean;
   onEnded?: () => void;
+  /** TruVINE TV transport (Jason, Dec 28, 2026): visible
+   *  rewind / play-pause / fast-forward buttons and a seek bar
+   *  the D-pad can land on, plus the remote's own media keys
+   *  (MediaFastForward / MediaRewind / MediaPlayPause — the
+   *  Fire TV remote's ⏩ ⏪ ⏯ buttons). The YouTube iframe keeps
+   *  its own controls too; these are OURS, in the parent page,
+   *  so the remote can always reach them. */
+  seekControls?: boolean;
 }) {
   const hostRef = useRef<HTMLDivElement>(null);
   const endedRef = useRef(onEnded);
@@ -88,6 +112,93 @@ export default function WatchPlayer({
   useEffect(() => {
     progressRef.current = onProgress;
   }, [onProgress]);
+  const playerRef = useRef<YtPlayer | null>(null);
+  const [position, setPosition] = useState(startSeconds ?? 0);
+  const [duration, setDuration] = useState(0);
+  const [playing, setPlaying] = useState(autoplay);
+  const [ended, setEnded] = useState(false);
+  const [feedback, setFeedback] = useState<string | null>(null);
+  const pendingRef = useRef<{ target: number; at: number } | null>(null);
+  const feedbackTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const playBtnRef = useRef<HTMLButtonElement | null>(null);
+
+  const showFeedback = useCallback((text: string) => {
+    setFeedback(text);
+    if (feedbackTimer.current) clearTimeout(feedbackTimer.current);
+    feedbackTimer.current = setTimeout(() => setFeedback(null), 2200);
+  }, []);
+
+  const seekTo = useCallback((target: number, label?: string) => {
+    const player = playerRef.current;
+    if (!player?.seekTo) return;
+    const dur = player.getDuration?.() ?? 0;
+    const clamped = seekTarget(target, 0, dur);
+    pendingRef.current = { target: clamped, at: Date.now() };
+    try { player.seekTo(clamped, true); } catch { return; }
+    setPosition(clamped);
+    if (dur > 0) { setDuration(dur); progressRef.current?.(clamped, dur); }
+    showFeedback(label ?? formatClock(clamped));
+  }, [showFeedback]);
+
+  const seekBy = useCallback((delta: number) => {
+    const player = playerRef.current;
+    if (!player?.seekTo) return;
+    const pending = pendingRef.current;
+    const base = pending && Date.now() - pending.at < 3000
+      ? pending.target
+      : (player.getCurrentTime?.() ?? position);
+    const dur = player.getDuration?.() ?? duration;
+    const target = seekTarget(base, delta, dur);
+    seekTo(target, `${delta > 0 ? "⏩" : "⏪"} ${delta > 0 ? "+" : "−"}${Math.abs(delta)}s · ${formatClock(target)}`);
+  }, [duration, position, seekTo]);
+
+  const togglePlay = useCallback(() => {
+    const player = playerRef.current;
+    if (!player) return;
+    const state = player.getPlayerState?.();
+    if (state === 1 || (state === undefined && playing)) {
+      player.pauseVideo?.(); setPlaying(false); showFeedback("⏸ Paused");
+    } else {
+      player.playVideo?.(); setPlaying(true); showFeedback("▶ Playing");
+    }
+  }, [playing, showFeedback]);
+
+  /* The remote's media keys + keyboard transport, while this
+   * player stands open. Capture phase, so the hub's spatial
+   * nav never also moves the gold ring on the same press;
+   * TvRemoteNav likewise leaves media keys to us when seek
+   * controls are on screen. Arrows stay spatial (they move
+   * between Rewind / Play / Forward / the seek bar), except
+   * on the seek bar itself, where Left/Right scrub natively. */
+  useEffect(() => {
+    if (!seekControls || ended) return;
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const typing = !!target && (target.tagName === "TEXTAREA" || target.isContentEditable ||
+        (target.tagName === "INPUT" && (target as HTMLInputElement).type !== "range"));
+      if (typing) return;
+      if (e.key === "MediaFastForward" || e.key === "l" || e.key === ".") {
+        e.preventDefault(); e.stopPropagation(); seekBy(SEEK_STEP_SECONDS);
+      } else if (e.key === "MediaRewind" || e.key === "j" || e.key === ",") {
+        e.preventDefault(); e.stopPropagation(); seekBy(-SEEK_STEP_SECONDS);
+      } else if (["MediaPlayPause", "MediaPlay", "MediaPause"].includes(e.key)) {
+        e.preventDefault(); e.stopPropagation(); togglePlay();
+      }
+    };
+    document.addEventListener("keydown", onKey, true);
+    return () => document.removeEventListener("keydown", onKey, true);
+  }, [seekControls, ended, seekBy, togglePlay]);
+
+  /* Land the gold ring on Play/Pause when the film opens on a
+   * TV, so Left/Right reach Rewind/Fast-forward at once and OK
+   * pauses. Phones keep their focus where it was. */
+  useEffect(() => {
+    if (!seekControls) return;
+    if (document.documentElement.classList.contains("tv-mode")) {
+      const t = setTimeout(() => playBtnRef.current?.focus({ preventScroll: true }), 60);
+      return () => clearTimeout(t);
+    }
+  }, [seekControls, videoId]);
 
   useEffect(() => {
     let player: YtPlayer | null = null;
@@ -100,6 +211,15 @@ export default function WatchPlayer({
         const dur = player?.getDuration?.();
         if (typeof pos === "number" && typeof dur === "number" && dur > 0) {
           progressRef.current?.(pos, dur);
+          if (seekControls) {
+            // Don't fight a just-pressed seek: the pending
+            // target stands until the player catches up.
+            const pending = pendingRef.current;
+            if (!pending || Date.now() - pending.at > 3000 || Math.abs(pos - pending.target) < 2) {
+              setPosition(pos);
+            }
+            setDuration(dur);
+          }
         }
       } catch { /* progress is a kindness, never a break */ }
     };
@@ -132,6 +252,11 @@ export default function WatchPlayer({
         },
         events: {
           onReady: (e: { target: YtPlayer }) => {
+            playerRef.current = e.target;
+            reportProgress();
+            if (seekControls && !progressTimer) {
+              progressTimer = setInterval(reportProgress, 500);
+            }
             // The API's iframe carries no title of its own; give
             // it the video's, so the player is named for everyone.
             try {
@@ -158,11 +283,16 @@ export default function WatchPlayer({
             }
           },
           onStateChange: (e: { data: number }) => {
+            if (seekControls) {
+              if (e.data === w.YT.PlayerState.PLAYING) { setPlaying(true); setEnded(false); }
+              if (e.data === 2) setPlaying(false);
+              if (e.data === w.YT.PlayerState.ENDED) { setPlaying(false); setEnded(true); }
+            }
             if (e.data === w.YT.PlayerState.PLAYING) {
               beatWatch(videoId);
               reportProgress();
               if (!progressTimer) {
-                progressTimer = setInterval(reportProgress, 5000);
+                progressTimer = setInterval(reportProgress, seekControls ? 500 : 5000);
               }
             }
             // PAUSED (2) and ENDED both settle the resume point.
@@ -178,10 +308,71 @@ export default function WatchPlayer({
       cancelled = true;
       reportProgress();
       if (progressTimer) clearInterval(progressTimer);
+      if (playerRef.current === player) playerRef.current = null;
       player?.destroy();
       mount?.remove();
     };
-  }, [videoId, title, autoplay, startSeconds]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [videoId, title, autoplay, startSeconds, seekControls]);
 
-  return <div ref={hostRef} className="block h-full min-h-px w-full" />;
+  if (!seekControls) {
+    return <div ref={hostRef} className="block h-full min-h-px w-full" />;
+  }
+  const btn =
+    "flex min-h-[52px] cursor-pointer items-center justify-center gap-2 rounded-full bg-black/65 px-5 text-lg font-bold text-cream-100 ring-1 ring-cream-100/35 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300";
+  return (
+    <div className="relative block h-full min-h-px w-full">
+      <div ref={hostRef} className="block h-full min-h-px w-full" />
+      {feedback && (
+        <div data-tv-seek-feedback="true" aria-live="polite"
+          className="pointer-events-none absolute left-1/2 top-[16%] z-20 -translate-x-1/2 rounded-full bg-black/75 px-6 py-3 text-2xl font-bold text-cream-100 ring-1 ring-gold-300/50">
+          {feedback}
+        </div>
+      )}
+      {!ended && (
+        <div data-tv-seek-controls="true"
+          className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/85 via-black/55 to-transparent px-4 pb-3 pt-10 opacity-90 transition-opacity focus-within:opacity-100 hover:opacity-100 sm:px-6">
+          <div className="flex items-center gap-3">
+            <span data-tv-seek-position="true" className="min-w-[3.2rem] text-right text-base font-bold tabular-nums text-cream-100">
+              {formatClock(position)}
+            </span>
+            <input
+              type="range"
+              data-tv-seek-bar="true"
+              aria-label={`Seek — ${title}`}
+              min={0}
+              max={Math.max(1, Math.floor(duration))}
+              step={5}
+              value={Math.min(Math.floor(position), Math.max(1, Math.floor(duration)))}
+              onChange={(e) => seekTo(Number(e.currentTarget.value))}
+              className="h-3 w-full cursor-pointer accent-[#f0cd7e] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300"
+            />
+            <span className="min-w-[3.2rem] text-base font-bold tabular-nums text-cream-100/85">
+              {duration > 0 ? formatClock(duration) : "–:––"}
+            </span>
+          </div>
+          <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
+            <button type="button" data-tv-seek-back="true"
+              aria-label={`Rewind ${SEEK_STEP_SECONDS} seconds — ${title}`}
+              onClick={() => seekBy(-SEEK_STEP_SECONDS)} className={btn}>
+              <span aria-hidden="true">⏪</span> −{SEEK_STEP_SECONDS}s
+            </button>
+            <button ref={playBtnRef} type="button" data-tv-seek-play="true"
+              aria-label={`${playing ? "Pause" : "Play"} — ${title}`}
+              onClick={togglePlay} className={btn}>
+              <span aria-hidden="true">{playing ? "⏸" : "▶"}</span> {playing ? "Pause" : "Play"}
+            </button>
+            <button type="button" data-tv-seek-forward="true"
+              aria-label={`Fast forward ${SEEK_STEP_SECONDS} seconds — ${title}`}
+              onClick={() => seekBy(SEEK_STEP_SECONDS)} className={btn}>
+              +{SEEK_STEP_SECONDS}s <span aria-hidden="true">⏩</span>
+            </button>
+            <span aria-hidden="true" className="hidden text-sm font-semibold text-cream-100/75 lg:inline">
+              Remote ⏪ ⏩ seek · arrows move · OK selects
+            </span>
+          </div>
+        </div>
+      )}
+    </div>
+  );
 }

@@ -391,7 +391,7 @@ function TvHero({ cards }: { cards: TvCard[] }) {
            lesson. WatchPlayer, not a plain iframe, so the watch
            counts honestly. */
         <div data-tv-hero-player="in-place" className="absolute inset-0 z-20 bg-black">
-          <WatchPlayer key={`${playing.videoId}-${startAt ?? 0}`} videoId={playing.videoId} title={playing.title} startSeconds={startAt} onProgress={(pos, dur) => lib.recordProgress(playing, pos, dur)} onEnded={handleEnded} />
+          <WatchPlayer seekControls key={`${playing.videoId}-${startAt ?? 0}`} videoId={playing.videoId} title={playing.title} startSeconds={startAt} onProgress={(pos, dur) => lib.recordProgress(playing, pos, dur)} onEnded={handleEnded} />
           <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-4 bg-gradient-to-b from-black/75 to-transparent p-5 sm:px-10">
             <p className="min-w-0 truncate pt-2 font-display text-xl font-bold tracking-tight text-cream-100 drop-shadow-lg sm:text-2xl">{playing.title}</p>
             <span className="flex shrink-0 items-center gap-2">
@@ -582,7 +582,7 @@ export default function TvHubShelves({
 
   return (
     <TvLibraryContext.Provider value={lib}>
-    <div className="tv-finger-cursor relative" data-tv-build="tv-library-continue-countdown-search-details-favorites-2026-12-28">
+    <div className="tv-finger-cursor relative" data-tv-build="tv-remote-fast-forward-rewind-seek-2026-12-28">
       <div ref={fingerRef} aria-hidden="true" className="pointer-events-none fixed left-0 top-0 z-[9999] opacity-0 drop-shadow-[0_1px_3px_rgba(0,0,0,0.55)] transition-opacity duration-150 will-change-transform">
         <svg data-cursor="index-finger-pointer" width="32" height="32" viewBox="0 0 44 44" fill="#ffffff" stroke="#1a2e22" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round"><path d="M11 20 V34 a6 6 0 0 0 6 6 h10 a7 7 0 0 0 7-7 V21" /><path d="M11.5 27 L5.2 20.8 a3.4 3.4 0 0 1 4.6-4.9 L14 20" /><path d="M11 22 V6.5 a3.5 3.5 0 0 1 7 0 V20" /><path d="M18 20 v-3.2 a3.4 3.4 0 0 1 6.8 0 V20" /><path d="M24.8 20 v-2.2 a3.1 3.1 0 0 1 6.2 0 V21" /><path d="M31 21 v-1 a2.7 2.7 0 0 1 5.4 0 v4" /></svg>
       </div>
