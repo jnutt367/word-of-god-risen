@@ -20,7 +20,7 @@ export const metadata: Metadata = {
    when The Blessing of Enoch (1 Enoch 1) ends, its end card
    offers Behold the Earth (1 Enoch 2–4) and plays it right here
    in TruVINE TV — never out to YouTube. */
-const ENOCH_SECOND: TvCard = { videoId: "-Z8JhsXdHKs", thumb: "/images/hero-behold-earth.jpg", thumbAlt: "Behold the Earth film art — Enoch in tree shade looking over sunlit hills, 1 Enoch 2–4", title: "Behold the Earth — 1 Enoch 2–4", note: "Next in the series · New clean series widescreen · Watch on your TV" };
+const ENOCH_SECOND: TvCard = { videoId: "-Z8JhsXdHKs", thumb: "/images/hero-behold-earth-fixed-2026-12-28.jpg", thumbAlt: "Behold the Earth film art — Enoch teaching those seated before him over sunlit hills, 1 Enoch 2–4", title: "Behold the Earth — 1 Enoch 2–4", note: "Next in the series · New clean series widescreen · Watch on your TV" };
 
 const FILMS: TvCard[] = [
   ENOCH_SECOND,
@@ -40,7 +40,7 @@ const CHAPTERS: TvCard[] = [
   { href: "/book/luke/0", thumb: "/images/tv-angels-news-clean.jpg", title: "Luke 1", note: "The angel's news" },
   { href: "/book/luke/1", thumb: "/images/hero-luke-manger.jpg", title: "Luke 2", note: "The birth of Jesus" },
   { href: "/book/enoch-1/0", thumb: "/images/hero-enoch-angels.jpg", title: "1 Enoch 1", note: "The blessing of Enoch" },
-  { href: "/book/enoch-1/1", thumb: "/images/hero-behold-earth.jpg", title: "1 Enoch 2–4", note: "Behold the earth" },
+  { href: "/book/enoch-1/1", thumb: "/images/hero-behold-earth-fixed-2026-12-28.jpg", title: "1 Enoch 2–4", note: "Behold the earth" },
   { href: "/", thumb: "/images/hero-enoch-angels.jpg", title: "Every Book & Chapter", note: "Read free, listen to Teddy, whole Bible" },
 ];
 
@@ -80,7 +80,7 @@ const PRAISE: TvCard[] = [
 
 export default function TvHubPage() {
   return (
-    <main data-tv-build="tv-yt-endscreen-covered-in-app-next-2026-12-28" className="relative mx-auto max-w-[1920px] overflow-x-clip bg-[#04101f] pb-14">
+    <main data-tv-build="tv-behold-earth-fixed-arm-thumb-2026-12-28" className="relative mx-auto max-w-[1920px] overflow-x-clip bg-[#04101f] pb-14">
       {/* Heavens Enoch saw (Jason, Dec 27): really good art
           depicting the heavens of his visions — no Enoch figure,
           no walking character. Fixed art behind the shelves with
@@ -106,7 +106,7 @@ export default function TvHubPage() {
       <TvHubShelves
         hero={[
           {...FILMS[1],heroThumb:"/images/hero-enoch-angels.jpg",heroPos:"50% 32%"},
-          {...FILMS[0],heroThumb:"/images/hero-behold-earth.jpg",heroPos:"42% 42%"},
+          {...FILMS[0],heroThumb:"/images/hero-behold-earth-fixed-2026-12-28.jpg",heroPos:"35% 42%"},
           {...FILMS[5],heroThumb:"/images/hero-john-word.jpg",heroPos:"58% 45%"},
           {...FILMS[4],heroThumb:"/images/hero-matthew-wise-men.jpg",heroPos:"50% 42%"},
           {...FILMS[6],heroThumb:"/images/hero-romans-surrender.jpg",heroPos:"50% 62%"},
