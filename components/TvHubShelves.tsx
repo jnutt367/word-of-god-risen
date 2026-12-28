@@ -1,8 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { beatWatch } from "@/lib/heartbeat";
+import {
+  clearProgress, formatClock, isResumable, loadFavorites, loadProgress,
+  progressPercent, saveProgress, toggleFavorite, TV_LIBRARY_EVENT,
+  type TvFavorite, type TvProgress,
+} from "@/lib/tv-library";
 import { setVideoOpen } from "@/lib/video-open";
 import { useVideoChoice, VideoChoiceModal } from "./VideoChoice";
 import WatchPlayer from "./WatchPlayer";
@@ -42,10 +47,58 @@ export type TvCard = {
    *  offers it and plays it right here in the app (Jason,
    *  Dec 28, 2026 — first Enoch to second). */
   next?: TvCard;
+  /** Scripture passage for the details panel; defaults to the
+   *  part of the title after the em dash. */
+  passage?: string;
+  /** Human duration for the details panel, when known. */
+  duration?: string;
 };
 
-function TvCardItem({ card }: { card: TvCard }) {
+/* Library state shared by hero, cards, search, details
+ * (Jason, Dec 28, 2026): continue watching, favorites, and a
+ * details panel for every title — the true video-library feel. */
+type TvLibraryCtx = {
+  progress: Record<string, TvProgress>;
+  favorites: TvFavorite[];
+  isFavorite: (card: TvCard) => boolean;
+  toggleFav: (card: TvCard) => void;
+  openDetails: (card: TvCard) => void;
+  recordProgress: (card: TvCard, position: number, duration: number) => void;
+  finishProgress: (videoId: string) => void;
+};
+const TvLibraryContext = createContext<TvLibraryCtx>({
+  progress: {}, favorites: [], isFavorite: () => false,
+  toggleFav: () => {}, openDetails: () => {},
+  recordProgress: () => {}, finishProgress: () => {},
+});
+const cardKey = (c: TvCard) => c.videoId ?? c.href ?? c.externalHref ?? c.title;
+function useTvLibraryState(openDetails: (c: TvCard) => void): TvLibraryCtx {
+  const [progress, setProgress] = useState<Record<string, TvProgress>>({});
+  const [favorites, setFavorites] = useState<TvFavorite[]>([]);
+  useEffect(() => {
+    const sync = () => { setProgress(loadProgress()); setFavorites(loadFavorites()); };
+    sync();
+    window.addEventListener(TV_LIBRARY_EVENT, sync);
+    window.addEventListener("storage", sync);
+    return () => { window.removeEventListener(TV_LIBRARY_EVENT, sync); window.removeEventListener("storage", sync); };
+  }, []);
+  return useMemo<TvLibraryCtx>(() => ({
+    progress, favorites, openDetails,
+    isFavorite: (c) => favorites.some((f) => f.key === cardKey(c)),
+    toggleFav: (c) => toggleFavorite({ key: cardKey(c), videoId: c.videoId, href: c.href, title: c.title, note: c.note, thumb: c.thumb, vertical: c.vertical }),
+    recordProgress: (c, position, duration) => {
+      if (c.videoId) saveProgress({ videoId: c.videoId, title: c.title, note: c.note, thumb: c.thumb, vertical: c.vertical, position, duration, updatedAt: Date.now() });
+    },
+    finishProgress: (videoId) => clearProgress(videoId),
+  }), [progress, favorites, openDetails]);
+}
+
+function TvCardItem({ card, removable }: { card: TvCard; removable?: boolean }) {
   const choice = useVideoChoice();
+  const lib = useContext(TvLibraryContext);
+  const prog = card.videoId ? lib.progress[card.videoId] : undefined;
+  const resumable = isResumable(prog);
+  const fav = lib.isFavorite(card);
   const thumb =
     card.thumb ??
     (card.videoId
@@ -105,8 +158,13 @@ function TvCardItem({ card }: { card: TvCard }) {
       </span>
       <span className="block flex-1 p-5">
         <span className="block text-[11px] font-bold uppercase tracking-[0.22em] text-gold-300">
-          {card.videoId ? "▶ Play here" : card.externalHref ? "▶ Watch" : "Read & hear"}
+          {resumable && prog ? `▶ Resume at ${formatClock(prog.position)}` : card.videoId ? "▶ Play here" : card.externalHref ? "▶ Watch" : "Read & hear"}
         </span>
+        {resumable && prog && (
+          <span aria-hidden="true" data-tv-progress-bar="true" className="mt-2 block h-1.5 overflow-hidden rounded-full bg-cream-100/20">
+            <span className="block h-full rounded-full bg-gold-300" style={{ width: `${progressPercent(prog)}%` }} />
+          </span>
+        )}
         <span className="mt-1.5 line-clamp-2 block text-sm leading-relaxed text-sage-300">
           {card.note}
         </span>
@@ -116,18 +174,43 @@ function TvCardItem({ card }: { card: TvCard }) {
   const cls =
     "relative flex h-full min-h-32 w-full cursor-pointer flex-col overflow-hidden rounded-xl bg-vineyard-900/90 text-left shadow-lg shadow-black/40 transition duration-200 ease-out hover:z-10 hover:scale-[1.05] hover:shadow-2xl hover:shadow-black/60 focus-visible:z-10 focus-visible:scale-[1.05] focus-visible:shadow-2xl focus-visible:shadow-black/60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300";
 
+  const overlay = (
+    <>
+      <button type="button" data-tv-favorite={fav ? "saved" : "save"} aria-pressed={fav}
+        aria-label={fav ? `Remove from favorites — ${card.title}` : `Save to favorites — ${card.title}`}
+        onClick={(e) => { e.preventDefault(); e.stopPropagation(); lib.toggleFav(card); }}
+        className="absolute right-3 top-3 z-20 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-black/65 text-xl text-gold-300 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
+        <span aria-hidden="true">{fav ? "♥" : "♡"}</span>
+      </button>
+      <button type="button" data-tv-details="true"
+        aria-label={`Details — ${card.title}`}
+        onClick={(e) => { e.preventDefault(); e.stopPropagation(); lib.openDetails(card); }}
+        className="absolute bottom-3 right-3 z-20 min-h-[40px] cursor-pointer rounded-full bg-black/65 px-4 text-sm font-bold text-cream-100 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
+        Details
+      </button>
+      {removable && card.videoId && (
+        <button type="button" data-tv-continue-remove="true"
+          aria-label={`Remove from continue watching — ${card.title}`}
+          onClick={(e) => { e.preventDefault(); e.stopPropagation(); lib.finishProgress(card.videoId!); }}
+          className="absolute left-3 top-3 z-20 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-black/65 text-lg font-bold text-cream-100 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
+          <span aria-hidden="true">✕</span>
+        </button>
+      )}
+    </>
+  );
   if (card.videoId) {
     return (
-      <>
+      <span className="relative block h-full">
         <button
           type="button"
           onClick={choice.openChoice}
           aria-haspopup="dialog"
-          aria-label={`Play here in the app — ${card.title}`}
+          aria-label={`${resumable && prog ? `Resume at ${formatClock(prog.position)}` : "Play here in the app"} — ${card.title}`}
           className={cls}
         >
           {inner}
         </button>
+        {overlay}
         {choice.open && (
           <VideoChoiceModal
             onClose={choice.closeChoice}
@@ -135,6 +218,9 @@ function TvCardItem({ card }: { card: TvCard }) {
             title={card.title}
             youtubeUrl={`https://www.youtube.com/watch?v=${card.videoId}`}
             vertical={card.vertical}
+            startSeconds={resumable ? prog?.position : undefined}
+            onProgress={(vid, pos, dur) => lib.recordProgress(vid === card.videoId ? card : (card.next ?? card), pos, dur)}
+            onEnded={(vid) => lib.finishProgress(vid)}
             endCard={card.next?.videoId ? {
               videoId: card.next.videoId,
               title: card.next.title,
@@ -144,30 +230,32 @@ function TvCardItem({ card }: { card: TvCard }) {
             } : undefined}
           />
         )}
-      </>
+      </span>
     );
   }
   if (card.externalHref) {
     return (
-      <a
-        href={card.externalHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={cls}
-      >
-        {inner}
-      </a>
+      <span className="relative block h-full">
+        <a href={card.externalHref} target="_blank" rel="noopener noreferrer" className={cls}>
+          {inner}
+        </a>
+        {overlay}
+      </span>
     );
   }
   return (
-    <Link href={card.href ?? "/"} className={cls}>
-      {inner}
-    </Link>
+    <span className="relative block h-full">
+      <Link href={card.href ?? "/"} className={cls}>
+        {inner}
+      </Link>
+      {overlay}
+    </span>
   );
 }
 
 
 function TvHero({ cards }: { cards: TvCard[] }) {
+  const lib = useContext(TvLibraryContext);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   /* The hero film plays RIGHT THERE in the hero (Jason, Dec 28,
@@ -178,7 +266,9 @@ function TvHero({ cards }: { cards: TvCard[] }) {
    * back on Play. Shelf cards keep their dialog; only the hero
    * plays in place. */
   const [playing, setPlaying] = useState<TvCard | null>(null);
+  const [startAt, setStartAt] = useState<number | undefined>(undefined);
   const [ended, setEnded] = useState(false);
+  const [countdown, setCountdown] = useState<number | null>(null);
   const nextRef = useRef<HTMLButtonElement | null>(null);
   const playRef = useRef<HTMLButtonElement | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
@@ -190,6 +280,7 @@ function TvHero({ cards }: { cards: TvCard[] }) {
   }, [paused, playing, cards.length]);
   const stopPlaying = useCallback(() => {
     setEnded(false);
+    setCountdown(null);
     setPlaying(null);
     requestAnimationFrame(() => playRef.current?.focus({ preventScroll: true }));
   }, []);
@@ -233,18 +324,29 @@ function TvHero({ cards }: { cards: TvCard[] }) {
     if (ended) nextRef.current?.focus({ preventScroll: true });
   }, [ended]);
   const handleEnded = () => {
-    if (playing?.next?.videoId) setEnded(true);
+    if (playing?.videoId) lib.finishProgress(playing.videoId);
+    if (playing?.next?.videoId) { setEnded(true); setCountdown(10); }
     else stopPlaying();
   };
-  const playNext = () => {
+  const playNext = useCallback(() => {
     if (!playing?.next?.videoId) return;
     beatWatch(playing.next.videoId);
     const nextIndex = cards.findIndex((c) => c.videoId === playing.next?.videoId);
     if (nextIndex >= 0) setIndex(nextIndex);
+    setStartAt(undefined);
     setPlaying(playing.next);
     setEnded(false);
+    setCountdown(null);
     requestAnimationFrame(() => closeRef.current?.focus({ preventScroll: true }));
-  };
+  }, [playing, cards]);
+  useEffect(() => {
+    if (countdown === null || !ended) return;
+    const t = setTimeout(() => {
+      if (countdown <= 1) playNext();
+      else setCountdown(countdown - 1);
+    }, 1000);
+    return () => clearTimeout(t);
+  }, [countdown, ended, playNext]);
   const card = cards[index];
   return (
     <section data-tv-hero="true" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)} className={`absolute inset-x-0 top-0 h-[100svh] min-h-[560px] w-full overflow-hidden bg-vineyard-950 ${playing ? "z-[60]" : "z-0"}`}>
@@ -260,7 +362,25 @@ function TvHero({ cards }: { cards: TvCard[] }) {
         <h2 className="mt-3 max-w-2xl font-display text-4xl text-balance leading-[1.05] tracking-tight text-cream-100 drop-shadow-lg sm:text-6xl">{card.title}</h2>
         <p className="mt-3 max-w-xl text-lg leading-relaxed text-cream-100/90">Plays right here in the hero — watch on your TV, no searching YouTube.</p>
         {!card.videoId && card.href && <a href={card.href} data-tv-landing-focus="true" aria-label={`Open — ${card.title}`} className="mt-6 inline-block cursor-pointer rounded-full bg-cream-100 px-9 py-4 text-xl font-bold tracking-tight text-vineyard-950 shadow-xl shadow-black/50 transition duration-200 hover:scale-105 hover:bg-gold-300 focus-visible:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">▶ Open</a>}
-        {card.videoId && <button ref={playRef} type="button" data-tv-landing-focus="true" data-tv-hero-play="true" onClick={() => { beatWatch(card.videoId!); setEnded(false); setPlaying(card); }} aria-label={`Play here in the hero — ${card.title}`} className="mt-6 cursor-pointer rounded-full bg-cream-100 px-9 py-4 text-xl font-bold tracking-tight text-vineyard-950 shadow-xl shadow-black/50 transition duration-200 hover:scale-105 hover:bg-gold-300 focus-visible:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">▶ Play</button>}
+        {card.videoId && (() => {
+          const prog = lib.progress[card.videoId!];
+          const resumable = isResumable(prog);
+          const fav = lib.isFavorite(card);
+          const start = (from?: number) => { beatWatch(card.videoId!); setEnded(false); setCountdown(null); setStartAt(from); setPlaying(card); };
+          return (
+            <span className="mt-6 flex flex-wrap items-center gap-3">
+              <button ref={playRef} type="button" data-tv-landing-focus="true" data-tv-hero-play="true" onClick={() => start(resumable ? prog?.position : undefined)} aria-label={`${resumable && prog ? `Resume at ${formatClock(prog.position)}` : "Play here in the hero"} — ${card.title}`} className="cursor-pointer rounded-full bg-cream-100 px-9 py-4 text-xl font-bold tracking-tight text-vineyard-950 shadow-xl shadow-black/50 transition duration-200 hover:scale-105 hover:bg-gold-300 focus-visible:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">{resumable && prog ? `▶ Resume ${formatClock(prog.position)}` : "▶ Play"}</button>
+              {resumable && <button type="button" data-tv-hero-restart="true" onClick={() => start(undefined)} className="min-h-[56px] cursor-pointer rounded-full bg-black/55 px-6 text-lg font-semibold text-cream-100 ring-1 ring-cream-100/35 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">Play from beginning</button>}
+              <button type="button" data-tv-details="true" aria-label={`Details — ${card.title}`} onClick={() => lib.openDetails(card)} className="min-h-[56px] cursor-pointer rounded-full bg-black/55 px-6 text-lg font-semibold text-cream-100 ring-1 ring-cream-100/35 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">Details</button>
+              <button type="button" data-tv-favorite={fav ? "saved" : "save"} aria-pressed={fav} aria-label={fav ? `Remove from favorites — ${card.title}` : `Save to favorites — ${card.title}`} onClick={() => lib.toggleFav(card)} className="flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-black/55 text-2xl text-gold-300 ring-1 ring-cream-100/35 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300"><span aria-hidden="true">{fav ? "♥" : "♡"}</span></button>
+              {resumable && prog && (
+                <span aria-hidden="true" data-tv-progress-bar="true" className="block h-1.5 w-64 overflow-hidden rounded-full bg-cream-100/25">
+                  <span className="block h-full rounded-full bg-gold-300" style={{ width: `${progressPercent(prog)}%` }} />
+                </span>
+              )}
+            </span>
+          );
+        })()}
         <div className="mt-6 flex gap-2" aria-hidden="true">{cards.map((c,i)=><span key={c.title} className={`h-1.5 rounded-full transition-all ${i===index?"w-10 bg-gold-300":"w-4 bg-cream-100/40"}`} />)}</div>
       </div>
       )}
@@ -271,7 +391,7 @@ function TvHero({ cards }: { cards: TvCard[] }) {
            lesson. WatchPlayer, not a plain iframe, so the watch
            counts honestly. */
         <div data-tv-hero-player="in-place" className="absolute inset-0 z-20 bg-black">
-          <WatchPlayer key={playing.videoId} videoId={playing.videoId} title={playing.title} onEnded={handleEnded} />
+          <WatchPlayer key={`${playing.videoId}-${startAt ?? 0}`} videoId={playing.videoId} title={playing.title} startSeconds={startAt} onProgress={(pos, dur) => lib.recordProgress(playing, pos, dur)} onEnded={handleEnded} />
           <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-4 bg-gradient-to-b from-black/75 to-transparent p-5 sm:px-10">
             <p className="min-w-0 truncate pt-2 font-display text-xl font-bold tracking-tight text-cream-100 drop-shadow-lg sm:text-2xl">{playing.title}</p>
             <span className="flex shrink-0 items-center gap-2">
@@ -290,8 +410,16 @@ function TvHero({ cards }: { cards: TvCard[] }) {
                   <p className="text-sm font-bold uppercase tracking-[0.25em] text-gold-300">Next in the series</p>
                   <h3 className="mt-2 font-display text-3xl font-bold tracking-tight text-cream-100 sm:text-4xl">{playing.next.title}</h3>
                   <p className="mt-2 text-lg leading-relaxed text-cream-100/85">{playing.next.note}</p>
+                  {countdown !== null && (
+                    <p data-tv-end-card-countdown="true" aria-live="polite" className="mt-2 text-lg font-semibold text-gold-300">
+                      Playing next in {countdown}… press Cancel or Back to stay here.
+                    </p>
+                  )}
                   <div className="mt-6 flex flex-wrap items-center gap-3">
                     <button ref={nextRef} type="button" data-tv-end-card-next="true" onClick={playNext} aria-label={`Play next here in the app — ${playing.next.title}`} className="min-h-[56px] cursor-pointer rounded-full bg-cream-100 px-8 text-xl font-bold text-vineyard-950 shadow-xl shadow-black/50 transition duration-200 hover:scale-105 hover:bg-gold-300 focus-visible:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">▶ Play next here</button>
+                    {countdown !== null && (
+                      <button type="button" data-tv-end-card-cancel="true" onClick={() => setCountdown(null)} className="min-h-[56px] cursor-pointer rounded-full bg-black/50 px-6 text-lg font-semibold text-cream-100 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">Cancel countdown</button>
+                    )}
                     <button type="button" onClick={stopPlaying} className="min-h-[56px] cursor-pointer rounded-full bg-black/50 px-6 text-lg font-semibold text-cream-100 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">Back to TruVINE TV</button>
                   </div>
                 </div>
@@ -304,7 +432,7 @@ function TvHero({ cards }: { cards: TvCard[] }) {
   );
 }
 
-function TvShelfRow({ heading, cards }: { heading: string; cards: TvCard[] }) {
+function TvShelfRow({ heading, cards, removable }: { heading: string; cards: TvCard[]; removable?: boolean }) {
   const rowRef = useRef<HTMLDivElement>(null);
   const [canLeft, setCanLeft] = useState(false);
   const [canRight, setCanRight] = useState(true);
@@ -366,7 +494,7 @@ function TvShelfRow({ heading, cards }: { heading: string; cards: TvCard[] }) {
               className="w-56 shrink-0 snap-start sm:w-72 lg:w-80"
               onFocus={(e) => e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" })}
             >
-              <TvCardItem card={c} />
+              <TvCardItem card={c} removable={removable} />
             </div>
           ))}
           <div aria-hidden="true" className="w-10 shrink-0" />
@@ -384,6 +512,31 @@ export default function TvHubShelves({
   hero?: TvCard[];
 }) {
   const fingerRef = useRef<HTMLDivElement>(null);
+  const [query, setQuery] = useState("");
+  const [details, setDetails] = useState<TvCard | null>(null);
+  const [detailsPlay, setDetailsPlay] = useState<{ card: TvCard; start?: number } | null>(null);
+  const openDetails = useCallback((c: TvCard) => setDetails(c), []);
+  const lib = useTvLibraryState(openDetails);
+  const detailsRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!details) return;
+    detailsRef.current?.focus();
+    let popped = false;
+    window.history.pushState({ wogrTvDetails: true }, "");
+    const onPop = () => { popped = true; setDetails(null); };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { e.stopPropagation(); e.preventDefault(); setDetails(null); }
+    };
+    window.addEventListener("popstate", onPop);
+    document.addEventListener("keydown", onKey, true);
+    return () => {
+      window.removeEventListener("popstate", onPop);
+      document.removeEventListener("keydown", onKey, true);
+      if (!popped && (window.history.state as { wogrTvDetails?: boolean } | null)?.wogrTvDetails === true) {
+        window.history.back();
+      }
+    };
+  }, [details]);
   useEffect(() => {
     // Small elegant finger ONLY over clickable things; the
     // plain native arrow everywhere else (Jason, Dec 27).
@@ -404,31 +557,158 @@ export default function TvHubShelves({
     document.documentElement.addEventListener("mouseleave", hide);
     return () => { window.removeEventListener("mousemove", move); document.documentElement.removeEventListener("mouseleave", hide); hide(); };
   }, []);
+
+  const allCards = useMemo(() => {
+    const seen = new Map<string, TvCard>();
+    for (const c of [...(hero ?? []), ...shelves.flatMap((sh) => sh.cards)]) {
+      if (!seen.has(cardKey(c))) seen.set(cardKey(c), c);
+    }
+    return [...seen.values()];
+  }, [hero, shelves]);
+  const byKey = useMemo(() => new Map(allCards.map((c) => [cardKey(c), c])), [allCards]);
+  const continueCards = Object.values(lib.progress)
+    .filter(isResumable)
+    .sort((a, b) => b.updatedAt - a.updatedAt)
+    .map((p) => byKey.get(p.videoId) ?? { videoId: p.videoId, title: p.title, note: p.note ?? "", thumb: p.thumb, vertical: p.vertical });
+  const favoriteCards = lib.favorites
+    .map((f) => byKey.get(f.key) ?? { videoId: f.videoId, href: f.href, title: f.title, note: f.note ?? "", thumb: f.thumb, vertical: f.vertical })
+    .filter((c) => c.videoId || c.href);
+  const q = query.trim().toLowerCase();
+  const results = q
+    ? allCards.filter((c) => `${c.title} ${c.note} ${c.passage ?? ""}`.toLowerCase().includes(q))
+    : [];
+  const detailsProg = details?.videoId ? lib.progress[details.videoId] : undefined;
+  const detailsResumable = isResumable(detailsProg);
+
   return (
-    <div className="tv-finger-cursor relative" data-tv-build="enoch-end-card-first-to-second-in-app-2026-12-28">
+    <TvLibraryContext.Provider value={lib}>
+    <div className="tv-finger-cursor relative" data-tv-build="tv-library-continue-countdown-search-details-favorites-2026-12-28">
       <div ref={fingerRef} aria-hidden="true" className="pointer-events-none fixed left-0 top-0 z-[9999] opacity-0 drop-shadow-[0_1px_3px_rgba(0,0,0,0.55)] transition-opacity duration-150 will-change-transform">
-        {/* INDEX pointer, unmistakable (Jason, Dec 27): the tall
-            digit is the leftmost finger, thumb angled out to its
-            left, middle/ring/pinky curled as low bumps to the
-            right — never a lone center finger. */}
         <svg data-cursor="index-finger-pointer" width="32" height="32" viewBox="0 0 44 44" fill="#ffffff" stroke="#1a2e22" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round"><path d="M11 20 V34 a6 6 0 0 0 6 6 h10 a7 7 0 0 0 7-7 V21" /><path d="M11.5 27 L5.2 20.8 a3.4 3.4 0 0 1 4.6-4.9 L14 20" /><path d="M11 22 V6.5 a3.5 3.5 0 0 1 7 0 V20" /><path d="M18 20 v-3.2 a3.4 3.4 0 0 1 6.8 0 V20" /><path d="M24.8 20 v-2.2 a3.1 3.1 0 0 1 6.2 0 V21" /><path d="M31 21 v-1 a2.7 2.7 0 0 1 5.4 0 v4" /></svg>
       </div>
       {hero && <TvHero cards={hero} />}
-      {/* pointer-events-none is load-bearing (Jason, Dec 27: "on
-          the TruVINE TV hero you cannot press play ... it just
-          does nothing"): this wrapper's 60svh of transparent top
-          padding lies OVER the hero (z-40 above hero z-0) so the
-          first row can overlap the hero's lower third — and that
-          invisible padding was swallowing every click meant for
-          the hero Play button, and every hover too, so the hero
-          kept cycling while a family aimed at it. The wrapper
-          now lets presses fall through to the hero; each shelf
-          row re-enables pointer events for itself. */}
+      {/* pointer-events-none wrapper: see hero Play lesson above. */}
       <div data-shelves-over-hero-lower-third="true" className="pointer-events-none relative z-40 px-4 pt-[60svh] sm:px-10 lg:px-16">
-      {shelves.map((shelf) => (
-        <TvShelfRow key={shelf.heading} heading={shelf.heading} cards={shelf.cards} />
-      ))}
+        <section data-tv-search="true" className="pointer-events-auto relative">
+          <label htmlFor="tv-search" className="font-display text-3xl tracking-tight text-cream-100 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] sm:text-4xl">
+            Search TruVINE TV
+          </label>
+          <div className="mt-4 flex max-w-2xl items-center gap-3">
+            <input
+              id="tv-search"
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Book, chapter, or film — try Enoch, Luke, praise…"
+              aria-label="Search TruVINE TV by book, chapter, or film"
+              className="min-h-[60px] w-full rounded-full bg-black/65 px-6 text-xl text-cream-100 ring-1 ring-cream-100/35 placeholder:text-cream-100/55 focus:outline-none focus:ring-4 focus:ring-gold-300"
+            />
+            {query && (
+              <button type="button" onClick={() => setQuery("")} className="min-h-[60px] shrink-0 cursor-pointer rounded-full bg-cream-100 px-6 text-lg font-bold text-vineyard-950 transition-colors hover:bg-gold-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
+                Clear
+              </button>
+            )}
+          </div>
+          {q && (
+            <p aria-live="polite" className="mt-3 text-lg text-cream-100/90">
+              {results.length === 0
+                ? `Nothing found for “${query.trim()}” yet — try a book name like Genesis or John.`
+                : `${results.length} ${results.length === 1 ? "title" : "titles"} found for “${query.trim()}”.`}
+            </p>
+          )}
+        </section>
+        {q ? (
+          results.length > 0 && <TvShelfRow heading="Search results" cards={results} />
+        ) : (
+          <>
+            {continueCards.length > 0 && (
+              <TvShelfRow heading="Continue Watching" cards={continueCards} removable />
+            )}
+            {favoriteCards.length > 0 && (
+              <TvShelfRow heading="Your Favorites" cards={favoriteCards} />
+            )}
+            {shelves.map((shelf) => (
+              <TvShelfRow key={shelf.heading} heading={shelf.heading} cards={shelf.cards} />
+            ))}
+          </>
+        )}
       </div>
+      {details && (
+        <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/75 p-4" onClick={() => setDetails(null)}>
+          <div
+            ref={detailsRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Details — ${details.title}`}
+            data-tv-details-panel="true"
+            tabIndex={-1}
+            onClick={(e) => e.stopPropagation()}
+            className="max-h-[92dvh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-vineyard-900 shadow-2xl shadow-black/70 ring-1 ring-gold-300/40 focus:outline-none"
+          >
+            {(details.heroThumb ?? details.thumb) && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={details.heroThumb ?? details.thumb} alt={details.thumbAlt ?? `${details.title} — film art`} className="aspect-video w-full object-cover" />
+            )}
+            <div className="p-6 sm:p-8">
+              <p className="text-sm font-bold uppercase tracking-[0.25em] text-gold-300">
+                {details.passage ?? (details.title.includes(" — ") ? details.title.split(" — ").slice(1).join(" — ") : "TruVINE TV")}
+                {details.duration ? ` · ${details.duration}` : ""}
+                {detailsResumable && detailsProg ? ` · ${formatClock(detailsProg.position)} of ${formatClock(detailsProg.duration)} watched` : ""}
+              </p>
+              <h3 className="mt-2 font-display text-3xl font-bold tracking-tight text-cream-100 sm:text-4xl">{details.title}</h3>
+              <p className="mt-3 text-lg leading-relaxed text-cream-100/90">{details.note}</p>
+              {detailsResumable && detailsProg && (
+                <span aria-hidden="true" data-tv-progress-bar="true" className="mt-4 block h-2 overflow-hidden rounded-full bg-cream-100/20">
+                  <span className="block h-full rounded-full bg-gold-300" style={{ width: `${progressPercent(detailsProg)}%` }} />
+                </span>
+              )}
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                {details.videoId && (
+                  <button type="button" data-tv-details-play="true" onClick={() => { setDetailsPlay({ card: details, start: detailsResumable ? detailsProg?.position : undefined }); setDetails(null); }} className="min-h-[56px] cursor-pointer rounded-full bg-cream-100 px-8 text-xl font-bold text-vineyard-950 shadow-xl transition duration-200 hover:scale-105 hover:bg-gold-300 focus-visible:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
+                    {detailsResumable && detailsProg ? `▶ Resume ${formatClock(detailsProg.position)}` : "▶ Play here"}
+                  </button>
+                )}
+                {details.videoId && detailsResumable && (
+                  <button type="button" onClick={() => { setDetailsPlay({ card: details }); setDetails(null); }} className="min-h-[56px] cursor-pointer rounded-full bg-black/50 px-6 text-lg font-semibold text-cream-100 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
+                    Play from beginning
+                  </button>
+                )}
+                {!details.videoId && details.href && (
+                  <Link href={details.href} className="flex min-h-[56px] items-center rounded-full bg-cream-100 px-8 text-xl font-bold text-vineyard-950 shadow-xl transition duration-200 hover:scale-105 hover:bg-gold-300 focus-visible:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
+                    ▶ Open chapter
+                  </Link>
+                )}
+                <button type="button" data-tv-favorite={lib.isFavorite(details) ? "saved" : "save"} aria-pressed={lib.isFavorite(details)} onClick={() => lib.toggleFav(details)} className="min-h-[56px] cursor-pointer rounded-full bg-black/50 px-6 text-lg font-semibold text-gold-300 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
+                  {lib.isFavorite(details) ? "♥ In favorites" : "♡ Save to favorites"}
+                </button>
+                <button type="button" onClick={() => setDetails(null)} className="min-h-[56px] cursor-pointer rounded-full bg-black/50 px-6 text-lg font-semibold text-cream-100 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
+                  Back
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+      {detailsPlay?.card.videoId && (
+        <VideoChoiceModal
+          onClose={() => setDetailsPlay(null)}
+          videoId={detailsPlay.card.videoId}
+          title={detailsPlay.card.title}
+          youtubeUrl={`https://www.youtube.com/watch?v=${detailsPlay.card.videoId}`}
+          vertical={detailsPlay.card.vertical}
+          startSeconds={detailsPlay.start}
+          onProgress={(vid, pos, dur) => lib.recordProgress(vid === detailsPlay.card.videoId ? detailsPlay.card : (detailsPlay.card.next ?? detailsPlay.card), pos, dur)}
+          onEnded={(vid) => lib.finishProgress(vid)}
+          endCard={detailsPlay.card.next?.videoId ? {
+            videoId: detailsPlay.card.next.videoId,
+            title: detailsPlay.card.next.title,
+            thumb: detailsPlay.card.next.thumb,
+            thumbAlt: detailsPlay.card.next.thumbAlt,
+            note: detailsPlay.card.next.note,
+          } : undefined}
+        />
+      )}
     </div>
+    </TvLibraryContext.Provider>
   );
 }

@@ -53,6 +53,8 @@ interface YtPlayer {
   destroy: () => void;
   getIframe: () => HTMLIFrameElement;
   playVideo?: () => void;
+  getCurrentTime?: () => number;
+  getDuration?: () => number;
 }
 
 export default function WatchPlayer({
@@ -60,9 +62,17 @@ export default function WatchPlayer({
   title,
   autoplay = true,
   onEnded,
+  startSeconds,
+  onProgress,
 }: {
   videoId: string;
   title: string;
+  /** Resume where the family left off (TruVINE TV continue
+   *  watching, Jason Dec 28, 2026). */
+  startSeconds?: number;
+  /** Reports position/duration while playing and on pause, so
+   *  the hub can remember where to resume. */
+  onProgress?: (position: number, duration: number) => void;
   /** Doors that the reader just chose ("Watch here") autoplay, as
    *  they always have; players standing open on a page (the
    *  Parables films) wait for their own tap, as they always have. */
@@ -74,11 +84,25 @@ export default function WatchPlayer({
   useEffect(() => {
     endedRef.current = onEnded;
   }, [onEnded]);
+  const progressRef = useRef(onProgress);
+  useEffect(() => {
+    progressRef.current = onProgress;
+  }, [onProgress]);
 
   useEffect(() => {
     let player: YtPlayer | null = null;
     let mount: HTMLDivElement | null = null;
     let cancelled = false;
+    let progressTimer: ReturnType<typeof setInterval> | null = null;
+    const reportProgress = () => {
+      try {
+        const pos = player?.getCurrentTime?.();
+        const dur = player?.getDuration?.();
+        if (typeof pos === "number" && typeof dur === "number" && dur > 0) {
+          progressRef.current?.(pos, dur);
+        }
+      } catch { /* progress is a kindness, never a break */ }
+    };
     loadYouTubeApi().then(() => {
       if (cancelled || !hostRef.current) return;
       const w = window as unknown as {
@@ -102,6 +126,9 @@ export default function WatchPlayer({
           rel: 0,
           playsinline: 1,
           fs: 1,
+          ...(startSeconds && startSeconds >= 15
+            ? { start: Math.floor(startSeconds) }
+            : {}),
         },
         events: {
           onReady: (e: { target: YtPlayer }) => {
@@ -131,7 +158,17 @@ export default function WatchPlayer({
             }
           },
           onStateChange: (e: { data: number }) => {
-            if (e.data === w.YT.PlayerState.PLAYING) beatWatch(videoId);
+            if (e.data === w.YT.PlayerState.PLAYING) {
+              beatWatch(videoId);
+              reportProgress();
+              if (!progressTimer) {
+                progressTimer = setInterval(reportProgress, 5000);
+              }
+            }
+            // PAUSED (2) and ENDED both settle the resume point.
+            if (e.data === 2 || e.data === w.YT.PlayerState.ENDED) {
+              reportProgress();
+            }
             if (e.data === w.YT.PlayerState.ENDED) endedRef.current?.();
           },
         },
@@ -139,10 +176,12 @@ export default function WatchPlayer({
     });
     return () => {
       cancelled = true;
+      reportProgress();
+      if (progressTimer) clearInterval(progressTimer);
       player?.destroy();
       mount?.remove();
     };
-  }, [videoId, title, autoplay]);
+  }, [videoId, title, autoplay, startSeconds]);
 
   return <div ref={hostRef} className="block h-full min-h-px w-full" />;
 }
