@@ -1,8 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { beatWatch } from "@/lib/heartbeat";
+import { setVideoOpen } from "@/lib/video-open";
 import { useVideoChoice, VideoChoiceModal } from "./VideoChoice";
+import WatchPlayer from "./WatchPlayer";
 
 /**
  * TruVINE TV hub shelves (Jason, Dec 27, 2026): a film card plays
@@ -154,32 +157,100 @@ function TvCardItem({ card }: { card: TvCard }) {
 
 
 function TvHero({ cards }: { cards: TvCard[] }) {
-  const choice = useVideoChoice();
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  /* The hero film plays RIGHT THERE in the hero (Jason, Dec 28,
+   * 2026: "can we make the video on the hero play right there in
+   * the hero") — no pop-out dialog over the hub. Play swaps the
+   * hero art for the player filling the hero; Back / Escape /
+   * Close / the film ending returns to the hero art with focus
+   * back on Play. Shelf cards keep their dialog; only the hero
+   * plays in place. */
+  const [playing, setPlaying] = useState<TvCard | null>(null);
+  const playRef = useRef<HTMLButtonElement | null>(null);
+  const closeRef = useRef<HTMLButtonElement | null>(null);
+  const poppedRef = useRef(false);
   useEffect(() => {
-    if (paused || cards.length < 2) return;
+    if (paused || playing || cards.length < 2) return;
     const t = setInterval(() => setIndex((i) => (i + 1) % cards.length), 7000);
     return () => clearInterval(t);
-  }, [paused, cards.length]);
+  }, [paused, playing, cards.length]);
+  const stopPlaying = useCallback(() => {
+    setPlaying(null);
+    requestAnimationFrame(() => playRef.current?.focus({ preventScroll: true }));
+  }, []);
+  useEffect(() => {
+    if (!playing?.videoId) return;
+    const videoId = playing.videoId;
+    setVideoOpen(true);
+    poppedRef.current = false;
+    /* Remote Back is browser history: the inline player takes
+     * one entry, so Back stops the film and lands back on the
+     * hero, never leaving the hub. Closing any other way
+     * removes that entry again. */
+    window.history.pushState({ wogrTvHero: videoId }, "");
+    const onPop = () => {
+      poppedRef.current = true;
+      stopPlaying();
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        e.preventDefault();
+        stopPlaying();
+      }
+    };
+    window.addEventListener("popstate", onPop);
+    document.addEventListener("keydown", onKey, true);
+    closeRef.current?.focus({ preventScroll: true });
+    return () => {
+      window.removeEventListener("popstate", onPop);
+      document.removeEventListener("keydown", onKey, true);
+      if (
+        !poppedRef.current &&
+        (window.history.state as { wogrTvHero?: string } | null)?.wogrTvHero === videoId
+      ) {
+        window.history.back();
+      }
+      setVideoOpen(false);
+    };
+  }, [playing, stopPlaying]);
   const card = cards[index];
   return (
-    <section onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)} className="absolute inset-x-0 top-0 z-0 h-[100svh] min-h-[560px] w-full overflow-hidden bg-vineyard-950">
+    <section data-tv-hero="true" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)} className={`absolute inset-x-0 top-0 h-[100svh] min-h-[560px] w-full overflow-hidden bg-vineyard-950 ${playing ? "z-[60]" : "z-0"}`}>
       {cards.map((c, i) => (
         // eslint-disable-next-line @next/next/no-img-element
         <img key={c.title} src={c.heroThumb ?? c.thumb ?? `https://i.ytimg.com/vi/${c.videoId}/maxresdefault.jpg`} alt={i === index ? (c.thumbAlt ?? `${c.title} — featured film`) : ""} aria-hidden={i !== index} data-hero-art="clean-no-lettering" style={{ objectPosition: c.heroPos ?? "50% 50%" }} className={`absolute inset-0 h-full w-full object-cover brightness-[.78] saturate-[.95] transition-opacity duration-[1600ms] ease-in-out ${i === index ? "opacity-100" : "opacity-0"}`} />
       ))}
       <div className="absolute inset-x-0 bottom-0 h-[38svh] bg-gradient-to-t from-[#04101f] via-[#04101f]/45 to-transparent" />
       <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/45 to-transparent" />
+      {!playing && (
       <div key={card.title} className="absolute inset-x-0 top-[16svh] z-10 p-6 transition-opacity duration-700 sm:px-10 lg:px-16">
         <p className="text-sm font-bold uppercase tracking-[0.25em] text-gold-300">Featured film · Watch on your TV</p>
         <h2 className="mt-3 max-w-2xl font-display text-4xl text-balance leading-[1.05] tracking-tight text-cream-100 drop-shadow-lg sm:text-6xl">{card.title}</h2>
-        <p className="mt-3 max-w-xl text-lg leading-relaxed text-cream-100/90">Plays here in the app — watch on your TV, no searching YouTube.</p>
-        {!card.videoId && card.href && <a href={card.href} aria-label={`Open — ${card.title}`} className="mt-6 inline-block cursor-pointer rounded-full bg-cream-100 px-9 py-4 text-xl font-bold tracking-tight text-vineyard-950 shadow-xl shadow-black/50 transition duration-200 hover:scale-105 hover:bg-gold-300 focus-visible:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">▶ Open</a>}
-        {card.videoId && <button type="button" onClick={choice.openChoice} aria-haspopup="dialog" aria-label={`Play here in the app — ${card.title}`} className="mt-6 cursor-pointer rounded-full bg-cream-100 px-9 py-4 text-xl font-bold tracking-tight text-vineyard-950 shadow-xl shadow-black/50 transition duration-200 hover:scale-105 hover:bg-gold-300 focus-visible:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">▶ Play</button>}
+        <p className="mt-3 max-w-xl text-lg leading-relaxed text-cream-100/90">Plays right here in the hero — watch on your TV, no searching YouTube.</p>
+        {!card.videoId && card.href && <a href={card.href} data-tv-landing-focus="true" aria-label={`Open — ${card.title}`} className="mt-6 inline-block cursor-pointer rounded-full bg-cream-100 px-9 py-4 text-xl font-bold tracking-tight text-vineyard-950 shadow-xl shadow-black/50 transition duration-200 hover:scale-105 hover:bg-gold-300 focus-visible:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">▶ Open</a>}
+        {card.videoId && <button ref={playRef} type="button" data-tv-landing-focus="true" data-tv-hero-play="true" onClick={() => { beatWatch(card.videoId!); setPlaying(card); }} aria-label={`Play here in the hero — ${card.title}`} className="mt-6 cursor-pointer rounded-full bg-cream-100 px-9 py-4 text-xl font-bold tracking-tight text-vineyard-950 shadow-xl shadow-black/50 transition duration-200 hover:scale-105 hover:bg-gold-300 focus-visible:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">▶ Play</button>}
         <div className="mt-6 flex gap-2" aria-hidden="true">{cards.map((c,i)=><span key={c.title} className={`h-1.5 rounded-full transition-all ${i===index?"w-10 bg-gold-300":"w-4 bg-cream-100/40"}`} />)}</div>
       </div>
-      {choice.open && card.videoId && <VideoChoiceModal onClose={choice.closeChoice} videoId={card.videoId} title={card.title} youtubeUrl={`https://www.youtube.com/watch?v=${card.videoId}`} vertical={card.vertical} />}
+      )}
+      {playing?.videoId && (
+        /* In-place hero player: fills the hero itself, above the
+           shelves' overlap (section z rises while playing). No
+           filter on any ancestor — the Dec 27 black-picture
+           lesson. WatchPlayer, not a plain iframe, so the watch
+           counts honestly. */
+        <div data-tv-hero-player="in-place" className="absolute inset-0 z-20 bg-black">
+          <WatchPlayer videoId={playing.videoId} title={playing.title} onEnded={stopPlaying} />
+          <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-4 bg-gradient-to-b from-black/75 to-transparent p-5 sm:px-10">
+            <p className="min-w-0 truncate pt-2 font-display text-xl font-bold tracking-tight text-cream-100 drop-shadow-lg sm:text-2xl">{playing.title}</p>
+            <span className="flex shrink-0 items-center gap-2">
+              <a href={`https://www.youtube.com/watch?v=${playing.videoId}`} target="_blank" rel="noopener noreferrer" onClick={() => beatWatch(playing.videoId!)} className="flex min-h-[48px] cursor-pointer items-center rounded-full bg-black/60 px-5 text-base font-semibold text-cream-100 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">Open in YouTube <span aria-hidden="true">↗</span></a>
+              <button ref={closeRef} type="button" onClick={stopPlaying} aria-label={`Close film and return to the hero — ${playing.title}`} className="min-h-[48px] cursor-pointer rounded-full bg-cream-100 px-6 text-base font-bold text-vineyard-950 shadow-xl shadow-black/50 transition duration-200 hover:bg-gold-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">✕ Close</button>
+            </span>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
@@ -285,7 +356,7 @@ export default function TvHubShelves({
     return () => { window.removeEventListener("mousemove", move); document.documentElement.removeEventListener("mouseleave", hide); hide(); };
   }, []);
   return (
-    <div className="tv-finger-cursor relative" data-tv-build="hero-play-hit-test-fixed-2026-12-27">
+    <div className="tv-finger-cursor relative" data-tv-build="hero-plays-in-hero-landing-focus-2026-12-28">
       <div ref={fingerRef} aria-hidden="true" className="pointer-events-none fixed left-0 top-0 z-[9999] opacity-0 drop-shadow-[0_1px_3px_rgba(0,0,0,0.55)] transition-opacity duration-150 will-change-transform">
         {/* INDEX pointer, unmistakable (Jason, Dec 27): the tall
             digit is the leftmost finger, thumb angled out to its

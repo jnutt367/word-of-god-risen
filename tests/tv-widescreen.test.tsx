@@ -83,18 +83,27 @@ async function main() {
   check("shelf row re-enables pointer events for its cards",
     !!shelvesWrap?.querySelector("section.pointer-events-auto"));
   const heroPlay = heroHub.host.querySelector(
-    'button[aria-label="Play here in the app — The Blessing of Enoch — 1 Enoch 1"]'
+    'button[aria-label="Play here in the hero — The Blessing of Enoch — 1 Enoch 1"]'
   ) as HTMLButtonElement | null;
   check("hero Play button stands", !!heroPlay);
+  check("hero Play is the named landing focus",
+    heroPlay?.getAttribute("data-tv-landing-focus") === "true");
   await act(async () => heroPlay?.click());
-  check("hero Play opens the in-app player",
-    !!document.querySelector('[role="dialog"][aria-modal="true"]') &&
-    !!document.querySelector('a[href="https://www.youtube.com/watch?v=rXzcTiryNhk"]'));
+  // Jason, Dec 28: the hero film plays RIGHT THERE in the hero —
+  // in-place player inside the hero section, no pop-out dialog.
+  const heroPlayer = heroHub.host.querySelector('[data-tv-hero-player="in-place"]');
+  check("hero Play plays in place in the hero, no dialog",
+    !!heroPlayer &&
+    !!heroPlayer.closest('[data-tv-hero="true"]') &&
+    !document.querySelector('[role="dialog"][aria-modal="true"]'));
+  check("Open in YouTube offered beside hero player",
+    !!heroPlayer?.querySelector('a[href="https://www.youtube.com/watch?v=rXzcTiryNhk"]'));
   await act(async () => {
     window.dispatchEvent(new window.PopStateEvent("popstate"));
   });
-  check("Back (popstate) closes hero player",
-    !document.querySelector('[role="dialog"][aria-modal="true"]'));
+  check("Back (popstate) stops hero film, back to hero art",
+    !heroHub.host.querySelector('[data-tv-hero-player="in-place"]') &&
+    !!heroHub.host.querySelector('button[data-tv-hero-play="true"]'));
   await act(async () => heroHub.root.unmount());
 
   // Chapter WatchCard offers widescreen in-app when published.

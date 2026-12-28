@@ -2,7 +2,7 @@
  * detection and spatial D-pad picking. Run:
  *   npx tsx --import ./tests/setup-dom.ts tests/tv-remote.test.tsx
  */
-import { isTvUserAgent, pickNextIndex, selectableFrom, type RectLike } from "../components/TvRemoteNav";
+import { isTvUserAgent, landingFocusEl, pickNextIndex, selectableFrom, type RectLike } from "../components/TvRemoteNav";
 
 let passed = 0;
 let failed = 0;
@@ -39,5 +39,15 @@ check("up picks above in column",
 const btn=document.createElement("button");const inner=document.createElement("span");btn.appendChild(inner);document.body.appendChild(btn);
 check("pointer over inner label selects the button", selectableFrom(inner)===btn);
 check("pointer over plain text selects nothing", selectableFrom(document.body)===null);
+
+/* Landing focus (Jason, Dec 28): opening TruVINE TV lands the
+ * gold ring on the hero Play button the page names, even when
+ * another control sits higher on the page. */
+const main=document.createElement("main");document.body.appendChild(main);
+const higher=document.createElement("button");main.appendChild(higher);
+const heroPlay=document.createElement("button");
+heroPlay.setAttribute("data-tv-landing-focus","true");main.appendChild(heroPlay);
+check("landing focus is the named hero Play", landingFocusEl([higher,heroPlay])===heroPlay);
+check("landing focus falls back to first control", landingFocusEl([higher])===higher);
 console.log(`\n${passed} passed, ${failed} failed`);
 if (failed) process.exit(1);

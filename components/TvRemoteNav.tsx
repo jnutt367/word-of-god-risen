@@ -115,19 +115,29 @@ function focusEl(el: HTMLElement) {
   }
 }
 
-/* First sensible landing spot: the first control in <main>
- * (Listen / first chapter), else the first anywhere. */
-function focusFirst() {
-  const all = visibleFocusables();
+/* First sensible landing spot. A page may name its landing
+ * control outright with data-tv-landing-focus — TruVINE TV
+ * names the hero Play button, so opening the TV lands the gold
+ * ring right there on the hero (Jason, Dec 28, 2026: "can we
+ * make that be where I land when I open the TV"). Otherwise the
+ * first control in <main> (Listen / first chapter), else the
+ * first anywhere. */
+export function landingFocusEl(all: HTMLElement[]): HTMLElement | null {
+  const named = all.find((el) => el.hasAttribute("data-tv-landing-focus"));
+  if (named) return named;
   const inMain = all.filter((el) => el.closest("main"));
   const pool = inMain.length ? inMain : all;
-  if (!pool.length) return;
+  if (!pool.length) return null;
   pool.sort((a, b) => {
     const ra = a.getBoundingClientRect();
     const rb = b.getBoundingClientRect();
     return ra.top - rb.top || ra.left - rb.left;
   });
-  focusEl(pool[0]);
+  return pool[0];
+}
+function focusFirst() {
+  const el = landingFocusEl(visibleFocusables());
+  if (el) focusEl(el);
 }
 
 const ARROWS: Record<string, Direction> = {
