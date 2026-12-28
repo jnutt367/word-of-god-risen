@@ -15,6 +15,7 @@ import { ProgressProvider } from "@/components/ProgressProvider";
 import { PlanProvider } from "@/components/PlanProvider";
 import PageTransition from "@/components/PageTransition";
 import TvRemoteNav from "@/components/TvRemoteNav";
+import GoldenMotes from "@/components/GoldenMotes";
 
 const fraunces = Fraunces({
   subsets: ["latin"],
@@ -129,6 +130,7 @@ export default function RootLayout({
         <ProgressProvider>
           <PlanProvider>
             <SiteHeader />
+            <GoldenMotes />
             <HouseSound />
             <main className="flex-1">
               <PageTransition>{children}</PageTransition>
