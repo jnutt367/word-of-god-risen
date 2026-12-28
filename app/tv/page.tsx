@@ -33,6 +33,25 @@ const FILMS: TvCard[] = [
   { href: "/shorts", thumb: "/images/hero-enoch-angels.jpg", title: "All TruVINE Shorts", note: "Every film clip, searchable by word or verse" },
 ];
 
+/* All Things New front shelf (Jason, Dec 28, 2026): New Year
+   leads the hub; Christmas films rest on their own shelf below,
+   findable all year, nothing deleted or unlisted. */
+const ALL_NEW: TvCard[] = [
+  { videoId: "LM-1LI_6loE", thumb: "/images/hero-romans-surrender.jpg", thumbAlt: "A Living Sacrifice film art for Romans 12:1, a surrendered life offered to Jesus", title: "A Living Sacrifice — Romans 12:1", note: "All Things New · Jason's surrender prayer · Widescreen" },
+  { href: "/verse-of-the-day", thumb: "/images/cover-revelation-city.jpg", thumbAlt: "The new Jerusalem shining with God's glory, Revelation 21", title: "Verse of the Day — Revelation 21:5", note: "Behold, I make all things new · A new verse every morning" },
+  { videoId: "rXzcTiryNhk", thumb: "/images/hero-enoch-angels.jpg", thumbAlt: "The Blessing of Enoch film art — Enoch with the seven angels in white with blue light, 1 Enoch 1", title: "The Blessing of Enoch — 1 Enoch 1", note: "All Things New · Blessing for the year ahead", next: ENOCH_SECOND },
+  { href: "/book/genesis/0", thumb: "/images/tv-genesis.jpg", thumbAlt: "Genesis chapter 1 film art, in the beginning God created the heavens and the earth", title: "Begin Again — Genesis 1", note: "Start the whole Bible read aloud, free" },
+];
+
+const CHRISTMAS: TvCard[] = [
+  { videoId: "WCWv1YzgdLA", vertical: true, thumb: "/images/hero-luke-manger.jpg", thumbAlt: "Baby Jesus in the pale limestone manger with Mary and Joseph, Isaiah 9:6", title: "The Promise — Isaiah 9:6", note: "Christmas at the Farm · For unto us a child is born" },
+  { videoId: "utdU-RAgEik", vertical: true, thumb: "/images/tv-angels-news-clean.jpg", thumbAlt: "Gabriel in white with blue light before Zacharias in the temple, clean art with no lettering", title: "The Angel's News — Luke 1", note: "Christmas at the Farm · Gabriel comes to Zacharias and Mary" },
+  { href: "/book/luke/1", thumb: "/images/hero-luke-manger.jpg", thumbAlt: "Baby Jesus in the pale limestone manger with Mary and Joseph, Luke 2", title: "The Birth of Jesus — Luke 2", note: "Christmas at the Farm · Read and hear the chapter" },
+  { videoId: "9S1TDO7kpGY", thumb: "/images/hero-matthew-wise-men.jpg", thumbAlt: "The wise men following the star to the young child in Bethlehem, Matthew 2", title: "The Wise Men — Matthew 2", note: "Christmas at the Farm · Widescreen" },
+  { videoId: "7hubg_lmhHs", thumb: "/images/hero-john-word.jpg", thumbAlt: "The Word became flesh, Mary and Joseph beside baby Jesus in the manger, John 1", title: "The Word Became Flesh — John 1", note: "Christmas at the Farm · Widescreen" },
+  { href: "/christmas", thumb: "/images/hero-luke-manger.jpg", thumbAlt: "Christmas at the Farm shelf art, baby Jesus in the manger", title: "Christmas at the Farm — All Films", note: "The Christmas shelf in the app, all year" },
+];
+
 const CHAPTERS: TvCard[] = [
   { href: "/book/genesis/0", thumb: "/images/tv-genesis.jpg", title: "Genesis 1", note: "In the beginning, God created" },
   { href: "/book/psalms/0", thumb: "/images/tv-psalms.jpg", title: "Psalm 1", note: "Blessed is the man" },
@@ -80,7 +99,7 @@ const PRAISE: TvCard[] = [
 
 export default function TvHubPage() {
   return (
-    <main data-tv-build="tv-behold-earth-fixed-arm-thumb-2026-12-28" className="relative mx-auto max-w-[1920px] overflow-x-clip bg-[#04101f] pb-14">
+    <main data-tv-build="tv-all-things-new-christmas-shelf-2026-12-28" className="relative mx-auto max-w-[1920px] overflow-x-clip bg-[#04101f] pb-14">
       {/* Heavens Enoch saw (Jason, Dec 27): really good art
           depicting the heavens of his visions — no Enoch figure,
           no walking character. Fixed art behind the shelves with
@@ -107,13 +126,13 @@ export default function TvHubPage() {
         hero={[
           {...FILMS[1],heroThumb:"/images/hero-enoch-angels.jpg",heroPos:"50% 32%"},
           {...FILMS[0],heroThumb:"/images/hero-behold-earth-fixed-2026-12-28.jpg",heroPos:"35% 42%"},
-          {...FILMS[5],heroThumb:"/images/hero-john-word.jpg",heroPos:"58% 45%"},
-          {...FILMS[4],heroThumb:"/images/hero-matthew-wise-men.jpg",heroPos:"50% 42%"},
-          {...FILMS[6],heroThumb:"/images/hero-romans-surrender.jpg",heroPos:"50% 62%"},
-          {...CHAPTERS[4],title:"The Birth of Jesus — Luke 2",heroThumb:"/images/hero-luke-manger.jpg",heroPos:"55% 55%"},
+          {...ALL_NEW[0],heroThumb:"/images/hero-romans-surrender.jpg",heroPos:"50% 62%"},
+          {...ALL_NEW[1],heroThumb:"/images/cover-revelation-city.jpg",heroPos:"50% 45%"},
         ]}
         shelves={[
+          { heading: "All Things New — Revelation 21:5", cards: ALL_NEW },
           { heading: "Films", cards: FILMS },
+          { heading: "Christmas at the Farm", cards: CHRISTMAS },
           { heading: "Book Overviews — Widescreen Intros", cards: OVERVIEWS },
           { heading: "Chapters — Read & Hear", cards: CHAPTERS },
           { heading: "Praise & Family", cards: PRAISE },

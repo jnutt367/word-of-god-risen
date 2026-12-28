@@ -22,10 +22,8 @@ import WalkTheFarm from "@/components/WalkTheFarm";
 import PilgrimsRoadCard from "@/components/PilgrimsRoadCard";
 import ArrowTour from "@/components/ArrowTour";
 import EarthMapDoor from "@/components/EarthMapDoor";
-import ChristmasBanner from "@/components/ChristmasBanner";
+import AllThingsNewSection, { AllThingsNewBanner } from "@/components/AllThingsNew";
 import VineDressing from "@/components/VineDressing";
-import ChristmasSection from "@/components/ChristmasSection";
-import PromiseFeature from "@/components/PromiseFeature";
 import BibleMonthCarousel from "@/components/BibleMonthCarousel";
 import PraiseWorshipCarousel from "@/components/PraiseWorshipCarousel";
 
@@ -50,7 +48,7 @@ export default function Home() {
           its data and its wiring are untouched, and the banner
           returns by restoring its render here. See
           components/ChristmasBanner.tsx. */}
-      <ChristmasBanner />
+      <AllThingsNewBanner />
 
       {/* Hero */}
       {/* The hero's full stage (Jason, Nov 2, 2026): on desktop
@@ -218,40 +216,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* The Christmas film at the top of the app (Jason,
-          Dec 15, 2026, late: "don't you think we should have
-          the Christmas video up at the top of the app") — The
-          Promise (Isaiah 9:6), the season's first published
-          Christmas at the Farm film, featured directly under
-          the hero, before the PickupBand and the Earth map:
-          a centred portrait player wearing the Christmas
-          dressing's gold. It stands for the season alongside
-          the banner and the Christmas section below (whose
-          grid keeps its own tile for the same film — this is
-          a featured placement, not a move). See
-          components/PromiseFeature.tsx. */}
-      <section
-        aria-label="The Promise — the featured Christmas film"
-        className="mx-auto max-w-4xl px-4 pt-10 sm:px-6 sm:pt-12"
-      >
-        <PromiseFeature />
-      </section>
-
-      {/* Christmas at the Farm — the Christmas section, moved
-          up to the top for the season (Jason, Dec 24, 2026:
-          "move the Christmas stuff up to the top logically"):
-          directly under the Promise feature, before the
-          PickupBand and the Earth map. Gold header, and doors
-          opening the story's chapters where the app keeps
-          them. See components/ChristmasSection.tsx.
-          Global Bible Month RESTS for the Christmas season by
-          Jason's word tonight — rested by render only: the
-          section (like the banner above) is simply not rendered
-          here, while components/BibleMonth.tsx, its data and
-          its wiring stand exactly as they stood, and the month
-          returns by restoring its render in this seat. Nothing
-          below this seat moved. */}
-      <ChristmasSection />
+      {/* All Things New (Jason, Dec 28, 2026): Christmas films
+          rest on their own shelf at /christmas, findable all
+          year; the front turns to Revelation 21:5 for the New
+          Year — surrender, Verse of the Day, Enoch's blessing,
+          and a Genesis reading door. */}
+      <AllThingsNewSection />
 
       {/* Pick up where you left off (Jason, Nov 11, 2026): the
           returning reader's place, carried to the very top — the
