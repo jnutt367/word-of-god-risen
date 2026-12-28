@@ -39,7 +39,7 @@ export const BOOKS: BookMeta[] = [
   { slug: 'proverbs', title: 'Proverbs', testament: 'old', description: 'Read Proverbs online — timeless wisdom for everyday life', image: '/images/cover-proverbs.jpg', mood: 'warm', chapters: 31 },
   { slug: 'ecclesiastes', title: 'Ecclesiastes', testament: 'old', description: 'Read Ecclesiastes online — searching for meaning under the sun', image: '/images/cover-ecclesiastes.jpg', mood: 'warm', chapters: 12 },
   { slug: 'song-of-solomon', title: 'Song of Solomon', testament: 'old', description: 'Read the Song of Solomon online — love poetry of springtime devotion', image: '/images/cover-song-of-solomon.jpg', mood: 'warm', chapters: 8 },
-  { slug: 'isaiah', title: 'Isaiah', testament: 'old', description: 'Read Isaiah online — the great prophet of the suffering Servant and coming King', image: '/images/cover-isaiah.jpg', mood: 'warm', chapters: 66 },
+  { slug: 'isaiah', title: 'Isaiah', testament: 'old', description: 'Read Isaiah online — the great prophet of the suffering Servant and coming King', image: '/images/cover-isaiah-no-wings-2026-12-28.jpg', mood: 'warm', chapters: 66 },
   { slug: 'jeremiah', title: 'Jeremiah', testament: 'old', description: 'Read Jeremiah online — the weeping prophet’s call to return to God', image: '/images/cover-jeremiah.jpg', mood: 'warm', chapters: 52 },
   { slug: 'lamentations', title: 'Lamentations', testament: 'old', description: 'Read Lamentations online — mourning Jerusalem, hope in God’s mercies', image: '/images/cover-lamentations.jpg', mood: 'warm', chapters: 5 },
   { slug: 'ezekiel', title: 'Ezekiel', testament: 'old', description: 'Read Ezekiel online — dry bones, the new heart, and God’s glory', image: '/images/cover-ezekiel.jpg', mood: 'warm', chapters: 48 },
