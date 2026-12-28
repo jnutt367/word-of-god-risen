@@ -70,7 +70,7 @@ import { useVideoOpen } from "@/lib/video-open";
  * Under reduced motion the cycle never advances at all, so the
  * map slide is never reached — the tomb stands, as always.
  */
-const SLIDES: { desktop: string; mobile: string; mobilePos?: string }[] = [
+const SLIDES: { desktop: string; mobile: string; alt: string; mobilePos?: string }[] = [
   // Phone pictures crowned Oct 31, 2026 are PORTRAIT-NATIVE
   // generations (hero-recreation/mobile-native/), composed for
   // the tall frame — they replace the wide-frame phone crops on
@@ -84,26 +84,30 @@ const SLIDES: { desktop: string; mobile: string; mobilePos?: string }[] = [
   // dawn, his face turned away. Scripture never names him, so
   // no label here does either — the picture may put a viewer
   // in mind of Gabriel, and nothing in it settles that.
-  { desktop: "/images/hero-cycle/slide-01-desktop.jpg", mobile: "/images/hero-cycle/slide-01-mobile-native.jpg" },
-  { desktop: "/images/hero-cycle/slide-03-desktop.jpg", mobile: "/images/hero-cycle/slide-03-mobile.jpg" },
-  { desktop: "/images/hero-cycle/slide-04-desktop.jpg", mobile: "/images/hero-cycle/slide-04-mobile-native.jpg" },
-  { desktop: "/images/hero-cycle/slide-05-desktop.jpg", mobile: "/images/hero-cycle/slide-05-mobile-native.jpg" },
-  { desktop: "/images/hero-cycle/slide-06-desktop.jpg", mobile: "/images/hero-cycle/slide-06-mobile-native.jpg" },
-  { desktop: "/images/hero-cycle/slide-07-desktop.jpg", mobile: "/images/hero-cycle/slide-07-mobile-native.jpg" },
-  // Jason, Dec 28, 2026: the family-in-the-field picture is out;
-  // the heavens stand in its place — azure clouds and light, no
-  // people, no angels, no text.
-  { desktop: "/images/hero-cycle/slide-heavens-desktop-2026-12-28.jpg", mobile: "/images/hero-cycle/slide-heavens-mobile-2026-12-28.jpg" },
+  { desktop: "/images/hero-cycle/slide-01-desktop.jpg", mobile: "/images/hero-cycle/slide-01-mobile-native.jpg" , alt: "The empty tomb at sunrise — the stone rolled away, warm light shining from the open doorway" },
+  { desktop: "/images/hero-cycle/slide-03-desktop.jpg", mobile: "/images/hero-cycle/slide-03-mobile.jpg" , alt: "The angel at the tomb at dawn — seated on the stone rolled away from the empty tomb, his face turned away" },
+  { desktop: "/images/hero-cycle/slide-04-desktop.jpg", mobile: "/images/hero-cycle/slide-04-mobile-native.jpg" , alt: "Mary turning in the garden as she hears her name, the risen Jesus behind her, John 20" },
+  { desktop: "/images/hero-cycle/slide-05-desktop.jpg", mobile: "/images/hero-cycle/slide-05-mobile-native.jpg" , alt: "The Ascension — Jesus lifted up over the city as his disciples watch from below, Acts 1" },
+  { desktop: "/images/hero-cycle/slide-06-desktop.jpg", mobile: "/images/hero-cycle/slide-06-mobile-native.jpg" , alt: "Emmaus — the risen Jesus breaking bread with two disciples at the table, Luke 24" },
+  { desktop: "/images/hero-cycle/slide-07-desktop.jpg", mobile: "/images/hero-cycle/slide-07-mobile-native.jpg" , alt: "Breakfast on the shore — the risen Jesus with his disciples by the fire, the net of fish and boat nearby, John 21" },
+  // Jason hearted Dec 28, 2026 audit: generic heavens replaced
+  // by Jesus teaching the Sermon on the Mount (Matthew 5),
+  // crowned Matthew art, zero generations.
+  { desktop: "/images/hero-cycle/slide-sermon-mount-desktop-2026-12-28.jpg", mobile: "/images/hero-cycle/slide-sermon-mount-mobile-2026-12-28.jpg", alt: "Jesus teaching the Sermon on the Mount — seated on the hillside among olive trees, one hand raised, families listening around him, Matthew 5" },
   // Jason, later Dec 28, 2026: the starry campfire slide gives
   // its place to the shepherds seeing the glory and the
   // multitude (Luke 2) — the crowned Field B4 Take 2 frame,
   // whole on the phone; on desktop the whole scene stands
   // centered over a softened host-sky backdrop, nothing clipped.
-  { desktop: "/images/hero-cycle/slide-shepherds-glory-desktop-2026-12-28.jpg", mobile: "/images/hero-cycle/slide-shepherds-glory-mobile-2026-12-28.jpg" },
+  { desktop: "/images/hero-cycle/slide-shepherds-glory-desktop-2026-12-28.jpg", mobile: "/images/hero-cycle/slide-shepherds-glory-mobile-2026-12-28.jpg", alt: "The shepherds seeing the glory — an angel in white with blue light and the multitude of the heavenly host above shepherds and sheep by their campfire at night, Luke 2" },
+  // Jason hearted Dec 28, 2026 audit: the manger beside the
+  // shepherds — Mary and Joseph with baby Jesus in the pale
+  // limestone trough, crowned John 1 art, zero generations.
+  { desktop: "/images/hero-cycle/slide-manger-desktop-2026-12-28.jpg", mobile: "/images/hero-cycle/slide-manger-mobile-2026-12-28.jpg", alt: "Mary and Joseph beside baby Jesus lying in the pale limestone manger, warm light falling over them, Luke 2" },
   // The eighth picture is the vineyard-crosses hero itself,
   // served from its own long-standing files — no copy, no
   // re-encode.
-  { desktop: "/images/wogr-hero-banner.jpg", mobile: "/images/wogr-hero-mobile.jpg" },
+  { desktop: "/images/wogr-hero-banner.jpg", mobile: "/images/wogr-hero-mobile.jpg", alt: "Three crosses on the hill above the vineyard at sunrise" },
 ];
 
 const HOLD_MS = 5000;
@@ -126,7 +130,7 @@ export default function HeroCycle() {
   // slide joins only on the LIVE record itself (data.live), never
   // on any fallback — a frozen picture of the map is the one
   // thing Jason ruled out. A failed or unusable fetch leaves
-  // this null forever and the cycle stays at nine slides.
+  // this null forever and the cycle stays at ten slides.
   const [mapData, setMapData] = useState<HeroMapPayload | null>(null);
   useEffect(() => {
     let cancelled = false;
@@ -154,7 +158,7 @@ export default function HeroCycle() {
     };
   }, []);
 
-  // The nine pictures, plus the map slide when it has joined.
+  // The ten pictures, plus the map slide when it has joined.
   const totalSlides = SLIDES.length + (mapData ? 1 : 0);
 
   // The walking itself: each picture holds 5 seconds unless the
@@ -224,17 +228,7 @@ export default function HeroCycle() {
         >
           <Image
             src={slide.desktop}
-            alt={
-              i === 0
-                ? "The empty tomb at sunrise — the stone rolled away, warm light shining from the open doorway"
-                : i === 1
-                  ? "The angel at the tomb at dawn — seated on the stone rolled away from the empty tomb, his face turned away"
-                  : i === 6
-                    ? "The heavens in azure and gold — clouds, stars, and radiant light over distant mountains"
-                    : i === 7
-                      ? "The shepherds seeing the glory — an angel in white with blue light and the multitude of the heavenly host above shepherds and sheep by their campfire at night, Luke 2"
-                      : ""
-            }
+            alt={slide.alt}
             fill
             preload={i === 0}
             loading={i === 0 ? undefined : "lazy"}
@@ -243,7 +237,7 @@ export default function HeroCycle() {
           />
           <Image
             src={slide.mobile}
-            alt=""
+            alt={slide.alt}
             fill
             preload={i === 0}
             loading={i === 0 ? undefined : "lazy"}
