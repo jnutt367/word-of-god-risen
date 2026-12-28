@@ -13,12 +13,18 @@ import { act } from "react";
 
 // Fake YouTube IFrame API so tests can fire ENDED (end card).
 const ytPlayers: any[] = [];
+let nextPos = 0; let nextDur = 0;
 (globalThis as any).YT = (window as any).YT = {
   PlayerState: { PLAYING: 1, ENDED: 0 },
   Player: class {
     opts: any; iframe = document.createElement("iframe");
+    pos = nextPos; dur = nextDur;
     constructor(_el: HTMLElement, opts: any) { this.opts = opts; ytPlayers.push(this); opts.events?.onReady?.({ target: this }); }
     getIframe() { return this.iframe; }
+    getCurrentTime() { return this.pos; }
+    getDuration() { return this.dur; }
+    getPlayerState() { return 1; }
+    pauseVideo() {} seekTo() {}
     playVideo() {}
     destroy() {}
   },
@@ -154,6 +160,45 @@ async function main() {
     !document.querySelector('[data-tv-end-card="next-in-series"]'));
   await act(async () => { window.dispatchEvent(new window.PopStateEvent("popstate")); });
   await act(async () => shelfHub.root.unmount());
+
+  // YouTube end screen cover (Jason's couch photo, Dec 28):
+  // YT's card rises at ~2:07 of a 2:21 film, BEFORE ENDED, and
+  // carries the family out to YouTube. Our next card must rise
+  // in that final stretch instead, shield over the iframe.
+  nextPos = 127; nextDur = 141; // 14s remaining, like the photo
+  const nearHub = await render(
+    <TvHubShelves
+      hero={[{ videoId: "rXzcTiryNhk", thumb: "/images/hero-enoch-angels.jpg", title: "The Blessing of Enoch — 1 Enoch 1", note: "Widescreen", next: { videoId: "-Z8JhsXdHKs", thumb: "/images/hero-behold-earth.jpg", title: "Behold the Earth — 1 Enoch 2–4", note: "Next in the series" } }]}
+      shelves={[{ heading: "Films", cards: [{ videoId: "rXzcTiryNhk", title: "The Blessing of Enoch — 1 Enoch 1", note: "Widescreen", next: { videoId: "-Z8JhsXdHKs", title: "Behold the Earth — 1 Enoch 2–4", note: "Next" } }] }]}
+    />
+  );
+  await act(async () =>
+    (nearHub.host.querySelector('button[data-tv-hero-play="true"]') as HTMLButtonElement)?.click());
+  // Player progress polls every 500ms; the cover rises on a poll.
+  await act(async () => { await new Promise((r) => setTimeout(r, 650)); });
+  const nearCard = nearHub.host.querySelector('[data-tv-end-card="next-in-series"]');
+  check("in-app next card covers final stretch before ENDED",
+    !!nearCard && !!nearCard.textContent?.includes("Behold the Earth"));
+  check("countdown synced to film end (14s remaining)",
+    !!nearCard?.querySelector('[data-tv-end-card-countdown="true"]')?.textContent?.includes("Playing next in 14"));
+  check("shield stands over YouTube end screen",
+    !!nearHub.host.querySelector('[data-tv-yt-endscreen-shield="true"]'));
+  const keepBtn = nearCard?.querySelector('button[data-tv-end-card-keep-watching="true"]') as HTMLButtonElement | null;
+  await act(async () => keepBtn?.click());
+  check("Keep watching dismisses card, shield remains",
+    !nearHub.host.querySelector('[data-tv-end-card="next-in-series"]') &&
+    !!nearHub.host.querySelector('[data-tv-yt-endscreen-shield="true"]'));
+  await fireEnded("rXzcTiryNhk");
+  check("end card returns at ENDED after Keep watching, no countdown",
+    !!nearHub.host.querySelector('[data-tv-end-card="next-in-series"]') &&
+    !nearHub.host.querySelector('[data-tv-end-card-countdown="true"]'));
+  const nearNext = nearHub.host.querySelector('button[data-tv-end-card-next="true"]') as HTMLButtonElement | null;
+  await act(async () => nearNext?.click());
+  check("Play next from covered stretch stays in app",
+    !!nearHub.host.querySelector('[data-tv-hero-player="in-place"] a[href="https://www.youtube.com/watch?v=-Z8JhsXdHKs"]'));
+  await act(async () => { window.dispatchEvent(new window.PopStateEvent("popstate")); });
+  await act(async () => nearHub.root.unmount());
+  nextPos = 0; nextDur = 0;
 
   // Chapter WatchCard offers widescreen in-app when published.
   const wc = await render(

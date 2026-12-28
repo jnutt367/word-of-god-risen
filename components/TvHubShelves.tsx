@@ -268,6 +268,14 @@ function TvHero({ cards }: { cards: TvCard[] }) {
   const [playing, setPlaying] = useState<TvCard | null>(null);
   const [startAt, setStartAt] = useState<number | undefined>(undefined);
   const [ended, setEnded] = useState(false);
+  /* End-card phase (Jason, Dec 28, 2026): YouTube's end screen
+   * rises in the final stretch, so our next card must cover
+   * BEFORE the film ends, not only on ENDED. "near" = raised
+   * at 20s remaining with the countdown synced to the film's
+   * own end; Keep watching dismisses it (the player's shield
+   * still blocks YouTube's card) and it returns at ENDED with
+   * no countdown, respecting that choice. */
+  const [endDismissed, setEndDismissed] = useState(false);
   const [countdown, setCountdown] = useState<number | null>(null);
   const nextRef = useRef<HTMLButtonElement | null>(null);
   const playRef = useRef<HTMLButtonElement | null>(null);
@@ -280,6 +288,7 @@ function TvHero({ cards }: { cards: TvCard[] }) {
   }, [paused, playing, cards.length]);
   const stopPlaying = useCallback(() => {
     setEnded(false);
+    setEndDismissed(false);
     setCountdown(null);
     setPlaying(null);
     requestAnimationFrame(() => playRef.current?.focus({ preventScroll: true }));
@@ -321,11 +330,21 @@ function TvHero({ cards }: { cards: TvCard[] }) {
     };
   }, [isPlaying, stopPlaying]);
   useEffect(() => {
-    if (ended) nextRef.current?.focus({ preventScroll: true });
-  }, [ended]);
+    if (ended && !endDismissed) nextRef.current?.focus({ preventScroll: true });
+  }, [ended, endDismissed]);
+  const handleNearEnd = (remaining: number) => {
+    if (!playing?.next?.videoId || ended) return;
+    setEnded(true);
+    setCountdown(Math.max(1, Math.ceil(remaining)));
+  };
   const handleEnded = () => {
     if (playing?.videoId) lib.finishProgress(playing.videoId);
-    if (playing?.next?.videoId) { setEnded(true); setCountdown(10); }
+    if (playing?.next?.videoId) {
+      if (ended && countdown !== null) return; // near-end countdown already landing on the next film
+      setEnded(true);
+      setEndDismissed(false);
+      if (!ended) setCountdown(10);
+    }
     else stopPlaying();
   };
   const playNext = useCallback(() => {
@@ -336,6 +355,7 @@ function TvHero({ cards }: { cards: TvCard[] }) {
     setStartAt(undefined);
     setPlaying(playing.next);
     setEnded(false);
+    setEndDismissed(false);
     setCountdown(null);
     requestAnimationFrame(() => closeRef.current?.focus({ preventScroll: true }));
   }, [playing, cards]);
@@ -366,7 +386,7 @@ function TvHero({ cards }: { cards: TvCard[] }) {
           const prog = lib.progress[card.videoId!];
           const resumable = isResumable(prog);
           const fav = lib.isFavorite(card);
-          const start = (from?: number) => { beatWatch(card.videoId!); setEnded(false); setCountdown(null); setStartAt(from); setPlaying(card); };
+          const start = (from?: number) => { beatWatch(card.videoId!); setEnded(false); setEndDismissed(false); setCountdown(null); setStartAt(from); setPlaying(card); };
           return (
             <span className="mt-6 flex flex-wrap items-center gap-3">
               <button ref={playRef} type="button" data-tv-landing-focus="true" data-tv-hero-play="true" onClick={() => start(resumable ? prog?.position : undefined)} aria-label={`${resumable && prog ? `Resume at ${formatClock(prog.position)}` : "Play here in the hero"} — ${card.title}`} className="cursor-pointer rounded-full bg-cream-100 px-9 py-4 text-xl font-bold tracking-tight text-vineyard-950 shadow-xl shadow-black/50 transition duration-200 hover:scale-105 hover:bg-gold-300 focus-visible:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">{resumable && prog ? `▶ Resume ${formatClock(prog.position)}` : "▶ Play"}</button>
@@ -391,7 +411,7 @@ function TvHero({ cards }: { cards: TvCard[] }) {
            lesson. WatchPlayer, not a plain iframe, so the watch
            counts honestly. */
         <div data-tv-hero-player="in-place" className="absolute inset-0 z-20 bg-black">
-          <WatchPlayer seekControls key={`${playing.videoId}-${startAt ?? 0}`} videoId={playing.videoId} title={playing.title} startSeconds={startAt} onProgress={(pos, dur) => lib.recordProgress(playing, pos, dur)} onEnded={handleEnded} />
+          <WatchPlayer seekControls key={`${playing.videoId}-${startAt ?? 0}`} videoId={playing.videoId} title={playing.title} startSeconds={startAt} onProgress={(pos, dur) => lib.recordProgress(playing, pos, dur)} onNearEnd={handleNearEnd} onEnded={handleEnded} />
           <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-4 bg-gradient-to-b from-black/75 to-transparent p-5 sm:px-10">
             <p className="min-w-0 truncate pt-2 font-display text-xl font-bold tracking-tight text-cream-100 drop-shadow-lg sm:text-2xl">{playing.title}</p>
             <span className="flex shrink-0 items-center gap-2">
@@ -399,7 +419,7 @@ function TvHero({ cards }: { cards: TvCard[] }) {
               <button ref={closeRef} type="button" onClick={stopPlaying} aria-label={`Close film and return to the hero — ${playing.title}`} className="min-h-[48px] cursor-pointer rounded-full bg-cream-100 px-6 text-base font-bold text-vineyard-950 shadow-xl shadow-black/50 transition duration-200 hover:bg-gold-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">✕ Close</button>
             </span>
           </div>
-          {ended && playing.next?.videoId && (
+          {ended && !endDismissed && playing.next?.videoId && (
             <div data-tv-end-card="next-in-series" className="absolute inset-0 z-30 flex items-center justify-center bg-black/70 p-6">
               <div className="w-full max-w-2xl overflow-hidden rounded-2xl bg-vineyard-900 shadow-2xl shadow-black/70 ring-1 ring-gold-300/40">
                 {(playing.next.heroThumb ?? playing.next.thumb) && (
@@ -420,6 +440,7 @@ function TvHero({ cards }: { cards: TvCard[] }) {
                     {countdown !== null && (
                       <button type="button" data-tv-end-card-cancel="true" onClick={() => setCountdown(null)} className="min-h-[56px] cursor-pointer rounded-full bg-black/50 px-6 text-lg font-semibold text-cream-100 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">Cancel countdown</button>
                     )}
+                    <button type="button" data-tv-end-card-keep-watching="true" onClick={() => { setEndDismissed(true); setCountdown(null); }} className="min-h-[56px] cursor-pointer rounded-full bg-black/50 px-6 text-lg font-semibold text-cream-100 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">Keep watching</button>
                     <button type="button" onClick={stopPlaying} className="min-h-[56px] cursor-pointer rounded-full bg-black/50 px-6 text-lg font-semibold text-cream-100 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">Back to TruVINE TV</button>
                   </div>
                 </div>

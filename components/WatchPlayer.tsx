@@ -67,6 +67,16 @@ interface YtPlayer {
  *  so three quick presses really move 45 seconds even while
  *  the player is still buffering to the first one. */
 export const SEEK_STEP_SECONDS = 15;
+/** YouTube's own end screen rises in the final stretch (last
+ *  5–20s) INSIDE the iframe, and its card carries the family
+ *  out to YouTube (Jason's couch photo, Dec 28, 2026: Behold
+ *  the Earth end card at 2:07 of Enoch 1). So the TV player
+ *  shields the iframe for the final 25s — clicks land on us,
+ *  never on YouTube's card — and tells the hub at 20s remaining
+ *  so OUR next-in-series card covers that stretch instead,
+ *  playing the next film here in the app. */
+export const END_SCREEN_SHIELD_SECONDS = 25;
+export const END_SCREEN_COVER_SECONDS = 20;
 export function seekTarget(current: number, delta: number, duration: number): number {
   const max = duration > 0 ? Math.max(0, duration - 1) : Number.POSITIVE_INFINITY;
   return Math.min(max, Math.max(0, current + delta));
@@ -77,6 +87,7 @@ export default function WatchPlayer({
   title,
   autoplay = true,
   onEnded,
+  onNearEnd,
   startSeconds,
   onProgress,
   seekControls = false,
@@ -94,6 +105,12 @@ export default function WatchPlayer({
    *  Parables films) wait for their own tap, as they always have. */
   autoplay?: boolean;
   onEnded?: () => void;
+  /** Fires once when the film enters its final stretch
+   *  (END_SCREEN_COVER_SECONDS remaining), with the seconds
+   *  left — the hub raises its in-app next card over
+   *  YouTube's end screen. Re-arms if the family seeks back
+   *  out of the final stretch. */
+  onNearEnd?: (remainingSeconds: number) => void;
   /** TruVINE TV transport (Jason, Dec 28, 2026): visible
    *  rewind / play-pause / fast-forward buttons and a seek bar
    *  the D-pad can land on, plus the remote's own media keys
@@ -108,6 +125,11 @@ export default function WatchPlayer({
   useEffect(() => {
     endedRef.current = onEnded;
   }, [onEnded]);
+  const nearEndRef = useRef(onNearEnd);
+  useEffect(() => {
+    nearEndRef.current = onNearEnd;
+  }, [onNearEnd]);
+  const nearEndFiredRef = useRef(false);
   const progressRef = useRef(onProgress);
   useEffect(() => {
     progressRef.current = onProgress;
@@ -211,6 +233,15 @@ export default function WatchPlayer({
         const dur = player?.getDuration?.();
         if (typeof pos === "number" && typeof dur === "number" && dur > 0) {
           progressRef.current?.(pos, dur);
+          const remaining = dur - pos;
+          if (remaining > END_SCREEN_SHIELD_SECONDS) nearEndFiredRef.current = false;
+          if (
+            seekControls && !nearEndFiredRef.current &&
+            remaining <= END_SCREEN_COVER_SECONDS && remaining > 0.5
+          ) {
+            nearEndFiredRef.current = true;
+            nearEndRef.current?.(remaining);
+          }
           if (seekControls) {
             // Don't fight a just-pressed seek: the pending
             // target stands until the player catches up.
@@ -323,6 +354,15 @@ export default function WatchPlayer({
   return (
     <div className="relative block h-full min-h-px w-full">
       <div ref={hostRef} className="block h-full min-h-px w-full" />
+      {duration > 0 && (ended || duration - position <= END_SCREEN_SHIELD_SECONDS) && (
+        /* Click shield over YouTube's end screen: the final
+           stretch (and the ended suggestions) can never carry
+           a press out to YouTube. Our transport bar and the
+           hub's next card sit above it. */
+        <div data-tv-yt-endscreen-shield="true" aria-hidden="true"
+          className="absolute inset-0 z-10 cursor-default"
+          onClick={(e) => { e.preventDefault(); e.stopPropagation(); }} />
+      )}
       {feedback && (
         <div data-tv-seek-feedback="true" aria-live="polite"
           className="pointer-events-none absolute left-1/2 top-[16%] z-20 -translate-x-1/2 rounded-full bg-black/75 px-6 py-3 text-2xl font-bold text-cream-100 ring-1 ring-gold-300/50">

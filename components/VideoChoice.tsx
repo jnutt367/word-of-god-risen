@@ -102,6 +102,14 @@ export function VideoChoiceModal({
 }) {
   const [current, setCurrent] = useState({ videoId, title, youtubeUrl, vertical });
   const [ended, setEnded] = useState(false);
+  /* Cover YouTube's end screen in the final stretch (Jason,
+   * Dec 28, 2026): our next card rises at 20s remaining with
+   * the countdown synced to the film's end, instead of only
+   * on ENDED after YouTube's clickable card has already
+   * shown. Keep watching dismisses it — the player's shield
+   * still blocks YouTube's card — and it returns at ENDED
+   * with no countdown. */
+  const [endDismissed, setEndDismissed] = useState(false);
   /* Next-episode countdown (Jason, Dec 28, 2026): the end card
    * counts down and plays the next film by itself, like the
    * best library apps — and Back / Cancel stops it cold, so a
@@ -112,6 +120,7 @@ export function VideoChoiceModal({
     setCountdown(null);
     setCurrent({ videoId: endCard.videoId, title: endCard.title, youtubeUrl: `https://www.youtube.com/watch?v=${endCard.videoId}`, vertical: false });
     setEnded(false);
+    setEndDismissed(false);
   }, [endCard]);
   useEffect(() => {
     if (countdown === null) return;
@@ -138,8 +147,8 @@ export function VideoChoiceModal({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [current.videoId]);
   useEffect(() => {
-    if (ended) nextRef.current?.focus();
-  }, [ended]);
+    if (ended && !endDismissed) nextRef.current?.focus();
+  }, [ended, endDismissed]);
 
   // Hold the page still behind the dialog, land focus on it, keep
   // Escape and Tab inside it. Holding still now also means RAISING
@@ -260,8 +269,8 @@ export function VideoChoiceModal({
               watch here can be counted — its PLAYING fire stands
               behind the tap's beat as a backstop. Full-screen rides
               the player's own controls. */}
-          <WatchPlayer seekControls key={current.videoId} videoId={current.videoId} title={current.title} startSeconds={current.videoId === videoId ? startSeconds : undefined} onProgress={onProgress ? (pos, dur) => onProgress(current.videoId, pos, dur) : undefined} onEnded={() => { onEnded?.(current.videoId); if (endCard && current.videoId !== endCard.videoId) { setEnded(true); setCountdown(10); } }} />
-          {ended && endCard && current.videoId !== endCard.videoId && (
+          <WatchPlayer seekControls key={current.videoId} videoId={current.videoId} title={current.title} startSeconds={current.videoId === videoId ? startSeconds : undefined} onProgress={onProgress ? (pos, dur) => onProgress(current.videoId, pos, dur) : undefined} onNearEnd={(remaining) => { if (endCard && current.videoId !== endCard.videoId && !ended) { setEnded(true); setCountdown(Math.max(1, Math.ceil(remaining))); } }} onEnded={() => { onEnded?.(current.videoId); if (endCard && current.videoId !== endCard.videoId) { if (ended && countdown !== null) return; setEndDismissed(false); if (!ended) setCountdown(10); setEnded(true); } }} />
+          {ended && !endDismissed && endCard && current.videoId !== endCard.videoId && (
             <div data-tv-end-card="next-in-series" className="absolute inset-0 z-20 flex items-center justify-center bg-black/75 p-4">
               <div className="w-full max-w-md overflow-hidden rounded-xl bg-vineyard-900 shadow-2xl ring-1 ring-gold-300/40">
                 {endCard.thumb && (
@@ -282,6 +291,7 @@ export function VideoChoiceModal({
                     {countdown !== null && (
                       <button type="button" data-tv-end-card-cancel="true" onClick={() => setCountdown(null)} className="min-h-[52px] cursor-pointer rounded-full bg-black/50 px-5 text-base font-semibold text-cream-100 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">Cancel countdown</button>
                     )}
+                    <button type="button" data-tv-end-card-keep-watching="true" onClick={() => { setEndDismissed(true); setCountdown(null); }} className="min-h-[52px] cursor-pointer rounded-full bg-black/50 px-5 text-base font-semibold text-cream-100 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">Keep watching</button>
                     <button type="button" onClick={() => onClose()} className="min-h-[52px] cursor-pointer rounded-full bg-black/50 px-5 text-base font-semibold text-cream-100 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">Back</button>
                   </div>
                 </div>
