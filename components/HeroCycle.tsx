@@ -94,6 +94,9 @@ const SLIDES: { desktop: string; mobile: string; mobilePos?: string }[] = [
   // the heavens stand in its place — azure clouds and light, no
   // people, no angels, no text.
   { desktop: "/images/hero-cycle/slide-heavens-desktop-2026-12-28.jpg", mobile: "/images/hero-cycle/slide-heavens-mobile-2026-12-28.jpg" },
+  // Second better picture added the same day: the starry night
+  // over the desert, no people, no text.
+  { desktop: "/images/hero-cycle/slide-starry-desktop-2026-12-28.jpg", mobile: "/images/hero-cycle/slide-starry-mobile-2026-12-28.jpg" },
   // The eighth picture is the vineyard-crosses hero itself,
   // served from its own long-standing files — no copy, no
   // re-encode.
@@ -225,7 +228,9 @@ export default function HeroCycle() {
                   ? "The angel at the tomb at dawn — seated on the stone rolled away from the empty tomb, his face turned away"
                   : i === 6
                     ? "The heavens in azure and gold — clouds, stars, and radiant light over distant mountains"
-                    : ""
+                    : i === 7
+                      ? "A starry night over the desert — bright stars in a deep blue sky above a small campfire"
+                      : ""
             }
             fill
             preload={i === 0}
