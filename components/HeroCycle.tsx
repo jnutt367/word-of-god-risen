@@ -94,9 +94,12 @@ const SLIDES: { desktop: string; mobile: string; mobilePos?: string }[] = [
   // the heavens stand in its place — azure clouds and light, no
   // people, no angels, no text.
   { desktop: "/images/hero-cycle/slide-heavens-desktop-2026-12-28.jpg", mobile: "/images/hero-cycle/slide-heavens-mobile-2026-12-28.jpg" },
-  // Second better picture added the same day: the starry night
-  // over the desert, no people, no text.
-  { desktop: "/images/hero-cycle/slide-starry-desktop-2026-12-28.jpg", mobile: "/images/hero-cycle/slide-starry-mobile-2026-12-28.jpg" },
+  // Jason, later Dec 28, 2026: the starry campfire slide gives
+  // its place to the shepherds seeing the glory and the
+  // multitude (Luke 2) — the crowned Field B4 Take 2 frame,
+  // whole on the phone; on desktop the whole scene stands
+  // centered over a softened host-sky backdrop, nothing clipped.
+  { desktop: "/images/hero-cycle/slide-shepherds-glory-desktop-2026-12-28.jpg", mobile: "/images/hero-cycle/slide-shepherds-glory-mobile-2026-12-28.jpg" },
   // The eighth picture is the vineyard-crosses hero itself,
   // served from its own long-standing files — no copy, no
   // re-encode.
@@ -229,7 +232,7 @@ export default function HeroCycle() {
                   : i === 6
                     ? "The heavens in azure and gold — clouds, stars, and radiant light over distant mountains"
                     : i === 7
-                      ? "A starry night over the desert — bright stars in a deep blue sky above a small campfire"
+                      ? "The shepherds seeing the glory — an angel in white with blue light and the multitude of the heavenly host above shepherds and sheep by their campfire at night, Luke 2"
                       : ""
             }
             fill
