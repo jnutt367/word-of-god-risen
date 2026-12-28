@@ -17,7 +17,7 @@ export interface BookMeta {
 }
 
 export const BOOKS: BookMeta[] = [
-  { slug: 'genesis', title: 'Genesis', testament: 'old', description: 'In the beginning, God created the Heavens and the Earth. ... and the Spirit of God was hovering over the waters.', image: '/images/cover-genesis.jpg', videoId: undefined, mood: 'desert', chapters: 50 },
+  { slug: 'genesis', title: 'Genesis', testament: 'old', description: 'In the beginning, God created the Heavens and the Earth. ... and the Spirit of God was hovering over the waters.', image: '/images/cover-genesis-housestyle-2026-12-28.jpg', videoId: undefined, mood: 'desert', chapters: 50 },
   { slug: 'exodus', title: 'Exodus', testament: 'old', description: 'Honor your father and your mother, so that you may live long in the land the Lord your God is giving you.', image: '/images/cover-exodus.jpg', videoId: 'ss25lnDTJ4w', mood: 'desert', chapters: 40 },
   { slug: 'leviticus', title: 'Leviticus', testament: 'old', description: 'Don\'t seek revenge | bear a grudge against anyone among your people, love your neighbor as yourself. I am the Lord.', image: '/images/cover-leviticus.jpg', videoId: '4vfVQcsGNcQ', mood: 'desert', chapters: 27 },
   { slug: 'numbers', title: 'Numbers', testament: 'old', description: 'The Lord is slow to anger, abounding in love and forgiving sin and rebellion. Yet he does not leave the guilty unpunished', image: '/images/cover-numbers.jpg', videoId: 'fltORYK_p2w', mood: 'desert', chapters: 36 },
@@ -32,9 +32,9 @@ export const BOOKS: BookMeta[] = [
   { slug: 'chronicles-1', title: '1 Chronicles', testament: 'old', description: 'Tell of all his wonderful acts.Glory in his holy name; let the hearts of those who seek the Lord rejoice.', image: '/images/cover-chronicles-1.jpg', videoId: undefined, mood: 'desert', chapters: 29 },
   { slug: 'chronicles-2', title: '2 Chronicles', testament: 'old', description: 'He gave them these orders: “You must serve faithfully and wholeheartedly in the fear of the Lord.', image: '/images/cover-chronicles-2.jpg', videoId: undefined, mood: 'desert', chapters: 36 },
   { slug: 'ezra', title: 'Ezra', testament: 'old', description: 'Praise be to the Lord, the God of our ancestors', image: '/images/cover-ezra.jpg', videoId: undefined, mood: 'desert', chapters: 10 },
-  { slug: 'nehemiah', title: 'Nehemiah', testament: 'old', description: 'Read Nehemiah online — rebuilding Jerusalem’s walls against all odds', image: '/images/cover-nehemiah.jpg', mood: 'warm', chapters: 13 },
+  { slug: 'nehemiah', title: 'Nehemiah', testament: 'old', description: 'Read Nehemiah online — rebuilding Jerusalem’s walls against all odds', image: '/images/cover-nehemiah-housestyle-2026-12-28.jpg', mood: 'warm', chapters: 13 },
   { slug: 'esther', title: 'Esther', testament: 'old', description: 'Read Esther online — a queen’s courage saves her people', image: '/images/cover-esther.jpg', mood: 'warm', chapters: 10 },
-  { slug: 'job', title: 'Job', testament: 'old', description: 'Read Job online — suffering, faith, and God’s answer from the whirlwind', image: '/images/cover-job.jpg', mood: 'warm', chapters: 42 },
+  { slug: 'job', title: 'Job', testament: 'old', description: 'Read Job online — suffering, faith, and God’s answer from the whirlwind', image: '/images/cover-job-housestyle-2026-12-28.jpg', mood: 'warm', chapters: 42 },
   { slug: 'psalms', title: 'Psalms', testament: 'old', description: 'Read Psalms online — 150 songs of worship, lament, and praise', image: '/images/cover-psalms.jpg', mood: 'warm', chapters: 150 },
   { slug: 'proverbs', title: 'Proverbs', testament: 'old', description: 'Read Proverbs online — timeless wisdom for everyday life', image: '/images/cover-proverbs.jpg', mood: 'warm', chapters: 31 },
   { slug: 'ecclesiastes', title: 'Ecclesiastes', testament: 'old', description: 'Read Ecclesiastes online — searching for meaning under the sun', image: '/images/cover-ecclesiastes.jpg', mood: 'warm', chapters: 12 },
@@ -52,7 +52,7 @@ export const BOOKS: BookMeta[] = [
   { slug: 'micah', title: 'Micah', testament: 'old', description: 'Read Micah online — do justice, love mercy, walk humbly with God', image: '/images/cover-micah.jpg', mood: 'warm', chapters: 7 },
   { slug: 'nahum', title: 'Nahum', testament: 'old', description: 'Read Nahum online — the fall of Nineveh foretold', image: '/images/cover-nahum.jpg', mood: 'warm', chapters: 3 },
   { slug: 'habakkuk', title: 'Habakkuk', testament: 'old', description: 'Read Habakkuk online — from questioning to rejoicing: the just shall live by faith', image: '/images/cover-habakkuk.jpg', mood: 'warm', chapters: 3 },
-  { slug: 'zephaniah', title: 'Zephaniah', testament: 'old', description: 'Read Zephaniah online — the day of the Lord and the singing God', image: '/images/cover-zephaniah.jpg', mood: 'warm', chapters: 3 },
+  { slug: 'zephaniah', title: 'Zephaniah', testament: 'old', description: 'Read Zephaniah online — the day of the Lord and the singing God', image: '/images/cover-zephaniah-housestyle-2026-12-28.jpg', mood: 'warm', chapters: 3 },
   { slug: 'haggai', title: 'Haggai', testament: 'old', description: 'Read Haggai online — rebuild the house of the Lord', image: '/images/cover-haggai.jpg', mood: 'warm', chapters: 2 },
   { slug: 'zechariah', title: 'Zechariah', testament: 'old', description: 'Read Zechariah online — night visions of the coming King', image: '/images/cover-zechariah.jpg', mood: 'warm', chapters: 14 },
   { slug: 'malachi', title: 'Malachi', testament: 'old', description: 'Read Malachi online — the sun of righteousness rises', image: '/images/cover-malachi.jpg', mood: 'warm', chapters: 4 },
@@ -65,7 +65,7 @@ export const BOOKS: BookMeta[] = [
   { slug: 'jasher', title: 'The Book of Jasher', testament: 'extra', description: 'Read the Book of Jasher online free — the ancient record named in Joshua 10:13 and 2 Samuel 1:18', image: '/images/cover-jasher.jpg', videoId: undefined, mood: 'desert', chapters: 91 },
   { slug: 'jubilees', title: 'The Book of Jubilees', testament: 'extra', description: 'Read the Book of Jubilees online — the "Little Genesis," from creation to Moses', image: '/images/cover-jubilees-angel-male-2026-12-28.jpg', videoId: undefined, mood: 'desert', chapters: 50 },
   { slug: 'tobit', title: 'Tobit', testament: 'extra', description: 'Read Tobit online — faithfulness in exile, with an angel beside him', image: '/images/cover-tobit-raphael-male-2026-12-28.jpg', videoId: undefined, mood: 'warm', chapters: 14 },
-  { slug: 'judith', title: 'Judith', testament: 'extra', description: 'Read Judith online — one widow\u2019s courage delivers Israel from a mighty army', image: '/images/cover-judith.jpg', videoId: undefined, mood: 'warm', chapters: 16 },
+  { slug: 'judith', title: 'Judith', testament: 'extra', description: 'Read Judith online — one widow\u2019s courage delivers Israel from a mighty army', image: '/images/cover-judith-housestyle-2026-12-28.jpg', videoId: undefined, mood: 'warm', chapters: 16 },
   { slug: 'wisdom', title: 'Wisdom of Solomon', testament: 'extra', description: 'Read the Wisdom of Solomon online — in praise of wisdom; the folly of idolatry exposed', image: '/images/cover-wisdom.jpg', videoId: undefined, mood: 'warm', chapters: 19 },
   { slug: 'sirach', title: 'Sirach', testament: 'extra', description: 'Read Sirach online — practical wisdom for everyday godly living', image: '/images/cover-sirach.jpg', videoId: undefined, mood: 'warm', chapters: 51 },
   { slug: 'baruch', title: 'Baruch', testament: 'extra', description: 'Read Baruch online — repentance and hope from the Babylonian exile', image: '/images/cover-baruch.jpg', videoId: undefined, mood: 'warm', chapters: 6 },
