@@ -32,7 +32,7 @@ export function AllThingsNewBanner() {
 const CARDS = [
   {
     href: "/book/genesis/0",
-    img: "/images/tv-genesis-canon-adam-eve-2026-12-28.jpg",
+    img: "/images/tv-genesis-begin-again-treated-2026-12-28.jpg",
     alt: "Canon Adam and Eve in the Garden of Eden at sunrise holding ivory-gold fruit, Genesis chapter 1",
     title: "Begin Again in Genesis",
     note: "Genesis 1 · Start the whole Bible read aloud, free",
