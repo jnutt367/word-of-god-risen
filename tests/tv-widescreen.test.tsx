@@ -62,6 +62,41 @@ async function main() {
     !document.querySelector('[role="dialog"][aria-modal="true"]'));
   await act(async () => hub.root.unmount());
 
+  // Hero Play (Jason, Dec 27: "you cannot press play ... it just
+  // does nothing"): the shelves wrapper's transparent 60svh top
+  // padding overlays the hero, so it must be pointer-events-none
+  // with each row re-enabling events — jsdom has no hit testing,
+  // so the classes ARE the regression guard, plus the click path.
+  const heroHub = await render(
+    <TvHubShelves
+      hero={[{ videoId: "rXzcTiryNhk", thumb: "/images/hero-enoch-angels.jpg", title: "The Blessing of Enoch — 1 Enoch 1", note: "Widescreen" }]}
+      shelves={[{ heading: "Films", cards: [
+        { videoId: "-Z8JhsXdHKs", title: "Behold the Earth", note: "Widescreen" },
+      ] }]}
+    />
+  );
+  const shelvesWrap = heroHub.host.querySelector(
+    '[data-shelves-over-hero-lower-third="true"]'
+  );
+  check("shelves wrapper lets hero clicks fall through",
+    !!shelvesWrap?.classList.contains("pointer-events-none"));
+  check("shelf row re-enables pointer events for its cards",
+    !!shelvesWrap?.querySelector("section.pointer-events-auto"));
+  const heroPlay = heroHub.host.querySelector(
+    'button[aria-label="Play here in the app — The Blessing of Enoch — 1 Enoch 1"]'
+  ) as HTMLButtonElement | null;
+  check("hero Play button stands", !!heroPlay);
+  await act(async () => heroPlay?.click());
+  check("hero Play opens the in-app player",
+    !!document.querySelector('[role="dialog"][aria-modal="true"]') &&
+    !!document.querySelector('a[href="https://www.youtube.com/watch?v=rXzcTiryNhk"]'));
+  await act(async () => {
+    window.dispatchEvent(new window.PopStateEvent("popstate"));
+  });
+  check("Back (popstate) closes hero player",
+    !document.querySelector('[role="dialog"][aria-modal="true"]'));
+  await act(async () => heroHub.root.unmount());
+
   // Chapter WatchCard offers widescreen in-app when published.
   const wc = await render(
     <WatchCard videos={[{
