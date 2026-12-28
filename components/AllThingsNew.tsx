@@ -101,14 +101,38 @@ export default function AllThingsNewSection() {
           </Link>
         ))}
       </div>
-      <p className="mt-6 text-center">
-        <Link
-          href="/christmas"
-          className="inline-block rounded-full border border-cream-100/25 px-4 py-2.5 text-sm font-semibold text-cream-100 transition-colors hover:border-gold-400 hover:text-gold-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300"
-        >
-          Christmas at the Farm — the films rest here, all year →
-        </Link>
-      </p>
+      {/* Christmas door (Jason, Dec 28, 2026): a visitor looking
+          for Christmas looks on the front page first, so the
+          Christmas shelf keeps an obvious door card directly
+          under All Things New — manger image, named plainly,
+          linking to /christmas all year. */}
+      <Link
+        href="/christmas"
+        aria-label="Christmas at the Farm — the Christmas films rest here, all year. Open the Christmas shelf"
+        className="group mt-4 grid overflow-hidden rounded-3xl border border-gold-500/25 bg-vineyard-900/80 transition-colors hover:border-gold-500/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300 sm:grid-cols-2"
+      >
+        <span className="relative block aspect-video overflow-hidden">
+          <Image
+            src="/images/hero-luke-manger.jpg"
+            alt="Baby Jesus in the pale limestone manger with Mary and Joseph kneeling beside him in warm light, Luke 2"
+            fill
+            sizes="(max-width: 640px) 100vw, 50vw"
+            className="object-cover"
+          />
+        </span>
+        <span className="block px-5 py-4 sm:flex sm:flex-col sm:justify-center">
+          <span className="block font-display text-xl text-cream-50">
+            Christmas at the Farm
+          </span>
+          <span className="mt-1 block text-sm leading-relaxed text-cream-100/85">
+            Looking for Christmas? The films rest here, all year —
+            Isaiah 9, Luke 1 and 2, Matthew 2, and John 1.
+          </span>
+          <span className="mt-3 inline-block text-sm font-semibold text-gold-300 group-hover:text-gold-400">
+            Open the Christmas shelf →
+          </span>
+        </span>
+      </Link>
     </section>
   );
 }
