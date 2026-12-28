@@ -97,13 +97,13 @@ const SLIDES: { desktop: string; mobile: string; alt: string; mobilePos?: string
   // Jason, later Dec 28, 2026: the starry campfire slide gives
   // its place to the shepherds seeing the glory and the
   // multitude (Luke 2) — the crowned Field B4 Take 2 frame,
-  // whole on the phone; on desktop the whole scene stands
-  // centered over a softened host-sky backdrop, nothing clipped.
-  { desktop: "/images/hero-cycle/slide-shepherds-glory-desktop-2026-12-28.jpg", mobile: "/images/hero-cycle/slide-shepherds-glory-mobile-2026-12-28.jpg", alt: "The shepherds seeing the glory — an angel in white with blue light and the multitude of the heavenly host above shepherds and sheep by their campfire at night, Luke 2" },
+  // whole on the phone; on desktop a true wide pan-out
+  // (Jason Dec 28: no mobile-thumb blurred fill on desktop).
+  { desktop: "/images/hero-cycle/slide-shepherds-glory-desktop-wide-2026-12-28.jpg", mobile: "/images/hero-cycle/slide-shepherds-glory-mobile-2026-12-28.jpg", alt: "The shepherds seeing the glory — an angel in white with blue light and the multitude of the heavenly host above shepherds and sheep by their campfire at night, Luke 2" },
   // Jason hearted Dec 28, 2026 audit: the manger beside the
   // shepherds — Mary and Joseph with baby Jesus in the pale
-  // limestone trough, crowned John 1 art, zero generations.
-  { desktop: "/images/hero-cycle/slide-manger-desktop-2026-12-28.jpg", mobile: "/images/hero-cycle/slide-manger-mobile-2026-12-28.jpg", alt: "Mary and Joseph beside baby Jesus lying in the pale limestone manger, warm light falling over them, Luke 2" },
+  // limestone trough; desktop true wide pan-out, no blurred fill.
+  { desktop: "/images/hero-cycle/slide-manger-desktop-wide-2026-12-28.jpg", mobile: "/images/hero-cycle/slide-manger-mobile-2026-12-28.jpg", alt: "Mary and Joseph beside baby Jesus lying in the pale limestone manger, warm light falling over them, Luke 2" },
   // The eighth picture is the vineyard-crosses hero itself,
   // served from its own long-standing files — no copy, no
   // re-encode.
