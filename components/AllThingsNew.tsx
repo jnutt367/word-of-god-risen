@@ -39,7 +39,7 @@ const CARDS = [
   },
   {
     href: "/book/enoch-1/0",
-    img: "/images/hero-enoch-angels.jpg",
+    img: "/images/cover-enoch-seven-male-2026-12-28.jpg",
     alt: "Enoch with the seven angels in white with blue light, 1 Enoch chapter 1",
     title: "The Blessing of Enoch",
     note: "1 Enoch 1 · Read and hear the blessing for the new year",

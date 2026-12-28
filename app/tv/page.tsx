@@ -24,13 +24,13 @@ const ENOCH_SECOND: TvCard = { videoId: "-Z8JhsXdHKs", thumb: "/images/hero-beho
 
 const FILMS: TvCard[] = [
   ENOCH_SECOND,
-  { videoId: "rXzcTiryNhk", thumb: "/images/hero-enoch-angels.jpg", thumbAlt: "The Blessing of Enoch film art — Enoch with the seven angels in white with blue light, no lettering, 1 Enoch 1", title: "The Blessing of Enoch — 1 Enoch 1", note: "New clean series widescreen · Watch on your TV", next: ENOCH_SECOND },
+  { videoId: "rXzcTiryNhk", thumb: "/images/cover-enoch-seven-male-2026-12-28.jpg", thumbAlt: "The Blessing of Enoch film art — Enoch with the seven angels in white with blue light, no lettering, 1 Enoch 1", title: "The Blessing of Enoch — 1 Enoch 1", note: "New clean series widescreen · Watch on your TV", next: ENOCH_SECOND },
   { videoId: "z9pwCVw7Rf0", thumb: "/images/tv-mark1-clean.jpg", thumbAlt: "Jesus baptized in the Jordan, the Spirit descending like a dove, clean art with no lettering", title: "The Gospel of Mark — Chapter 1", note: "Animated film · Teddy reads the whole chapter" },
   { videoId: "utdU-RAgEik", vertical: true, thumb: "/images/tv-angels-news-clean.jpg", thumbAlt: "Gabriel in white with blue light before Zacharias in the temple, clean art with no lettering", title: "The Angel's News — Luke 1", note: "Gabriel comes to Zacharias and Mary" },
   { videoId: "9S1TDO7kpGY", thumb: "/images/hero-matthew-wise-men.jpg", title: "The Wise Men — Matthew 2", note: "Widescreen · the young child in Bethlehem" },
   { videoId: "7hubg_lmhHs", thumb: "/images/hero-john-word.jpg", title: "The Word Became Flesh — John 1", note: "In the beginning was the Word · Widescreen" },
   { videoId: "LM-1LI_6loE", thumb: "/images/hero-romans-surrender.jpg", title: "A Living Sacrifice — Romans 12:1", note: "Widescreen · Jason's surrender prayer" },
-  { href: "/shorts", thumb: "/images/hero-enoch-angels.jpg", title: "All TruVINE Shorts", note: "Every film clip, searchable by word or verse" },
+  { href: "/shorts", thumb: "/images/cover-enoch-seven-male-2026-12-28.jpg", title: "All TruVINE Shorts", note: "Every film clip, searchable by word or verse" },
 ];
 
 /* All Things New front shelf (Jason, Dec 28, 2026): New Year
@@ -41,7 +41,7 @@ const FILMS: TvCard[] = [
    The film itself is not deleted or unlisted. */
 const ALL_NEW: TvCard[] = [
   { href: "/book/genesis/0", thumb: "/images/tv-genesis-begin-again-treated-2026-12-28.jpg", thumbAlt: "Canon Adam and Eve in the Garden of Eden at sunrise holding ivory-gold fruit, Genesis chapter 1", title: "Begin Again — Genesis 1", note: "All Things New · Start the whole Bible read aloud, free" },
-  { videoId: "rXzcTiryNhk", thumb: "/images/hero-enoch-angels.jpg", thumbAlt: "The Blessing of Enoch film art — Enoch with the seven angels in white with blue light, 1 Enoch 1", title: "The Blessing of Enoch — 1 Enoch 1", note: "All Things New · Blessing for the year ahead", next: ENOCH_SECOND },
+  { videoId: "rXzcTiryNhk", thumb: "/images/cover-enoch-seven-male-2026-12-28.jpg", thumbAlt: "The Blessing of Enoch film art — Enoch with the seven angels in white with blue light, 1 Enoch 1", title: "The Blessing of Enoch — 1 Enoch 1", note: "All Things New · Blessing for the year ahead", next: ENOCH_SECOND },
   { href: "/verse-of-the-day", thumb: "/images/cover-revelation-city.jpg", thumbAlt: "John kneeling with open hands before the new Jerusalem shining with God's glory, Revelation 21", title: "Verse of the Day — Revelation 21:5", note: "Behold, I make all things new · A new verse every morning" },
   { ...ENOCH_SECOND, note: "All Things New · Wonder at God's world in the new year" },
 ];
@@ -61,9 +61,9 @@ const CHAPTERS: TvCard[] = [
   { href: "/book/john/0", thumb: "/images/hero-john-word.jpg", title: "John 1", note: "The Word became flesh" },
   { href: "/book/luke/0", thumb: "/images/tv-angels-news-clean.jpg", title: "Luke 1", note: "The angel's news" },
   { href: "/book/luke/1", thumb: "/images/hero-luke-manger.jpg", title: "Luke 2", note: "The birth of Jesus" },
-  { href: "/book/enoch-1/0", thumb: "/images/hero-enoch-angels.jpg", title: "1 Enoch 1", note: "The blessing of Enoch" },
+  { href: "/book/enoch-1/0", thumb: "/images/cover-enoch-seven-male-2026-12-28.jpg", title: "1 Enoch 1", note: "The blessing of Enoch" },
   { href: "/book/enoch-1/1", thumb: "/images/hero-behold-earth-fixed-2026-12-28.jpg", title: "1 Enoch 2–4", note: "Behold the earth" },
-  { href: "/", thumb: "/images/hero-enoch-angels.jpg", title: "Every Book & Chapter", note: "Read free, listen to Teddy, whole Bible" },
+  { href: "/", thumb: "/images/cover-enoch-seven-male-2026-12-28.jpg", title: "Every Book & Chapter", note: "Read free, listen to Teddy, whole Bible" },
 ];
 
 /* Every widescreen book intro/overview still standing (Jason,
@@ -83,7 +83,7 @@ const OVERVIEWS: TvCard[] = [
   { videoId: "--URs_Ua24w", thumb: "/images/hero-luke-manger.jpg", title: "Luke — Overview", note: "Widescreen intro · audit for rebuild" },
   { videoId: "qdNbQKl_B8Q", thumb: "/images/hero-john-word.jpg", title: "John — Overview", note: "Widescreen intro · audit for rebuild" },
   { videoId: "QCF-t91FnQE", thumb: "/images/cover-parables.jpg", title: "Parables — Why Jesus Spoke in Parables", note: "Widescreen intro · audit for rebuild" },
-  { videoId: "moyHe6xPBrY", thumb: "/images/cover-enoch-seven-v2.jpg", title: "1 Enoch — Reading Introduction", note: "Widescreen intro · audit for rebuild" },
+  { videoId: "moyHe6xPBrY", thumb: "/images/cover-enoch-seven-male-2026-12-28.jpg", title: "1 Enoch — Reading Introduction", note: "Widescreen intro · audit for rebuild" },
   { videoId: "8wQ72lt6so4", thumb: "/images/tv-acts.jpg", title: "Acts — Overview", note: "Widescreen intro · audit for rebuild" },
   { videoId: "egkl73aftq4", thumb: "/images/hero-romans-surrender.jpg", title: "Romans — Overview", note: "Widescreen intro · audit for rebuild" },
   { videoId: "xIfwzTDCMZs", thumb: "/images/tv-corinthians-1.jpg", title: "1 Corinthians — Overview", note: "Widescreen intro · audit for rebuild" },
@@ -97,7 +97,7 @@ const PRAISE: TvCard[] = [
   { videoId: "TtCQ2MT0W3E", vertical: true, thumb: "/images/tv-psalms.jpg", title: "Bless the Lord, O My Soul", note: "Worship · Psalm 103" },
   { videoId: "0TOe7t4biaQ", vertical: true, thumb: "/images/cover-revelation-city.jpg", title: "He Is Worthy", note: "Worship the Lamb · Revelation 5:12" },
   { href: "/every-light", thumb: "/images/hero-behold-earth.jpg", title: "Every Light", note: "Where God's Word is being opened" },
-  { externalHref: "https://www.youtube.com/@TruVINE365", thumb: "/images/hero-enoch-angels.jpg", title: "TruVINE on YouTube", note: "The whole channel, big screen" },
+  { externalHref: "https://www.youtube.com/@TruVINE365", thumb: "/images/cover-enoch-seven-male-2026-12-28.jpg", title: "TruVINE on YouTube", note: "The whole channel, big screen" },
 ];
 
 export default function TvHubPage() {
@@ -127,7 +127,7 @@ export default function TvHubPage() {
       </header>
       <TvHubShelves
         hero={[
-          {...FILMS[1],heroThumb:"/images/hero-enoch-angels.jpg",heroPos:"50% 32%"},
+          {...FILMS[1],heroThumb:"/images/cover-enoch-seven-male-2026-12-28.jpg",heroPos:"50% 32%"},
           {...FILMS[0],heroThumb:"/images/hero-behold-earth-fixed-2026-12-28.jpg",heroPos:"35% 42%"},
           {...ALL_NEW[0],heroThumb:"/images/tv-genesis-begin-again-treated-2026-12-28.jpg",heroPos:"50% 45%"},
           {...ALL_NEW[2],heroThumb:"/images/cover-revelation-city.jpg",heroPos:"50% 45%"},
