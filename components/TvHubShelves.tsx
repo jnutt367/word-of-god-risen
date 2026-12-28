@@ -74,14 +74,25 @@ function TvCardItem({ card }: { card: TvCard }) {
         )}
         {/* One consistent title look on EVERY card, same as the
             corrected Enoch cards (Jason, Dec 27): gold serif
-            title over a dark veil at the foot of the art, with
-            the reference as a white letter-spaced subline. No
-            exceptions for baked-in thumbnail titles — consistency
-            across the board is the point. */}
-        <span aria-hidden="true" data-tv-card-title="enoch-consistent" className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent px-4 pb-3 pt-12">
-          <span className="block font-display text-xl font-bold uppercase leading-tight tracking-wide text-gold-300" style={{color:"#f0cd7e",textShadow:"0 2px 10px rgba(0,0,0,.95)"}}>{card.title.split(" — ")[0]}</span>
+            title with the reference as a white letter-spaced
+            subline, over a little transparent black right behind
+            the title — a soft dark gradient veil, never a hard
+            black box — so the gold reads clean over busy art.
+            Two cheap gradient layers (no blur filter, Fire Stick
+            friendly): a full-width foot gradient plus a soft
+            elliptical patch hugging the title block itself. */}
+        <span aria-hidden="true" data-tv-card-title="enoch-consistent" data-tv-title-veil="soft-transparent-black" className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/95 via-black/70 to-transparent px-4 pb-3 pt-16">
+          <span
+            aria-hidden="true"
+            className="absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(ellipse 115% 90% at 28% 108%, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.58) 46%, rgba(0,0,0,0.28) 68%, rgba(0,0,0,0) 86%)",
+            }}
+          />
+          <span className="relative block font-display text-xl font-bold uppercase leading-tight tracking-wide text-gold-300" style={{color:"#f0cd7e",textShadow:"0 2px 10px rgba(0,0,0,.95)"}}>{card.title.split(" — ")[0]}</span>
           {card.title.includes(" — ") && (
-            <span className="mt-0.5 block text-[11px] font-bold uppercase tracking-[0.22em] text-cream-100" style={{textShadow:"0 1px 6px rgba(0,0,0,.95)"}}>{card.title.split(" — ").slice(1).join(" — ")}</span>
+            <span className="relative mt-0.5 block text-[11px] font-bold uppercase tracking-[0.22em] text-cream-100" style={{textShadow:"0 1px 6px rgba(0,0,0,.95)"}}>{card.title.split(" — ").slice(1).join(" — ")}</span>
           )}
         </span>
       </span>
