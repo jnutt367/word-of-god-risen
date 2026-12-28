@@ -25,20 +25,17 @@ export function AllThingsNewBanner() {
   );
 }
 
+/* Living Sacrifice removed from this front shelf Dec 28, 2026
+ * (Jason: outdated, off-style art, not Teddy). The film itself
+ * is not deleted or unlisted; Genesis, Enoch, and Verse of the
+ * Day carry All Things New. */
 const CARDS = [
   {
-    href: "/tv",
-    img: "/images/hero-romans-surrender.jpg",
-    alt: "A Living Sacrifice film art for Romans 12:1, a surrendered life offered to Jesus",
-    title: "A Living Sacrifice",
-    note: "Romans 12:1 · Watch the surrender film on TruVINE TV",
-  },
-  {
-    href: "/verse-of-the-day",
-    img: "/images/cover-revelation-city.jpg",
-    alt: "The new Jerusalem shining with God's glory, Revelation 21",
-    title: "Verse of the Day",
-    note: "A new verse every morning · Hear, read, and share it free",
+    href: "/book/genesis/0",
+    img: "/images/tv-genesis.jpg",
+    alt: "Adam and Eve in the garden at sunrise, Genesis chapter 1 film art",
+    title: "Begin Again in Genesis",
+    note: "Genesis 1 · Start the whole Bible read aloud, free",
   },
   {
     href: "/book/enoch-1/0",
@@ -48,11 +45,11 @@ const CARDS = [
     note: "1 Enoch 1 · Read and hear the blessing for the new year",
   },
   {
-    href: "/book/genesis/0",
-    img: "/images/tv-genesis.jpg",
-    alt: "Genesis chapter 1 film art, in the beginning God created the heavens and the earth",
-    title: "Begin Again in Genesis",
-    note: "Genesis 1 · Start the whole Bible read aloud, free",
+    href: "/verse-of-the-day",
+    img: "/images/cover-revelation-city.jpg",
+    alt: "John kneeling with open hands before the new Jerusalem shining with God's glory, Revelation 21",
+    title: "Verse of the Day",
+    note: "A new verse every morning · Hear, read, and share it free",
   },
 ];
 
@@ -67,7 +64,7 @@ export default function AllThingsNewSection() {
       </h2>
       <p className="mx-auto mt-3 max-w-xl text-center text-sage-200">
         &ldquo;Behold, I make all things new.&rdquo; Revelation 21:5 —
-        begin the year surrendered, in the Word, every day.
+        begin the year in the Word, every day.
       </p>
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         {CARDS.map((card) => (

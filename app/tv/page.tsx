@@ -36,11 +36,13 @@ const FILMS: TvCard[] = [
 /* All Things New front shelf (Jason, Dec 28, 2026): New Year
    leads the hub; Christmas films rest on their own shelf below,
    findable all year, nothing deleted or unlisted. */
+/* Living Sacrifice removed from this first shelf and the hero
+   Dec 28, 2026 (Jason: outdated, off-style art, not Teddy).
+   The film itself is not deleted or unlisted. */
 const ALL_NEW: TvCard[] = [
-  { videoId: "LM-1LI_6loE", thumb: "/images/hero-romans-surrender.jpg", thumbAlt: "A Living Sacrifice film art for Romans 12:1, a surrendered life offered to Jesus", title: "A Living Sacrifice — Romans 12:1", note: "All Things New · Jason's surrender prayer · Widescreen" },
-  { href: "/verse-of-the-day", thumb: "/images/cover-revelation-city.jpg", thumbAlt: "The new Jerusalem shining with God's glory, Revelation 21", title: "Verse of the Day — Revelation 21:5", note: "Behold, I make all things new · A new verse every morning" },
+  { href: "/book/genesis/0", thumb: "/images/tv-genesis.jpg", thumbAlt: "Adam and Eve in the garden at sunrise, Genesis chapter 1 film art", title: "Begin Again — Genesis 1", note: "All Things New · Start the whole Bible read aloud, free" },
   { videoId: "rXzcTiryNhk", thumb: "/images/hero-enoch-angels.jpg", thumbAlt: "The Blessing of Enoch film art — Enoch with the seven angels in white with blue light, 1 Enoch 1", title: "The Blessing of Enoch — 1 Enoch 1", note: "All Things New · Blessing for the year ahead", next: ENOCH_SECOND },
-  { href: "/book/genesis/0", thumb: "/images/tv-genesis.jpg", thumbAlt: "Genesis chapter 1 film art, in the beginning God created the heavens and the earth", title: "Begin Again — Genesis 1", note: "Start the whole Bible read aloud, free" },
+  { href: "/verse-of-the-day", thumb: "/images/cover-revelation-city.jpg", thumbAlt: "John kneeling with open hands before the new Jerusalem shining with God's glory, Revelation 21", title: "Verse of the Day — Revelation 21:5", note: "Behold, I make all things new · A new verse every morning" },
 ];
 
 const CHRISTMAS: TvCard[] = [
@@ -99,7 +101,7 @@ const PRAISE: TvCard[] = [
 
 export default function TvHubPage() {
   return (
-    <main data-tv-build="tv-all-things-new-christmas-shelf-2026-12-28" className="relative mx-auto max-w-[1920px] overflow-x-clip bg-[#04101f] pb-14">
+    <main data-tv-build="tv-all-things-new-no-living-sacrifice-2026-12-28" className="relative mx-auto max-w-[1920px] overflow-x-clip bg-[#04101f] pb-14">
       {/* Heavens Enoch saw (Jason, Dec 27): really good art
           depicting the heavens of his visions — no Enoch figure,
           no walking character. Fixed art behind the shelves with
@@ -126,8 +128,8 @@ export default function TvHubPage() {
         hero={[
           {...FILMS[1],heroThumb:"/images/hero-enoch-angels.jpg",heroPos:"50% 32%"},
           {...FILMS[0],heroThumb:"/images/hero-behold-earth-fixed-2026-12-28.jpg",heroPos:"35% 42%"},
-          {...ALL_NEW[0],heroThumb:"/images/hero-romans-surrender.jpg",heroPos:"50% 62%"},
-          {...ALL_NEW[1],heroThumb:"/images/cover-revelation-city.jpg",heroPos:"50% 45%"},
+          {...ALL_NEW[0],heroThumb:"/images/tv-genesis.jpg",heroPos:"50% 45%"},
+          {...ALL_NEW[2],heroThumb:"/images/cover-revelation-city.jpg",heroPos:"50% 45%"},
         ]}
         shelves={[
           { heading: "All Things New — Revelation 21:5", cards: ALL_NEW },
