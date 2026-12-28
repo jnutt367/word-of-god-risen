@@ -32,8 +32,8 @@ export function AllThingsNewBanner() {
 const CARDS = [
   {
     href: "/book/genesis/0",
-    img: "/images/tv-genesis.jpg",
-    alt: "Adam and Eve in the garden at sunrise, Genesis chapter 1 film art",
+    img: "/images/tv-genesis-canon-adam-eve-2026-12-28.jpg",
+    alt: "Canon Adam and Eve in the Garden of Eden at sunrise holding ivory-gold fruit, Genesis chapter 1",
     title: "Begin Again in Genesis",
     note: "Genesis 1 · Start the whole Bible read aloud, free",
   },
@@ -50,6 +50,13 @@ const CARDS = [
     alt: "John kneeling with open hands before the new Jerusalem shining with God's glory, Revelation 21",
     title: "Verse of the Day",
     note: "A new verse every morning · Hear, read, and share it free",
+  },
+  {
+    href: "/book/enoch-1/1",
+    img: "/images/hero-behold-earth-fixed-2026-12-28.jpg",
+    alt: "Behold the Earth film art — Enoch teaching those seated before him over sunlit green hills, 1 Enoch chapters 2 to 4",
+    title: "Behold the Earth",
+    note: "1 Enoch 2–4 · Wonder at God's world in the new year",
   },
 ];
 

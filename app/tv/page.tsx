@@ -40,9 +40,10 @@ const FILMS: TvCard[] = [
    Dec 28, 2026 (Jason: outdated, off-style art, not Teddy).
    The film itself is not deleted or unlisted. */
 const ALL_NEW: TvCard[] = [
-  { href: "/book/genesis/0", thumb: "/images/tv-genesis.jpg", thumbAlt: "Adam and Eve in the garden at sunrise, Genesis chapter 1 film art", title: "Begin Again — Genesis 1", note: "All Things New · Start the whole Bible read aloud, free" },
+  { href: "/book/genesis/0", thumb: "/images/tv-genesis-canon-adam-eve-2026-12-28.jpg", thumbAlt: "Canon Adam and Eve in the Garden of Eden at sunrise holding ivory-gold fruit, Genesis chapter 1", title: "Begin Again — Genesis 1", note: "All Things New · Start the whole Bible read aloud, free" },
   { videoId: "rXzcTiryNhk", thumb: "/images/hero-enoch-angels.jpg", thumbAlt: "The Blessing of Enoch film art — Enoch with the seven angels in white with blue light, 1 Enoch 1", title: "The Blessing of Enoch — 1 Enoch 1", note: "All Things New · Blessing for the year ahead", next: ENOCH_SECOND },
   { href: "/verse-of-the-day", thumb: "/images/cover-revelation-city.jpg", thumbAlt: "John kneeling with open hands before the new Jerusalem shining with God's glory, Revelation 21", title: "Verse of the Day — Revelation 21:5", note: "Behold, I make all things new · A new verse every morning" },
+  { ...ENOCH_SECOND, note: "All Things New · Wonder at God's world in the new year" },
 ];
 
 const CHRISTMAS: TvCard[] = [
@@ -55,7 +56,7 @@ const CHRISTMAS: TvCard[] = [
 ];
 
 const CHAPTERS: TvCard[] = [
-  { href: "/book/genesis/0", thumb: "/images/tv-genesis.jpg", title: "Genesis 1", note: "In the beginning, God created" },
+  { href: "/book/genesis/0", thumb: "/images/tv-genesis-canon-adam-eve-2026-12-28.jpg", title: "Genesis 1", note: "In the beginning, God created" },
   { href: "/book/psalms/0", thumb: "/images/tv-psalms.jpg", title: "Psalm 1", note: "Blessed is the man" },
   { href: "/book/john/0", thumb: "/images/hero-john-word.jpg", title: "John 1", note: "The Word became flesh" },
   { href: "/book/luke/0", thumb: "/images/tv-angels-news-clean.jpg", title: "Luke 1", note: "The angel's news" },
@@ -101,7 +102,7 @@ const PRAISE: TvCard[] = [
 
 export default function TvHubPage() {
   return (
-    <main data-tv-build="tv-all-things-new-no-living-sacrifice-2026-12-28" className="relative mx-auto max-w-[1920px] overflow-x-clip bg-[#04101f] pb-14">
+    <main data-tv-build="tv-all-things-new-behold-earth-fourth-2026-12-28" className="relative mx-auto max-w-[1920px] overflow-x-clip bg-[#04101f] pb-14">
       {/* Heavens Enoch saw (Jason, Dec 27): really good art
           depicting the heavens of his visions — no Enoch figure,
           no walking character. Fixed art behind the shelves with
@@ -128,7 +129,7 @@ export default function TvHubPage() {
         hero={[
           {...FILMS[1],heroThumb:"/images/hero-enoch-angels.jpg",heroPos:"50% 32%"},
           {...FILMS[0],heroThumb:"/images/hero-behold-earth-fixed-2026-12-28.jpg",heroPos:"35% 42%"},
-          {...ALL_NEW[0],heroThumb:"/images/tv-genesis.jpg",heroPos:"50% 45%"},
+          {...ALL_NEW[0],heroThumb:"/images/tv-genesis-canon-adam-eve-2026-12-28.jpg",heroPos:"50% 45%"},
           {...ALL_NEW[2],heroThumb:"/images/cover-revelation-city.jpg",heroPos:"50% 45%"},
         ]}
         shelves={[
