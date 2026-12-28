@@ -11,6 +11,24 @@ import { act } from "react";
 };
 
 
+// Fake YouTube IFrame API so tests can fire ENDED (end card).
+const ytPlayers: any[] = [];
+(globalThis as any).YT = (window as any).YT = {
+  PlayerState: { PLAYING: 1, ENDED: 0 },
+  Player: class {
+    opts: any; iframe = document.createElement("iframe");
+    constructor(_el: HTMLElement, opts: any) { this.opts = opts; ytPlayers.push(this); opts.events?.onReady?.({ target: this }); }
+    getIframe() { return this.iframe; }
+    playVideo() {}
+    destroy() {}
+  },
+};
+async function fireEnded(videoId: string) {
+  await act(async () => { await new Promise((r) => setTimeout(r, 0)); });
+  const player = [...ytPlayers].reverse().find((p) => p.opts.videoId === videoId);
+  await act(async () => player?.opts.events?.onStateChange?.({ data: 0 }));
+}
+
 let passed = 0;
 let failed = 0;
 function check(name: string, cond: boolean) {
@@ -69,7 +87,7 @@ async function main() {
   // so the classes ARE the regression guard, plus the click path.
   const heroHub = await render(
     <TvHubShelves
-      hero={[{ videoId: "rXzcTiryNhk", thumb: "/images/hero-enoch-angels.jpg", title: "The Blessing of Enoch — 1 Enoch 1", note: "Widescreen" }]}
+      hero={[{ videoId: "rXzcTiryNhk", thumb: "/images/hero-enoch-angels.jpg", title: "The Blessing of Enoch — 1 Enoch 1", note: "Widescreen", next: { videoId: "-Z8JhsXdHKs", thumb: "/images/hero-behold-earth.jpg", title: "Behold the Earth — 1 Enoch 2–4", note: "Next in the series" } }]}
       shelves={[{ heading: "Films", cards: [
         { videoId: "-Z8JhsXdHKs", title: "Behold the Earth", note: "Widescreen" },
       ] }]}
@@ -98,6 +116,18 @@ async function main() {
     !document.querySelector('[role="dialog"][aria-modal="true"]'));
   check("Open in YouTube offered beside hero player",
     !!heroPlayer?.querySelector('a[href="https://www.youtube.com/watch?v=rXzcTiryNhk"]'));
+  // End card (Jason, Dec 28): first Enoch ending offers second,
+  // and Play next plays it right here in the hero/in app.
+  await fireEnded("rXzcTiryNhk");
+  const endCard = heroHub.host.querySelector('[data-tv-end-card="next-in-series"]');
+  check("first Enoch end card offers second in app",
+    !!endCard && !!endCard.textContent?.includes("Behold the Earth — 1 Enoch 2–4"));
+  const nextBtn = endCard?.querySelector('button[data-tv-end-card-next="true"]') as HTMLButtonElement | null;
+  check("end card Play next is focused for remote OK", document.activeElement === nextBtn);
+  await act(async () => nextBtn?.click());
+  check("end card plays second Enoch in hero, no YouTube exit",
+    !!heroHub.host.querySelector('[data-tv-hero-player="in-place"] a[href="https://www.youtube.com/watch?v=-Z8JhsXdHKs"]') &&
+    !heroHub.host.querySelector('[data-tv-end-card="next-in-series"]'));
   await act(async () => {
     window.dispatchEvent(new window.PopStateEvent("popstate"));
   });
@@ -105,6 +135,25 @@ async function main() {
     !heroHub.host.querySelector('[data-tv-hero-player="in-place"]') &&
     !!heroHub.host.querySelector('button[data-tv-hero-play="true"]'));
   await act(async () => heroHub.root.unmount());
+
+  // Shelf player carries the same end card: first Enoch card
+  // ending offers second and swaps inside the dialog/in app.
+  const shelfHub = await render(
+    <TvHubShelves shelves={[{ heading: "Films", cards: [
+      { videoId: "rXzcTiryNhk", title: "The Blessing of Enoch — 1 Enoch 1", note: "Widescreen", next: { videoId: "-Z8JhsXdHKs", title: "Behold the Earth — 1 Enoch 2–4", note: "Next in the series" } },
+    ] }]} />
+  );
+  await act(async () =>
+    (shelfHub.host.querySelector('button[aria-label^="Play here in the app"]') as HTMLButtonElement)?.click());
+  await fireEnded("rXzcTiryNhk");
+  const shelfNext = document.querySelector('button[data-tv-end-card-next="true"]') as HTMLButtonElement | null;
+  check("shelf first Enoch end card offers second", !!shelfNext);
+  await act(async () => shelfNext?.click());
+  check("shelf end card plays second inside app dialog",
+    !!document.querySelector('[role="dialog"] a[href="https://www.youtube.com/watch?v=-Z8JhsXdHKs"]') &&
+    !document.querySelector('[data-tv-end-card="next-in-series"]'));
+  await act(async () => { window.dispatchEvent(new window.PopStateEvent("popstate")); });
+  await act(async () => shelfHub.root.unmount());
 
   // Chapter WatchCard offers widescreen in-app when published.
   const wc = await render(

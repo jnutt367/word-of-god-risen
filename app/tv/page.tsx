@@ -16,9 +16,15 @@ export const metadata: Metadata = {
    hub. It is not because of what we did; it is because of what
    He does. Bookmark: word-of-god-risen.vercel.app/tv */
 
+/* First Enoch hands to second in the app (Jason, Dec 28, 2026):
+   when The Blessing of Enoch (1 Enoch 1) ends, its end card
+   offers Behold the Earth (1 Enoch 2–4) and plays it right here
+   in TruVINE TV — never out to YouTube. */
+const ENOCH_SECOND: TvCard = { videoId: "-Z8JhsXdHKs", thumb: "/images/hero-behold-earth.jpg", thumbAlt: "Behold the Earth film art — Enoch in tree shade looking over sunlit hills, 1 Enoch 2–4", title: "Behold the Earth — 1 Enoch 2–4", note: "Next in the series · New clean series widescreen · Watch on your TV" };
+
 const FILMS: TvCard[] = [
-  { videoId: "-Z8JhsXdHKs", thumb: "/images/hero-behold-earth.jpg", thumbAlt: "Behold the Earth film art — Enoch in tree shade looking over sunlit hills, 1 Enoch 2–4", title: "Behold the Earth — 1 Enoch 2–4", note: "New clean series widescreen · Watch on your TV" },
-  { videoId: "rXzcTiryNhk", thumb: "/images/hero-enoch-angels.jpg", thumbAlt: "The Blessing of Enoch film art — Enoch with the seven angels in white with blue light, no lettering, 1 Enoch 1", title: "The Blessing of Enoch — 1 Enoch 1", note: "New clean series widescreen · Watch on your TV" },
+  ENOCH_SECOND,
+  { videoId: "rXzcTiryNhk", thumb: "/images/hero-enoch-angels.jpg", thumbAlt: "The Blessing of Enoch film art — Enoch with the seven angels in white with blue light, no lettering, 1 Enoch 1", title: "The Blessing of Enoch — 1 Enoch 1", note: "New clean series widescreen · Watch on your TV", next: ENOCH_SECOND },
   { videoId: "z9pwCVw7Rf0", thumb: "/images/tv-mark1-clean.jpg", thumbAlt: "Jesus baptized in the Jordan, the Spirit descending like a dove, clean art with no lettering", title: "The Gospel of Mark — Chapter 1", note: "Animated film · Teddy reads the whole chapter" },
   { videoId: "utdU-RAgEik", vertical: true, thumb: "/images/tv-angels-news-clean.jpg", thumbAlt: "Gabriel in white with blue light before Zacharias in the temple, clean art with no lettering", title: "The Angel's News — Luke 1", note: "Gabriel comes to Zacharias and Mary" },
   { videoId: "9S1TDO7kpGY", thumb: "/images/hero-matthew-wise-men.jpg", title: "The Wise Men — Matthew 2", note: "Widescreen · the young child in Bethlehem" },
@@ -74,7 +80,7 @@ const PRAISE: TvCard[] = [
 
 export default function TvHubPage() {
   return (
-    <main data-tv-build="hero-plays-in-hero-landing-focus-2026-12-28" className="relative mx-auto max-w-[1920px] overflow-x-clip bg-[#04101f] pb-14">
+    <main data-tv-build="enoch-end-card-first-to-second-in-app-2026-12-28" className="relative mx-auto max-w-[1920px] overflow-x-clip bg-[#04101f] pb-14">
       {/* Heavens Enoch saw (Jason, Dec 27): really good art
           depicting the heavens of his visions — no Enoch figure,
           no walking character. Fixed art behind the shelves with

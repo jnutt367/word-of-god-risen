@@ -38,6 +38,10 @@ export type TvCard = {
   heroThumb?: string;
   /** Focal point so full-bleed crops never cut faces. */
   heroPos?: string;
+  /** Next film in the series: when this film ends, an end card
+   *  offers it and plays it right here in the app (Jason,
+   *  Dec 28, 2026 — first Enoch to second). */
+  next?: TvCard;
 };
 
 function TvCardItem({ card }: { card: TvCard }) {
@@ -131,6 +135,13 @@ function TvCardItem({ card }: { card: TvCard }) {
             title={card.title}
             youtubeUrl={`https://www.youtube.com/watch?v=${card.videoId}`}
             vertical={card.vertical}
+            endCard={card.next?.videoId ? {
+              videoId: card.next.videoId,
+              title: card.next.title,
+              thumb: card.next.thumb,
+              thumbAlt: card.next.thumbAlt,
+              note: card.next.note,
+            } : undefined}
           />
         )}
       </>
@@ -167,6 +178,8 @@ function TvHero({ cards }: { cards: TvCard[] }) {
    * back on Play. Shelf cards keep their dialog; only the hero
    * plays in place. */
   const [playing, setPlaying] = useState<TvCard | null>(null);
+  const [ended, setEnded] = useState(false);
+  const nextRef = useRef<HTMLButtonElement | null>(null);
   const playRef = useRef<HTMLButtonElement | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
   const poppedRef = useRef(false);
@@ -176,19 +189,20 @@ function TvHero({ cards }: { cards: TvCard[] }) {
     return () => clearInterval(t);
   }, [paused, playing, cards.length]);
   const stopPlaying = useCallback(() => {
+    setEnded(false);
     setPlaying(null);
     requestAnimationFrame(() => playRef.current?.focus({ preventScroll: true }));
   }, []);
+  const isPlaying = !!playing?.videoId;
   useEffect(() => {
-    if (!playing?.videoId) return;
-    const videoId = playing.videoId;
+    if (!isPlaying) return;
     setVideoOpen(true);
     poppedRef.current = false;
     /* Remote Back is browser history: the inline player takes
      * one entry, so Back stops the film and lands back on the
      * hero, never leaving the hub. Closing any other way
      * removes that entry again. */
-    window.history.pushState({ wogrTvHero: videoId }, "");
+    window.history.pushState({ wogrTvHero: true }, "");
     const onPop = () => {
       poppedRef.current = true;
       stopPlaying();
@@ -208,13 +222,29 @@ function TvHero({ cards }: { cards: TvCard[] }) {
       document.removeEventListener("keydown", onKey, true);
       if (
         !poppedRef.current &&
-        (window.history.state as { wogrTvHero?: string } | null)?.wogrTvHero === videoId
+        (window.history.state as { wogrTvHero?: boolean } | null)?.wogrTvHero === true
       ) {
         window.history.back();
       }
       setVideoOpen(false);
     };
-  }, [playing, stopPlaying]);
+  }, [isPlaying, stopPlaying]);
+  useEffect(() => {
+    if (ended) nextRef.current?.focus({ preventScroll: true });
+  }, [ended]);
+  const handleEnded = () => {
+    if (playing?.next?.videoId) setEnded(true);
+    else stopPlaying();
+  };
+  const playNext = () => {
+    if (!playing?.next?.videoId) return;
+    beatWatch(playing.next.videoId);
+    const nextIndex = cards.findIndex((c) => c.videoId === playing.next?.videoId);
+    if (nextIndex >= 0) setIndex(nextIndex);
+    setPlaying(playing.next);
+    setEnded(false);
+    requestAnimationFrame(() => closeRef.current?.focus({ preventScroll: true }));
+  };
   const card = cards[index];
   return (
     <section data-tv-hero="true" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)} className={`absolute inset-x-0 top-0 h-[100svh] min-h-[560px] w-full overflow-hidden bg-vineyard-950 ${playing ? "z-[60]" : "z-0"}`}>
@@ -230,7 +260,7 @@ function TvHero({ cards }: { cards: TvCard[] }) {
         <h2 className="mt-3 max-w-2xl font-display text-4xl text-balance leading-[1.05] tracking-tight text-cream-100 drop-shadow-lg sm:text-6xl">{card.title}</h2>
         <p className="mt-3 max-w-xl text-lg leading-relaxed text-cream-100/90">Plays right here in the hero — watch on your TV, no searching YouTube.</p>
         {!card.videoId && card.href && <a href={card.href} data-tv-landing-focus="true" aria-label={`Open — ${card.title}`} className="mt-6 inline-block cursor-pointer rounded-full bg-cream-100 px-9 py-4 text-xl font-bold tracking-tight text-vineyard-950 shadow-xl shadow-black/50 transition duration-200 hover:scale-105 hover:bg-gold-300 focus-visible:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">▶ Open</a>}
-        {card.videoId && <button ref={playRef} type="button" data-tv-landing-focus="true" data-tv-hero-play="true" onClick={() => { beatWatch(card.videoId!); setPlaying(card); }} aria-label={`Play here in the hero — ${card.title}`} className="mt-6 cursor-pointer rounded-full bg-cream-100 px-9 py-4 text-xl font-bold tracking-tight text-vineyard-950 shadow-xl shadow-black/50 transition duration-200 hover:scale-105 hover:bg-gold-300 focus-visible:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">▶ Play</button>}
+        {card.videoId && <button ref={playRef} type="button" data-tv-landing-focus="true" data-tv-hero-play="true" onClick={() => { beatWatch(card.videoId!); setEnded(false); setPlaying(card); }} aria-label={`Play here in the hero — ${card.title}`} className="mt-6 cursor-pointer rounded-full bg-cream-100 px-9 py-4 text-xl font-bold tracking-tight text-vineyard-950 shadow-xl shadow-black/50 transition duration-200 hover:scale-105 hover:bg-gold-300 focus-visible:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">▶ Play</button>}
         <div className="mt-6 flex gap-2" aria-hidden="true">{cards.map((c,i)=><span key={c.title} className={`h-1.5 rounded-full transition-all ${i===index?"w-10 bg-gold-300":"w-4 bg-cream-100/40"}`} />)}</div>
       </div>
       )}
@@ -241,7 +271,7 @@ function TvHero({ cards }: { cards: TvCard[] }) {
            lesson. WatchPlayer, not a plain iframe, so the watch
            counts honestly. */
         <div data-tv-hero-player="in-place" className="absolute inset-0 z-20 bg-black">
-          <WatchPlayer videoId={playing.videoId} title={playing.title} onEnded={stopPlaying} />
+          <WatchPlayer key={playing.videoId} videoId={playing.videoId} title={playing.title} onEnded={handleEnded} />
           <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-4 bg-gradient-to-b from-black/75 to-transparent p-5 sm:px-10">
             <p className="min-w-0 truncate pt-2 font-display text-xl font-bold tracking-tight text-cream-100 drop-shadow-lg sm:text-2xl">{playing.title}</p>
             <span className="flex shrink-0 items-center gap-2">
@@ -249,6 +279,25 @@ function TvHero({ cards }: { cards: TvCard[] }) {
               <button ref={closeRef} type="button" onClick={stopPlaying} aria-label={`Close film and return to the hero — ${playing.title}`} className="min-h-[48px] cursor-pointer rounded-full bg-cream-100 px-6 text-base font-bold text-vineyard-950 shadow-xl shadow-black/50 transition duration-200 hover:bg-gold-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">✕ Close</button>
             </span>
           </div>
+          {ended && playing.next?.videoId && (
+            <div data-tv-end-card="next-in-series" className="absolute inset-0 z-30 flex items-center justify-center bg-black/70 p-6">
+              <div className="w-full max-w-2xl overflow-hidden rounded-2xl bg-vineyard-900 shadow-2xl shadow-black/70 ring-1 ring-gold-300/40">
+                {(playing.next.heroThumb ?? playing.next.thumb) && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={playing.next.heroThumb ?? playing.next.thumb} alt={playing.next.thumbAlt ?? `${playing.next.title} — next film art`} className="aspect-video w-full object-cover" />
+                )}
+                <div className="p-6 sm:p-8">
+                  <p className="text-sm font-bold uppercase tracking-[0.25em] text-gold-300">Next in the series</p>
+                  <h3 className="mt-2 font-display text-3xl font-bold tracking-tight text-cream-100 sm:text-4xl">{playing.next.title}</h3>
+                  <p className="mt-2 text-lg leading-relaxed text-cream-100/85">{playing.next.note}</p>
+                  <div className="mt-6 flex flex-wrap items-center gap-3">
+                    <button ref={nextRef} type="button" data-tv-end-card-next="true" onClick={playNext} aria-label={`Play next here in the app — ${playing.next.title}`} className="min-h-[56px] cursor-pointer rounded-full bg-cream-100 px-8 text-xl font-bold text-vineyard-950 shadow-xl shadow-black/50 transition duration-200 hover:scale-105 hover:bg-gold-300 focus-visible:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">▶ Play next here</button>
+                    <button type="button" onClick={stopPlaying} className="min-h-[56px] cursor-pointer rounded-full bg-black/50 px-6 text-lg font-semibold text-cream-100 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">Back to TruVINE TV</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       )}
     </section>
@@ -356,7 +405,7 @@ export default function TvHubShelves({
     return () => { window.removeEventListener("mousemove", move); document.documentElement.removeEventListener("mouseleave", hide); hide(); };
   }, []);
   return (
-    <div className="tv-finger-cursor relative" data-tv-build="hero-plays-in-hero-landing-focus-2026-12-28">
+    <div className="tv-finger-cursor relative" data-tv-build="enoch-end-card-first-to-second-in-app-2026-12-28">
       <div ref={fingerRef} aria-hidden="true" className="pointer-events-none fixed left-0 top-0 z-[9999] opacity-0 drop-shadow-[0_1px_3px_rgba(0,0,0,0.55)] transition-opacity duration-150 will-change-transform">
         {/* INDEX pointer, unmistakable (Jason, Dec 27): the tall
             digit is the leftmost finger, thumb angled out to its

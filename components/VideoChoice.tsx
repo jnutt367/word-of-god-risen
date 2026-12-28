@@ -66,6 +66,7 @@ export function VideoChoiceModal({
   youtubeUrl,
   vertical = false,
   onWatchHere,
+  endCard,
 }: {
   onClose: (returnFocus?: boolean) => void;
   videoId: string;
@@ -80,7 +81,20 @@ export function VideoChoiceModal({
    * compatibility: the beat fires and the handoff happens on open.
    */
   onWatchHere?: () => void;
+  /** Next film in the series (Jason, Dec 28, 2026): when this
+   *  film ends, an end card offers it and plays it right here
+   *  in the app — first Enoch to second, never out to YouTube. */
+  endCard?: {
+    videoId: string;
+    title: string;
+    thumb?: string;
+    thumbAlt?: string;
+    note?: string;
+  };
 }) {
+  const [current, setCurrent] = useState({ videoId, title, youtubeUrl, vertical });
+  const [ended, setEnded] = useState(false);
+  const nextRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const handedOff = useRef(false);
@@ -88,14 +102,17 @@ export function VideoChoiceModal({
   // The tap already happened — the watch counts now, and playback
   // begins. For in-place callers, hand off and step aside.
   useEffect(() => {
-    beatWatch(videoId);
+    beatWatch(current.videoId);
     if (onWatchHere && !handedOff.current) {
       handedOff.current = true;
       onWatchHere();
       onClose(false);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [videoId]);
+  }, [current.videoId]);
+  useEffect(() => {
+    if (ended) nextRef.current?.focus();
+  }, [ended]);
 
   // Hold the page still behind the dialog, land focus on it, keep
   // Escape and Tab inside it. Holding still now also means RAISING
@@ -154,7 +171,7 @@ export function VideoChoiceModal({
       onClose();
     };
     if (!onWatchHere) {
-      window.history.pushState({ wogrVideoChoice: videoId }, "");
+      window.history.pushState({ wogrVideoChoice: true }, "");
       window.addEventListener("popstate", onPop);
     }
     return () => {
@@ -163,15 +180,18 @@ export function VideoChoiceModal({
       if (
         !onWatchHere &&
         !popped &&
-        (window.history.state as { wogrVideoChoice?: string } | null)
-          ?.wogrVideoChoice === videoId
+        (window.history.state as { wogrVideoChoice?: boolean } | null)
+          ?.wogrVideoChoice === true
       ) {
         window.history.back();
       }
       setVideoOpen(false);
       root.style.overflow = prevOverflow;
     };
-  }, [onClose, onWatchHere, videoId]);
+    // Session-level: swapping to the end-card next film must not
+    // tear down / re-push the Back entry.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [onClose, onWatchHere]);
 
   if (onWatchHere) {
     // In-place callers never see the dialog — the tap already
@@ -196,24 +216,43 @@ export function VideoChoiceModal({
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
         className={`video-choice-dialog relative max-h-[92dvh] w-full overflow-y-auto rounded-2xl border border-gold-500/25 bg-vineyard-900 shadow-[0_24px_60px_rgba(0,0,0,0.6)] ${
-          vertical ? "max-w-sm p-3" : "max-w-3xl p-3"
+          current.vertical ? "max-w-sm p-3" : "max-w-3xl p-3"
         }`}
       >
         <h2 id={titleId} className="sr-only">
-          {title}
+          {current.title}
         </h2>
         <div
           className={
-            vertical
-              ? "mx-auto aspect-[9/16] w-[min(84vw,42dvh)] bg-black"
-              : "aspect-video w-full bg-black"
+            current.vertical
+              ? "relative mx-auto aspect-[9/16] w-[min(84vw,42dvh)] bg-black"
+              : "relative aspect-video w-full bg-black"
           }
         >
           {/* The player is WatchPlayer, not a plain iframe, so a
               watch here can be counted — its PLAYING fire stands
               behind the tap's beat as a backstop. Full-screen rides
               the player's own controls. */}
-          <WatchPlayer videoId={videoId} title={title} />
+          <WatchPlayer key={current.videoId} videoId={current.videoId} title={current.title} onEnded={endCard && current.videoId !== endCard.videoId ? () => setEnded(true) : undefined} />
+          {ended && endCard && current.videoId !== endCard.videoId && (
+            <div data-tv-end-card="next-in-series" className="absolute inset-0 z-20 flex items-center justify-center bg-black/75 p-4">
+              <div className="w-full max-w-md overflow-hidden rounded-xl bg-vineyard-900 shadow-2xl ring-1 ring-gold-300/40">
+                {endCard.thumb && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={endCard.thumb} alt={endCard.thumbAlt ?? `${endCard.title} — next film art`} className="aspect-video w-full object-cover" />
+                )}
+                <div className="p-5">
+                  <p className="text-xs font-bold uppercase tracking-[0.25em] text-gold-300">Next in the series</p>
+                  <h3 className="mt-1 font-display text-2xl font-bold tracking-tight text-cream-100">{endCard.title}</h3>
+                  {endCard.note && <p className="mt-1 text-sm leading-relaxed text-cream-100/85">{endCard.note}</p>}
+                  <div className="mt-4 flex flex-wrap gap-2">
+                    <button ref={nextRef} type="button" data-tv-end-card-next="true" onClick={() => { setCurrent({ videoId: endCard.videoId, title: endCard.title, youtubeUrl: `https://www.youtube.com/watch?v=${endCard.videoId}`, vertical: false }); setEnded(false); }} aria-label={`Play next here in the app — ${endCard.title}`} className="min-h-[52px] cursor-pointer rounded-full bg-cream-100 px-6 text-lg font-bold text-vineyard-950 shadow-xl transition duration-200 hover:bg-gold-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">▶ Play next here</button>
+                    <button type="button" onClick={() => onClose()} className="min-h-[52px] cursor-pointer rounded-full bg-black/50 px-5 text-base font-semibold text-cream-100 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">Back</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
         <p className="mt-2 px-1 text-sm text-sage-300">
           📺 On a Fire Stick or TV: tap “Open in YouTube,” then
@@ -221,13 +260,13 @@ export function VideoChoiceModal({
           becomes the remote.
         </p>
         <div className="mt-3 flex items-center justify-between gap-4 px-1 pb-1">
-          <p className="min-w-0 truncate text-sm text-sage-300">{title}</p>
+          <p className="min-w-0 truncate text-sm text-sage-300">{current.title}</p>
           <span className="flex shrink-0 items-center gap-2">
             <a
-              href={youtubeUrl}
+              href={current.youtubeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => beatWatch(videoId)}
+              onClick={() => beatWatch(current.videoId)}
               className="flex min-h-[48px] items-center rounded-lg px-3 text-base font-medium text-sage-300 transition-colors hover:bg-vineyard-800 hover:text-cream-100"
             >
               Open in YouTube <span aria-hidden="true">↗</span>
