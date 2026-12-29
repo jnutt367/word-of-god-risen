@@ -61,6 +61,7 @@ export const CANON_SHORT_IDS: readonly string[] = [
   "1L4wwXMXBm0", // Jesus Calls His First Disciples | Mark 1:16-18 (Film Clip)
   "WCWv1YzgdLA", // The Promise | Isaiah 9:6 — Christmas at the Farm (published Dec 14, 2026; the first Christmas door; English and Cebuano caption tracks verified serving before the public flip)
   "fs8evLegInQ", // The Blessing of Enoch | 1 Enoch 1:1–7 — Part 1 of the 1 Enoch series (published Dec 20, 2026; crowned cast — Enoch and the holy ones of the locked package; 1 Enoch is an ancient book the app carries alongside Scripture, quoted by Jude 14–15, presented honestly as itself and never as Scripture)
+  "NA3mIaVW4VM", // The Blessing of Enoch | 1 Enoch 1:1–7 (Clean Version) — clean remake of Part 1 replacing the static-audio first release (crowned + published Dec 29, 2026; whole-canon Uriel + Raphael, unnamed in film; app door points here, old fs8evLegInQ stays live pointing onward)
   "x2JBB-ytKiw", // Our God Is an Awesome God | Isaiah 40:3 — Praise & Worship series pilot (published Dec 21, 2026; crowned cast — Isaiah and John the Baptist, that Scripture's own speakers; Phil Wickham's "What an Awesome God" bought and mixed in by Judah, writers credited)
   "pSuDvdbAeMc", // The Birth of Jesus | Luke 2:1–20 — Christmas Shorts (published Dec 23, 2026; crowned by Jason that morning; whole chapter told in two Shorts, clean sound recipe, anatomy-censused)
   "jiwu2uPb6BI", // Simeon and Anna | Luke 2:21–40 — Christmas Shorts (published Dec 23, 2026; second half of the whole Luke 2 chapter)
