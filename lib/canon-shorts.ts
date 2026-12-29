@@ -71,6 +71,8 @@ export const CANON_SHORT_IDS: readonly string[] = [
   "kzeQLqN9kIQ", // The Word Became Flesh | John 1:1–14 — Christmas Shorts (published Dec 25, 2026 Christmas night, crowned by Jason; widescreen 7hubg_lmhHs crowned/published Dec 27 2026)
   "rCadDxbIVAE", // Merry Christmas, Singapore! A Blessing for You | Numbers 6:24-26 — Christmas blessing (published Dec 25, 2026 Christmas night; widescreen 1uesj2kNyh8)
   "d69_gxK3K5A", // Behold the Earth | 1 Enoch 2–4 — Part 2 of the 1 Enoch series (published Dec 26, 2026; crowned by Jason; 1 Enoch is an ancient book the app carries alongside Scripture, quoted by Jude 14–15, presented honestly as itself and never as Scripture)
+  "vg6pXcl6_vk", // Light and Joy and Peace | 1 Enoch 5:1–6 (Part 1) — chapter 5 of the 1 Enoch series (crowned + published Dec 29, 2026; widescreen pfoiQEuBM4g pan-out; 1 Enoch is an ancient book the app carries alongside Scripture, quoted by Jude 14–15, presented honestly as itself and never as Scripture)
+  "zjsbfmljoug", // Light and Joy and Peace | 1 Enoch 5:7–9 (Part 2) — chapter 5 of the 1 Enoch series (crowned + published Dec 29, 2026; up next chapter 6, Let Us Swear an Oath)
 ];
 
 const CANON_SET = new Set(CANON_SHORT_IDS);
