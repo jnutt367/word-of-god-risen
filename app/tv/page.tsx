@@ -244,7 +244,10 @@ export default function TvHubPage() {
         hero={[
           {...FILMS[1],heroThumb:"/images/cover-enoch-seven-male-2026-12-28.jpg",heroPos:"50% 32%"},
           {...FILMS[0],heroThumb:"/images/hero-behold-earth-fixed-2026-12-28.jpg",heroPos:"35% 42%"},
-          {...ALL_NEW[0],heroThumb:"/images/tv-genesis-canon-clean-hero-2026-12-28b.jpg",heroPos:"40% 38%"},
+          /* Genesis hero plays the actual film now (Jason, Dec 29,
+             2026): THE Beginning widescreen in the hero, with the
+             Genesis 1 read door kept right beside Play. */
+          {videoId:"lzuERPNDh7Y",thumb:"/images/tv-genesis-canon-clean-hero-2026-12-28b.jpg",thumbAlt:"Genesis overview film art — Adam and Eve in the garden beneath the tree, THE beginning",title:"THE Beginning — Genesis Overview",note:"Widescreen film · Adam, Noah, Abraham, Joseph",readHref:"/book/genesis/0",readLabel:"Read Genesis 1",heroThumb:"/images/tv-genesis-canon-clean-hero-2026-12-28b.jpg",heroPos:"40% 38%"},
           {...ALL_NEW[2],heroThumb:"/images/cover-revelation-city.jpg",heroPos:"50% 45%"},
         ]}
         shelves={[

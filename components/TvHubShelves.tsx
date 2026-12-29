@@ -52,6 +52,10 @@ export type TvCard = {
   passage?: string;
   /** Human duration for the details panel, when known. */
   duration?: string;
+  /** Secondary read door beside hero Play (Jason, Dec 29, 2026:
+   *  Genesis hero plays the film, reading stays one tap away). */
+  readHref?: string;
+  readLabel?: string;
 };
 
 /* Library state shared by hero, cards, search, details
@@ -400,6 +404,7 @@ function TvHero({ cards }: { cards: TvCard[] }) {
             <span className="mt-6 flex flex-wrap items-center gap-3">
               <button ref={playRef} type="button" data-tv-landing-focus="true" data-tv-hero-play="true" onClick={() => start(resumable ? prog?.position : undefined)} aria-label={`${resumable && prog ? `Resume at ${formatClock(prog.position)}` : "Play here in the hero"} — ${card.title}`} className="cursor-pointer rounded-full bg-cream-100 px-9 py-4 text-xl font-bold tracking-tight text-vineyard-950 shadow-xl shadow-black/50 transition duration-200 hover:scale-105 hover:bg-gold-300 focus-visible:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">{resumable && prog ? `▶ Resume ${formatClock(prog.position)}` : "▶ Play"}</button>
               {resumable && <button type="button" data-tv-hero-restart="true" onClick={() => start(undefined)} className="min-h-[56px] cursor-pointer rounded-full bg-black/55 px-6 text-lg font-semibold text-cream-100 ring-1 ring-cream-100/35 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">Play from beginning</button>}
+              {card.readHref && <a href={card.readHref} data-tv-hero-read="true" aria-label={`${card.readLabel ?? "Read the chapter"} — ${card.title}`} className="inline-flex min-h-[56px] cursor-pointer items-center rounded-full bg-black/55 px-6 text-lg font-semibold text-cream-100 ring-1 ring-cream-100/35 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">{card.readLabel ?? "Read the chapter"}</a>}
               <button type="button" data-tv-details="true" aria-label={`Details — ${card.title}`} onClick={() => lib.openDetails(card)} className="min-h-[56px] cursor-pointer rounded-full bg-black/55 px-6 text-lg font-semibold text-cream-100 ring-1 ring-cream-100/35 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">Details</button>
               <button type="button" data-tv-favorite={fav ? "saved" : "save"} aria-pressed={fav} aria-label={fav ? `Remove from favorites — ${card.title}` : `Save to favorites — ${card.title}`} onClick={() => lib.toggleFav(card)} className="flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-black/55 text-2xl text-gold-300 ring-1 ring-cream-100/35 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300"><span aria-hidden="true">{fav ? "♥" : "♡"}</span></button>
               {resumable && prog && (
