@@ -81,6 +81,7 @@ const CHAPTERS: TvCard[] = [
    TV and rule which need rebuilding in canon like Genesis
    (Genesis itself is scrapped/private, remake in canon). */
 const OVERVIEWS: TvCard[] = [
+  { videoId: "lzuERPNDh7Y", thumb: "/images/tv-genesis-canon-clean-hero-2026-12-28b.jpg", title: "Genesis — THE Beginning", note: "Widescreen overview · Adam, Noah, Abraham, Joseph" },
   { videoId: "ss25lnDTJ4w", thumb: "/images/tv-exodus.jpg", title: "Exodus — Overview", note: "Widescreen intro · audit for rebuild" },
   { videoId: "4vfVQcsGNcQ", thumb: "/images/tv-leviticus.jpg", title: "Leviticus — Overview", note: "Widescreen intro · audit for rebuild" },
   { videoId: "fltORYK_p2w", thumb: "/images/tv-numbers.jpg", title: "Numbers — Overview", note: "Widescreen intro · audit for rebuild" },
