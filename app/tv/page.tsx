@@ -32,6 +32,26 @@ export const metadata: Metadata = {
    in TruVINE TV — never out to YouTube. */
 const ENOCH_SECOND: TvCard = { videoId: "-Z8JhsXdHKs", thumb: "/images/hero-behold-earth-fixed-2026-12-28.jpg", thumbAlt: "Behold the Earth film art — Enoch teaching those seated before him over sunlit hills, 1 Enoch 2–4", title: "Behold the Earth — 1 Enoch 2–4", note: "Next in the series · New clean series widescreen · Watch on your TV" };
 
+/* Enoch series shelf in story order (Jason, Dec 29, 2026):
+   "the films should be on there in order so it makes sense
+   1 through 5 so far." Each chapter grouped in order, Short
+   and widescreen both on our own platform; widescreen leads
+   each chapter on the couch screen. End cards hand forward:
+   chapter 1 wide to 2-4 wide to chapter 5 wide, and Part 1
+   to Part 2 to the widescreen. */
+const ENOCH5_WIDE: TvCard = { videoId: "pfoiQEuBM4g", thumbAlt: "Light and Joy and Peace widescreen film art — Enoch with arms open over the green valley at sunrise, 1 Enoch 5", title: "Light and Joy and Peace — 1 Enoch 5 (Widescreen)", note: "Chapter 5 whole · Pan-out widescreen for the couch" };
+const ENOCH5_PART2: TvCard = { videoId: "zjsbfmljoug", vertical: true, thumbAlt: "Light and Joy and Peace Part 2 film art — Enoch praying beneath the tree at sunrise, 1 Enoch 5:7-9", title: "Light and Joy and Peace Part 2 — 1 Enoch 5:7–9", note: "Chapter 5, Part 2 · Short", next: ENOCH5_WIDE };
+const ENOCH5_PART1: TvCard = { videoId: "vg6pXcl6_vk", vertical: true, thumbAlt: "Light and Joy and Peace Part 1 film art — Enoch standing over the green valley, 1 Enoch 5:1-6", title: "Light and Joy and Peace Part 1 — 1 Enoch 5:1–6", note: "Chapter 5, Part 1 · Short", next: ENOCH5_PART2 };
+const ENOCH_SERIES: TvCard[] = [
+  { videoId: "rXzcTiryNhk", thumb: "/images/cover-enoch-seven-male-2026-12-28.jpg", thumbAlt: "The Blessing of Enoch film art — Enoch with the seven angels in white with blue light, 1 Enoch 1", title: "The Blessing of Enoch — 1 Enoch 1 (Widescreen)", note: "Chapter 1 · Widescreen for the couch", next: ENOCH_SECOND },
+  { videoId: "NA3mIaVW4VM", vertical: true, thumbAlt: "The Blessing of Enoch clean Short film art — Enoch with the angels in white with blue light, 1 Enoch 1:1-7", title: "The Blessing of Enoch — 1 Enoch 1 (Clean Short)", note: "Chapter 1 · Clean version Short" },
+  { ...ENOCH_SECOND, title: "Behold the Earth — 1 Enoch 2–4 (Widescreen)", note: "Chapters 2–4 · Widescreen for the couch", next: ENOCH5_WIDE },
+  { videoId: "d69_gxK3K5A", vertical: true, thumb: "/images/enoch2-4-behold-the-earth-fixed-arm-2026-12-28.jpg", thumbAlt: "Behold the Earth film art — Enoch lifts his hand toward the stars over the green hills, 1 Enoch 2-4", title: "Behold the Earth — 1 Enoch 2–4 (Short)", note: "Chapters 2–4 · Short", next: ENOCH5_PART1 },
+  ENOCH5_PART1,
+  ENOCH5_PART2,
+  ENOCH5_WIDE,
+];
+
 const FILMS: TvCard[] = [
   ENOCH_SECOND,
   { videoId: "rXzcTiryNhk", thumb: "/images/cover-enoch-seven-male-2026-12-28.jpg", thumbAlt: "The Blessing of Enoch film art — Enoch with the seven angels in white with blue light, no lettering, 1 Enoch 1", title: "The Blessing of Enoch — 1 Enoch 1", note: "New clean series widescreen · Watch on your TV", next: ENOCH_SECOND },
@@ -191,7 +211,7 @@ export default function TvHubPage() {
   const verseDate = parseDateKey(todayKeyEastern()) ?? new Date();
   const { verse: todaysVerse } = dailyVerse(verseDate);
   return (
-    <main data-tv-build="tv-overviews-under-favorites-genesis-first-19-2026-12-29" className="relative mx-auto max-w-[1920px] overflow-x-clip bg-[#04101f] pb-14">
+    <main data-tv-build="tv-enoch-series-in-order-1-through-5-2026-12-29" className="relative mx-auto max-w-[1920px] overflow-x-clip bg-[#04101f] pb-14">
       {/* Heavens Enoch saw (Jason, Dec 27): really good art
           depicting the heavens of his visions — no Enoch figure,
           no walking character. Fixed art behind the shelves with
@@ -236,6 +256,7 @@ export default function TvHubPage() {
              no favorites yet) — nobody has to go looking for it.
              Genesis overview leads the shelf, 19 titles. */
           { heading: "Book Overviews — Widescreen Intros", cards: OVERVIEWS },
+          { heading: "1 Enoch — The Series in Order, Chapters 1–5", cards: ENOCH_SERIES },
           { heading: "All Things New — Revelation 21:5", cards: ALL_NEW },
           { heading: "Films", cards: FILMS },
           { heading: "Christmas at the Farm", cards: CHRISTMAS },
