@@ -27,6 +27,15 @@ const nextConfig: NextConfig = {
         destination: "/tv",
         permanent: false,
       },
+      // Jesus TV short address (Jason, Dec 28, 2026): same host-scoped
+      // root redirect, added door only; every existing address keeps
+      // working exactly as before.
+      {
+        source: "/",
+        has: [{ type: "host", value: "jesustv.vercel.app" }],
+        destination: "/tv",
+        permanent: false,
+      },
     ];
   },
   // Walk the Farm (Gather the Flock) is a self-contained static page
