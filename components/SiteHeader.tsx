@@ -266,7 +266,7 @@ export default function SiteHeader() {
             second and compresses first; the hamburger is utility. */}
         <Link
           href="/"
-          className="flex h-full min-w-0 flex-1 items-center gap-2"
+          className="flex h-full min-w-0 flex-1 items-center gap-1.5 sm:gap-2"
           aria-label="Word of God Risen — home"
           onClick={goHome}
         >
@@ -275,9 +275,9 @@ export default function SiteHeader() {
             alt=""
             width={36}
             height={36}
-            className="h-9 w-9 shrink-0 object-contain"
+            className="h-8 w-8 shrink-0 object-contain sm:h-9 sm:w-9"
           />
-          <span className="wordmark truncate text-lg sm:text-xl">
+          <span className="wordmark whitespace-nowrap text-[15px] min-[400px]:text-base sm:text-xl">
             Word of God Risen
           </span>
         </Link>
@@ -369,7 +369,7 @@ export default function SiteHeader() {
             title still leads this row; the tag only serves it. */}
         <button
           type="button"
-          className="flex min-h-[48px] items-center gap-1.5 rounded-lg px-3 py-3 text-cream-100 hover:bg-vineyard-800 xl:hidden"
+          className="flex min-h-[48px] shrink-0 items-center gap-1 rounded-lg px-2 py-3 text-cream-100 hover:bg-vineyard-800 sm:gap-1.5 sm:px-3 xl:hidden"
           aria-expanded={open}
           aria-controls="mobile-nav"
           aria-label={open ? "Close menu" : "Open menu"}

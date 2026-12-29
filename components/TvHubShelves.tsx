@@ -369,7 +369,7 @@ function TvHero({ cards }: { cards: TvCard[] }) {
   }, [countdown, ended, playNext]);
   const card = cards[index];
   return (
-    <section data-tv-hero="true" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)} className={`absolute inset-x-0 top-0 h-[100svh] min-h-[560px] w-full overflow-hidden bg-vineyard-950 ${playing ? "z-[60]" : "z-0"}`}>
+    <section data-tv-hero="true" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)} className={`relative h-[84svh] min-h-[600px] w-full overflow-hidden bg-vineyard-950 lg:absolute lg:inset-x-0 lg:top-0 lg:h-[100svh] lg:min-h-[560px] ${playing ? "z-[60]" : "z-0"}`}>
       {cards.map((c, i) => (
         // eslint-disable-next-line @next/next/no-img-element
         <img key={c.title} src={c.heroThumb ?? c.thumb ?? `https://i.ytimg.com/vi/${c.videoId}/maxresdefault.jpg`} alt={i === index ? (c.thumbAlt ?? `${c.title} — featured film`) : ""} aria-hidden={i !== index} data-hero-art="clean-no-lettering" style={{ objectPosition: c.heroPos ?? "50% 50%" }} className={`absolute inset-0 h-full w-full object-cover brightness-[.78] saturate-[.95] transition-opacity duration-[1600ms] ease-in-out ${i === index ? "opacity-100" : "opacity-0"}`} />
@@ -377,10 +377,10 @@ function TvHero({ cards }: { cards: TvCard[] }) {
       <div className="absolute inset-x-0 bottom-0 h-[38svh] bg-gradient-to-t from-[#04101f] via-[#04101f]/45 to-transparent" />
       <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/45 to-transparent" />
       {!playing && (
-      <div key={card.title} className="absolute inset-x-0 top-[16svh] z-10 p-6 transition-opacity duration-700 sm:px-10 lg:px-16">
-        <p className="text-sm font-bold uppercase tracking-[0.25em] text-gold-300">Featured film · Watch on your TV</p>
+      <div key={card.title} className="absolute inset-x-0 top-24 z-10 p-5 transition-opacity duration-700 sm:px-10 lg:top-[16svh] lg:px-16">
+        <p className="text-xs font-bold uppercase tracking-[0.22em] text-gold-300 sm:text-sm sm:tracking-[0.25em]">Featured film · Watch on your TV</p>
         <h2 className="mt-3 max-w-2xl font-display text-4xl text-balance leading-[1.05] tracking-tight text-cream-100 drop-shadow-lg sm:text-6xl">{card.title}</h2>
-        <p className="mt-3 max-w-xl text-lg leading-relaxed text-cream-100/90">Plays right here in the hero — watch on your TV, no searching YouTube.</p>
+        <p className="mt-3 max-w-xl text-base leading-relaxed text-cream-100/90 sm:text-lg">Plays right here in the hero — watch on your TV, no searching YouTube.</p>
         {!card.videoId && card.href && <a href={card.href} data-tv-landing-focus="true" aria-label={`Open — ${card.title}`} className="mt-6 inline-block cursor-pointer rounded-full bg-cream-100 px-9 py-4 text-xl font-bold tracking-tight text-vineyard-950 shadow-xl shadow-black/50 transition duration-200 hover:scale-105 hover:bg-gold-300 focus-visible:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">▶ Open</a>}
         {card.videoId && (() => {
           const prog = lib.progress[card.videoId!];
@@ -477,7 +477,7 @@ function TvShelfRow({ heading, cards, removable }: { heading: string; cards: TvC
   // movement reads as an earthquake and the press lands on the
   // film (Jason, Dec 27). Color-only transition, no transform.
   const arrowCls =
-    "tv-shelf-arrow pointer-events-auto absolute top-1/2 z-50 flex h-14 w-14 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/70 text-3xl font-bold text-cream-100 shadow-xl shadow-black/60 ring-1 ring-cream-100/30 backdrop-blur transition-colors duration-150 hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300 disabled:pointer-events-none disabled:opacity-0";
+    "tv-shelf-arrow pointer-events-auto absolute top-1/2 z-50 hidden h-14 w-14 sm:flex -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-black/70 text-3xl font-bold text-cream-100 shadow-xl shadow-black/60 ring-1 ring-cream-100/30 backdrop-blur transition-colors duration-150 hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300 disabled:pointer-events-none disabled:opacity-0";
   const arrowPress = (dir: 1 | -1) => (e: React.SyntheticEvent) => {
     e.preventDefault();
     e.stopPropagation();
@@ -489,14 +489,14 @@ function TvShelfRow({ heading, cards, removable }: { heading: string; cards: TvC
     // itself takes clicks, the transparent space over the hero
     // does not.
     <section className="pointer-events-auto relative mt-10 first:mt-0">
-      <div className="flex items-baseline gap-4">
-        <h2 className="relative z-20 font-display text-3xl tracking-tight text-cream-100 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] sm:text-4xl">
+      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 sm:gap-4">
+        <h2 className="relative z-20 font-display text-2xl tracking-tight text-cream-100 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] sm:text-4xl">
           {heading}
         </h2>
-        <span className="text-sm font-semibold uppercase tracking-[0.18em] text-sage-300">
+        <span className="whitespace-nowrap text-xs font-semibold uppercase tracking-[0.18em] text-sage-300 sm:text-sm">
           {cards.length} titles
         </span>
-        <span className="text-sm text-sage-300/80" aria-hidden="true">‹ › scroll sideways</span>
+        <span className="hidden text-sm text-sage-300/80 sm:inline" aria-hidden="true">‹ › scroll sideways</span>
       </div>
       <div className="relative">
         <button type="button" aria-label={`Scroll ${heading} left`} disabled={!canLeft} onPointerDown={(e) => e.stopPropagation()} onMouseDown={(e) => e.stopPropagation()} onClick={arrowPress(-1)} className={`${arrowCls} left-1`}>‹</button>
@@ -507,7 +507,7 @@ function TvShelfRow({ heading, cards, removable }: { heading: string; cards: TvC
           ref={rowRef}
           onScroll={update}
           data-tv-row="sideways-scroll"
-          className="mt-5 flex snap-x snap-mandatory items-stretch gap-5 overflow-x-auto overflow-y-hidden scroll-px-16 px-16 py-7 [scrollbar-width:thin]"
+          className="mt-4 flex snap-x snap-mandatory items-stretch gap-4 overflow-x-auto overflow-y-hidden scroll-px-1 px-1 py-4 [scrollbar-width:thin] sm:mt-5 sm:gap-5 sm:scroll-px-16 sm:px-16 sm:py-7"
         >
           {cards.map((c) => (
             <div
@@ -609,9 +609,9 @@ export default function TvHubShelves({
       </div>
       {hero && <TvHero cards={hero} />}
       {/* pointer-events-none wrapper: see hero Play lesson above. */}
-      <div data-shelves-over-hero-lower-third="true" className="pointer-events-none relative z-40 px-4 pt-[60svh] sm:px-10 lg:px-16">
+      <div data-shelves-over-hero-lower-third="true" className="pointer-events-none relative z-40 px-4 pt-10 sm:px-10 lg:px-16 lg:pt-[60svh]">
         <section data-tv-search="true" className="pointer-events-auto relative">
-          <label htmlFor="tv-search" className="font-display text-3xl tracking-tight text-cream-100 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] sm:text-4xl">
+          <label htmlFor="tv-search" className="font-display text-2xl tracking-tight text-cream-100 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] sm:text-4xl">
             Search TruVINE TV
           </label>
           <div className="mt-4 flex max-w-2xl items-center gap-3">
@@ -622,7 +622,7 @@ export default function TvHubShelves({
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Book, chapter, or film — try Enoch, Luke, praise…"
               aria-label="Search TruVINE TV by book, chapter, or film"
-              className="min-h-[60px] w-full rounded-full bg-black/65 px-6 text-xl text-cream-100 ring-1 ring-cream-100/35 placeholder:text-cream-100/55 focus:outline-none focus:ring-4 focus:ring-gold-300"
+              className="min-h-[56px] w-full min-w-0 rounded-full bg-black/65 px-5 text-base text-cream-100 ring-1 ring-cream-100/35 placeholder:text-cream-100/55 focus:outline-none focus:ring-4 focus:ring-gold-300 sm:min-h-[60px] sm:px-6 sm:text-xl"
             />
             {query && (
               <button type="button" onClick={() => setQuery("")} className="min-h-[60px] shrink-0 cursor-pointer rounded-full bg-cream-100 px-6 text-lg font-bold text-vineyard-950 transition-colors hover:bg-gold-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
