@@ -81,7 +81,7 @@ const CHAPTERS: TvCard[] = [
    TV and rule which need rebuilding in canon like Genesis
    (Genesis itself is scrapped/private, remake in canon). */
 const OVERVIEWS: TvCard[] = [
-  { videoId: "lzuERPNDh7Y", thumb: "/images/tv-genesis-canon-clean-hero-2026-12-28b.jpg", title: "Genesis — THE Beginning", note: "Widescreen overview · Adam, Noah, Abraham, Joseph" },
+  { videoId: "lzuERPNDh7Y", thumb: "/images/tv-genesis-canon-clean-hero-2026-12-28b.jpg", thumbAlt: "Genesis overview film art — Adam and Eve in the garden beneath the tree, THE beginning", title: "Genesis — THE Beginning", note: "Widescreen overview · Adam, Noah, Abraham, Joseph" },
   { videoId: "ss25lnDTJ4w", thumb: "/images/tv-exodus.jpg", title: "Exodus — Overview", note: "Widescreen intro · audit for rebuild" },
   { videoId: "4vfVQcsGNcQ", thumb: "/images/tv-leviticus.jpg", title: "Leviticus — Overview", note: "Widescreen intro · audit for rebuild" },
   { videoId: "fltORYK_p2w", thumb: "/images/tv-numbers.jpg", title: "Numbers — Overview", note: "Widescreen intro · audit for rebuild" },
@@ -191,7 +191,7 @@ export default function TvHubPage() {
   const verseDate = parseDateKey(todayKeyEastern()) ?? new Date();
   const { verse: todaysVerse } = dailyVerse(verseDate);
   return (
-    <main data-tv-build="tv-all-things-new-behold-earth-fourth-2026-12-28" className="relative mx-auto max-w-[1920px] overflow-x-clip bg-[#04101f] pb-14">
+    <main data-tv-build="tv-genesis-overview-first-19-2026-12-29" className="relative mx-auto max-w-[1920px] overflow-x-clip bg-[#04101f] pb-14">
       {/* Heavens Enoch saw (Jason, Dec 27): really good art
           depicting the heavens of his visions — no Enoch figure,
           no walking character. Fixed art behind the shelves with
