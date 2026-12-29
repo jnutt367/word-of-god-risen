@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
-import { beatWatch } from "@/lib/heartbeat";
+import { beatTvPlay, beatWatch } from "@/lib/heartbeat";
 import {
   clearProgress, formatClock, isResumable, loadFavorites, loadProgress,
   progressPercent, saveProgress, toggleFavorite, TV_LIBRARY_EVENT,
@@ -221,6 +221,7 @@ function TvCardItem({ card, removable }: { card: TvCard; removable?: boolean }) 
             startSeconds={resumable ? prog?.position : undefined}
             onProgress={(vid, pos, dur) => lib.recordProgress(vid === card.videoId ? card : (card.next ?? card), pos, dur)}
             onEnded={(vid) => lib.finishProgress(vid)}
+            onPlay={beatTvPlay}
             endCard={card.next?.videoId ? {
               videoId: card.next.videoId,
               title: card.next.title,
@@ -350,7 +351,7 @@ function TvHero({ cards }: { cards: TvCard[] }) {
   };
   const playNext = useCallback(() => {
     if (!playing?.next?.videoId) return;
-    beatWatch(playing.next.videoId);
+    beatWatch(playing.next.videoId); beatTvPlay(playing.next.videoId);
     const nextIndex = cards.findIndex((c) => c.videoId === playing.next?.videoId);
     if (nextIndex >= 0) setIndex(nextIndex);
     setStartAt(undefined);
@@ -387,7 +388,7 @@ function TvHero({ cards }: { cards: TvCard[] }) {
           const prog = lib.progress[card.videoId!];
           const resumable = isResumable(prog);
           const fav = lib.isFavorite(card);
-          const start = (from?: number) => { beatWatch(card.videoId!); setEnded(false); setEndDismissed(false); setCountdown(null); setStartAt(from); setPlaying(card); };
+          const start = (from?: number) => { beatWatch(card.videoId!); beatTvPlay(card.videoId!); setEnded(false); setEndDismissed(false); setCountdown(null); setStartAt(from); setPlaying(card); };
           return (
             <span className="mt-6 flex flex-wrap items-center gap-3">
               <button ref={playRef} type="button" data-tv-landing-focus="true" data-tv-hero-play="true" onClick={() => start(resumable ? prog?.position : undefined)} aria-label={`${resumable && prog ? `Resume at ${formatClock(prog.position)}` : "Play here in the hero"} — ${card.title}`} className="cursor-pointer rounded-full bg-cream-100 px-9 py-4 text-xl font-bold tracking-tight text-vineyard-950 shadow-xl shadow-black/50 transition duration-200 hover:scale-105 hover:bg-gold-300 focus-visible:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">{resumable && prog ? `▶ Resume ${formatClock(prog.position)}` : "▶ Play"}</button>
@@ -722,6 +723,7 @@ export default function TvHubShelves({
           startSeconds={detailsPlay.start}
           onProgress={(vid, pos, dur) => lib.recordProgress(vid === detailsPlay.card.videoId ? detailsPlay.card : (detailsPlay.card.next ?? detailsPlay.card), pos, dur)}
           onEnded={(vid) => lib.finishProgress(vid)}
+          onPlay={beatTvPlay}
           endCard={detailsPlay.card.next?.videoId ? {
             videoId: detailsPlay.card.next.videoId,
             title: detailsPlay.card.next.title,

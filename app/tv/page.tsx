@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import TvHubShelves, { type TvCard } from "@/components/TvHubShelves";
 import VineDressing from "@/components/VineDressing";
+import TvAnonymousCount from "@/components/TvAnonymousCount";
 
 export const metadata: Metadata = {
   title: "TruVINE TV Hub",
@@ -149,6 +150,7 @@ export default function TvHubPage() {
           on your Fire Stick or Google TV browser — one tap opens the hub.
           Remote arrows move the gold ring, OK plays, Back returns.
         </p>
+        <TvAnonymousCount />
       </footer>
     </main>
   );

@@ -23,7 +23,7 @@ const SESSION_PREFIX = "hb:";
 const BOOK_DONE_KEY = "hb:bookdone:";
 const BIBLE_DONE_KEY = "hb:bibledone:";
 
-type BeatKind = "read" | "listen" | "listen_complete" | "book" | "listened_marked" | "open" | "watch" | "bible";
+type BeatKind = "read" | "listen" | "listen_complete" | "book" | "listened_marked" | "open" | "watch" | "bible" | "tv_open" | "tv_play";
 
 /** Fire-and-forget beat to the live counter. The body is the beat kind
  *  and nothing else — no book, no chapter, no identity. */
@@ -124,8 +124,8 @@ export function beatOpen(): void {
  * initiation itself is the acceptance, the old fire-and-forget
  * corner, kept for browsers that offer nothing better.
  */
-function deliverWatchBeat(): boolean {
-  const body = JSON.stringify({ type: "watch" });
+function deliverWatchBeat(type: "watch" | "tv_play" = "watch"): boolean {
+  const body = JSON.stringify({ type });
   try {
     if (
       typeof navigator !== "undefined" &&
@@ -496,4 +496,26 @@ export function beatBibleComplete(): void {
     /* ignore */
   }
   beatLive("bible");
+}
+
+/** Jesus TV opened (Jason, Dec 28, 2026): its own anonymous beat
+ *  beside the app open, once per browser session. Place only
+ *  (country/state aggregate from the edge), no identity, no
+ *  cookies, no fingerprint — exactly the Every Light ethic. */
+export function beatTvOpen(): void {
+  const key = "tv_open";
+  if (seen(key)) return;
+  markSeen(key);
+  try { track("tv_open"); } catch { /* ignore */ }
+  beatLive("tv_open");
+}
+
+/** A film played on Jesus TV: once per session per video, same
+ *  acceptance-earned dedupe as beatWatch. */
+export function beatTvPlay(videoId: string): void {
+  const key = `tv_play:${videoId}`;
+  if (seen(key)) return;
+  if (!deliverWatchBeat("tv_play")) return;
+  markSeen(key);
+  try { track("tv_play", { video: videoId }); } catch { /* ignore */ }
 }

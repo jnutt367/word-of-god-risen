@@ -101,7 +101,9 @@ export type BeatKind =
   | "listened_marked"
   | "open"
   | "watch"
-  | "bible";
+  | "bible"
+  | "tv_open"
+  | "tv_play";
 
 export interface HbTotals {
   chaptersRead: number;
@@ -132,6 +134,11 @@ export interface HbTotals {
    *  no clutter) — on the map a watch sets a gold heart on the
    *  watcher's place, and the ocean legend names it. */
   videosWatched: number;
+  /** Jesus TV opens/plays (Dec 28, 2026): anonymous, place-level
+   *  only, beside every other count, never folded into opens or
+   *  videosWatched (those still count the visit/watch themselves). */
+  tvOpens: number;
+  tvPlays: number;
 }
 
 export interface HbCountryCounts {
@@ -167,6 +174,8 @@ export interface HbCountryCounts {
    *  Records written before this field existed normalize it
    *  to 0 (see normalizePlaceCounts). */
   bibles: number;
+  tvOpens: number;
+  tvPlays: number;
 }
 
 export interface HbDay {
@@ -187,6 +196,8 @@ export interface HbDay {
    *  countries/subdivisions, so a place whose day holds a watch
    *  can wear its gold heart. Never a chapter count. */
   videosWatched: number;
+  tvOpens: number;
+  tvPlays: number;
   countries: Record<string, HbCountryCounts>;
   /** Subdivision counts for the day (v3.1), keyed by full ISO 3166-2
    *  code ("US-FL"). Only beats whose country has subdivision
@@ -221,6 +232,8 @@ function emptyDay(date: string): HbDay {
     listensMarked: 0,
     opens: 0,
     videosWatched: 0,
+    tvOpens: 0,
+    tvPlays: 0,
     countries: {},
     subdivisions: {},
   };
@@ -258,6 +271,8 @@ function normalizePlaceCounts(rec: Record<string, HbCountryCounts>): void {
     v.books ??= 0;
     v.watches ??= 0;
     v.bibles ??= 0;
+    v.tvOpens ??= 0;
+    v.tvPlays ??= 0;
   }
 }
 
@@ -268,12 +283,16 @@ function normalizeCounters(c: HbCounters): HbCounters {
   c.totals.opens ??= 0;
   c.totals.videosWatched ??= 0;
   c.totals.biblesFinished ??= 0;
+  c.totals.tvOpens ??= 0;
+  c.totals.tvPlays ??= 0;
   for (const day of c.days) {
     day.countries ??= {};
     day.subdivisions ??= {};
     day.listensMarked ??= 0;
     day.opens ??= 0;
     day.videosWatched ??= 0;
+    day.tvOpens ??= 0;
+    day.tvPlays ??= 0;
     normalizePlaceCounts(day.countries);
     normalizePlaceCounts(day.subdivisions);
   }
@@ -289,6 +308,8 @@ function parseDay(json: string, date: string): HbDay {
     day.listensMarked ??= 0;
     day.opens ??= 0;
     day.videosWatched ??= 0;
+    day.tvOpens ??= 0;
+    day.tvPlays ??= 0;
     normalizePlaceCounts(day.countries);
     normalizePlaceCounts(day.subdivisions);
     return day;
@@ -309,6 +330,8 @@ function dayFromHashes(
   day.listensMarked = toInt(scalars.listensMarked);
   day.opens = toInt(scalars.opens);
   day.videosWatched = toInt(scalars.videosWatched);
+  day.tvOpens = toInt(scalars.tvOpens);
+  day.tvPlays = toInt(scalars.tvPlays);
   for (const [field, value] of Object.entries(geo)) {
     const parts = field.split(":");
     if (parts.length !== 3) continue;
@@ -319,7 +342,9 @@ function dayFromHashes(
       which !== "opens" &&
       which !== "books" &&
       which !== "watches" &&
-      which !== "bibles"
+      which !== "bibles" &&
+      which !== "tvOpens" &&
+      which !== "tvPlays"
     )
       continue;
     const rec =
@@ -331,6 +356,8 @@ function dayFromHashes(
             books: 0,
             watches: 0,
             bibles: 0,
+            tvOpens: 0,
+            tvPlays: 0,
           })
         : scope === "s"
           ? (day.subdivisions[code] ??= {
@@ -340,6 +367,8 @@ function dayFromHashes(
               books: 0,
               watches: 0,
               bibles: 0,
+            tvOpens: 0,
+            tvPlays: 0,
             })
           : null;
     if (rec) rec[which] = toInt(value);
@@ -353,6 +382,8 @@ function addDayInto(target: HbDay, add: HbDay): void {
   target.listensMarked += add.listensMarked;
   target.opens += add.opens ?? 0;
   target.videosWatched += add.videosWatched ?? 0;
+  target.tvOpens += add.tvOpens ?? 0;
+  target.tvPlays += add.tvPlays ?? 0;
   for (const [code, v] of Object.entries(add.countries)) {
     const t = (target.countries[code] ??= {
       read: 0,
@@ -361,6 +392,8 @@ function addDayInto(target: HbDay, add: HbDay): void {
       books: 0,
       watches: 0,
       bibles: 0,
+            tvOpens: 0,
+            tvPlays: 0,
     });
     t.read += v.read;
     t.heard += v.heard;
@@ -368,6 +401,8 @@ function addDayInto(target: HbDay, add: HbDay): void {
     t.books += v.books ?? 0;
     t.watches += v.watches ?? 0;
     t.bibles += v.bibles ?? 0;
+    t.tvOpens += v.tvOpens ?? 0;
+    t.tvPlays += v.tvPlays ?? 0;
   }
   for (const [code, v] of Object.entries(add.subdivisions)) {
     const t = (target.subdivisions[code] ??= {
@@ -377,6 +412,8 @@ function addDayInto(target: HbDay, add: HbDay): void {
       books: 0,
       watches: 0,
       bibles: 0,
+            tvOpens: 0,
+            tvPlays: 0,
     });
     t.read += v.read;
     t.heard += v.heard;
@@ -384,6 +421,8 @@ function addDayInto(target: HbDay, add: HbDay): void {
     t.books += v.books ?? 0;
     t.watches += v.watches ?? 0;
     t.bibles += v.bibles ?? 0;
+    t.tvOpens += v.tvOpens ?? 0;
+    t.tvPlays += v.tvPlays ?? 0;
   }
 }
 
@@ -398,7 +437,9 @@ function flattenCounts(
       `${code}:opens`, v.opens ?? 0,
       `${code}:books`, v.books ?? 0,
       `${code}:watches`, v.watches ?? 0,
-      `${code}:bibles`, v.bibles ?? 0
+      `${code}:bibles`, v.bibles ?? 0,
+      `${code}:tvOpens`, v.tvOpens ?? 0,
+      `${code}:tvPlays`, v.tvPlays ?? 0
     );
   }
   return out;
@@ -438,6 +479,10 @@ function seedCommands(c: HbCounters): RedisCommand[] {
       c.totals.opens ?? 0,
       "videosWatched",
       c.totals.videosWatched ?? 0,
+      "tvOpens",
+      c.totals.tvOpens ?? 0,
+      "tvPlays",
+      c.totals.tvPlays ?? 0,
     ],
   ];
   const subs = flattenCounts(c.subdivisionTotals);
@@ -507,7 +552,9 @@ async function loadCounters(cfg: RedisConfig): Promise<HbCounters> {
       which !== "opens" &&
       which !== "books" &&
       which !== "watches" &&
-      which !== "bibles"
+      which !== "bibles" &&
+      which !== "tvOpens" &&
+      which !== "tvPlays"
     )
       continue;
     (subdivisionTotals[code] ??= {
@@ -517,6 +564,8 @@ async function loadCounters(cfg: RedisConfig): Promise<HbCounters> {
       books: 0,
       watches: 0,
       bibles: 0,
+            tvOpens: 0,
+            tvPlays: 0,
     })[which] = toInt(value);
   }
   const seed = seedCounters();
@@ -531,6 +580,8 @@ async function loadCounters(cfg: RedisConfig): Promise<HbCounters> {
       listensMarked: toInt(totalsRec.listensMarked),
       opens: toInt(totalsRec.opens),
       videosWatched: toInt(totalsRec.videosWatched),
+      tvOpens: toInt(totalsRec.tvOpens),
+      tvPlays: toInt(totalsRec.tvPlays),
     },
     subdivisionTotals,
     days: [...daysByDate.values()]
@@ -631,6 +682,8 @@ export async function incrementCounters(
     listened_marked: "listensMarked",
     open: "opens",
     watch: "videosWatched",
+    tv_open: "tvOpens",
+    tv_play: "tvPlays",
   };
   commands.push(["HINCRBY", TOTALS, totalsField[kind], 1]);
   const dayField =
@@ -644,7 +697,11 @@ export async function incrementCounters(
             ? "opens"
             : kind === "watch"
               ? "videosWatched"
-              : null;
+              : kind === "tv_open"
+                ? "tvOpens"
+                : kind === "tv_play"
+                  ? "tvPlays"
+                  : null;
   if (dayField) {
     commands.push(["HINCRBY", dayKey(today), dayField, 1]);
   }
@@ -654,7 +711,9 @@ export async function incrementCounters(
     kind === "open" ||
     kind === "book" ||
     kind === "watch" ||
-    kind === "bible"
+    kind === "bible" ||
+    kind === "tv_open" ||
+    kind === "tv_play"
   ) {
     const field =
       kind === "read"
@@ -667,7 +726,11 @@ export async function incrementCounters(
               ? "books"
               : kind === "watch"
                 ? "watches"
-                : "bibles";
+                : kind === "tv_open"
+                  ? "tvOpens"
+                  : kind === "tv_play"
+                    ? "tvPlays"
+                    : "bibles";
     if (country) {
       commands.push(["HINCRBY", geoKey(today), `c:${country}:${field}`, 1]);
     }
@@ -780,6 +843,8 @@ export function publicView(c: HbCounters) {
         watches: v.watches ?? 0,
         books: v.books ?? 0,
         bibles: v.bibles ?? 0,
+        tvOpens: v.tvOpens ?? 0,
+        tvPlays: v.tvPlays ?? 0,
         total: v.read + v.heard,
         bookFinishedOn: finish.get(code) ?? null,
         bibleFinishedOn: bibleFinish.get(code) ?? null,
@@ -818,6 +883,8 @@ export function publicView(c: HbCounters) {
       listensMarked: today.listensMarked ?? 0,
       opens: today.opens ?? 0,
       videosWatched: today.videosWatched ?? 0,
+      tvOpens: today.tvOpens ?? 0,
+      tvPlays: today.tvPlays ?? 0,
       booksFinished: dayBooks(today),
       biblesFinished: dayBibles(today),
     },
@@ -837,6 +904,8 @@ export function publicView(c: HbCounters) {
       listensMarked: d.listensMarked ?? 0,
       opens: d.opens ?? 0,
       videosWatched: d.videosWatched ?? 0,
+      tvOpens: d.tvOpens ?? 0,
+      tvPlays: d.tvPlays ?? 0,
       booksFinished: dayBooks(d),
       biblesFinished: dayBibles(d),
       countries: rows(d.countries ?? {}, countryFinish, countryBibleFinish),

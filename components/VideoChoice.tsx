@@ -70,6 +70,7 @@ export function VideoChoiceModal({
   startSeconds,
   onProgress,
   onEnded,
+  onPlay,
 }: {
   onClose: (returnFocus?: boolean) => void;
   videoId: string;
@@ -99,6 +100,8 @@ export function VideoChoiceModal({
   startSeconds?: number;
   onProgress?: (videoId: string, position: number, duration: number) => void;
   onEnded?: (videoId: string) => void;
+  /** Extra play door (Jesus TV count) — fired beside beatWatch. */
+  onPlay?: (videoId: string) => void;
 }) {
   const [current, setCurrent] = useState({ videoId, title, youtubeUrl, vertical });
   const [ended, setEnded] = useState(false);
@@ -139,6 +142,7 @@ export function VideoChoiceModal({
   // begins. For in-place callers, hand off and step aside.
   useEffect(() => {
     beatWatch(current.videoId);
+    onPlay?.(current.videoId);
     if (onWatchHere && !handedOff.current) {
       handedOff.current = true;
       onWatchHere();
