@@ -95,6 +95,13 @@ function useTvLibraryState(openDetails: (c: TvCard) => void): TvLibraryCtx {
 
 function TvCardItem({ card, removable }: { card: TvCard; removable?: boolean }) {
   const choice = useVideoChoice();
+  // Shelf films duck House Sound like hero/details films do
+  // (the modal path never raised wogr:tv-playing).
+  useEffect(() => {
+    if (!choice.open) return;
+    window.dispatchEvent(new CustomEvent("wogr:tv-playing", { detail: true }));
+    return () => { window.dispatchEvent(new CustomEvent("wogr:tv-playing", { detail: false })); };
+  }, [choice.open]);
   const lib = useContext(TvLibraryContext);
   const prog = card.videoId ? lib.progress[card.videoId] : undefined;
   const resumable = isResumable(prog);

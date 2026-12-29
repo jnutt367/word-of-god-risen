@@ -343,8 +343,17 @@ export default function WatchPlayer({
       player?.destroy();
       mount?.remove();
     };
+    // startSeconds is deliberately NOT a dependency (Jason,
+    // Dec 28, 2026: every non-hero film stopped around 15s and
+    // Continue Watching never passed its resume point). The
+    // shelf card feeds the LIVE saved position back in as
+    // startSeconds, so depending on it recreated the player on
+    // every progress report — playback pinned itself at the
+    // 15s resume threshold, or at the stored resume point.
+    // The start point is read once, when the player for this
+    // video is created; later values are progress, not orders.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [videoId, title, autoplay, startSeconds, seekControls]);
+  }, [videoId, title, autoplay, seekControls]);
 
   if (!seekControls) {
     return <div ref={hostRef} className="block h-full min-h-px w-full" />;
