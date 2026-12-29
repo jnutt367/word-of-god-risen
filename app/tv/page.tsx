@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import TvHubShelves, { type TvCard } from "@/components/TvHubShelves";
+import { dailyVerse, parseDateKey, plainDate, todayKeyEastern } from "@/lib/daily-verses";
+import { verseTvFilms } from "@/lib/verse-tv";
 import VineDressing from "@/components/VineDressing";
 import TvAnonymousCount from "@/components/TvAnonymousCount";
+
+/* Today's verse is chosen by the calendar (Eastern, the
+   family's today), so the hub renders per request. */
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "TruVINE TV Hub",
@@ -102,7 +110,85 @@ const PRAISE: TvCard[] = [
   { externalHref: "https://www.youtube.com/@TruVINE365", thumb: "/images/cover-enoch-seven-male-2026-12-28.jpg", title: "TruVINE on YouTube", note: "The whole channel, big screen" },
 ];
 
+const verseDoorClass =
+  "flex min-h-14 items-center justify-center rounded-full border border-gold-500/45 bg-black/45 px-6 py-3 text-center text-base font-semibold text-gold-200 backdrop-blur-sm transition-colors motion-reduce:transition-none hover:bg-gold-500/20 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300";
+
+/* Verse of the Day on Jesus TV (Jason, Dec 29, 2026): a classy
+   quiet place under Search, before the shelves — today's verse
+   big on the couch screen, hear/read doors into its whole
+   chapter, matching films attached below when the catalog has
+   them on that chapter, and one quiet Amen. */
+function VerseOfDayTv() {
+  const key = todayKeyEastern();
+  const date = parseDateKey(key) ?? new Date();
+  const { verse, background } = dailyVerse(date);
+  const trimmed = verse.text.trim();
+  const opensQuoted = /^["\u201C\u2018]/.test(trimmed);
+  const closesQuoted = /["\u201D\u2019]$/.test(trimmed);
+  const displayText = `${opensQuoted ? "" : "\u201C"}${trimmed}${closesQuoted ? "" : "\u201D"}`;
+  return (
+    <section
+      aria-label={`Verse of the day, ${verse.ref}`}
+      data-tv-verse-of-the-day="2026-12-29"
+      className="pointer-events-auto relative mt-10 overflow-hidden rounded-3xl border border-gold-500/25 shadow-[0_10px_36px_rgba(0,0,0,0.35)]"
+    >
+      <Image
+        src={background}
+        alt="TruVINE Verse of the Day scene art, a quiet landscape under God's sky"
+        fill
+        sizes="(max-width: 768px) 100vw, 1600px"
+        className="object-cover"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0"
+        style={{ background: "linear-gradient(to bottom, rgba(8,18,12,0.58), rgba(8,18,12,0.38) 50%, rgba(8,18,12,0.7))" }}
+      />
+      <div className="relative px-6 py-10 text-center sm:px-10 sm:py-12">
+        <Image
+          src="/images/truvine-emblem-cleaned-transparent.png"
+          alt="TruVINE emblem"
+          width={249}
+          height={192}
+          className="mx-auto h-14 w-auto sm:h-16"
+        />
+        <p className="mt-4 text-xs font-semibold uppercase tracking-[0.22em] text-gold-300">
+          Verse of the Day
+        </p>
+        <p className="mt-2 text-sm font-medium text-cream-100/85">
+          <time dateTime={key}>{plainDate(key)}</time>
+        </p>
+        <blockquote className="mx-auto mt-5 max-w-3xl font-scripture text-2xl italic leading-relaxed text-cream-50 sm:text-4xl sm:leading-snug">
+          {displayText}
+        </blockquote>
+        <p className="mt-4 font-scripture text-lg font-bold text-gold-300 sm:text-xl">
+          {verse.ref}
+        </p>
+        <p className="mt-2 text-xs font-medium uppercase tracking-[0.16em] text-cream-100/70">
+          World English Bible, exactly as our reader prints it
+        </p>
+        <nav aria-label="Today's verse doors" className="mx-auto mt-7 flex max-w-2xl flex-wrap justify-center gap-3">
+          <Link href={`${verse.href}?autoplay=1`} className={verseDoorClass} aria-label={`Hear ${verse.book} chapter ${verse.chapter} read aloud by Grandpa Teddy`}>
+            Hear the whole chapter
+          </Link>
+          <Link href={verse.href} className={verseDoorClass} aria-label={`Read ${verse.book} chapter ${verse.chapter}`}>
+            Read {verse.book} {verse.chapter}
+          </Link>
+          <Link href="/verse-of-the-day" className={verseDoorClass} aria-label="Open the Verse of the Day page to share or pin today's verse">
+            Share or pin today&rsquo;s verse
+          </Link>
+        </nav>
+        <p className="mx-auto mt-6 max-w-xl font-scripture text-base italic text-cream-100/85">
+          Leave an Amen below to let us know you&rsquo;re here, family.
+        </p>
+      </div>
+    </section>
+  );
+}
+
 export default function TvHubPage() {
+  const verseDate = parseDateKey(todayKeyEastern()) ?? new Date();
+  const { verse: todaysVerse } = dailyVerse(verseDate);
   return (
     <main data-tv-build="tv-all-things-new-behold-earth-fourth-2026-12-28" className="relative mx-auto max-w-[1920px] overflow-x-clip bg-[#04101f] pb-14">
       {/* Heavens Enoch saw (Jason, Dec 27): really good art
@@ -129,6 +215,8 @@ export default function TvHubPage() {
       </header>
       <VineDressing />
       <TvHubShelves
+        verseSection={<VerseOfDayTv />}
+        verseFilms={verseTvFilms(todaysVerse)}
         hero={[
           {...FILMS[1],heroThumb:"/images/cover-enoch-seven-male-2026-12-28.jpg",heroPos:"50% 32%"},
           {...FILMS[0],heroThumb:"/images/hero-behold-earth-fixed-2026-12-28.jpg",heroPos:"35% 42%"},

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { beatTvPlay, beatWatch } from "@/lib/heartbeat";
 import {
   clearProgress, formatClock, isResumable, loadFavorites, loadProgress,
@@ -537,9 +537,18 @@ function TvShelfRow({ heading, cards, removable }: { heading: string; cards: TvC
 export default function TvHubShelves({
   shelves,
   hero,
+  verseSection,
+  verseFilms,
 }: {
   shelves: { heading: string; cards: TvCard[] }[];
   hero?: TvCard[];
+  /** Verse of the Day (Jason, Dec 29, 2026): a classy quiet
+   *  section under Search, before the shelves — families meet
+   *  today's verse first, then the films. */
+  verseSection?: ReactNode;
+  /** Films on today's verse's own chapter, when the catalog
+   *  has them; empty means the verse stands alone. */
+  verseFilms?: TvCard[];
 }) {
   const fingerRef = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState("");
@@ -591,11 +600,11 @@ export default function TvHubShelves({
 
   const allCards = useMemo(() => {
     const seen = new Map<string, TvCard>();
-    for (const c of [...(hero ?? []), ...shelves.flatMap((sh) => sh.cards)]) {
+    for (const c of [...(hero ?? []), ...(verseFilms ?? []), ...shelves.flatMap((sh) => sh.cards)]) {
       if (!seen.has(cardKey(c))) seen.set(cardKey(c), c);
     }
     return [...seen.values()];
-  }, [hero, shelves]);
+  }, [hero, shelves, verseFilms]);
   const byKey = useMemo(() => new Map(allCards.map((c) => [cardKey(c), c])), [allCards]);
   const continueCards = Object.values(lib.progress)
     .filter(isResumable)
@@ -652,6 +661,10 @@ export default function TvHubShelves({
           results.length > 0 && <TvShelfRow heading="Search results" cards={results} />
         ) : (
           <>
+            {verseSection}
+            {verseFilms && verseFilms.length > 0 && (
+              <TvShelfRow heading="Watch With Today's Verse" cards={verseFilms} />
+            )}
             {continueCards.length > 0 && (
               <TvShelfRow heading="Continue Watching" cards={continueCards} removable />
             )}
