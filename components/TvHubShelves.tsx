@@ -281,6 +281,7 @@ function TvHero({ cards }: { cards: TvCard[] }) {
   const playRef = useRef<HTMLButtonElement | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
   const poppedRef = useRef(false);
+  useEffect(() => { window.dispatchEvent(new CustomEvent("wogr:tv-playing", { detail: !!playing })); return () => { window.dispatchEvent(new CustomEvent("wogr:tv-playing", { detail: false })); }; }, [playing]);
   useEffect(() => {
     if (paused || playing || cards.length < 2) return;
     const t = setInterval(() => setIndex((i) => (i + 1) % cards.length), 7000);
@@ -369,10 +370,10 @@ function TvHero({ cards }: { cards: TvCard[] }) {
   }, [countdown, ended, playNext]);
   const card = cards[index];
   return (
-    <section data-tv-hero="true" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)} className={`relative h-[84svh] min-h-[600px] w-full overflow-hidden bg-vineyard-950 lg:absolute lg:inset-x-0 lg:top-0 lg:h-[100svh] lg:min-h-[560px] ${playing ? "z-[60]" : "z-0"}`}>
+    <section data-tv-hero="true" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)} className={`relative h-[68svh] min-h-[520px] w-full overflow-hidden bg-vineyard-950 lg:absolute lg:inset-x-0 lg:top-0 lg:h-[100svh] lg:min-h-[560px] ${playing ? "z-[60]" : "z-0"}`}>
       {cards.map((c, i) => (
         // eslint-disable-next-line @next/next/no-img-element
-        <img key={c.title} src={c.heroThumb ?? c.thumb ?? `https://i.ytimg.com/vi/${c.videoId}/maxresdefault.jpg`} alt={i === index ? (c.thumbAlt ?? `${c.title} — featured film`) : ""} aria-hidden={i !== index} data-hero-art="clean-no-lettering" style={{ objectPosition: c.heroPos ?? "50% 50%" }} className={`absolute inset-0 h-full w-full object-cover brightness-[.78] saturate-[.95] transition-opacity duration-[1600ms] ease-in-out ${i === index ? "opacity-100" : "opacity-0"}`} />
+        <img key={c.title} src={c.heroThumb ?? c.thumb ?? `https://i.ytimg.com/vi/${c.videoId}/maxresdefault.jpg`} alt={i === index ? (c.thumbAlt ?? `${c.title} — featured film`) : ""} aria-hidden={i !== index} data-hero-art="clean-no-lettering" style={{ objectPosition: c.heroPos ?? "50% 50%" }} className={`absolute inset-0 h-full w-full object-cover brightness-[.9] saturate-[.95] transition-opacity duration-[1600ms] ease-in-out ${i === index ? "opacity-100" : "opacity-0"}`} />
       ))}
       <div className="absolute inset-x-0 bottom-0 h-[38svh] bg-gradient-to-t from-[#04101f] via-[#04101f]/45 to-transparent" />
       <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/45 to-transparent" />
@@ -536,6 +537,7 @@ export default function TvHubShelves({
   const [query, setQuery] = useState("");
   const [details, setDetails] = useState<TvCard | null>(null);
   const [detailsPlay, setDetailsPlay] = useState<{ card: TvCard; start?: number } | null>(null);
+  useEffect(() => { if (detailsPlay?.card.videoId) { window.dispatchEvent(new CustomEvent("wogr:tv-playing", { detail: true })); return () => { window.dispatchEvent(new CustomEvent("wogr:tv-playing", { detail: false })); }; } }, [detailsPlay]);
   const openDetails = useCallback((c: TvCard) => setDetails(c), []);
   const lib = useTvLibraryState(openDetails);
   const detailsRef = useRef<HTMLDivElement>(null);

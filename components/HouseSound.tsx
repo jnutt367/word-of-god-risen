@@ -237,7 +237,7 @@ declare global {
 
 export default function HouseSound() {
   const pathname = usePathname();
-  const suppressed = !!pathname?.startsWith("/pilgrims-road") || pathname?.startsWith("/tv");
+  const suppressed = !!pathname?.startsWith("/pilgrims-road"); // /tv carries House Sound too (Jason, Dec 28, 2026: Jesus TV gets the main-site music); it ducks while a TV film plays via wogr:tv-playing.
   // Bed selection. (Reserved, per the ruling noted at TRIAL_BED:
   // the birth-chapter routes — /book/matthew/0, /book/matthew/1,
   // /book/luke/0, /book/luke/1 — get their Silent Night check HERE,
@@ -251,7 +251,9 @@ export default function HouseSound() {
   const [showHint, setShowHint] = useState(false);
   const [busDuck, setBusDuck] = useState(false);
   const [domDuck, setDomDuck] = useState(false);
-  const ducked = busDuck || domDuck;
+  const [tvDuck, setTvDuck] = useState(false);
+  useEffect(() => { const on = (e: Event) => setTvDuck(!!(e as CustomEvent).detail); window.addEventListener("wogr:tv-playing", on); return () => window.removeEventListener("wogr:tv-playing", on); }, []);
+  const ducked = busDuck || domDuck || tvDuck;
 
   const bedRef = useRef<HTMLAudioElement | null>(null);
   const acRef = useRef<AudioContext | null>(null);
@@ -746,7 +748,7 @@ export default function HouseSound() {
   return (
     <div
       ref={pillRef}
-      className="fixed right-3 top-[4.5rem] z-40 sm:right-4"
+      className={`fixed right-3 z-40 sm:right-4 ${pathname?.startsWith("/tv") ? "bottom-4 sm:bottom-auto sm:top-[4.5rem]" : "top-[4.5rem]"}`}
       role="group"
       aria-label="House sound — the music bed and its pulse"
       onPointerDown={() => {

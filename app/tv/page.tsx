@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import TvHubShelves, { type TvCard } from "@/components/TvHubShelves";
+import VineDressing from "@/components/VineDressing";
 
 export const metadata: Metadata = {
   title: "TruVINE TV Hub",
@@ -125,11 +126,12 @@ export default function TvHubPage() {
           TruVINE <span className="text-gold-300">TV</span>
         </p>
       </header>
+      <VineDressing />
       <TvHubShelves
         hero={[
           {...FILMS[1],heroThumb:"/images/cover-enoch-seven-male-2026-12-28.jpg",heroPos:"50% 32%"},
           {...FILMS[0],heroThumb:"/images/hero-behold-earth-fixed-2026-12-28.jpg",heroPos:"35% 42%"},
-          {...ALL_NEW[0],heroThumb:"/images/tv-genesis-begin-again-treated-2026-12-28.jpg",heroPos:"50% 45%"},
+          {...ALL_NEW[0],heroThumb:"/images/tv-genesis-canon-clean-hero-2026-12-28b.jpg",heroPos:"40% 38%"},
           {...ALL_NEW[2],heroThumb:"/images/cover-revelation-city.jpg",heroPos:"50% 45%"},
         ]}
         shelves={[
