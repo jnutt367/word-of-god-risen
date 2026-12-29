@@ -143,6 +143,13 @@ export default function WatchPlayer({
   const pendingRef = useRef<{ target: number; at: number } | null>(null);
   const feedbackTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const playBtnRef = useRef<HTMLButtonElement | null>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const [isFullscreen, setIsFullscreen] = useState(false);
+  useEffect(() => {
+    const sync = () => setIsFullscreen(!!document.fullscreenElement);
+    document.addEventListener("fullscreenchange", sync);
+    return () => document.removeEventListener("fullscreenchange", sync);
+  }, []);
 
   const showFeedback = useCallback((text: string) => {
     setFeedback(text);
@@ -174,6 +181,45 @@ export default function WatchPlayer({
     seekTo(target, `${delta > 0 ? "⏩" : "⏪"} ${delta > 0 ? "+" : "−"}${Math.abs(delta)}s · ${formatClock(target)}`);
   }, [duration, position, seekTo]);
 
+  /* Our own fullscreen door (Jason, Dec 29, 2026: the
+   * widescreen/fullscreen button inside the app/Jesus TV did
+   * nothing). Root cause: our transport gradient covered the
+   * bottom of the iframe, exactly where YouTube's own
+   * fullscreen button sits, so the tap landed on our bar.
+   * Two fixes stand together: the transport veil is now
+   * pointer-events-none except its real controls (taps fall
+   * through to YouTube's controls), AND this button takes the
+   * whole player fullscreen ourselves, so widescreen always
+   * has a door that answers — including in the final stretch,
+   * when the end-screen shield covers the iframe. */
+  const toggleFullscreen = useCallback(async () => {
+    try {
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+        return;
+      }
+      const box = containerRef.current as
+        | (HTMLDivElement & { webkitRequestFullscreen?: () => Promise<void> | void })
+        | null;
+      if (box?.requestFullscreen) {
+        await box.requestFullscreen();
+        return;
+      }
+      if (box?.webkitRequestFullscreen) {
+        await box.webkitRequestFullscreen();
+        return;
+      }
+      const iframe = playerRef.current?.getIframe() as
+        | (HTMLIFrameElement & { webkitRequestFullscreen?: () => Promise<void> | void })
+        | undefined;
+      if (iframe?.requestFullscreen) await iframe.requestFullscreen();
+      else if (iframe?.webkitRequestFullscreen) await iframe.webkitRequestFullscreen();
+      else showFeedback("⛶ Fullscreen lives in the player's own controls");
+    } catch {
+      showFeedback("⛶ Tap the player's fullscreen corner");
+    }
+  }, [showFeedback]);
+
   const togglePlay = useCallback(() => {
     const player = playerRef.current;
     if (!player) return;
@@ -193,7 +239,7 @@ export default function WatchPlayer({
    * between Rewind / Play / Forward / the seek bar), except
    * on the seek bar itself, where Left/Right scrub natively. */
   useEffect(() => {
-    if (!seekControls || ended) return;
+    if (!seekControls) return;
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
       const typing = !!target && (target.tagName === "TEXTAREA" || target.isContentEditable ||
@@ -205,11 +251,13 @@ export default function WatchPlayer({
         e.preventDefault(); e.stopPropagation(); seekBy(-SEEK_STEP_SECONDS);
       } else if (["MediaPlayPause", "MediaPlay", "MediaPause"].includes(e.key)) {
         e.preventDefault(); e.stopPropagation(); togglePlay();
+      } else if (e.key === "f" || e.key === "F") {
+        e.preventDefault(); e.stopPropagation(); void toggleFullscreen();
       }
     };
     document.addEventListener("keydown", onKey, true);
     return () => document.removeEventListener("keydown", onKey, true);
-  }, [seekControls, ended, seekBy, togglePlay]);
+  }, [seekControls, seekBy, togglePlay, toggleFullscreen]);
 
   /* Land the gold ring on Play/Pause when the film opens on a
    * TV, so Left/Right reach Rewind/Fast-forward at once and OK
@@ -359,9 +407,9 @@ export default function WatchPlayer({
     return <div ref={hostRef} className="block h-full min-h-px w-full" />;
   }
   const btn =
-    "flex min-h-[52px] cursor-pointer items-center justify-center gap-2 rounded-full bg-black/65 px-5 text-lg font-bold text-cream-100 ring-1 ring-cream-100/35 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300";
+    "pointer-events-auto flex min-h-[52px] cursor-pointer touch-manipulation items-center justify-center gap-2 rounded-full bg-black/65 px-5 text-lg font-bold text-cream-100 ring-1 ring-cream-100/35 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300";
   return (
-    <div className="relative block h-full min-h-px w-full">
+    <div ref={containerRef} data-tv-player-box="true" className="relative block h-full min-h-px w-full bg-black [&:fullscreen]:h-full [&:fullscreen]:w-full">
       <div ref={hostRef} className="block h-full min-h-px w-full" />
       {duration > 0 && (ended || duration - position <= END_SCREEN_SHIELD_SECONDS) && (
         /* Click shield over YouTube's end screen: the final
@@ -378,9 +426,14 @@ export default function WatchPlayer({
           {feedback}
         </div>
       )}
-      {!ended && (
+      {(
+        /* pointer-events-none veil (Dec 29, 2026): only the real
+           controls below take taps; the empty gradient lets taps
+           fall through to YouTube's own bottom controls —
+           fullscreen corner included — instead of swallowing
+           them and doing nothing. */
         <div data-tv-seek-controls="true"
-          className="absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/85 via-black/55 to-transparent px-4 pb-3 pt-10 opacity-90 transition-opacity focus-within:opacity-100 hover:opacity-100 sm:px-6">
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/85 via-black/55 to-transparent px-4 pb-3 pt-10 opacity-90 transition-opacity focus-within:opacity-100 hover:opacity-100 sm:px-6">
           <div className="flex items-center gap-3">
             <span data-tv-seek-position="true" className="min-w-[3.2rem] text-right text-base font-bold tabular-nums text-cream-100">
               {formatClock(position)}
@@ -394,7 +447,7 @@ export default function WatchPlayer({
               step={5}
               value={Math.min(Math.floor(position), Math.max(1, Math.floor(duration)))}
               onChange={(e) => seekTo(Number(e.currentTarget.value))}
-              className="h-3 w-full cursor-pointer accent-[#f0cd7e] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300"
+              className="pointer-events-auto h-3 w-full cursor-pointer touch-manipulation accent-[#f0cd7e] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300"
             />
             <span className="min-w-[3.2rem] text-base font-bold tabular-nums text-cream-100/85">
               {duration > 0 ? formatClock(duration) : "–:––"}
@@ -415,6 +468,12 @@ export default function WatchPlayer({
               aria-label={`Fast forward ${SEEK_STEP_SECONDS} seconds — ${title}`}
               onClick={() => seekBy(SEEK_STEP_SECONDS)} className={btn}>
               +{SEEK_STEP_SECONDS}s <span aria-hidden="true">⏩</span>
+            </button>
+            <button type="button" data-tv-fullscreen="true"
+              aria-label={`${isFullscreen ? "Exit fullscreen" : "Watch fullscreen widescreen"} — ${title}`}
+              aria-pressed={isFullscreen}
+              onClick={() => void toggleFullscreen()} className={btn}>
+              <span aria-hidden="true">⛶</span> {isFullscreen ? "Exit fullscreen" : "Fullscreen"}
             </button>
             <span aria-hidden="true" className="hidden text-sm font-semibold text-cream-100/75 lg:inline">
               Remote ⏪ ⏩ seek · arrows move · OK selects

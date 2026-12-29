@@ -179,7 +179,7 @@ function TvCardItem({ card, removable }: { card: TvCard; removable?: boolean }) 
     </>
   );
   const cls =
-    "relative flex h-full min-h-32 w-full cursor-pointer flex-col overflow-hidden rounded-xl bg-vineyard-900/90 text-left shadow-lg shadow-black/40 transition duration-200 ease-out hover:z-10 hover:scale-[1.05] hover:shadow-2xl hover:shadow-black/60 focus-visible:z-10 focus-visible:scale-[1.05] focus-visible:shadow-2xl focus-visible:shadow-black/60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300";
+    "relative flex h-full min-h-32 w-full cursor-pointer touch-manipulation flex-col overflow-hidden rounded-xl bg-vineyard-900/90 text-left shadow-lg shadow-black/40 transition duration-200 ease-out hover:z-10 hover:scale-[1.05] hover:shadow-2xl hover:shadow-black/60 focus-visible:z-10 focus-visible:scale-[1.05] focus-visible:shadow-2xl focus-visible:shadow-black/60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300";
 
   const overlay = (
     <>
@@ -421,11 +421,13 @@ function TvHero({ cards }: { cards: TvCard[] }) {
            counts honestly. */
         <div data-tv-hero-player="in-place" className="absolute inset-0 z-20 bg-black">
           <WatchPlayer seekControls key={`${playing.videoId}-${startAt ?? 0}`} videoId={playing.videoId} title={playing.title} startSeconds={startAt} onProgress={(pos, dur) => lib.recordProgress(playing, pos, dur)} onNearEnd={handleNearEnd} onEnded={handleEnded} />
-          <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-4 bg-gradient-to-b from-black/75 to-transparent p-5 sm:px-10">
+          {/* pointer-events-none veil, real doors re-enable:
+              the gradient must never swallow player taps. */}
+          <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-4 bg-gradient-to-b from-black/75 to-transparent p-5 sm:px-10">
             <p className="min-w-0 truncate pt-2 font-display text-xl font-bold tracking-tight text-cream-100 drop-shadow-lg sm:text-2xl">{playing.title}</p>
             <span className="flex shrink-0 items-center gap-2">
-              <a href={`https://www.youtube.com/watch?v=${playing.videoId}`} target="_blank" rel="noopener noreferrer" onClick={() => beatWatch(playing.videoId!)} className="flex min-h-[48px] cursor-pointer items-center rounded-full bg-black/60 px-5 text-base font-semibold text-cream-100 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">Open in YouTube <span aria-hidden="true">↗</span></a>
-              <button ref={closeRef} type="button" onClick={stopPlaying} aria-label={`Close film and return to the hero — ${playing.title}`} className="min-h-[48px] cursor-pointer rounded-full bg-cream-100 px-6 text-base font-bold text-vineyard-950 shadow-xl shadow-black/50 transition duration-200 hover:bg-gold-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">✕ Close</button>
+              <a href={`https://www.youtube.com/watch?v=${playing.videoId}`} target="_blank" rel="noopener noreferrer" onClick={() => beatWatch(playing.videoId!)} className="pointer-events-auto flex min-h-[48px] cursor-pointer touch-manipulation items-center rounded-full bg-black/60 px-5 text-base font-semibold text-cream-100 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">Open in YouTube <span aria-hidden="true">↗</span></a>
+              <button ref={closeRef} type="button" onClick={stopPlaying} aria-label={`Close film and return to the hero — ${playing.title}`} className="pointer-events-auto min-h-[48px] cursor-pointer touch-manipulation rounded-full bg-cream-100 px-6 text-base font-bold text-vineyard-950 shadow-xl shadow-black/50 transition duration-200 hover:bg-gold-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">✕ Close</button>
             </span>
           </div>
           {ended && !endDismissed && playing.next?.videoId && (

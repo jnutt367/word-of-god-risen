@@ -213,10 +213,53 @@ async function main() {
   await act(async () => (wideBtn as HTMLButtonElement)?.click());
   check("chapter widescreen opens in-app player",
     !!document.querySelector('[role="dialog"][aria-modal="true"]'));
+  // Jason, Dec 29, 2026: the widescreen/fullscreen button inside
+  // the app/Jesus TV did nothing — our transport gradient covered
+  // YouTube's fullscreen corner and swallowed the tap. The veil
+  // must let taps fall through, and our own Fullscreen button
+  // must answer. jsdom has no hit testing, so classes + the
+  // click path are the regression guard.
+  const transport = document.querySelector('[data-tv-seek-controls="true"]');
+  check("transport veil lets taps fall through to player controls",
+    !!transport?.classList.contains("pointer-events-none"));
+  const fsBtn = document.querySelector(
+    'button[data-tv-fullscreen="true"]'
+  ) as HTMLButtonElement | null;
+  check("player carries its own Fullscreen button", !!fsBtn);
+  check("fullscreen button re-enables pointer events",
+    !!fsBtn?.classList.contains("pointer-events-auto"));
+  let fsCalls = 0;
+  (window.HTMLElement.prototype as any).requestFullscreen = function () {
+    fsCalls++; return Promise.resolve();
+  };
+  await act(async () => fsBtn?.click());
+  check("Fullscreen button requests fullscreen on the player box",
+    fsCalls === 1);
   await act(async () => {
     window.dispatchEvent(new window.PopStateEvent("popstate"));
   });
   await act(async () => wc.root.unmount());
+
+  // Genesis overview (published Dec 29, 2026): the chapter card's
+  // widescreen door opens the Genesis widescreen in the app.
+  const genesis = await render(
+    <WatchCard videos={[{
+      id: "fVs3rWARbRU", title: "THE Beginning — Genesis Overview", verse: "Genesis 1:1",
+      widescreen: { id: "lzuERPNDh7Y", title: "THE Beginning — Genesis Overview (Widescreen)" },
+    }]} />
+  );
+  const genesisWide = genesis.host.querySelector(
+    'button[data-watch-widescreen="true"]'
+  ) as HTMLButtonElement | null;
+  check("Genesis chapter offers Watch widescreen here", !!genesisWide);
+  await act(async () => genesisWide?.click());
+  check("Genesis widescreen opens in-app player with fullscreen door",
+    !!document.querySelector('[role="dialog"] a[href="https://www.youtube.com/watch?v=lzuERPNDh7Y"]') &&
+    !!document.querySelector('button[data-tv-fullscreen="true"]'));
+  await act(async () => {
+    window.dispatchEvent(new window.PopStateEvent("popstate"));
+  });
+  await act(async () => genesis.root.unmount());
 
   // Cast default: new-version widescreen wins over the Short.
   const castNew = await render(

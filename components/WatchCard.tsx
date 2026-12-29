@@ -75,10 +75,11 @@ function WatchCardItem({ video }: { video: ChapterVideo }) {
       {video.widescreen && (
         <button
           type="button"
+          data-watch-widescreen="true"
           onClick={wideChoice.openChoice}
           aria-haspopup="dialog"
           aria-label={`Watch the widescreen version here in the app — ${video.widescreen.title}`}
-          className="flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[var(--reader-line)] bg-[var(--reader-card)] px-4 py-2 text-sm font-semibold text-[var(--reader-ink)] transition-colors hover:border-[var(--reader-verse-num)]/50"
+          className="relative z-10 flex min-h-12 w-full cursor-pointer touch-manipulation items-center justify-center gap-2 rounded-xl border border-[var(--reader-line)] bg-[var(--reader-card)] px-4 py-2 text-sm font-semibold text-[var(--reader-ink)] transition-colors hover:border-[var(--reader-verse-num)]/50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[var(--reader-verse-num)]"
         >
           <span aria-hidden="true">📺</span> Watch widescreen here
         </button>

@@ -191,7 +191,7 @@ export default function TvHubPage() {
   const verseDate = parseDateKey(todayKeyEastern()) ?? new Date();
   const { verse: todaysVerse } = dailyVerse(verseDate);
   return (
-    <main data-tv-build="tv-genesis-overview-first-19-2026-12-29" className="relative mx-auto max-w-[1920px] overflow-x-clip bg-[#04101f] pb-14">
+    <main data-tv-build="tv-overviews-under-favorites-genesis-first-19-2026-12-29" className="relative mx-auto max-w-[1920px] overflow-x-clip bg-[#04101f] pb-14">
       {/* Heavens Enoch saw (Jason, Dec 27): really good art
           depicting the heavens of his visions — no Enoch figure,
           no walking character. Fixed art behind the shelves with
@@ -203,7 +203,10 @@ export default function TvHubPage() {
       </div>
       {/* Slim streaming-service top bar — no website hero copy.
           The featured film is the first thing a family meets. */}
-      <header className="absolute inset-x-0 top-0 z-30 flex items-center gap-3 bg-gradient-to-b from-black/70 to-transparent px-4 pb-10 pt-5 sm:px-10">
+      {/* pointer-events-none: the emblem/title bar is decoration
+          only — its gradient must never swallow a tap meant for
+          the hero or a shelf card underneath (Dec 29, 2026). */}
+      <header className="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-center gap-3 bg-gradient-to-b from-black/70 to-transparent px-4 pb-10 pt-5 sm:px-10">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/images/truvine-emblem-cleaned-transparent.png"
@@ -225,10 +228,17 @@ export default function TvHubPage() {
           {...ALL_NEW[2],heroThumb:"/images/cover-revelation-city.jpg",heroPos:"50% 45%"},
         ]}
         shelves={[
+          /* Book Overviews right underneath Favorites (Jason,
+             Dec 29, 2026): TvHubShelves renders Verse, Continue
+             Watching, then Your Favorites before these shelves,
+             so Overviews first here sits directly under Favorites
+             (and directly under Continue/Verse when a device has
+             no favorites yet) — nobody has to go looking for it.
+             Genesis overview leads the shelf, 19 titles. */
+          { heading: "Book Overviews — Widescreen Intros", cards: OVERVIEWS },
           { heading: "All Things New — Revelation 21:5", cards: ALL_NEW },
           { heading: "Films", cards: FILMS },
           { heading: "Christmas at the Farm", cards: CHRISTMAS },
-          { heading: "Book Overviews — Widescreen Intros", cards: OVERVIEWS },
           { heading: "Chapters — Read & Hear", cards: CHAPTERS },
           { heading: "Praise & Family", cards: PRAISE },
         ]}

@@ -4,10 +4,11 @@
    only the app's own shell and static files. API calls and audio are
    NEVER cached: the heartbeat stays live and chapter audio streams. */
 
-/* v4 (Dec 29, 2026): Genesis overview joined Jesus TV
-   Overviews as first tile; bump clears phones still serving
-   the cached 18-title shelf (Jason's screenshot). */
-const CACHE = "wogr-shell-v4";
+/* v5 (Dec 29, 2026): Book Overviews moved right underneath
+   Favorites on Jesus TV (Genesis first, 19 titles); bump
+   clears phones still serving the cached shelf order.
+   (v4: Genesis overview joined Overviews as first tile.) */
+const CACHE = "wogr-shell-v5";
 const SHELL = [
   "/",
   "/offline",
