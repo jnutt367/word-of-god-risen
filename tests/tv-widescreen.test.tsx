@@ -245,7 +245,7 @@ async function main() {
   const genesis = await render(
     <WatchCard videos={[{
       id: "fVs3rWARbRU", title: "THE Beginning — Genesis Overview", verse: "Genesis 1:1",
-      widescreen: { id: "lzuERPNDh7Y", title: "THE Beginning — Genesis Overview (Widescreen)" },
+      widescreen: { id: "TzSyPBMJzHw", title: "THE Beginning — Genesis Overview (Widescreen)" },
     }]} />
   );
   const genesisWide = genesis.host.querySelector(
@@ -254,7 +254,7 @@ async function main() {
   check("Genesis chapter offers Watch widescreen here", !!genesisWide);
   await act(async () => genesisWide?.click());
   check("Genesis widescreen opens in-app player with fullscreen door",
-    !!document.querySelector('[role="dialog"] a[href="https://www.youtube.com/watch?v=lzuERPNDh7Y"]') &&
+    !!document.querySelector('[role="dialog"] a[href="https://www.youtube.com/watch?v=TzSyPBMJzHw"]') &&
     !!document.querySelector('button[data-tv-fullscreen="true"]'));
   await act(async () => {
     window.dispatchEvent(new window.PopStateEvent("popstate"));
