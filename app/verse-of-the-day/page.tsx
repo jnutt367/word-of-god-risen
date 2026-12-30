@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import CarvedDivider from "@/components/CarvedDivider";
+import VerseAmenButton from "@/components/VerseAmenButton";
 import VerseDayShareDoors from "@/components/VerseDayShareDoors";
 import {
   dailyVerse,
@@ -190,6 +191,7 @@ export default async function VerseOfTheDayPage({ searchParams }: Props) {
       <p className="mx-auto mt-8 max-w-xl text-center font-scripture text-lg italic leading-relaxed text-cream-100/90">
         Leave an Amen below to let us know you&rsquo;re here, family.
       </p>
+      <VerseAmenButton dateKey={key} reference={verse.ref} showTodayCount={isToday} />
       <p className="mx-auto mt-3 max-w-xl text-center text-sm leading-relaxed text-sage-300">
         One verse, every day, always opening into its whole chapter — free,
         with no account and nothing to buy. The gift is free.

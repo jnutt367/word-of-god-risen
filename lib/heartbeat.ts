@@ -23,7 +23,7 @@ const SESSION_PREFIX = "hb:";
 const BOOK_DONE_KEY = "hb:bookdone:";
 const BIBLE_DONE_KEY = "hb:bibledone:";
 
-type BeatKind = "read" | "listen" | "listen_complete" | "book" | "listened_marked" | "open" | "watch" | "bible" | "tv_open" | "tv_play";
+type BeatKind = "read" | "listen" | "listen_complete" | "book" | "listened_marked" | "open" | "watch" | "bible" | "tv_open" | "tv_play" | "amen";
 
 /** Fire-and-forget beat to the live counter. The body is the beat kind
  *  and nothing else — no book, no chapter, no identity. */
@@ -518,4 +518,50 @@ export function beatTvPlay(videoId: string): void {
   if (!deliverWatchBeat("tv_play")) return;
   markSeen(key);
   try { track("tv_play", { video: videoId }); } catch { /* ignore */ }
+}
+
+
+/** Verse of the Day Amen (Dec 30, 2026): one quiet tap that says
+ *  "I'm here, family." It is counted only in the anonymous aggregate
+ *  (`amens` lifetime + today's bucket); no name, account, place, or
+ *  verse text is sent or stored. The device remembers only that it
+ *  already left an Amen for that verse date, so the button rests in
+ *  its received state instead of inviting repeat taps. The local
+ *  mark is written only after the live counter accepts the beat, so
+ *  a failed tap can honestly be tried again. */
+const AMEN_KEY_PREFIX = "wogr:verse-amen:";
+
+export function isAmenLeft(dateKey: string): boolean {
+  try {
+    return localStorage.getItem(AMEN_KEY_PREFIX + dateKey) === "1";
+  } catch {
+    return false;
+  }
+}
+
+export async function beatAmen(dateKey: string): Promise<boolean> {
+  if (isAmenLeft(dateKey)) return true;
+  try {
+    const res = await fetch("/api/heartbeat", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ type: "amen" }),
+      keepalive: true,
+    });
+    if (!res.ok) return false;
+  } catch {
+    return false;
+  }
+  try {
+    localStorage.setItem(AMEN_KEY_PREFIX + dateKey, "1");
+  } catch {
+    /* private mode etc. — the Amen still counted; only the resting
+       state cannot be remembered on this device */
+  }
+  try {
+    track("verse_amen");
+  } catch {
+    /* ignore */
+  }
+  return true;
 }

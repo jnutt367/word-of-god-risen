@@ -2358,3 +2358,17 @@ a person.
   report (workspace, bible-completion-feasibility-2026-12-20).
   If Jason re-rules the mark, it changes at the one constant
   and the one glyph, nowhere else.
+
+## Verse of the Day Amen (Dec 30, 2026)
+
+Jason caught the Verse of the Day page saying "Leave an Amen below"
+with no Amen control anywhere on it. The promise now has its button
+(`components/VerseAmenButton.tsx`, on the verse page and the Jesus TV
+verse card): one tap fires the `amen` beat through the same anonymous
+heartbeat — lifetime `amens` plus today's bucket, shown back on
+today's verse page as today's aggregate count. No name, account,
+place, or verse text is sent or stored; an Amen records no geography
+at all. The device remembers only that it already left an Amen for
+that verse date (`wogr:verse-amen:<date>`), and that mark is written
+only after the live counter accepts the beat, so a failed tap says so
+plainly and can be retried — a received Amen is never faked.

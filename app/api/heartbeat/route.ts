@@ -70,6 +70,7 @@ const KINDS = new Set<BeatKind>([
   "bible",
   "tv_open",
   "tv_play",
+  "amen",
 ]);
 
 interface SnapshotShape {
@@ -89,6 +90,7 @@ interface SnapshotShape {
     videosWatched?: number;
     tvOpens?: number;
     tvPlays?: number;
+    amens?: number;
   };
   today: {
     date: string;
@@ -98,6 +100,7 @@ interface SnapshotShape {
     videosWatched?: number;
     tvOpens?: number;
     tvPlays?: number;
+    amens?: number;
   };
 }
 
@@ -116,6 +119,7 @@ function snapshotFallback() {
         videosWatched: snap.totals.videosWatched ?? 0,
         tvOpens: snap.totals.tvOpens ?? 0,
         tvPlays: snap.totals.tvPlays ?? 0,
+        amens: snap.totals.amens ?? 0,
       },
       today: {
         ...snap.today,
@@ -124,6 +128,7 @@ function snapshotFallback() {
         videosWatched: snap.today.videosWatched ?? 0,
         tvOpens: snap.today.tvOpens ?? 0,
         tvPlays: snap.today.tvPlays ?? 0,
+        amens: snap.today.amens ?? 0,
         booksFinished: 0,
         biblesFinished: 0,
       },

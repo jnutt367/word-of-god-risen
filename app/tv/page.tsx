@@ -6,6 +6,7 @@ import { dailyVerse, parseDateKey, plainDate, todayKeyEastern } from "@/lib/dail
 import { verseTvFilms } from "@/lib/verse-tv";
 import VineDressing from "@/components/VineDressing";
 import TvAnonymousCount from "@/components/TvAnonymousCount";
+import VerseAmenButton from "@/components/VerseAmenButton";
 
 /* Today's verse is chosen by the calendar (Eastern, the
    family's today), so the hub renders per request. */
@@ -202,6 +203,7 @@ function VerseOfDayTv() {
         <p className="mx-auto mt-6 max-w-xl font-scripture text-base italic text-cream-100/85">
           Leave an Amen below to let us know you&rsquo;re here, family.
         </p>
+        <VerseAmenButton dateKey={key} reference={verse.ref} showTodayCount />
       </div>
     </section>
   );
