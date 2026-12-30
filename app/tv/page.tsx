@@ -30,7 +30,7 @@ export const metadata: Metadata = {
    when The Blessing of Enoch (1 Enoch 1) ends, its end card
    offers Behold the Earth (1 Enoch 2–4) and plays it right here
    in TruVINE TV — never out to YouTube. */
-const ENOCH_SECOND: TvCard = { videoId: "-Z8JhsXdHKs", thumb: "/images/hero-behold-earth-fixed-2026-12-28.jpg", thumbAlt: "Behold the Earth film art — Enoch teaching those seated before him over sunlit hills, 1 Enoch 2–4", title: "Behold the Earth — 1 Enoch 2–4", note: "Next in the series · New clean series widescreen · Watch on your TV" };
+const ENOCH_SECOND: TvCard = { videoId: "LaYx3uxGcbM", thumb: "/images/hero-behold-earth-fixed-2026-12-28.jpg", thumbAlt: "Behold the Earth film art — Enoch teaching those seated before him over sunlit hills, 1 Enoch 2–4", title: "Behold the Earth — 1 Enoch 2–4", note: "Next in the series · Remastered widescreen · Watch on your TV" };
 
 /* Enoch series shelf in story order (Jason, Dec 29, 2026):
    "the films should be on there in order so it makes sense
@@ -43,10 +43,10 @@ const ENOCH5_WIDE: TvCard = { videoId: "pfoiQEuBM4g", thumbAlt: "Light and Joy a
 const ENOCH5_PART2: TvCard = { videoId: "BH1bDHFxbiI", vertical: true, thumbAlt: "Light and Joy and Peace Part 2 film art — Enoch praying beneath the tree at sunrise, 1 Enoch 5:7-9", title: "Light and Joy and Peace Part 2 — 1 Enoch 5:7–9", note: "Chapter 5, Part 2 · Short", next: ENOCH5_WIDE };
 const ENOCH5_PART1: TvCard = { videoId: "d6UGR9GvecM", vertical: true, thumbAlt: "Light and Joy and Peace Part 1 film art — Enoch standing over the green valley, 1 Enoch 5:1-6", title: "Light and Joy and Peace Part 1 — 1 Enoch 5:1–6", note: "Chapter 5, Part 1 · Short", next: ENOCH5_PART2 };
 const ENOCH_SERIES: TvCard[] = [
-  { videoId: "rXzcTiryNhk", thumb: "/images/cover-enoch-seven-male-2026-12-28.jpg", thumbAlt: "The Blessing of Enoch film art — Enoch with the seven angels in white with blue light, 1 Enoch 1", title: "The Blessing of Enoch — 1 Enoch 1 (Widescreen)", note: "Chapter 1 · Widescreen for the couch", next: ENOCH_SECOND },
-  { videoId: "NA3mIaVW4VM", vertical: true, thumbAlt: "The Blessing of Enoch clean Short film art — Enoch with the angels in white with blue light, 1 Enoch 1:1-7", title: "The Blessing of Enoch — 1 Enoch 1 (Clean Short)", note: "Chapter 1 · Clean version Short" },
+  { videoId: "P90z8Am3uYY", thumb: "/images/cover-enoch-seven-male-2026-12-28.jpg", thumbAlt: "The Blessing of Enoch film art — Enoch with the seven angels in white with blue light, 1 Enoch 1", title: "The Blessing of Enoch — 1 Enoch 1 (Widescreen)", note: "Chapter 1 · Widescreen for the couch", next: ENOCH_SECOND },
+  { videoId: "WQrqI5WZEPE", vertical: true, thumbAlt: "The Blessing of Enoch remastered Short film art — Enoch with the angels in white with blue light, 1 Enoch 1:1-7", title: "The Blessing of Enoch — 1 Enoch 1 (Remastered Short)", note: "Chapter 1 · Remastered Short" },
   { ...ENOCH_SECOND, title: "Behold the Earth — 1 Enoch 2–4 (Widescreen)", note: "Chapters 2–4 · Widescreen for the couch", next: ENOCH5_WIDE },
-  { videoId: "d69_gxK3K5A", vertical: true, thumb: "/images/enoch2-4-behold-the-earth-fixed-arm-2026-12-28.jpg", thumbAlt: "Behold the Earth film art — Enoch lifts his hand toward the stars over the green hills, 1 Enoch 2-4", title: "Behold the Earth — 1 Enoch 2–4 (Short)", note: "Chapters 2–4 · Short", next: ENOCH5_PART1 },
+  { videoId: "7p2AXL_VmMg", vertical: true, thumb: "/images/enoch2-4-behold-the-earth-fixed-arm-2026-12-28.jpg", thumbAlt: "Behold the Earth film art — Enoch lifts his hand toward the stars over the green hills, 1 Enoch 2-4", title: "Behold the Earth — 1 Enoch 2–4 (Short)", note: "Chapters 2–4 · Short", next: ENOCH5_PART1 },
   ENOCH5_PART1,
   ENOCH5_PART2,
   ENOCH5_WIDE,
@@ -54,11 +54,11 @@ const ENOCH_SERIES: TvCard[] = [
 
 const FILMS: TvCard[] = [
   ENOCH_SECOND,
-  { videoId: "rXzcTiryNhk", thumb: "/images/cover-enoch-seven-male-2026-12-28.jpg", thumbAlt: "The Blessing of Enoch film art — Enoch with the seven angels in white with blue light, no lettering, 1 Enoch 1", title: "The Blessing of Enoch — 1 Enoch 1", note: "New clean series widescreen · Watch on your TV", next: ENOCH_SECOND },
+  { videoId: "P90z8Am3uYY", thumb: "/images/cover-enoch-seven-male-2026-12-28.jpg", thumbAlt: "The Blessing of Enoch film art — Enoch with the seven angels in white with blue light, no lettering, 1 Enoch 1", title: "The Blessing of Enoch — 1 Enoch 1", note: "Remastered widescreen · Watch on your TV", next: ENOCH_SECOND },
   { videoId: "z9pwCVw7Rf0", thumb: "/images/tv-mark1-clean.jpg", thumbAlt: "Jesus baptized in the Jordan, the Spirit descending like a dove, clean art with no lettering", title: "The Gospel of Mark — Chapter 1", note: "Animated film · Teddy reads the whole chapter" },
-  { videoId: "utdU-RAgEik", vertical: true, thumb: "/images/tv-angels-news-clean.jpg", thumbAlt: "Gabriel in white with blue light before Zacharias in the temple, clean art with no lettering", title: "The Angel's News — Luke 1", note: "Gabriel comes to Zacharias and Mary" },
-  { videoId: "9S1TDO7kpGY", thumb: "/images/hero-matthew-wise-men.jpg", title: "The Wise Men — Matthew 2", note: "Widescreen · the young child in Bethlehem" },
-  { videoId: "7hubg_lmhHs", thumb: "/images/hero-john-word.jpg", title: "The Word Became Flesh — John 1", note: "In the beginning was the Word · Widescreen" },
+  { videoId: "4HTvhhFH_IU", vertical: true, thumb: "/images/tv-angels-news-clean.jpg", thumbAlt: "Gabriel in white with blue light before Zacharias in the temple, clean art with no lettering", title: "The Angel's News — Luke 1", note: "Gabriel comes to Zacharias and Mary" },
+  { videoId: "-YRpfnbjWOU", thumb: "/images/hero-matthew-wise-men.jpg", title: "The Wise Men — Matthew 2", note: "Widescreen · the young child in Bethlehem" },
+  { videoId: "rgfks9mX0aw", thumb: "/images/hero-john-word.jpg", title: "The Word Became Flesh — John 1", note: "In the beginning was the Word · Widescreen" },
   { videoId: "LM-1LI_6loE", thumb: "/images/hero-romans-surrender.jpg", title: "A Living Sacrifice — Romans 12:1", note: "Widescreen · Jason's surrender prayer" },
   { href: "/shorts", thumb: "/images/cover-enoch-seven-male-2026-12-28.jpg", title: "All TruVINE Shorts", note: "Every film clip, searchable by word or verse" },
 ];
@@ -71,17 +71,17 @@ const FILMS: TvCard[] = [
    The film itself is not deleted or unlisted. */
 const ALL_NEW: TvCard[] = [
   { href: "/book/genesis/0", thumb: "/images/tv-genesis-begin-again-treated-2026-12-28.jpg", thumbAlt: "Canon Adam and Eve in the Garden of Eden at sunrise holding ivory-gold fruit, Genesis chapter 1", title: "Begin Again — Genesis 1", note: "All Things New · Start the whole Bible read aloud, free" },
-  { videoId: "rXzcTiryNhk", thumb: "/images/cover-enoch-seven-male-2026-12-28.jpg", thumbAlt: "The Blessing of Enoch film art — Enoch with the seven angels in white with blue light, 1 Enoch 1", title: "The Blessing of Enoch — 1 Enoch 1", note: "All Things New · Blessing for the year ahead", next: ENOCH_SECOND },
+  { videoId: "P90z8Am3uYY", thumb: "/images/cover-enoch-seven-male-2026-12-28.jpg", thumbAlt: "The Blessing of Enoch film art — Enoch with the seven angels in white with blue light, 1 Enoch 1", title: "The Blessing of Enoch — 1 Enoch 1", note: "All Things New · Blessing for the year ahead", next: ENOCH_SECOND },
   { href: "/verse-of-the-day", thumb: "/images/cover-revelation-city.jpg", thumbAlt: "John kneeling with open hands before the new Jerusalem shining with God's glory, Revelation 21", title: "Verse of the Day — Revelation 21:5", note: "Behold, I make all things new · A new verse every morning" },
   { ...ENOCH_SECOND, note: "All Things New · Wonder at God's world in the new year" },
 ];
 
 const CHRISTMAS: TvCard[] = [
   { videoId: "WCWv1YzgdLA", vertical: true, thumb: "/images/hero-luke-manger.jpg", thumbAlt: "Baby Jesus in the pale limestone manger with Mary and Joseph, Isaiah 9:6", title: "The Promise — Isaiah 9:6", note: "Christmas at the Farm · For unto us a child is born" },
-  { videoId: "utdU-RAgEik", vertical: true, thumb: "/images/tv-angels-news-clean.jpg", thumbAlt: "Gabriel in white with blue light before Zacharias in the temple, clean art with no lettering", title: "The Angel's News — Luke 1", note: "Christmas at the Farm · Gabriel comes to Zacharias and Mary" },
+  { videoId: "4HTvhhFH_IU", vertical: true, thumb: "/images/tv-angels-news-clean.jpg", thumbAlt: "Gabriel in white with blue light before Zacharias in the temple, clean art with no lettering", title: "The Angel's News — Luke 1", note: "Christmas at the Farm · Gabriel comes to Zacharias and Mary" },
   { href: "/book/luke/1", thumb: "/images/hero-luke-manger.jpg", thumbAlt: "Baby Jesus in the pale limestone manger with Mary and Joseph, Luke 2", title: "The Birth of Jesus — Luke 2", note: "Christmas at the Farm · Read and hear the chapter" },
-  { videoId: "9S1TDO7kpGY", thumb: "/images/hero-matthew-wise-men.jpg", thumbAlt: "The wise men following the star to the young child in Bethlehem, Matthew 2", title: "The Wise Men — Matthew 2", note: "Christmas at the Farm · Widescreen" },
-  { videoId: "7hubg_lmhHs", thumb: "/images/hero-john-word.jpg", thumbAlt: "The Word became flesh, Mary and Joseph beside baby Jesus in the manger, John 1", title: "The Word Became Flesh — John 1", note: "Christmas at the Farm · Widescreen" },
+  { videoId: "-YRpfnbjWOU", thumb: "/images/hero-matthew-wise-men.jpg", thumbAlt: "The wise men following the star to the young child in Bethlehem, Matthew 2", title: "The Wise Men — Matthew 2", note: "Christmas at the Farm · Widescreen" },
+  { videoId: "rgfks9mX0aw", thumb: "/images/hero-john-word.jpg", thumbAlt: "The Word became flesh, Mary and Joseph beside baby Jesus in the manger, John 1", title: "The Word Became Flesh — John 1", note: "Christmas at the Farm · Widescreen" },
   { href: "/christmas", thumb: "/images/hero-luke-manger.jpg", thumbAlt: "Christmas at the Farm shelf art, baby Jesus in the manger", title: "Christmas at the Farm — All Films", note: "The Christmas shelf in the app, all year" },
 ];
 

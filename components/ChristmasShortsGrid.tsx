@@ -69,7 +69,7 @@ const CHRISTMAS_FILMS: ChristmasFilm[] = [
     doorTitle: "The Angel's News",
     reference: "Luke 1",
     href: "/book/luke/0",
-    videoId: "utdU-RAgEik",
+    videoId: "4HTvhhFH_IU",
     thumb: "/images/christmas/luke1-angels-news-thumb.jpg",
     thumbAlt:
       "The Angel's News film art — Gabriel brings God's good news to Mary in Nazareth, Luke 1:5–38",
@@ -96,7 +96,7 @@ const CHRISTMAS_FILMS: ChristmasFilm[] = [
     doorTitle: "The Wise Men",
     reference: "Matthew 2",
     href: "/book/matthew/1",
-    videoId: "kHsZ-nhthV8",
+    videoId: "gzz-9M0-rgw",
     thumb: "/images/christmas/matthew2-wise-men-thumb.jpg",
     thumbAlt:
       "The Wise Men film art — wise men from the east follow his star to worship the young child, Matthew 2:1–12",
@@ -114,7 +114,7 @@ const CHRISTMAS_FILMS: ChristmasFilm[] = [
     doorTitle: "The Word Became Flesh",
     reference: "John 1",
     href: "/book/john/0",
-    videoId: "kzeQLqN9kIQ",
+    videoId: "HiPCpvntsQA",
     thumb: "/images/christmas/john1-word-became-flesh-thumb.jpg",
     thumbAlt:
       "The Word Became Flesh film art — Mary and Joseph worship the newborn Jesus in the limestone manger, John 1:1–14",
