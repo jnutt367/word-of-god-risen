@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { beatAmen, isAmenLeft } from "@/lib/heartbeat";
 
 interface Props {
@@ -8,8 +8,6 @@ interface Props {
   dateKey: string;
   /** Verse reference, for the accessible label. */
   reference: string;
-  /** Only today's page can honestly show today's Amen count. */
-  showTodayCount?: boolean;
 }
 
 type AmenState = "ready" | "sending" | "received" | "failed";
@@ -22,16 +20,14 @@ type AmenState = "ready" | "sending" | "received" | "failed";
  * one tap, counted only in the anonymous heartbeat aggregate
  * (`amens` — no name, account, place, or tracking), then the
  * button rests in its received state for that verse date on this
- * device. If the counter cannot be reached, it says so plainly
- * and lets the reader try again; it never fakes a received Amen.
+ * device. Jason ruled no visible Amen count (Dec 30, 2026): the
+ * tap answers "Amen received, family. You are not alone." and no
+ * number is ever shown. If the counter cannot be reached, it says
+ * so plainly and lets the reader try again; it never fakes a
+ * received Amen.
  */
-export default function VerseAmenButton({
-  dateKey,
-  reference,
-  showTodayCount = false,
-}: Props) {
+export default function VerseAmenButton({ dateKey, reference }: Props) {
   const [state, setState] = useState<AmenState>("ready");
-  const [todayCount, setTodayCount] = useState<number | null>(null);
 
   // The device's own resting mark, read as external state so the
   // server render and first client render agree, then the received
@@ -42,30 +38,12 @@ export default function VerseAmenButton({
     () => false,
   );
 
-  useEffect(() => {
-    if (!showTodayCount) return;
-    let cancelled = false;
-    void fetch("/api/heartbeat", { cache: "no-store" })
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: { today?: { amens?: unknown } } | null) => {
-        const n = Number(data?.today?.amens);
-        if (!cancelled && Number.isFinite(n) && n >= 0) setTodayCount(n);
-      })
-      .catch(() => {
-        /* no count shown rather than a guessed one */
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [showTodayCount]);
-
   async function leaveAmen() {
     if (state === "sending" || state === "received" || alreadyLeft) return;
     setState("sending");
     const counted = await beatAmen(dateKey);
     if (counted) {
       setState("received");
-      setTodayCount((n) => (n === null ? n : n + 1));
     } else {
       setState("failed");
     }
@@ -82,7 +60,7 @@ export default function VerseAmenButton({
         aria-pressed={received}
         aria-label={
           received
-            ? `Amen received for ${reference}. Thank you, family.`
+            ? `Amen received, family. You are not alone. (${reference})`
             : `Leave an Amen for ${reference}`
         }
         className="min-h-14 rounded-full border border-gold-500/55 bg-gold-500/15 px-8 py-3 text-base font-semibold text-gold-200 transition-colors motion-reduce:transition-none hover:bg-gold-500/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300 disabled:cursor-default disabled:opacity-80"
@@ -90,15 +68,13 @@ export default function VerseAmenButton({
         {state === "sending"
           ? "Leaving your Amen…"
           : received
-            ? "Amen received — thank you, family"
+            ? "Amen received, family. You are not alone."
             : "Leave an Amen"}
       </button>
       <p aria-live="polite" className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-sage-300">
         {state === "failed"
           ? "That Amen did not go through. Please tap once more."
-          : todayCount !== null
-            ? `${todayCount} ${todayCount === 1 ? "Amen" : "Amens"} left today, counted anonymously — no name, no account.`
-            : "Counted anonymously — no name, no account."}
+          : "Counted anonymously — no name, no account."}
       </p>
     </div>
   );

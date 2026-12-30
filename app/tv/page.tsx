@@ -203,7 +203,7 @@ function VerseOfDayTv() {
         <p className="mx-auto mt-6 max-w-xl font-scripture text-base italic text-cream-100/85">
           Leave an Amen below to let us know you&rsquo;re here, family.
         </p>
-        <VerseAmenButton dateKey={key} reference={verse.ref} showTodayCount />
+        <VerseAmenButton dateKey={key} reference={verse.ref} />
       </div>
     </section>
   );

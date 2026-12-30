@@ -2365,8 +2365,9 @@ Jason caught the Verse of the Day page saying "Leave an Amen below"
 with no Amen control anywhere on it. The promise now has its button
 (`components/VerseAmenButton.tsx`, on the verse page and the Jesus TV
 verse card): one tap fires the `amen` beat through the same anonymous
-heartbeat — lifetime `amens` plus today's bucket, shown back on
-today's verse page as today's aggregate count. No name, account,
+heartbeat — lifetime `amens` plus today's bucket, backend only:
+Jason ruled no visible Amen count, so the tap simply answers
+"Amen received, family. You are not alone." No name, account,
 place, or verse text is sent or stored; an Amen records no geography
 at all. The device remembers only that it already left an Amen for
 that verse date (`wogr:verse-amen:<date>`), and that mark is written
