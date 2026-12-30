@@ -27,10 +27,12 @@ export default function VideoEmbed({
   videoId,
   title,
   brand = "TruVINE",
+  posterAlt = "",
 }: {
   videoId: string;
   title: string;
   brand?: string;
+  posterAlt?: string;
 }) {
   const [playing, setPlaying] = useState(false);
   const [thumbSrc, setThumbSrc] = useState(
@@ -82,7 +84,7 @@ export default function VideoEmbed({
                 onError={() =>
                   setThumbSrc(`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`)
                 }
-                alt=""
+                alt={posterAlt}
                 loading="lazy"
                 draggable={false}
                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"

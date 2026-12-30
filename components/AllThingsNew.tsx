@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import VideoEmbed from "@/components/VideoEmbed";
 
 /**
  * All Things New — the New Year front shelf (Jason, Dec 28,
@@ -73,6 +74,42 @@ export default function AllThingsNewSection() {
         &ldquo;Behold, I make all things new.&rdquo; Revelation 21:5 —
         begin the year in the Word, every day.
       </p>
+
+      {/* Genesis leads All Things New (Jason, Dec 30, 2026):
+          the clean widescreen overview stands prominent on the
+          front of the website, playable here without leaving
+          the page, with the Genesis reading door beside it. */}
+      <figure
+        aria-labelledby="genesis-front-film-title"
+        className="mt-8 overflow-hidden rounded-3xl border border-gold-500/35 bg-vineyard-900/80 p-3 shadow-[0_18px_45px_rgba(0,0,0,0.35)] sm:p-4"
+      >
+        <VideoEmbed
+          videoId="TzSyPBMJzHw"
+          title="THE Beginning — Genesis Overview: Adam, Noah, Abraham, Joseph (Widescreen)"
+          posterAlt="Genesis overview film art — Adam and Eve in the garden beneath the tree, THE beginning"
+        />
+        <figcaption className="px-2 pb-2 pt-4 text-center sm:px-4">
+          <span
+            id="genesis-front-film-title"
+            className="block font-display text-2xl text-cream-50 sm:text-3xl"
+          >
+            THE Beginning — Genesis Overview
+          </span>
+          <span className="mx-auto mt-2 block max-w-2xl leading-relaxed text-cream-100/85">
+            Adam, Noah, Abraham, and Joseph — begin again at the
+            beginning, then keep reading Genesis chapter by chapter,
+            read aloud free.
+          </span>
+          <Link
+            href="/book/genesis/0"
+            aria-label="Read Genesis chapter 1 after watching THE Beginning Genesis overview film"
+            className="mt-4 inline-block rounded-lg bg-gold-500 px-5 py-3 font-semibold text-vineyard-950 transition-colors hover:bg-gold-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-300"
+          >
+            Read Genesis 1 →
+          </Link>
+        </figcaption>
+      </figure>
+
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         {CARDS.map((card) => (
           <Link
