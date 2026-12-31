@@ -199,6 +199,11 @@ export default function TvRemoteNav() {
       const dir = ARROWS[e.key];
       if (dir) {
         if (typing) return; // let text fields keep their arrows
+        /* Inside an open film, Left/Right seek 10s (YouTube-style,
+         * Jason Dec 31, 2026) — the player owns those two keys;
+         * Up/Down still move the gold ring between controls. */
+        if ((dir === "left" || dir === "right") &&
+            document.querySelector("[data-tv-seek-controls]")) return;
         e.preventDefault();
         const now = performance.now();
         if (now - lastArrow < 70) return; // held remote: don't queue work
@@ -325,7 +330,7 @@ export default function TvRemoteNav() {
       role="status"
       className="fixed bottom-6 left-1/2 z-[90] -translate-x-1/2 rounded-full border border-gold-400/60 bg-vineyard-900/95 px-6 py-3 text-lg font-semibold text-cream-100 shadow-2xl"
     >
-      📺 Remote: arrows move · OK selects · ⏪ ⏩ seek · Back returns
+      📺 Remote: arrows move · OK selects · in a film ← → seek 10s · Back returns
     </div>
   );
 }

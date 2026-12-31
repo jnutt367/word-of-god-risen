@@ -36,6 +36,16 @@ import WatchPlayer, { type FilmChapter } from "./WatchPlayer";
  * ruling holds everywhere at once.
  */
 
+export type VideoChoiceModalEndCard = {
+  videoId: string;
+  title: string;
+  thumb?: string;
+  thumbAlt?: string;
+  note?: string;
+  vertical?: boolean;
+  next?: VideoChoiceModalEndCard;
+};
+
 export function useVideoChoice() {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLElement | null>(null);
@@ -97,6 +107,10 @@ export function VideoChoiceModal({
     thumb?: string;
     thumbAlt?: string;
     note?: string;
+    vertical?: boolean;
+    /** The film after that one, so Up Next chains down the
+     *  whole series (Jason, Dec 31, 2026). */
+    next?: VideoChoiceModalEndCard;
   };
   /** Resume point + progress reporting (TruVINE TV continue
    *  watching, Jason Dec 28, 2026). */
@@ -127,13 +141,15 @@ export function VideoChoiceModal({
    * best library apps — and Back / Cancel stops it cold, so a
    * family is never carried somewhere they did not choose. */
   const [countdown, setCountdown] = useState<number | null>(null);
+  const [upNext, setUpNext] = useState(endCard);
   const playNext = useCallback(() => {
-    if (!endCard) return;
+    if (!upNext) return;
     setCountdown(null);
-    setCurrent({ videoId: endCard.videoId, title: endCard.title, youtubeUrl: `https://www.youtube.com/watch?v=${endCard.videoId}`, vertical: false });
+    setCurrent({ videoId: upNext.videoId, title: upNext.title, youtubeUrl: `https://www.youtube.com/watch?v=${upNext.videoId}`, vertical: !!upNext.vertical });
+    setUpNext(upNext.next);
     setEnded(false);
     setEndDismissed(false);
-  }, [endCard]);
+  }, [upNext]);
   useEffect(() => {
     if (countdown === null) return;
     const t = setTimeout(() => {
@@ -282,29 +298,29 @@ export function VideoChoiceModal({
               watch here can be counted — its PLAYING fire stands
               behind the tap's beat as a backstop. Full-screen rides
               the player's own controls. */}
-          <WatchPlayer seekControls chapters={current.videoId === videoId ? chapters : undefined} key={current.videoId} videoId={current.videoId} title={current.title} startSeconds={current.videoId === videoId ? startSeconds : undefined} onProgress={onProgress ? (pos, dur) => onProgress(current.videoId, pos, dur) : undefined} onNearEnd={(remaining) => { if (endCard && current.videoId !== endCard.videoId && !ended) { setEnded(true); setCountdown(Math.max(1, Math.ceil(remaining))); } }} onEnded={() => { onEnded?.(current.videoId); if (endCard && current.videoId !== endCard.videoId) { if (ended && countdown !== null) return; setEndDismissed(false); if (!ended) setCountdown(10); setEnded(true); } }} />
-          {ended && !endDismissed && endCard && current.videoId !== endCard.videoId && (
+          <WatchPlayer seekControls chapters={current.videoId === videoId ? chapters : undefined} key={current.videoId} videoId={current.videoId} title={current.title} startSeconds={current.videoId === videoId ? startSeconds : undefined} onProgress={onProgress ? (pos, dur) => onProgress(current.videoId, pos, dur) : undefined} onNearEnd={(remaining) => { if (upNext && current.videoId !== upNext.videoId && !ended) { setEnded(true); setCountdown(Math.max(1, Math.ceil(remaining))); } }} onEnded={() => { onEnded?.(current.videoId); if (upNext && current.videoId !== upNext.videoId) { if (ended && countdown !== null) return; setEndDismissed(false); if (!ended) setCountdown(10); setEnded(true); } }} />
+          {ended && !endDismissed && upNext && current.videoId !== upNext.videoId && (
             <div data-tv-end-card="next-in-series" className="absolute inset-0 z-20 flex items-center justify-center bg-black/75 p-4">
               <div className="w-full max-w-md overflow-hidden rounded-xl bg-vineyard-900 shadow-2xl ring-1 ring-gold-300/40">
-                {endCard.thumb && (
+                {upNext.thumb && (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={endCard.thumb} alt={endCard.thumbAlt ?? `${endCard.title} — next film art`} className="aspect-video w-full object-cover" />
+                  <img src={upNext.thumb} alt={upNext.thumbAlt ?? `${upNext.title} — next film art`} className="aspect-video w-full object-cover" />
                 )}
                 <div className="p-5">
-                  <p className="text-xs font-bold uppercase tracking-[0.25em] text-gold-300">Next in the series</p>
-                  <h3 className="mt-1 font-display text-2xl font-bold tracking-tight text-cream-100">{endCard.title}</h3>
-                  {endCard.note && <p className="mt-1 text-sm leading-relaxed text-cream-100/85">{endCard.note}</p>}
+                  <p className="text-xs font-bold uppercase tracking-[0.25em] text-gold-300">Up Next</p>
+                  <h3 className="mt-1 font-display text-2xl font-bold tracking-tight text-cream-100">{upNext.title}</h3>
+                  {upNext.note && <p className="mt-1 text-sm leading-relaxed text-cream-100/85">{upNext.note}</p>}
                   {countdown !== null && (
                     <p data-tv-end-card-countdown="true" aria-live="polite" className="mt-2 text-base font-semibold text-gold-300">
                       Playing next in {countdown}… press Cancel or Back to stay here.
                     </p>
                   )}
                   <div className="mt-4 flex flex-wrap gap-2">
-                    <button ref={nextRef} type="button" data-tv-end-card-next="true" onClick={playNext} aria-label={`Play next here in the app — ${endCard.title}`} className="min-h-[52px] cursor-pointer rounded-full bg-cream-100 px-6 text-lg font-bold text-vineyard-950 shadow-xl transition duration-200 hover:bg-gold-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">▶ Play next here</button>
+                    <button ref={nextRef} type="button" data-tv-end-card-next="true" onClick={playNext} aria-label={`Watch now, here in the app — ${upNext.title}`} className="min-h-[52px] cursor-pointer rounded-full bg-cream-100 px-6 text-lg font-bold text-vineyard-950 shadow-xl transition duration-200 hover:bg-gold-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">▶ Watch now</button>
                     {countdown !== null && (
                       <button type="button" data-tv-end-card-cancel="true" onClick={() => setCountdown(null)} className="min-h-[52px] cursor-pointer rounded-full bg-black/50 px-5 text-base font-semibold text-cream-100 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">Cancel countdown</button>
                     )}
-                    <button type="button" data-tv-end-card-keep-watching="true" onClick={() => { setEndDismissed(true); setCountdown(null); }} className="min-h-[52px] cursor-pointer rounded-full bg-black/50 px-5 text-base font-semibold text-cream-100 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">Keep watching</button>
+                    <button type="button" data-tv-end-card-keep-watching="true" onClick={() => { setEndDismissed(true); setCountdown(null); }} className="min-h-[52px] cursor-pointer rounded-full bg-black/50 px-5 text-base font-semibold text-cream-100 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">Not now</button>
                     <button type="button" onClick={() => onClose()} className="min-h-[52px] cursor-pointer rounded-full bg-black/50 px-5 text-base font-semibold text-cream-100 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">Back</button>
                   </div>
                 </div>

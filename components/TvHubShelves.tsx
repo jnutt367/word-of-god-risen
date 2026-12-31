@@ -118,8 +118,61 @@ function useTvLibraryState(openDetails: (c: TvCard) => void): TvLibraryCtx {
   }), [progress, favorites, watched, openDetails]);
 }
 
+/* Up Next chain (Jason, Dec 31, 2026): the whole series order
+ * rides along, so each film that ends offers the next, all the
+ * way down the journey. */
+export type TvEndCard = {
+  videoId: string; title: string; thumb?: string; thumbAlt?: string;
+  note?: string; vertical?: boolean; next?: TvEndCard;
+};
+export function toEndCard(card: TvCard | undefined, depth = 0): TvEndCard | undefined {
+  if (!card?.videoId || depth > 24) return undefined;
+  return {
+    videoId: card.videoId, title: card.title, thumb: card.thumb,
+    thumbAlt: card.thumbAlt, note: card.note, vertical: card.vertical,
+    next: toEndCard(card.next, depth + 1),
+  };
+}
+
+export function resolveNext(
+  card: TvCard,
+  byKey: Map<string, TvCard>,
+  journeys: string[][] | undefined,
+  depth = 0
+): TvCard {
+  if (depth > 24) return card;
+  if (card.next?.videoId) return { ...card, next: resolveNext(card.next, byKey, journeys, depth + 1) };
+  if (!card.videoId || !journeys) return card;
+  for (const seq of journeys) {
+    const i = seq.indexOf(card.videoId);
+    if (i >= 0 && i < seq.length - 1) {
+      const successor = byKey.get(seq[i + 1]);
+      if (successor) return { ...card, next: resolveNext(successor, byKey, journeys, depth + 1) };
+    }
+  }
+  return card;
+}
+
 function TvCardItem({ card, removable }: { card: TvCard; removable?: boolean }) {
   const choice = useVideoChoice();
+  /* Hover/focus preview (Jason, Dec 31, 2026): resting on a
+   * film card shows a muted glimpse, YouTube-style, after a
+   * calm delay so fast remote travel never strobes. Muted
+   * always, stops the moment focus leaves, and reduced-motion
+   * viewers never get preview motion at all. */
+  const [preview, setPreview] = useState(false);
+  const previewTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const startPreview = () => {
+    if (!card.videoId || choice.open) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (previewTimer.current) clearTimeout(previewTimer.current);
+    previewTimer.current = setTimeout(() => setPreview(true), 900);
+  };
+  const stopPreview = () => {
+    if (previewTimer.current) clearTimeout(previewTimer.current);
+    setPreview(false);
+  };
+  useEffect(() => () => { if (previewTimer.current) clearTimeout(previewTimer.current); }, []);
   // Shelf films duck House Sound like hero/details films do
   // (the modal path never raised wogr:tv-playing).
   useEffect(() => {
@@ -188,6 +241,18 @@ function TvCardItem({ card, removable }: { card: TvCard; removable?: boolean }) 
           )}
         </span>
       </span>
+      {preview && card.videoId && !choice.open && (
+        <span aria-hidden="true" data-tv-card-preview="muted" className="pointer-events-none absolute inset-x-0 top-0 z-[5] block aspect-video overflow-hidden bg-black">
+          <iframe
+            title=""
+            tabIndex={-1}
+            aria-hidden="true"
+            src={`https://www.youtube-nocookie.com/embed/${card.videoId}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&start=5`}
+            allow="autoplay; encrypted-media"
+            className="pointer-events-none h-full w-full border-0"
+          />
+        </span>
+      )}
       <span className={`block flex-1 p-5 ${card.readHref && card.videoId ? "pb-16" : ""}`}>
         <span className="block text-[11px] font-bold uppercase tracking-[0.22em] text-gold-300">
           {resumable && prog ? `▶ Resume at ${formatClock(prog.position)}` : card.videoId ? "▶ Play here" : card.externalHref ? "▶ Watch" : "Read & hear"}
@@ -248,6 +313,10 @@ function TvCardItem({ card, removable }: { card: TvCard; removable?: boolean }) 
       <span className="relative block h-full">
         <button
           type="button"
+          onMouseEnter={startPreview}
+          onMouseLeave={stopPreview}
+          onFocus={startPreview}
+          onBlur={stopPreview}
           onClick={choice.openChoice}
           aria-haspopup="dialog"
           aria-label={`${resumable && prog ? `Resume at ${formatClock(prog.position)}` : "Play here in the app"} — ${card.title}`}
@@ -270,13 +339,7 @@ function TvCardItem({ card, removable }: { card: TvCard; removable?: boolean }) 
             chapters={card.chapters}
             readHref={card.readHref}
             readLabel={card.readLabel}
-            endCard={card.next?.videoId ? {
-              videoId: card.next.videoId,
-              title: card.next.title,
-              thumb: card.next.thumb,
-              thumbAlt: card.next.thumbAlt,
-              note: card.next.note,
-            } : undefined}
+            endCard={toEndCard(card.next)}
           />
         )}
       </span>
@@ -484,7 +547,7 @@ function TvHero({ cards }: { cards: TvCard[] }) {
                   <img src={playing.next.heroThumb ?? playing.next.thumb} alt={playing.next.thumbAlt ?? `${playing.next.title} — next film art`} className="aspect-video w-full object-cover" />
                 )}
                 <div className="p-6 sm:p-8">
-                  <p className="text-sm font-bold uppercase tracking-[0.25em] text-gold-300">Next in the series</p>
+                  <p className="text-sm font-bold uppercase tracking-[0.25em] text-gold-300">Up Next</p>
                   <h3 className="mt-2 font-display text-3xl font-bold tracking-tight text-cream-100 sm:text-4xl">{playing.next.title}</h3>
                   <p className="mt-2 text-lg leading-relaxed text-cream-100/85">{playing.next.note}</p>
                   {countdown !== null && (
@@ -493,11 +556,11 @@ function TvHero({ cards }: { cards: TvCard[] }) {
                     </p>
                   )}
                   <div className="mt-6 flex flex-wrap items-center gap-3">
-                    <button ref={nextRef} type="button" data-tv-end-card-next="true" onClick={playNext} aria-label={`Play next here in the app — ${playing.next.title}`} className="min-h-[56px] cursor-pointer rounded-full bg-cream-100 px-8 text-xl font-bold text-vineyard-950 shadow-xl shadow-black/50 transition duration-200 hover:scale-105 hover:bg-gold-300 focus-visible:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">▶ Play next here</button>
+                    <button ref={nextRef} type="button" data-tv-end-card-next="true" onClick={playNext} aria-label={`Play next here in the app — ${playing.next.title}`} className="min-h-[56px] cursor-pointer rounded-full bg-cream-100 px-8 text-xl font-bold text-vineyard-950 shadow-xl shadow-black/50 transition duration-200 hover:scale-105 hover:bg-gold-300 focus-visible:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">▶ Watch now</button>
                     {countdown !== null && (
                       <button type="button" data-tv-end-card-cancel="true" onClick={() => setCountdown(null)} className="min-h-[56px] cursor-pointer rounded-full bg-black/50 px-6 text-lg font-semibold text-cream-100 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">Cancel countdown</button>
                     )}
-                    <button type="button" data-tv-end-card-keep-watching="true" onClick={() => { setEndDismissed(true); setCountdown(null); }} className="min-h-[56px] cursor-pointer rounded-full bg-black/50 px-6 text-lg font-semibold text-cream-100 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">Keep watching</button>
+                    <button type="button" data-tv-end-card-keep-watching="true" onClick={() => { setEndDismissed(true); setCountdown(null); }} className="min-h-[56px] cursor-pointer rounded-full bg-black/50 px-6 text-lg font-semibold text-cream-100 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">Not now</button>
                     <button type="button" onClick={stopPlaying} className="min-h-[56px] cursor-pointer rounded-full bg-black/50 px-6 text-lg font-semibold text-cream-100 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">Back to TruVINE TV</button>
                   </div>
                 </div>
@@ -695,6 +758,24 @@ export default function TvHubShelves({
   const results = q
     ? allCards.filter((c) => `${c.title} ${c.note} ${c.passage ?? ""}`.toLowerCase().includes(q))
     : [];
+  /* Up Next series wiring (Jason, Dec 31, 2026): every series
+   * film offers the next in its Journey order when it ends —
+   * Enoch chapters and book overviews alike — even where the
+   * shelf data named no explicit next. */
+  const withNext = (card: TvCard): TvCard => resolveNext(card, byKey, journeys);
+  const [showShortcuts, setShowShortcuts] = useState(false);
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      const typing = !!t && (t.tagName === "TEXTAREA" || t.isContentEditable ||
+        (t.tagName === "INPUT" && (t as HTMLInputElement).type !== "range"));
+      if (typing) return;
+      if (e.key === "?") { e.preventDefault(); setShowShortcuts((v) => !v); }
+      if (e.key === "Escape") setShowShortcuts(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, []);
   const detailsProg = details?.videoId ? lib.progress[details.videoId] : undefined;
   const detailsResumable = isResumable(detailsProg);
 
@@ -704,7 +785,7 @@ export default function TvHubShelves({
       <div ref={fingerRef} aria-hidden="true" className="pointer-events-none fixed left-0 top-0 z-[9999] opacity-0 drop-shadow-[0_1px_3px_rgba(0,0,0,0.55)] transition-opacity duration-150 will-change-transform">
         <svg data-cursor="index-finger-pointer" width="32" height="32" viewBox="0 0 44 44" fill="#ffffff" stroke="#1a2e22" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round"><path d="M11 20 V34 a6 6 0 0 0 6 6 h10 a7 7 0 0 0 7-7 V21" /><path d="M11.5 27 L5.2 20.8 a3.4 3.4 0 0 1 4.6-4.9 L14 20" /><path d="M11 22 V6.5 a3.5 3.5 0 0 1 7 0 V20" /><path d="M18 20 v-3.2 a3.4 3.4 0 0 1 6.8 0 V20" /><path d="M24.8 20 v-2.2 a3.1 3.1 0 0 1 6.2 0 V21" /><path d="M31 21 v-1 a2.7 2.7 0 0 1 5.4 0 v4" /></svg>
       </div>
-      {hero && <TvHero cards={hero} />}
+      {hero && <TvHero cards={hero.map((c) => withNext(c))} />}
       {/* pointer-events-none wrapper: see hero Play lesson above. */}
       <div data-shelves-over-hero-lower-third="true" className="pointer-events-none relative z-40 px-4 pt-10 sm:px-10 lg:px-16 lg:pt-[60svh]">
         <section data-tv-search="true" className="pointer-events-auto relative">
@@ -721,6 +802,11 @@ export default function TvHubShelves({
               aria-label="Search TruVINE TV by book, chapter, or film"
               className="min-h-[56px] w-full min-w-0 rounded-full bg-black/65 px-5 text-base text-cream-100 ring-1 ring-cream-100/35 placeholder:text-cream-100/55 focus:outline-none focus:ring-4 focus:ring-gold-300 sm:min-h-[60px] sm:px-6 sm:text-xl"
             />
+            <button type="button" data-tv-shortcuts-button="true" onClick={() => setShowShortcuts(true)}
+              aria-label="Show keyboard and remote shortcuts"
+              className="min-h-[56px] shrink-0 cursor-pointer rounded-full bg-black/65 px-5 text-base font-semibold text-cream-100 ring-1 ring-cream-100/35 transition-colors motion-reduce:transition-none hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300 sm:min-h-[60px]">
+              ⌨ Shortcuts
+            </button>
             {query && (
               <button type="button" onClick={() => setQuery("")} className="min-h-[60px] shrink-0 cursor-pointer rounded-full bg-cream-100 px-6 text-lg font-bold text-vineyard-950 transition-colors hover:bg-gold-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
                 Clear
@@ -736,35 +822,59 @@ export default function TvHubShelves({
           )}
         </section>
         {q ? (
-          results.length > 0 && <TvShelfRow heading="Search results" cards={results} />
+          results.length > 0 && <TvShelfRow heading="Search results" cards={results.map((c) => withNext(c))} />
         ) : (
           <>
             {journeyCard && (
               <div data-tv-continue-journey="true">
-                <TvShelfRow heading="Continue the Journey" cards={[journeyCard]} />
+                <TvShelfRow heading="Continue the Journey" cards={[withNext(journeyCard)]} />
               </div>
             )}
             {newCards.length > 0 && (
               <div data-tv-new-this-week="true">
-                <TvShelfRow heading="New This Week" cards={newCards} />
+                <TvShelfRow heading="New This Week" cards={newCards.map((c) => withNext(c))} />
               </div>
             )}
             {verseSection}
             {verseFilms && verseFilms.length > 0 && (
-              <TvShelfRow heading="Watch With Today's Verse" cards={verseFilms} />
+              <TvShelfRow heading="Watch With Today's Verse" cards={verseFilms.map((c) => withNext(c))} />
             )}
             {continueCards.length > 0 && (
-              <TvShelfRow heading="Continue Watching" cards={continueCards} removable />
+              <TvShelfRow heading="Continue Watching" cards={continueCards.map((c) => withNext(c))} removable />
             )}
             {favoriteCards.length > 0 && (
-              <TvShelfRow heading="Your Favorites" cards={favoriteCards} />
+              <TvShelfRow heading="Your Favorites" cards={favoriteCards.map((c) => withNext(c))} />
             )}
             {shelves.map((shelf) => (
-              <TvShelfRow key={shelf.heading} heading={shelf.heading} cards={shelf.cards} />
+              <TvShelfRow key={shelf.heading} heading={shelf.heading} cards={shelf.cards.map((c) => withNext(c))} />
             ))}
           </>
         )}
       </div>
+      {showShortcuts && (
+        <div className="fixed inset-0 z-[120] flex items-center justify-center bg-black/75 p-4" onClick={() => setShowShortcuts(false)}>
+          <div role="dialog" aria-modal="true" aria-label="Keyboard and remote shortcuts" data-tv-shortcuts="true"
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-lg rounded-2xl bg-vineyard-900 p-6 shadow-2xl shadow-black/70 ring-1 ring-gold-300/40 sm:p-8">
+            <h3 className="font-display text-3xl font-bold tracking-tight text-cream-100">Shortcuts</h3>
+            <ul className="mt-4 space-y-2 text-lg leading-relaxed text-cream-100/90">
+              <li><strong className="text-gold-300">Arrows</strong> — move the gold ring</li>
+              <li><strong className="text-gold-300">OK / Enter</strong> — select and play</li>
+              <li><strong className="text-gold-300">Space or K</strong> — play / pause</li>
+              <li><strong className="text-gold-300">← →</strong> in a film — seek 10 seconds</li>
+              <li><strong className="text-gold-300">J / L</strong> — back / forward 15 seconds</li>
+              <li><strong className="text-gold-300">0–9</strong> — jump through the film</li>
+              <li><strong className="text-gold-300">M</strong> — mute · <strong className="text-gold-300">F</strong> — fullscreen</li>
+              <li><strong className="text-gold-300">Back / Escape</strong> — return</li>
+              <li><strong className="text-gold-300">?</strong> — this list, any time</li>
+            </ul>
+            <button type="button" autoFocus onClick={() => setShowShortcuts(false)}
+              className="mt-6 min-h-[52px] cursor-pointer rounded-full bg-cream-100 px-7 text-lg font-bold text-vineyard-950 shadow-xl transition-colors hover:bg-gold-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
+              Close
+            </button>
+          </div>
+        </div>
+      )}
       {details && (
         <div className="fixed inset-0 z-[110] flex items-center justify-center bg-black/75 p-4" onClick={() => setDetails(null)}>
           <div
@@ -840,13 +950,7 @@ export default function TvHubShelves({
           chapters={detailsPlay.card.chapters}
           readHref={detailsPlay.card.readHref}
           readLabel={detailsPlay.card.readLabel}
-          endCard={detailsPlay.card.next?.videoId ? {
-            videoId: detailsPlay.card.next.videoId,
-            title: detailsPlay.card.next.title,
-            thumb: detailsPlay.card.next.thumb,
-            thumbAlt: detailsPlay.card.next.thumbAlt,
-            note: detailsPlay.card.next.note,
-          } : undefined}
+          endCard={toEndCard(detailsPlay.card.next)}
         />
       )}
     </div>

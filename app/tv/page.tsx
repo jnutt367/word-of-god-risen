@@ -389,7 +389,7 @@ export default function TvHubPage() {
         <p>
           <em className="block pb-2">It&rsquo;s not because of what we did — it&rsquo;s because of what He does.</em><strong className="text-cream-100">Bookmark word-of-god-risen.vercel.app/tv</strong>{" "}
           on your Fire Stick or Google TV browser — one tap opens the hub.
-          Remote arrows move the gold ring, OK plays, Back returns.
+          Remote arrows move the gold ring, OK plays, Back returns. In a film, Space pauses, ← → seek, M mutes, F fills the screen — press ? any time for every shortcut.
         </p>
         <TvAnonymousCount />
       </footer>

@@ -59,7 +59,19 @@ interface YtPlayer {
   getCurrentTime?: () => number;
   getDuration?: () => number;
   getPlayerState?: () => number;
+  getVideoLoadedFraction?: () => number;
+  setPlaybackRate?: (rate: number) => void;
+  getPlaybackRate?: () => number;
+  setVolume?: (volume: number) => void;
+  getVolume?: () => number;
+  mute?: () => void;
+  unMute?: () => void;
+  isMuted?: () => boolean;
 }
+
+/** Playback speeds offered on our player bar (Jason, Dec 31,
+ *  2026): Teddy slower or faster, the viewer's choice. */
+export const PLAYBACK_RATES = [0.75, 1, 1.25, 1.5];
 
 /** One press of the remote's rewind / fast-forward (Jason,
  *  Dec 28, 2026: "there's no way to fast forward on the TV
@@ -154,6 +166,10 @@ export default function WatchPlayer({
   const playBtnRef = useRef<HTMLButtonElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [buffered, setBuffered] = useState(0);
+  const [rate, setRate] = useState(1);
+  const [volume, setVolume] = useState(100);
+  const [muted, setMuted] = useState(false);
   useEffect(() => {
     const sync = () => setIsFullscreen(!!document.fullscreenElement);
     document.addEventListener("fullscreenchange", sync);
@@ -240,6 +256,30 @@ export default function WatchPlayer({
     }
   }, [playing, showFeedback]);
 
+  const chooseRate = useCallback((r: number) => {
+    try { playerRef.current?.setPlaybackRate?.(r); } catch { /* embed may refuse */ }
+    setRate(r);
+    showFeedback(`Speed ${r}×`);
+  }, [showFeedback]);
+
+  const chooseVolume = useCallback((v: number) => {
+    const clamped = Math.min(100, Math.max(0, Math.round(v)));
+    try {
+      playerRef.current?.setVolume?.(clamped);
+      if (clamped > 0) playerRef.current?.unMute?.();
+    } catch { /* embed may refuse */ }
+    setVolume(clamped);
+    if (clamped > 0) setMuted(false);
+  }, []);
+
+  const toggleMute = useCallback(() => {
+    const player = playerRef.current;
+    try {
+      if (muted) { player?.unMute?.(); setMuted(false); showFeedback("🔊 Sound on"); }
+      else { player?.mute?.(); setMuted(true); showFeedback("🔇 Muted"); }
+    } catch { /* embed may refuse */ }
+  }, [muted, showFeedback]);
+
   /* The remote's media keys + keyboard transport, while this
    * player stands open. Capture phase, so the hub's spatial
    * nav never also moves the gold ring on the same press;
@@ -254,7 +294,21 @@ export default function WatchPlayer({
       const typing = !!target && (target.tagName === "TEXTAREA" || target.isContentEditable ||
         (target.tagName === "INPUT" && (target as HTMLInputElement).type !== "range"));
       if (typing) return;
-      if (e.key === "MediaFastForward" || e.key === "l" || e.key === ".") {
+      const onControl = !!target && ["BUTTON", "A", "SELECT"].includes(target.tagName);
+      if ((e.key === " " && !onControl) || e.key === "k" || e.key === "K") {
+        e.preventDefault(); e.stopPropagation(); togglePlay();
+      } else if (e.key === "ArrowRight" && target?.tagName !== "INPUT") {
+        // YouTube-style: Left/Right seek 10s inside the player;
+        // Up/Down still move the gold ring between controls.
+        e.preventDefault(); e.stopPropagation(); seekBy(10);
+      } else if (e.key === "ArrowLeft" && target?.tagName !== "INPUT") {
+        e.preventDefault(); e.stopPropagation(); seekBy(-10);
+      } else if (e.key === "m" || e.key === "M") {
+        e.preventDefault(); e.stopPropagation(); toggleMute();
+      } else if (/^[0-9]$/.test(e.key)) {
+        const dur = playerRef.current?.getDuration?.() ?? duration;
+        if (dur > 0) { e.preventDefault(); e.stopPropagation(); seekTo((dur * Number(e.key)) / 10); }
+      } else if (e.key === "MediaFastForward" || e.key === "l" || e.key === ".") {
         e.preventDefault(); e.stopPropagation(); seekBy(SEEK_STEP_SECONDS);
       } else if (e.key === "MediaRewind" || e.key === "j" || e.key === ",") {
         e.preventDefault(); e.stopPropagation(); seekBy(-SEEK_STEP_SECONDS);
@@ -266,7 +320,7 @@ export default function WatchPlayer({
     };
     document.addEventListener("keydown", onKey, true);
     return () => document.removeEventListener("keydown", onKey, true);
-  }, [seekControls, seekBy, togglePlay, toggleFullscreen]);
+  }, [seekControls, seekBy, seekTo, togglePlay, toggleFullscreen, toggleMute, duration]);
 
   /* Land the gold ring on Play/Pause when the film opens on a
    * TV, so Left/Right reach Rewind/Fast-forward at once and OK
@@ -307,6 +361,16 @@ export default function WatchPlayer({
               setPosition(pos);
             }
             setDuration(dur);
+            try {
+              const frac = player?.getVideoLoadedFraction?.();
+              if (typeof frac === "number") setBuffered(Math.min(1, Math.max(0, frac)));
+              const r = player?.getPlaybackRate?.();
+              if (typeof r === "number" && r > 0) setRate(r);
+              const v = player?.getVolume?.();
+              if (typeof v === "number") setVolume(v);
+              const m = player?.isMuted?.();
+              if (typeof m === "boolean") setMuted(m);
+            } catch { /* bar extras are a kindness */ }
           }
         }
       } catch { /* progress is a kindness, never a break */ }
@@ -449,17 +513,18 @@ export default function WatchPlayer({
             </span>
             <input
               type="range"
-              data-tv-seek-bar="true"
+              data-tv-seek-bar="true" data-tv-buffered-fraction={buffered.toFixed(2)}
               aria-label={`Seek — ${title}`}
               min={0}
               max={Math.max(1, Math.floor(duration))}
-              step={5}
+              step={1}
               value={Math.min(Math.floor(position), Math.max(1, Math.floor(duration)))}
               onChange={(e) => seekTo(Number(e.currentTarget.value))}
-              className="pointer-events-auto h-3 w-full cursor-pointer touch-manipulation accent-[#f0cd7e] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300"
+              style={{ background: `linear-gradient(to right, #f0cd7e 0%, #f0cd7e ${duration > 0 ? (position / duration) * 100 : 0}%, rgba(255,244,214,0.45) ${duration > 0 ? (position / duration) * 100 : 0}%, rgba(255,244,214,0.45) ${buffered * 100}%, rgba(255,255,255,0.18) ${buffered * 100}%, rgba(255,255,255,0.18) 100%)` }}
+              className="pointer-events-auto h-3 w-full cursor-pointer touch-manipulation appearance-none rounded-full accent-[#f0cd7e] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300"
             />
-            <span className="min-w-[3.2rem] text-base font-bold tabular-nums text-cream-100/85">
-              {duration > 0 ? formatClock(duration) : "–:––"}
+            <span data-tv-seek-remaining="true" aria-label={duration > 0 ? `${formatClock(Math.max(0, duration - position))} remaining` : undefined} className="min-w-[4.6rem] text-base font-bold tabular-nums text-cream-100/85">
+              {duration > 0 ? `-${formatClock(Math.max(0, duration - position))}` : "–:––"}
             </span>
           </div>
           {chapters && chapters.length > 0 && (
@@ -496,8 +561,30 @@ export default function WatchPlayer({
               onClick={() => void toggleFullscreen()} className={btn}>
               <span aria-hidden="true">⛶</span> {isFullscreen ? "Exit fullscreen" : "Fullscreen"}
             </button>
+            <span data-tv-speed-controls="true" role="group" aria-label={`Playback speed — ${title}`} className="pointer-events-auto flex items-center gap-1 rounded-full bg-black/65 p-1 ring-1 ring-cream-100/35">
+              {PLAYBACK_RATES.map((r) => (
+                <button key={r} type="button" data-tv-speed={r} aria-pressed={rate === r}
+                  aria-label={`Play at ${r} times speed — ${title}`}
+                  onClick={() => chooseRate(r)}
+                  className={`min-h-[44px] min-w-[52px] cursor-pointer touch-manipulation rounded-full px-3 text-base font-bold transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300 ${rate === r ? "bg-gold-300 text-vineyard-950" : "text-cream-100 hover:bg-gold-300 hover:text-vineyard-950"}`}>
+                  {r}×
+                </button>
+              ))}
+            </span>
+            <span data-tv-volume-controls="true" className="pointer-events-auto flex items-center gap-2 rounded-full bg-black/65 py-1 pl-1 pr-4 ring-1 ring-cream-100/35">
+              <button type="button" data-tv-mute="true" aria-pressed={muted}
+                aria-label={`${muted ? "Unmute" : "Mute"} — ${title}`}
+                onClick={toggleMute}
+                className="flex min-h-[44px] min-w-[52px] cursor-pointer touch-manipulation items-center justify-center rounded-full text-lg font-bold text-cream-100 transition-colors motion-reduce:transition-none hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
+                <span aria-hidden="true">{muted || volume === 0 ? "🔇" : "🔊"}</span>
+              </button>
+              <input type="range" data-tv-volume-bar="true" aria-label={`Volume — ${title}`}
+                min={0} max={100} step={5} value={muted ? 0 : volume}
+                onChange={(e) => chooseVolume(Number(e.currentTarget.value))}
+                className="h-3 w-24 cursor-pointer touch-manipulation accent-[#f0cd7e] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300" />
+            </span>
             <span aria-hidden="true" className="hidden text-sm font-semibold text-cream-100/75 lg:inline">
-              Remote ⏪ ⏩ seek · arrows move · OK selects
+              Space play · ← → seek 10s · M mute · F fullscreen
             </span>
           </div>
         </div>
