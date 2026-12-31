@@ -5,12 +5,12 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { beatTvPlay, beatWatch } from "@/lib/heartbeat";
 import {
   clearProgress, formatClock, isResumable, loadFavorites, loadProgress,
-  progressPercent, saveProgress, toggleFavorite, TV_LIBRARY_EVENT,
-  type TvFavorite, type TvProgress,
+  loadWatched, progressPercent, recordWatched, saveProgress, toggleFavorite,
+  TV_LIBRARY_EVENT, type TvFavorite, type TvProgress, type TvWatched,
 } from "@/lib/tv-library";
 import { setVideoOpen } from "@/lib/video-open";
 import { useVideoChoice, VideoChoiceModal } from "./VideoChoice";
-import WatchPlayer from "./WatchPlayer";
+import WatchPlayer, { type FilmChapter } from "./WatchPlayer";
 
 /**
  * TruVINE TV hub shelves (Jason, Dec 27, 2026): a film card plays
@@ -56,7 +56,23 @@ export type TvCard = {
    *  Genesis hero plays the film, reading stays one tap away). */
   readHref?: string;
   readLabel?: string;
+  /** Real publish date (ISO, yyyy-mm-dd) for the New This Week
+   *  shelf (Jason, Dec 31, 2026): films age off by date after
+   *  seven days, never by hand. */
+  publishedAt?: string;
+  /** Chapter markers from the film's own captions/description
+   *  (Jason, Dec 31, 2026) — never invented timestamps. */
+  chapters?: FilmChapter[];
 };
+
+/** New This Week window: published within the last seven days. */
+export function isNewThisWeek(publishedAt: string | undefined, now = new Date()): boolean {
+  if (!publishedAt) return false;
+  const t = Date.parse(`${publishedAt}T12:00:00`);
+  if (Number.isNaN(t)) return false;
+  const age = now.getTime() - t;
+  return age >= -86400000 && age <= 7 * 86400000;
+}
 
 /* Library state shared by hero, cards, search, details
  * (Jason, Dec 28, 2026): continue watching, favorites, and a
@@ -69,32 +85,37 @@ type TvLibraryCtx = {
   openDetails: (card: TvCard) => void;
   recordProgress: (card: TvCard, position: number, duration: number) => void;
   finishProgress: (videoId: string) => void;
+  removeProgress: (videoId: string) => void;
+  watched: Record<string, TvWatched>;
 };
 const TvLibraryContext = createContext<TvLibraryCtx>({
   progress: {}, favorites: [], isFavorite: () => false,
   toggleFav: () => {}, openDetails: () => {},
   recordProgress: () => {}, finishProgress: () => {},
+  removeProgress: () => {}, watched: {},
 });
 const cardKey = (c: TvCard) => c.videoId ?? c.href ?? c.externalHref ?? c.title;
 function useTvLibraryState(openDetails: (c: TvCard) => void): TvLibraryCtx {
   const [progress, setProgress] = useState<Record<string, TvProgress>>({});
   const [favorites, setFavorites] = useState<TvFavorite[]>([]);
+  const [watched, setWatched] = useState<Record<string, TvWatched>>({});
   useEffect(() => {
-    const sync = () => { setProgress(loadProgress()); setFavorites(loadFavorites()); };
+    const sync = () => { setProgress(loadProgress()); setFavorites(loadFavorites()); setWatched(loadWatched()); };
     sync();
     window.addEventListener(TV_LIBRARY_EVENT, sync);
     window.addEventListener("storage", sync);
     return () => { window.removeEventListener(TV_LIBRARY_EVENT, sync); window.removeEventListener("storage", sync); };
   }, []);
   return useMemo<TvLibraryCtx>(() => ({
-    progress, favorites, openDetails,
+    progress, favorites, watched, openDetails,
     isFavorite: (c) => favorites.some((f) => f.key === cardKey(c)),
     toggleFav: (c) => toggleFavorite({ key: cardKey(c), videoId: c.videoId, href: c.href, title: c.title, note: c.note, thumb: c.thumb, vertical: c.vertical }),
     recordProgress: (c, position, duration) => {
       if (c.videoId) saveProgress({ videoId: c.videoId, title: c.title, note: c.note, thumb: c.thumb, vertical: c.vertical, position, duration, updatedAt: Date.now() });
     },
-    finishProgress: (videoId) => clearProgress(videoId),
-  }), [progress, favorites, openDetails]);
+    finishProgress: (videoId) => { recordWatched(videoId, true); clearProgress(videoId); },
+    removeProgress: (videoId) => clearProgress(videoId),
+  }), [progress, favorites, watched, openDetails]);
 }
 
 function TvCardItem({ card, removable }: { card: TvCard; removable?: boolean }) {
@@ -161,13 +182,13 @@ function TvCardItem({ card, removable }: { card: TvCard; removable?: boolean }) 
                 "radial-gradient(ellipse 115% 90% at 28% 108%, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.58) 46%, rgba(0,0,0,0.28) 68%, rgba(0,0,0,0) 86%)",
             }}
           />
-          <span className="relative block font-display text-xl font-bold uppercase leading-tight tracking-wide text-gold-300" style={{color:"#f0cd7e",textShadow:"0 2px 10px rgba(0,0,0,.95)"}}>{card.title.split(" — ")[0]}</span>
+          <span className="relative block font-display text-2xl font-bold uppercase leading-tight tracking-wide text-gold-300" style={{color:"#f0cd7e",textShadow:"0 2px 10px rgba(0,0,0,.95)"}}>{card.title.split(" — ")[0]}</span>
           {card.title.includes(" — ") && (
-            <span className="relative mt-0.5 block text-[11px] font-bold uppercase tracking-[0.22em] text-cream-100" style={{textShadow:"0 1px 6px rgba(0,0,0,.95)"}}>{card.title.split(" — ").slice(1).join(" — ")}</span>
+            <span className="relative mt-1 block text-xs font-bold uppercase tracking-[0.22em] text-cream-100 sm:text-sm" style={{textShadow:"0 1px 6px rgba(0,0,0,.95)"}}>{card.title.split(" — ").slice(1).join(" — ")}</span>
           )}
         </span>
       </span>
-      <span className="block flex-1 p-5">
+      <span className={`block flex-1 p-5 ${card.readHref && card.videoId ? "pb-16" : ""}`}>
         <span className="block text-[11px] font-bold uppercase tracking-[0.22em] text-gold-300">
           {resumable && prog ? `▶ Resume at ${formatClock(prog.position)}` : card.videoId ? "▶ Play here" : card.externalHref ? "▶ Watch" : "Read & hear"}
         </span>
@@ -176,17 +197,30 @@ function TvCardItem({ card, removable }: { card: TvCard; removable?: boolean }) 
             <span className="block h-full rounded-full bg-gold-300" style={{ width: `${progressPercent(prog)}%` }} />
           </span>
         )}
-        <span className="mt-1.5 line-clamp-2 block text-sm leading-relaxed text-sage-300">
+        <span className="mt-1.5 line-clamp-2 block text-base leading-relaxed text-sage-300">
           {card.note}
         </span>
       </span>
     </>
   );
   const cls =
-    "relative flex h-full min-h-32 w-full cursor-pointer touch-manipulation flex-col overflow-hidden rounded-xl bg-vineyard-900/90 text-left shadow-lg shadow-black/40 transition duration-200 ease-out hover:z-10 hover:scale-[1.05] hover:shadow-2xl hover:shadow-black/60 focus-visible:z-10 focus-visible:scale-[1.05] focus-visible:shadow-2xl focus-visible:shadow-black/60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300";
+    "relative flex h-full min-h-32 w-full cursor-pointer touch-manipulation flex-col overflow-hidden rounded-xl bg-vineyard-900/90 text-left shadow-lg shadow-black/40 transition duration-200 ease-out motion-reduce:transition-none hover:z-10 motion-safe:hover:scale-[1.05] hover:shadow-2xl hover:shadow-black/60 focus-visible:z-10 motion-safe:focus-visible:scale-[1.05] focus-visible:ring-offset-2 focus-visible:ring-offset-black focus-visible:shadow-2xl focus-visible:shadow-black/60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300";
 
   const overlay = (
     <>
+      {isNewThisWeek(card.publishedAt) && (
+        <span data-tv-new-mark="true" className={`absolute ${removable ? "left-16" : "left-3"} top-3 z-20 rounded-full bg-gold-300 px-3 py-1 text-sm font-bold uppercase tracking-wide text-vineyard-950 shadow-lg shadow-black/50`}>
+          New
+        </span>
+      )}
+      {card.readHref && card.videoId && (
+        <a href={card.readHref} data-tv-read-along="true"
+          aria-label={`${card.readLabel ?? "Read along"} — ${card.title}`}
+          onClick={(e) => e.stopPropagation()}
+          className="absolute bottom-3 left-3 z-20 flex min-h-[44px] cursor-pointer items-center rounded-full bg-black/65 px-4 text-base font-semibold text-cream-100 ring-1 ring-gold-300/40 transition-colors motion-reduce:transition-none hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
+          {card.readLabel ?? "Read along"} →
+        </a>
+      )}
       <button type="button" data-tv-favorite={fav ? "saved" : "save"} aria-pressed={fav}
         aria-label={fav ? `Remove from favorites — ${card.title}` : `Save to favorites — ${card.title}`}
         onClick={(e) => { e.preventDefault(); e.stopPropagation(); lib.toggleFav(card); }}
@@ -202,7 +236,7 @@ function TvCardItem({ card, removable }: { card: TvCard; removable?: boolean }) 
       {removable && card.videoId && (
         <button type="button" data-tv-continue-remove="true"
           aria-label={`Remove from continue watching — ${card.title}`}
-          onClick={(e) => { e.preventDefault(); e.stopPropagation(); lib.finishProgress(card.videoId!); }}
+          onClick={(e) => { e.preventDefault(); e.stopPropagation(); lib.removeProgress(card.videoId!); }}
           className="absolute left-3 top-3 z-20 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-black/65 text-lg font-bold text-cream-100 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
           <span aria-hidden="true">✕</span>
         </button>
@@ -233,6 +267,9 @@ function TvCardItem({ card, removable }: { card: TvCard; removable?: boolean }) 
             onProgress={(vid, pos, dur) => lib.recordProgress(vid === card.videoId ? card : (card.next ?? card), pos, dur)}
             onEnded={(vid) => lib.finishProgress(vid)}
             onPlay={beatTvPlay}
+            chapters={card.chapters}
+            readHref={card.readHref}
+            readLabel={card.readLabel}
             endCard={card.next?.videoId ? {
               videoId: card.next.videoId,
               title: card.next.title,
@@ -296,7 +333,11 @@ function TvHero({ cards }: { cards: TvCard[] }) {
   useEffect(() => { window.dispatchEvent(new CustomEvent("wogr:tv-playing", { detail: !!playing })); return () => { window.dispatchEvent(new CustomEvent("wogr:tv-playing", { detail: false })); }; }, [playing]);
   useEffect(() => {
     if (paused || playing || cards.length < 2) return;
-    const t = setInterval(() => setIndex((i) => (i + 1) % cards.length), 7000);
+    // Couch calm (Jason, Dec 31, 2026): nothing moves while a
+    // family is deciding — reduced-motion viewers keep one
+    // still hero, and a hidden tab never rotates unseen.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setInterval(() => { if (!document.hidden) setIndex((i) => (i + 1) % cards.length); }, 7000);
     return () => clearInterval(t);
   }, [paused, playing, cards.length]);
   const stopPlaying = useCallback(() => {
@@ -385,7 +426,7 @@ function TvHero({ cards }: { cards: TvCard[] }) {
     <section data-tv-hero="true" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)} className={`relative h-[68svh] min-h-[520px] w-full overflow-hidden bg-vineyard-950 lg:absolute lg:inset-x-0 lg:top-0 lg:h-[100svh] lg:min-h-[560px] ${playing ? "z-[60]" : "z-0"}`}>
       {cards.map((c, i) => (
         // eslint-disable-next-line @next/next/no-img-element
-        <img key={c.title} src={c.heroThumb ?? c.thumb ?? `https://i.ytimg.com/vi/${c.videoId}/maxresdefault.jpg`} alt={i === index ? (c.thumbAlt ?? `${c.title} — featured film`) : ""} aria-hidden={i !== index} data-hero-art="clean-no-lettering" style={{ objectPosition: c.heroPos ?? "50% 50%" }} className={`absolute inset-0 h-full w-full object-cover brightness-[.9] saturate-[.95] transition-opacity duration-[1600ms] ease-in-out ${i === index ? "opacity-100" : "opacity-0"}`} />
+        <img key={c.title} src={c.heroThumb ?? c.thumb ?? `https://i.ytimg.com/vi/${c.videoId}/maxresdefault.jpg`} alt={i === index ? (c.thumbAlt ?? `${c.title} — featured film`) : ""} aria-hidden={i !== index} data-hero-art="clean-no-lettering" style={{ objectPosition: c.heroPos ?? "50% 50%" }} className={`absolute inset-0 h-full w-full object-cover brightness-[.9] saturate-[.95] transition-opacity duration-[1600ms] ease-in-out motion-reduce:transition-none ${i === index ? "opacity-100" : "opacity-0"}`} />
       ))}
       <div className="absolute inset-x-0 bottom-0 h-[38svh] bg-gradient-to-t from-[#04101f] via-[#04101f]/45 to-transparent" />
       <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/45 to-transparent" />
@@ -425,7 +466,7 @@ function TvHero({ cards }: { cards: TvCard[] }) {
            lesson. WatchPlayer, not a plain iframe, so the watch
            counts honestly. */
         <div data-tv-hero-player="in-place" className="absolute inset-0 z-20 bg-black">
-          <WatchPlayer seekControls key={`${playing.videoId}-${startAt ?? 0}`} videoId={playing.videoId} title={playing.title} startSeconds={startAt} onProgress={(pos, dur) => lib.recordProgress(playing, pos, dur)} onNearEnd={handleNearEnd} onEnded={handleEnded} />
+          <WatchPlayer seekControls chapters={playing.chapters} key={`${playing.videoId}-${startAt ?? 0}`} videoId={playing.videoId} title={playing.title} startSeconds={startAt} onProgress={(pos, dur) => lib.recordProgress(playing, pos, dur)} onNearEnd={handleNearEnd} onEnded={handleEnded} />
           {/* pointer-events-none veil, real doors re-enable:
               the gradient must never swallow player taps. */}
           <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-4 bg-gradient-to-b from-black/75 to-transparent p-5 sm:px-10">
@@ -546,9 +587,14 @@ export default function TvHubShelves({
   hero,
   verseSection,
   verseFilms,
+  journeys,
 }: {
   shelves: { heading: string; cards: TvCard[] }[];
   hero?: TvCard[];
+  /** Series orders (videoIds) for Continue the Journey (Jason,
+   *  Dec 31, 2026): a finished film greets the family with the
+   *  next one waiting, remembered on this device only. */
+  journeys?: string[][];
   /** Verse of the Day (Jason, Dec 29, 2026): a classy quiet
    *  section under Search, before the shelves — families meet
    *  today's verse first, then the films. */
@@ -620,6 +666,31 @@ export default function TvHubShelves({
   const favoriteCards = lib.favorites
     .map((f) => byKey.get(f.key) ?? { videoId: f.videoId, href: f.href, title: f.title, note: f.note ?? "", thumb: f.thumb, vertical: f.vertical })
     .filter((c) => c.videoId || c.href);
+  /* Continue the Journey (Jason, Dec 31, 2026): the most recent
+   * finished series film on this device offers its next film at
+   * the very top, one tap. Nothing watched yet means the row
+   * simply does not appear — no empty or guilt-tripping state. */
+  const journeyCard = (() => {
+    if (!journeys) return undefined;
+    const finished = Object.values(lib.watched)
+      .filter((w) => w.finished)
+      .sort((a, b) => b.updatedAt - a.updatedAt);
+    for (const w of finished) {
+      for (const seq of journeys) {
+        const i = seq.indexOf(w.videoId);
+        if (i >= 0 && i < seq.length - 1) {
+          const next = byKey.get(seq[i + 1]);
+          if (next && !lib.watched[seq[i + 1]]?.finished) return next;
+        }
+      }
+    }
+    return undefined;
+  })();
+  /* New This Week (Jason, Dec 31, 2026): real publish dates,
+   * seven-day window, ages off by date on its own. */
+  const newCards = allCards
+    .filter((c) => c.videoId && isNewThisWeek(c.publishedAt))
+    .sort((a, b) => (b.publishedAt ?? "").localeCompare(a.publishedAt ?? ""));
   const q = query.trim().toLowerCase();
   const results = q
     ? allCards.filter((c) => `${c.title} ${c.note} ${c.passage ?? ""}`.toLowerCase().includes(q))
@@ -668,6 +739,16 @@ export default function TvHubShelves({
           results.length > 0 && <TvShelfRow heading="Search results" cards={results} />
         ) : (
           <>
+            {journeyCard && (
+              <div data-tv-continue-journey="true">
+                <TvShelfRow heading="Continue the Journey" cards={[journeyCard]} />
+              </div>
+            )}
+            {newCards.length > 0 && (
+              <div data-tv-new-this-week="true">
+                <TvShelfRow heading="New This Week" cards={newCards} />
+              </div>
+            )}
             {verseSection}
             {verseFilms && verseFilms.length > 0 && (
               <TvShelfRow heading="Watch With Today's Verse" cards={verseFilms} />
@@ -724,6 +805,11 @@ export default function TvHubShelves({
                     Play from beginning
                   </button>
                 )}
+                {details.readHref && (
+                  <a href={details.readHref} data-tv-read-along="true" aria-label={`${details.readLabel ?? "Read along"} — ${details.title}`} className="flex min-h-[56px] items-center rounded-full bg-black/50 px-6 text-lg font-semibold text-cream-100 ring-1 ring-gold-300/40 transition-colors motion-reduce:transition-none hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
+                    {details.readLabel ?? "Read along"} →
+                  </a>
+                )}
                 {!details.videoId && details.href && (
                   <Link href={details.href} className="flex min-h-[56px] items-center rounded-full bg-cream-100 px-8 text-xl font-bold text-vineyard-950 shadow-xl transition duration-200 hover:scale-105 hover:bg-gold-300 focus-visible:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
                     ▶ Open chapter
@@ -751,6 +837,9 @@ export default function TvHubShelves({
           onProgress={(vid, pos, dur) => lib.recordProgress(vid === detailsPlay.card.videoId ? detailsPlay.card : (detailsPlay.card.next ?? detailsPlay.card), pos, dur)}
           onEnded={(vid) => lib.finishProgress(vid)}
           onPlay={beatTvPlay}
+          chapters={detailsPlay.card.chapters}
+          readHref={detailsPlay.card.readHref}
+          readLabel={detailsPlay.card.readLabel}
           endCard={detailsPlay.card.next?.videoId ? {
             videoId: detailsPlay.card.next.videoId,
             title: detailsPlay.card.next.title,

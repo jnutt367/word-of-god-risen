@@ -67,6 +67,10 @@ interface YtPlayer {
  *  so three quick presses really move 45 seconds even while
  *  the player is still buffering to the first one. */
 export const SEEK_STEP_SECONDS = 15;
+/** Chapter marker inside a film (Jason, Dec 31, 2026): a named
+ *  moment taken from the film's own captions/description —
+ *  never an invented timestamp. */
+export type FilmChapter = { label: string; seconds: number };
 /** YouTube's own end screen rises in the final stretch (last
  *  5–20s) INSIDE the iframe, and its card carries the family
  *  out to YouTube (Jason's couch photo, Dec 28, 2026: Behold
@@ -91,6 +95,7 @@ export default function WatchPlayer({
   startSeconds,
   onProgress,
   seekControls = false,
+  chapters,
 }: {
   videoId: string;
   title: string;
@@ -119,6 +124,10 @@ export default function WatchPlayer({
    *  its own controls too; these are OURS, in the parent page,
    *  so the remote can always reach them. */
   seekControls?: boolean;
+  /** Tappable chapter markers under the transport (Jason,
+   *  Dec 31, 2026). Only films with honest caption/description
+   *  timestamps carry them. */
+  chapters?: FilmChapter[];
 }) {
   const hostRef = useRef<HTMLDivElement>(null);
   const endedRef = useRef(onEnded);
@@ -453,6 +462,18 @@ export default function WatchPlayer({
               {duration > 0 ? formatClock(duration) : "–:––"}
             </span>
           </div>
+          {chapters && chapters.length > 0 && (
+            <nav aria-label={`Chapters — ${title}`} data-tv-chapters="true" className="pointer-events-auto mt-2 flex flex-wrap items-center justify-center gap-2">
+              {chapters.map((ch) => (
+                <button key={`${ch.seconds}-${ch.label}`} type="button" data-tv-chapter={ch.seconds}
+                  aria-label={`Go to ${ch.label} at ${formatClock(ch.seconds)} — ${title}`}
+                  onClick={() => seekTo(ch.seconds, `${ch.label} · ${formatClock(ch.seconds)}`)}
+                  className="min-h-[48px] cursor-pointer touch-manipulation rounded-full bg-black/65 px-4 text-base font-semibold text-cream-100 ring-1 ring-gold-300/40 transition-colors motion-reduce:transition-none hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
+                  {formatClock(ch.seconds)} {ch.label}
+                </button>
+              ))}
+            </nav>
+          )}
           <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
             <button type="button" data-tv-seek-back="true"
               aria-label={`Rewind ${SEEK_STEP_SECONDS} seconds — ${title}`}

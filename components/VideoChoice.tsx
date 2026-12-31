@@ -11,7 +11,7 @@ import {
 import { createPortal } from "react-dom";
 import { beatWatch } from "@/lib/heartbeat";
 import { setVideoOpen } from "@/lib/video-open";
-import WatchPlayer from "./WatchPlayer";
+import WatchPlayer, { type FilmChapter } from "./WatchPlayer";
 
 /**
  * The video door — how every video in this app opens.
@@ -71,6 +71,9 @@ export function VideoChoiceModal({
   onProgress,
   onEnded,
   onPlay,
+  chapters,
+  readHref,
+  readLabel,
 }: {
   onClose: (returnFocus?: boolean) => void;
   videoId: string;
@@ -102,6 +105,12 @@ export function VideoChoiceModal({
   onEnded?: (videoId: string) => void;
   /** Extra play door (Jesus TV count) — fired beside beatWatch. */
   onPlay?: (videoId: string) => void;
+  /** Chapter markers from the film's own captions (Dec 31, 2026). */
+  chapters?: FilmChapter[];
+  /** Read Along door under the film (Dec 31, 2026): one quiet
+   *  button into the exact chapter in the app. */
+  readHref?: string;
+  readLabel?: string;
 }) {
   const [current, setCurrent] = useState({ videoId, title, youtubeUrl, vertical });
   const [ended, setEnded] = useState(false);
@@ -273,7 +282,7 @@ export function VideoChoiceModal({
               watch here can be counted — its PLAYING fire stands
               behind the tap's beat as a backstop. Full-screen rides
               the player's own controls. */}
-          <WatchPlayer seekControls key={current.videoId} videoId={current.videoId} title={current.title} startSeconds={current.videoId === videoId ? startSeconds : undefined} onProgress={onProgress ? (pos, dur) => onProgress(current.videoId, pos, dur) : undefined} onNearEnd={(remaining) => { if (endCard && current.videoId !== endCard.videoId && !ended) { setEnded(true); setCountdown(Math.max(1, Math.ceil(remaining))); } }} onEnded={() => { onEnded?.(current.videoId); if (endCard && current.videoId !== endCard.videoId) { if (ended && countdown !== null) return; setEndDismissed(false); if (!ended) setCountdown(10); setEnded(true); } }} />
+          <WatchPlayer seekControls chapters={current.videoId === videoId ? chapters : undefined} key={current.videoId} videoId={current.videoId} title={current.title} startSeconds={current.videoId === videoId ? startSeconds : undefined} onProgress={onProgress ? (pos, dur) => onProgress(current.videoId, pos, dur) : undefined} onNearEnd={(remaining) => { if (endCard && current.videoId !== endCard.videoId && !ended) { setEnded(true); setCountdown(Math.max(1, Math.ceil(remaining))); } }} onEnded={() => { onEnded?.(current.videoId); if (endCard && current.videoId !== endCard.videoId) { if (ended && countdown !== null) return; setEndDismissed(false); if (!ended) setCountdown(10); setEnded(true); } }} />
           {ended && !endDismissed && endCard && current.videoId !== endCard.videoId && (
             <div data-tv-end-card="next-in-series" className="absolute inset-0 z-20 flex items-center justify-center bg-black/75 p-4">
               <div className="w-full max-w-md overflow-hidden rounded-xl bg-vineyard-900 shadow-2xl ring-1 ring-gold-300/40">
@@ -310,7 +319,13 @@ export function VideoChoiceModal({
         </p>
         <div className="mt-3 flex items-center justify-between gap-4 px-1 pb-1">
           <p className="min-w-0 truncate text-sm text-sage-300">{current.title}</p>
-          <span className="flex shrink-0 items-center gap-2">
+          <span className="flex shrink-0 flex-wrap items-center gap-2">
+            {readHref && current.videoId === videoId && (
+              <a href={readHref} data-tv-read-along="true" aria-label={`${readLabel ?? "Read along"} — ${current.title}`}
+                className="flex min-h-[48px] items-center rounded-full bg-black/50 px-5 text-base font-semibold text-cream-100 ring-1 ring-gold-300/40 transition-colors motion-reduce:transition-none hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
+                {readLabel ?? "Read along"} →
+              </a>
+            )}
             <a
               href={current.youtubeUrl}
               target="_blank"

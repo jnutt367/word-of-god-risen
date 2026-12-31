@@ -132,6 +132,121 @@ const PRAISE: TvCard[] = [
   { externalHref: "https://www.youtube.com/@TruVINE365", thumb: "/images/cover-enoch-seven-male-2026-12-28.jpg", title: "TruVINE on YouTube", note: "The whole channel, big screen" },
 ];
 
+
+/* Crowned Dec 31, 2026 — Read Along doors, New This Week dates,
+   and chapter markers, keyed by video so every shelf a film
+   stands on carries the same doors. Read doors open the exact
+   chapter in the app (chapter index is zero-based: /0 is
+   chapter 1). Publish dates are the films' real publish dates;
+   the New shelf ages them off after seven days by itself.
+   Chapter markers come only from the films' own caption files
+   and descriptions — never invented timestamps. Films without
+   honest markers simply carry none. */
+const READ_DOORS: Record<string, { readHref: string; readLabel: string }> = {
+  P90z8Am3uYY: { readHref: "/book/enoch-1/0", readLabel: "Read 1 Enoch 1" },
+  WQrqI5WZEPE: { readHref: "/book/enoch-1/0", readLabel: "Read 1 Enoch 1" },
+  LaYx3uxGcbM: { readHref: "/book/enoch-1/1", readLabel: "Read 1 Enoch 2–4" },
+  "7p2AXL_VmMg": { readHref: "/book/enoch-1/1", readLabel: "Read 1 Enoch 2–4" },
+  d6UGR9GvecM: { readHref: "/book/enoch-1/4", readLabel: "Read 1 Enoch 5" },
+  BH1bDHFxbiI: { readHref: "/book/enoch-1/4", readLabel: "Read 1 Enoch 5" },
+  pfoiQEuBM4g: { readHref: "/book/enoch-1/4", readLabel: "Read 1 Enoch 5" },
+  moyHe6xPBrY: { readHref: "/book/enoch-1/0", readLabel: "Read 1 Enoch 1" },
+  TzSyPBMJzHw: { readHref: "/book/genesis/0", readLabel: "Read Genesis 1" },
+  z9pwCVw7Rf0: { readHref: "/book/mark/0", readLabel: "Read Mark 1" },
+  "4HTvhhFH_IU": { readHref: "/book/luke/0", readLabel: "Read Luke 1" },
+  "-YRpfnbjWOU": { readHref: "/book/matthew/1", readLabel: "Read Matthew 2" },
+  rgfks9mX0aw: { readHref: "/book/john/0", readLabel: "Read John 1" },
+  "LM-1LI_6loE": { readHref: "/book/romans/11", readLabel: "Read Romans 12" },
+  WCWv1YzgdLA: { readHref: "/book/isaiah/8", readLabel: "Read Isaiah 9" },
+  TtCQ2MT0W3E: { readHref: "/book/psalms/102", readLabel: "Read Psalm 103" },
+  "0TOe7t4biaQ": { readHref: "/book/revelation/4", readLabel: "Read Revelation 5" },
+  ss25lnDTJ4w: { readHref: "/book/exodus/0", readLabel: "Read Exodus 1" },
+  "4vfVQcsGNcQ": { readHref: "/book/leviticus/0", readLabel: "Read Leviticus 1" },
+  fltORYK_p2w: { readHref: "/book/numbers/0", readLabel: "Read Numbers 1" },
+  YBff3QHEt78: { readHref: "/book/deuteronomy/0", readLabel: "Read Deuteronomy 1" },
+  ZQFSLZv5Wls: { readHref: "/book/joshua/0", readLabel: "Read Joshua 1" },
+  kOYy8iCfIJ4: { readHref: "/book/judges/0", readLabel: "Read Judges 1" },
+  "0h1eoBeR4Jk": { readHref: "/book/ruth/0", readLabel: "Read Ruth 1" },
+  _UubBkTvWxA: { readHref: "/book/matthew/0", readLabel: "Read Matthew 1" },
+  QvfQA7chtJA: { readHref: "/book/mark/0", readLabel: "Read Mark 1" },
+  "--URs_Ua24w": { readHref: "/book/luke/0", readLabel: "Read Luke 1" },
+  qdNbQKl_B8Q: { readHref: "/book/john/0", readLabel: "Read John 1" },
+  "QCF-t91FnQE": { readHref: "/parables", readLabel: "Read the Parables" },
+  "8wQ72lt6so4": { readHref: "/book/acts/0", readLabel: "Read Acts 1" },
+  egkl73aftq4: { readHref: "/book/romans/0", readLabel: "Read Romans 1" },
+  xIfwzTDCMZs: { readHref: "/book/corinthians-1/0", readLabel: "Read 1 Corinthians 1" },
+  "7HpSEJkWI7Q": { readHref: "/book/corinthians-2/0", readLabel: "Read 2 Corinthians 1" },
+  "9_RMky-_Uzk": { readHref: "/book/galatians/0", readLabel: "Read Galatians 1" },
+};
+/* The worship-verse film id carries an underscore in the shelf
+   data above; keep its door under the exact id too. */
+READ_DOORS["x2JBB-ytKiw"] = { readHref: "/book/isaiah/39", readLabel: "Read Isaiah 40" };
+
+const PUBLISHED_AT: Record<string, string> = {
+  // Dec 29, 2026: Genesis clean wide, Enoch 5 whole + remastered parts.
+  TzSyPBMJzHw: "2026-12-29",
+  pfoiQEuBM4g: "2026-12-29",
+  d6UGR9GvecM: "2026-12-29",
+  BH1bDHFxbiI: "2026-12-29",
+  // Dec 30, 2026: the nine-film remaster shelf.
+  P90z8Am3uYY: "2026-12-30",
+  WQrqI5WZEPE: "2026-12-30",
+  LaYx3uxGcbM: "2026-12-30",
+  "7p2AXL_VmMg": "2026-12-30",
+  rgfks9mX0aw: "2026-12-30",
+  "4HTvhhFH_IU": "2026-12-30",
+  "-YRpfnbjWOU": "2026-12-30",
+};
+
+const FILM_CHAPTERS: Record<string, { label: string; seconds: number }[]> = {
+  // Genesis wide — publish caption file, Dec 29, 2026.
+  TzSyPBMJzHw: [
+    { label: "The beginning", seconds: 0 },
+    { label: "The garden", seconds: 14 },
+    { label: "The flood and Noah", seconds: 53 },
+    { label: "Abraham under the stars", seconds: 71 },
+    { label: "Joseph", seconds: 92 },
+    { label: "The harvest", seconds: 113 },
+  ],
+  // Matthew 2 wide — caption-file chapters seated in its
+  // description Dec 31, 2026.
+  "-YRpfnbjWOU": [
+    { label: "Wise men from the east", seconds: 0 },
+    { label: "Herod was troubled", seconds: 23 },
+    { label: "Search for the young child", seconds: 57 },
+    { label: "They fell down and worshiped", seconds: 98 },
+  ],
+  // Enoch 5 wide — V20 widescreen caption file, Dec 29, 2026.
+  pfoiQEuBM4g: [
+    { label: "Observe the trees", seconds: 1 },
+    { label: "The sea and the rivers", seconds: 32 },
+    { label: "But ye have not been steadfast", seconds: 41 },
+    { label: "Ye shall find no peace", seconds: 57 },
+    { label: "Forgiveness of sins", seconds: 99 },
+    { label: "Light and joy and peace", seconds: 120 },
+    { label: "Wisdom bestowed on the elect", seconds: 128 },
+  ],
+};
+
+function decorate(card: TvCard): TvCard {
+  const id = card.videoId;
+  return {
+    ...card,
+    ...(id && READ_DOORS[id] && !card.readHref ? READ_DOORS[id] : {}),
+    ...(id && PUBLISHED_AT[id] ? { publishedAt: PUBLISHED_AT[id] } : {}),
+    ...(id && FILM_CHAPTERS[id] ? { chapters: FILM_CHAPTERS[id] } : {}),
+    ...(card.next ? { next: decorate(card.next) } : {}),
+  };
+}
+const decorateAll = (cards: TvCard[]) => cards.map(decorate);
+
+/* Continue the Journey series orders (Jason, Dec 31, 2026). */
+const JOURNEYS: string[][] = [
+  ["P90z8Am3uYY", "LaYx3uxGcbM", "pfoiQEuBM4g"],
+  ["WQrqI5WZEPE", "7p2AXL_VmMg", "d6UGR9GvecM", "BH1bDHFxbiI"],
+  OVERVIEWS.map((c) => c.videoId).filter((v): v is string => !!v),
+];
+
 const verseDoorClass =
   "flex min-h-14 items-center justify-center rounded-full border border-gold-500/45 bg-black/45 px-6 py-3 text-center text-base font-semibold text-gold-200 backdrop-blur-sm transition-colors motion-reduce:transition-none hover:bg-gold-500/20 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300";
 
@@ -242,8 +357,9 @@ export default function TvHubPage() {
       <VineDressing />
       <TvHubShelves
         verseSection={<VerseOfDayTv />}
-        verseFilms={verseTvFilms(todaysVerse)}
-        hero={[
+        verseFilms={decorateAll(verseTvFilms(todaysVerse))}
+        journeys={JOURNEYS}
+        hero={decorateAll([
           {...FILMS[1],heroThumb:"/images/cover-enoch-seven-male-2026-12-28.jpg",heroPos:"50% 32%"},
           {...FILMS[0],heroThumb:"/images/hero-behold-earth-fixed-2026-12-28.jpg",heroPos:"35% 42%"},
           /* Genesis hero plays the actual film now (Jason, Dec 29,
@@ -251,7 +367,7 @@ export default function TvHubPage() {
              Genesis 1 read door kept right beside Play. */
           {videoId:"TzSyPBMJzHw",thumb:"/images/tv-genesis-canon-clean-hero-2026-12-28b.jpg",thumbAlt:"Genesis overview film art — Adam and Eve in the garden beneath the tree, THE beginning",title:"THE Beginning — Genesis Overview",note:"Widescreen film · Adam, Noah, Abraham, Joseph",readHref:"/book/genesis/0",readLabel:"Read Genesis 1",heroThumb:"/images/tv-genesis-canon-clean-hero-2026-12-28b.jpg",heroPos:"40% 38%"},
           {...ALL_NEW[2],heroThumb:"/images/cover-revelation-city.jpg",heroPos:"50% 45%"},
-        ]}
+        ])}
         shelves={[
           /* Book Overviews right underneath Favorites (Jason,
              Dec 29, 2026): TvHubShelves renders Verse, Continue
@@ -260,13 +376,13 @@ export default function TvHubPage() {
              (and directly under Continue/Verse when a device has
              no favorites yet) — nobody has to go looking for it.
              Genesis overview leads the shelf, 19 titles. */
-          { heading: "Book Overviews — Widescreen Intros", cards: OVERVIEWS },
-          { heading: "1 Enoch — The Series in Order, Chapters 1–5", cards: ENOCH_SERIES },
-          { heading: "All Things New — Revelation 21:5", cards: ALL_NEW },
-          { heading: "Films", cards: FILMS },
-          { heading: "Christmas at the Farm", cards: CHRISTMAS },
-          { heading: "Chapters — Read & Hear", cards: CHAPTERS },
-          { heading: "Praise & Family", cards: PRAISE },
+          { heading: "Book Overviews — Widescreen Intros", cards: decorateAll(OVERVIEWS) },
+          { heading: "1 Enoch — The Series in Order, Chapters 1–5", cards: decorateAll(ENOCH_SERIES) },
+          { heading: "All Things New — Revelation 21:5", cards: decorateAll(ALL_NEW) },
+          { heading: "Films", cards: decorateAll(FILMS) },
+          { heading: "Christmas at the Farm", cards: decorateAll(CHRISTMAS) },
+          { heading: "Chapters — Read & Hear", cards: decorateAll(CHAPTERS) },
+          { heading: "Praise & Family", cards: decorateAll(PRAISE) },
         ]}
       />
       <footer className="relative z-40 mx-4 mt-14 border-t border-cream-100/10 pt-6 text-base leading-relaxed text-sage-300 sm:mx-10">

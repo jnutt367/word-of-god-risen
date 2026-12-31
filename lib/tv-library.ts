@@ -32,6 +32,7 @@ export type TvFavorite = {
 };
 
 const PROGRESS_KEY = "wogr:tv-progress";
+const WATCHED_KEY = "wogr:tv-watched";
 const FAVORITES_KEY = "wogr:tv-favorites";
 export const TV_LIBRARY_EVENT = "wogr-tv-library-changed";
 
@@ -85,8 +86,10 @@ export function saveProgress(entry: TvProgress) {
   // Finished (or effectively finished): leave Continue Watching.
   if (entry.duration && entry.position >= entry.duration - 20) {
     delete all[entry.videoId];
+    recordWatched(entry.videoId, true);
   } else if (entry.position >= 5) {
     all[entry.videoId] = entry;
+    if (entry.position >= 15) recordWatched(entry.videoId, false);
   } else {
     return;
   }
@@ -117,4 +120,26 @@ export function toggleFavorite(fav: Omit<TvFavorite, "savedAt">): boolean {
       : [{ ...fav, savedAt: Date.now() }, ...all]
   );
   return !exists;
+}
+
+/** Watched history for Continue the Journey (Jason, Dec 31, 2026):
+ *  remembered on THIS device only, like progress and favorites.
+ *  No account, no server profile, nothing sent anywhere. */
+export type TvWatched = { videoId: string; finished: boolean; updatedAt: number };
+
+export function loadWatched(): Record<string, TvWatched> {
+  if (typeof window === "undefined") return {};
+  return read<Record<string, TvWatched>>(WATCHED_KEY, {});
+}
+
+export function recordWatched(videoId: string, finished: boolean) {
+  if (typeof window === "undefined" || !videoId) return;
+  const all = loadWatched();
+  const prev = all[videoId];
+  all[videoId] = {
+    videoId,
+    finished: finished || (prev?.finished ?? false),
+    updatedAt: Date.now(),
+  };
+  write(WATCHED_KEY, all);
 }
