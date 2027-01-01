@@ -90,6 +90,13 @@ const TOTALS = "hb:totals";
 const SUBTOTALS = "hb:subtotals";
 const DAYS = "hb:days";
 const OPEN = "hb:opendays";
+/* Per-film Jesus TV plays (Jason, Jan 1, 2027): anonymous
+   aggregate by video id only — lifetime hash + one hash per
+   day. No person, place, cookie, or fingerprint is stored
+   with a film count, and no count is ever rendered on a page;
+   it exists so Jason can be told which films people play. */
+const TV_FILMS = "hb:tvfilms";
+const tvFilmDayKey = (date: string) => `hb:tvfilms:day:${date}`;
 const dayKey = (date: string) => `hb:day:${date}`;
 const geoKey = (date: string) => `hb:day:${date}:geo`;
 
@@ -224,6 +231,10 @@ export interface HbCounters {
    *  and beyond — the day-by-day story is the family's, and it is
    *  kept. */
   days: HbDay[];
+  /** Per-film Jesus TV plays, lifetime, by video id (Jan 1, 2027). */
+  tvFilmPlays: Record<string, number>;
+  /** Per-film Jesus TV plays today (Eastern), by video id. */
+  tvFilmPlaysToday: Record<string, number>;
   updatedAt: string; // ISO timestamp of the last counted beat
 }
 
@@ -285,6 +296,8 @@ function normalizePlaceCounts(rec: Record<string, HbCountryCounts>): void {
 }
 
 function normalizeCounters(c: HbCounters): HbCounters {
+  c.tvFilmPlays ??= {};
+  c.tvFilmPlaysToday ??= {};
   c.subdivisionTotals ??= {};
   normalizePlaceCounts(c.subdivisionTotals);
   c.totals.listensMarked ??= 0;
@@ -523,14 +536,23 @@ async function ensureSeeded(cfg: RedisConfig): Promise<void> {
 
 /** Assemble the full counters document from the store's keys. */
 async function loadCounters(cfg: RedisConfig): Promise<HbCounters> {
-  const [metaFlat, totalsFlat, subFlat, daysFlat, openRaw] =
+  const [metaFlat, totalsFlat, subFlat, daysFlat, openRaw, tvFilmsFlat, tvFilmsTodayFlat] =
     await redisPipeline(cfg, [
       ["HGETALL", META],
       ["HGETALL", TOTALS],
       ["HGETALL", SUBTOTALS],
       ["HGETALL", DAYS],
       ["SMEMBERS", OPEN],
+      ["HGETALL", TV_FILMS],
+      ["HGETALL", tvFilmDayKey(heartbeatToday())],
     ]);
+  const filmCounts = (flat: unknown): Record<string, number> => {
+    const out: Record<string, number> = {};
+    for (const [id, v] of Object.entries(hashToRecord(flat))) {
+      if (/^[A-Za-z0-9_-]{6,20}$/.test(id)) out[id] = toInt(v);
+    }
+    return out;
+  };
   const meta = hashToRecord(metaFlat);
   const totalsRec = hashToRecord(totalsFlat);
   const daysByDate = new Map<string, HbDay>();
@@ -600,6 +622,8 @@ async function loadCounters(cfg: RedisConfig): Promise<HbCounters> {
       amens: toInt(totalsRec.amens),
     },
     subdivisionTotals,
+    tvFilmPlays: filmCounts(tvFilmsFlat),
+    tvFilmPlaysToday: filmCounts(tvFilmsTodayFlat),
     days: [...daysByDate.values()]
       .sort((a, b) => (a.date < b.date ? -1 : 1))
       .slice(-400),
@@ -682,7 +706,8 @@ export async function readCounters(): Promise<LoadedCounters | null> {
 export async function incrementCounters(
   kind: BeatKind,
   country: string | null,
-  subdivision: string | null = null
+  subdivision: string | null = null,
+  videoId: string | null = null
 ): Promise<HbCounters | null> {
   const cfg = redisConfig();
   if (!cfg) return null;
@@ -762,6 +787,10 @@ export async function incrementCounters(
       ]);
       commands.push(["HINCRBY", SUBTOTALS, `${subdivision}:${field}`, 1]);
     }
+  }
+  if (kind === "tv_play" && videoId && /^[A-Za-z0-9_-]{6,20}$/.test(videoId)) {
+    commands.push(["HINCRBY", TV_FILMS, videoId, 1]);
+    commands.push(["HINCRBY", tvFilmDayKey(today), videoId, 1]);
   }
   commands.push(["SADD", OPEN, today]);
   commands.push(["HSET", META, "updatedAt", new Date().toISOString()]);
@@ -908,6 +937,16 @@ export function publicView(c: HbCounters) {
       booksFinished: dayBooks(today),
       biblesFinished: dayBibles(today),
     },
+    /* Per-film plays for Jason's report (Jan 1, 2027): aggregate
+       by video id, lifetime + today, most-played first. Never
+       rendered on any page — no visible count, no scoreboard. */
+    tvFilms: Object.entries(c.tvFilmPlays ?? {})
+      .map(([videoId, plays]) => ({
+        videoId,
+        plays,
+        today: c.tvFilmPlaysToday?.[videoId] ?? 0,
+      }))
+      .sort((a, b) => b.plays - a.plays || b.today - a.today),
     countries: rows(today.countries, countryFinish, countryBibleFinish),
     subdivisions: namedSubdivisions(today.subdivisions ?? {}),
     /** The day-by-day record (Oct 21, 2026) — the same aggregates

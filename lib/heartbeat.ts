@@ -124,8 +124,8 @@ export function beatOpen(): void {
  * initiation itself is the acceptance, the old fire-and-forget
  * corner, kept for browsers that offer nothing better.
  */
-function deliverWatchBeat(type: "watch" | "tv_play" = "watch"): boolean {
-  const body = JSON.stringify({ type });
+function deliverWatchBeat(type: "watch" | "tv_play" = "watch", videoId?: string): boolean {
+  const body = JSON.stringify(videoId ? { type, video: videoId } : { type });
   try {
     if (
       typeof navigator !== "undefined" &&
@@ -515,7 +515,7 @@ export function beatTvOpen(): void {
 export function beatTvPlay(videoId: string): void {
   const key = `tv_play:${videoId}`;
   if (seen(key)) return;
-  if (!deliverWatchBeat("tv_play")) return;
+  if (!deliverWatchBeat("tv_play", videoId)) return;
   markSeen(key);
   try { track("tv_play", { video: videoId }); } catch { /* ignore */ }
 }

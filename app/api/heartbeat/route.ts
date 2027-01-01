@@ -132,6 +132,7 @@ function snapshotFallback() {
         booksFinished: 0,
         biblesFinished: 0,
       },
+      tvFilms: [],
       countries: [],
       subdivisions: [],
     },
@@ -171,9 +172,16 @@ function readerSubdivision(req: Request, country: string | null): string | null 
 
 export async function POST(req: Request) {
   let kind: string | undefined;
+  let videoId: string | null = null;
   try {
-    const body = (await req.json()) as { type?: unknown };
+    const body = (await req.json()) as { type?: unknown; video?: unknown };
     kind = typeof body?.type === "string" ? body.type : undefined;
+    /* Per-film count (Jan 1, 2027): the film's public video id
+       only, on tv_play beats only — no identity rides with it. */
+    if (kind === "tv_play" && typeof body?.video === "string" &&
+        /^[A-Za-z0-9_-]{6,20}$/.test(body.video)) {
+      videoId = body.video;
+    }
   } catch {
     return NextResponse.json({ ok: false }, { status: 400 });
   }
@@ -185,7 +193,8 @@ export async function POST(req: Request) {
     const updated = await incrementCounters(
       kind as BeatKind,
       country,
-      readerSubdivision(req, country)
+      readerSubdivision(req, country),
+      videoId
     );
     if (!updated) {
       console.error(
