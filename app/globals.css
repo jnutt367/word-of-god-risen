@@ -712,3 +712,25 @@ html.tv-mode .tv-shelf-arrow:active,
   transform: translateY(-50%) !important;
   filter: none;
 }
+
+/* Jesus TV mobile calm (Jason, Jan 1, 2027): the back-to-app
+   pill and controls were covering the film on phones. On small
+   screens the pill fades to half strength after a few seconds;
+   touch, hover, or keyboard focus brings it fully back. Couch
+   (tv-mode / wide screens) keeps it big and full. Reduced
+   motion keeps it full — no fading for anyone who asked for
+   calm. */
+@media (max-width: 639px) and (prefers-reduced-motion: no-preference) {
+  .tv-back-app-pill {
+    animation: tv-back-app-fade 1s ease 4s forwards;
+  }
+  .tv-back-app-pill:hover,
+  .tv-back-app-pill:focus-visible,
+  .tv-back-app-pill:active {
+    animation: none;
+    opacity: 1;
+  }
+}
+@keyframes tv-back-app-fade {
+  to { opacity: 0.55; }
+}

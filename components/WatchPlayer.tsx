@@ -170,6 +170,51 @@ export default function WatchPlayer({
   const [rate, setRate] = useState(1);
   const [volume, setVolume] = useState(100);
   const [muted, setMuted] = useState(false);
+  /* Mobile calm (Jason, Jan 1, 2027): controls cover the film
+     on phones. They auto-hide after ~3s of playback on touch /
+     small screens and return on tap; the couch (tv-mode, big
+     screen, remote) keeps them standing. Paused always shows. */
+  const [controlsVisible, setControlsVisible] = useState(true);
+  const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const controlsRef = useRef<HTMLDivElement | null>(null);
+  const autoHideWanted = useCallback(() => {
+    if (typeof window === "undefined") return false;
+    if (document.documentElement.classList.contains("tv-mode")) return false;
+    return window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768;
+  }, []);
+  const [calmUi, setCalmUi] = useState(false);
+  useEffect(() => {
+    const sync = () => setCalmUi(autoHideWanted());
+    sync();
+    window.addEventListener("resize", sync);
+    return () => window.removeEventListener("resize", sync);
+  }, [autoHideWanted]);
+  const playingRef = useRef(playing);
+  useEffect(() => { playingRef.current = playing; }, [playing]);
+  const showControls = useCallback(() => {
+    setControlsVisible(true);
+    if (hideTimer.current) clearTimeout(hideTimer.current);
+    if (playingRef.current && autoHideWanted()) {
+      hideTimer.current = setTimeout(() => setControlsVisible(false), 3000);
+    }
+  }, [autoHideWanted]);
+  useEffect(() => {
+    if (!seekControls) return;
+    if (hideTimer.current) clearTimeout(hideTimer.current);
+    if (playing && autoHideWanted()) {
+      hideTimer.current = setTimeout(() => setControlsVisible(false), 3000);
+    } else {
+      setControlsVisible(true);
+    }
+    return () => { if (hideTimer.current) clearTimeout(hideTimer.current); };
+  }, [playing, seekControls, autoHideWanted, controlsVisible]);
+  /* Hidden controls leave the tab order / accessibility tree
+     (inert), so nobody tabs onto invisible buttons. Keyboard
+     transport still works and re-shows the bar. */
+  useEffect(() => {
+    const el = controlsRef.current as (HTMLDivElement & { inert?: boolean }) | null;
+    if (el) el.inert = !controlsVisible;
+  }, [controlsVisible]);
   useEffect(() => {
     const sync = () => setIsFullscreen(!!document.fullscreenElement);
     document.addEventListener("fullscreenchange", sync);
@@ -290,6 +335,7 @@ export default function WatchPlayer({
   useEffect(() => {
     if (!seekControls) return;
     const onKey = (e: KeyboardEvent) => {
+      showControls();
       const target = e.target as HTMLElement | null;
       const typing = !!target && (target.tagName === "TEXTAREA" || target.isContentEditable ||
         (target.tagName === "INPUT" && (target as HTMLInputElement).type !== "range"));
@@ -320,7 +366,7 @@ export default function WatchPlayer({
     };
     document.addEventListener("keydown", onKey, true);
     return () => document.removeEventListener("keydown", onKey, true);
-  }, [seekControls, seekBy, seekTo, togglePlay, toggleFullscreen, toggleMute, duration]);
+  }, [seekControls, seekBy, seekTo, togglePlay, toggleFullscreen, toggleMute, duration, showControls]);
 
   /* Land the gold ring on Play/Pause when the film opens on a
    * TV, so Left/Right reach Rewind/Fast-forward at once and OK
@@ -480,7 +526,7 @@ export default function WatchPlayer({
     return <div ref={hostRef} className="block h-full min-h-px w-full" />;
   }
   const btn =
-    "pointer-events-auto flex min-h-[52px] cursor-pointer touch-manipulation items-center justify-center gap-2 rounded-full bg-black/65 px-5 text-lg font-bold text-cream-100 ring-1 ring-cream-100/35 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300";
+    "pointer-events-auto flex min-h-[44px] cursor-pointer touch-manipulation items-center justify-center gap-1.5 rounded-full bg-black/65 px-3.5 text-sm font-bold text-cream-100 ring-1 ring-cream-100/35 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300 sm:min-h-[52px] sm:gap-2 sm:px-5 sm:text-lg";
   return (
     <div ref={containerRef} data-tv-player-box="true" className="relative block h-full min-h-px w-full bg-black [&:fullscreen]:h-full [&:fullscreen]:w-full">
       <div ref={hostRef} className="block h-full min-h-px w-full" />
@@ -492,6 +538,40 @@ export default function WatchPlayer({
         <div data-tv-yt-endscreen-shield="true" aria-hidden="true"
           className="absolute inset-0 z-10 cursor-default"
           onClick={(e) => { e.preventDefault(); e.stopPropagation(); }} />
+      )}
+      {seekControls && !controlsVisible && playing && (
+        /* First tap on a playing film brings OUR controls back
+           (the iframe would swallow the tap otherwise); the
+           next tap reaches the film itself. */
+        <button type="button" data-tv-show-controls="true"
+          aria-label={`Show video controls — ${title}`}
+          onPointerDown={showControls} onClick={showControls}
+          className="absolute inset-0 z-10 cursor-pointer touch-manipulation bg-transparent focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-gold-300" />
+      )}
+      {seekControls && (!playing || (calmUi && controlsVisible)) && (
+        /* Center play / skip: only while paused or just tapped
+           (controls showing) — never sitting over a playing
+           film once the bar has faded (Jason, Jan 1, 2027). */
+        <div data-tv-center-controls="true" className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center gap-4 sm:gap-8">
+          <button type="button" data-tv-center-back="true"
+            aria-label={`Rewind ${SEEK_STEP_SECONDS} seconds — ${title}`}
+            onClick={() => { showControls(); seekBy(-SEEK_STEP_SECONDS); }}
+            className="pointer-events-auto flex h-14 w-14 cursor-pointer touch-manipulation items-center justify-center rounded-full bg-black/55 text-xl font-bold text-cream-100 ring-1 ring-cream-100/35 backdrop-blur-sm transition-colors motion-reduce:transition-none hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300 sm:h-20 sm:w-20 sm:text-3xl">
+            <span aria-hidden="true">⏪</span>
+          </button>
+          <button type="button" data-tv-center-play="true"
+            aria-label={`${playing ? "Pause" : "Play"} — ${title}`}
+            onClick={() => { showControls(); togglePlay(); }}
+            className="pointer-events-auto flex h-[72px] w-[72px] cursor-pointer touch-manipulation items-center justify-center rounded-full bg-black/60 text-3xl font-bold text-cream-100 ring-1 ring-gold-300/50 backdrop-blur-sm transition-colors motion-reduce:transition-none hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300 sm:h-24 sm:w-24 sm:text-5xl">
+            <span aria-hidden="true">{playing ? "⏸" : "▶"}</span>
+          </button>
+          <button type="button" data-tv-center-forward="true"
+            aria-label={`Fast forward ${SEEK_STEP_SECONDS} seconds — ${title}`}
+            onClick={() => { showControls(); seekBy(SEEK_STEP_SECONDS); }}
+            className="pointer-events-auto flex h-14 w-14 cursor-pointer touch-manipulation items-center justify-center rounded-full bg-black/55 text-xl font-bold text-cream-100 ring-1 ring-cream-100/35 backdrop-blur-sm transition-colors motion-reduce:transition-none hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300 sm:h-20 sm:w-20 sm:text-3xl">
+            <span aria-hidden="true">⏩</span>
+          </button>
+        </div>
       )}
       {feedback && (
         <div data-tv-seek-feedback="true" aria-live="polite"
@@ -505,10 +585,11 @@ export default function WatchPlayer({
            fall through to YouTube's own bottom controls —
            fullscreen corner included — instead of swallowing
            them and doing nothing. */
-        <div data-tv-seek-controls="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/85 via-black/55 to-transparent px-4 pb-3 pt-10 opacity-90 transition-opacity focus-within:opacity-100 hover:opacity-100 sm:px-6">
-          <div className="flex items-center gap-3">
-            <span data-tv-seek-position="true" className="min-w-[3.2rem] text-right text-base font-bold tabular-nums text-cream-100">
+        <div ref={controlsRef} data-tv-seek-controls="true" data-tv-controls-visible={controlsVisible ? "true" : "false"}
+          onPointerDown={showControls} onFocus={showControls}
+          className={`pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-black/85 via-black/55 to-transparent px-3 pb-2 pt-6 transition-opacity duration-300 motion-reduce:transition-none sm:px-6 sm:pb-3 sm:pt-10 ${controlsVisible ? "opacity-100" : "opacity-0"}`}>
+          <div className="flex items-center gap-2 sm:gap-3">
+            <span data-tv-seek-position="true" className="min-w-[2.6rem] text-right text-sm font-bold sm:min-w-[3.2rem] sm:text-base tabular-nums text-cream-100">
               {formatClock(position)}
             </span>
             <input
@@ -523,7 +604,7 @@ export default function WatchPlayer({
               style={{ background: `linear-gradient(to right, #f0cd7e 0%, #f0cd7e ${duration > 0 ? (position / duration) * 100 : 0}%, rgba(255,244,214,0.45) ${duration > 0 ? (position / duration) * 100 : 0}%, rgba(255,244,214,0.45) ${buffered * 100}%, rgba(255,255,255,0.18) ${buffered * 100}%, rgba(255,255,255,0.18) 100%)` }}
               className="pointer-events-auto h-3 w-full cursor-pointer touch-manipulation appearance-none rounded-full accent-[#f0cd7e] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300"
             />
-            <span data-tv-seek-remaining="true" aria-label={duration > 0 ? `${formatClock(Math.max(0, duration - position))} remaining` : undefined} className="min-w-[4.6rem] text-base font-bold tabular-nums text-cream-100/85">
+            <span data-tv-seek-remaining="true" aria-label={duration > 0 ? `${formatClock(Math.max(0, duration - position))} remaining` : undefined} className="min-w-[3.4rem] text-sm font-bold sm:min-w-[4.6rem] sm:text-base tabular-nums text-cream-100/85">
               {duration > 0 ? `-${formatClock(Math.max(0, duration - position))}` : "–:––"}
             </span>
           </div>
@@ -533,13 +614,13 @@ export default function WatchPlayer({
                 <button key={`${ch.seconds}-${ch.label}`} type="button" data-tv-chapter={ch.seconds}
                   aria-label={`Go to ${ch.label} at ${formatClock(ch.seconds)} — ${title}`}
                   onClick={() => seekTo(ch.seconds, `${ch.label} · ${formatClock(ch.seconds)}`)}
-                  className="min-h-[48px] cursor-pointer touch-manipulation rounded-full bg-black/65 px-4 text-base font-semibold text-cream-100 ring-1 ring-gold-300/40 transition-colors motion-reduce:transition-none hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
+                  className="min-h-[40px] cursor-pointer touch-manipulation rounded-full bg-black/65 px-3 text-sm sm:min-h-[48px] sm:px-4 sm:text-base font-semibold text-cream-100 ring-1 ring-gold-300/40 transition-colors motion-reduce:transition-none hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
                   {formatClock(ch.seconds)} {ch.label}
                 </button>
               ))}
             </nav>
           )}
-          <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-1.5 flex flex-wrap items-center justify-center gap-2 sm:mt-2 sm:gap-3">
             <button type="button" data-tv-seek-back="true"
               aria-label={`Rewind ${SEEK_STEP_SECONDS} seconds — ${title}`}
               onClick={() => seekBy(-SEEK_STEP_SECONDS)} className={btn}>
@@ -559,14 +640,14 @@ export default function WatchPlayer({
               aria-label={`${isFullscreen ? "Exit fullscreen" : "Watch fullscreen widescreen"} — ${title}`}
               aria-pressed={isFullscreen}
               onClick={() => void toggleFullscreen()} className={btn}>
-              <span aria-hidden="true">⛶</span> {isFullscreen ? "Exit fullscreen" : "Fullscreen"}
+              <span aria-hidden="true">⛶</span> <span className="hidden sm:inline">{isFullscreen ? "Exit fullscreen" : "Fullscreen"}</span>
             </button>
             <span data-tv-speed-controls="true" role="group" aria-label={`Playback speed — ${title}`} className="pointer-events-auto flex items-center gap-1 rounded-full bg-black/65 p-1 ring-1 ring-cream-100/35">
               {PLAYBACK_RATES.map((r) => (
                 <button key={r} type="button" data-tv-speed={r} aria-pressed={rate === r}
                   aria-label={`Play at ${r} times speed — ${title}`}
                   onClick={() => chooseRate(r)}
-                  className={`min-h-[44px] min-w-[52px] cursor-pointer touch-manipulation rounded-full px-3 text-base font-bold transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300 ${rate === r ? "bg-gold-300 text-vineyard-950" : "text-cream-100 hover:bg-gold-300 hover:text-vineyard-950"}`}>
+                  className={`min-h-[40px] min-w-[44px] sm:min-h-[44px] sm:min-w-[52px] cursor-pointer touch-manipulation rounded-full px-3 text-base font-bold transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300 ${rate === r ? "bg-gold-300 text-vineyard-950" : "text-cream-100 hover:bg-gold-300 hover:text-vineyard-950"}`}>
                   {r}×
                 </button>
               ))}
@@ -575,13 +656,13 @@ export default function WatchPlayer({
               <button type="button" data-tv-mute="true" aria-pressed={muted}
                 aria-label={`${muted ? "Unmute" : "Mute"} — ${title}`}
                 onClick={toggleMute}
-                className="flex min-h-[44px] min-w-[52px] cursor-pointer touch-manipulation items-center justify-center rounded-full text-lg font-bold text-cream-100 transition-colors motion-reduce:transition-none hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
+                className="flex min-h-[40px] min-w-[44px] cursor-pointer touch-manipulation items-center justify-center rounded-full text-base sm:min-h-[44px] sm:min-w-[52px] sm:text-lg font-bold text-cream-100 transition-colors motion-reduce:transition-none hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
                 <span aria-hidden="true">{muted || volume === 0 ? "🔇" : "🔊"}</span>
               </button>
               <input type="range" data-tv-volume-bar="true" aria-label={`Volume — ${title}`}
                 min={0} max={100} step={5} value={muted ? 0 : volume}
                 onChange={(e) => chooseVolume(Number(e.currentTarget.value))}
-                className="h-3 w-24 cursor-pointer touch-manipulation accent-[#f0cd7e] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300" />
+                className="hidden h-3 w-24 cursor-pointer sm:block touch-manipulation accent-[#f0cd7e] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300" />
             </span>
             <span aria-hidden="true" className="hidden text-sm font-semibold text-cream-100/75 lg:inline">
               Space play · ← → seek 10s · M mute · F fullscreen

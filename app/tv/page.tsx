@@ -369,9 +369,11 @@ export default function TvHubPage() {
           <a
             href="https://truvine.vercel.app/"
             aria-label="Back to the Word of God Risen app — read and hear the whole Bible free"
-            className="flex min-h-14 items-center gap-2 rounded-full border border-gold-500/60 bg-black/55 px-5 py-3 text-base font-semibold text-gold-200 backdrop-blur-sm transition-colors motion-reduce:transition-none hover:bg-gold-500/25 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300 sm:px-7 sm:text-lg"
+            className="tv-back-app-pill flex min-h-11 items-center gap-1.5 rounded-full border border-gold-500/60 bg-black/55 px-4 py-2 text-sm font-semibold text-gold-200 backdrop-blur-sm transition motion-reduce:transition-none hover:bg-gold-500/25 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300 sm:min-h-14 sm:gap-2 sm:px-7 sm:py-3 sm:text-lg"
           >
-            <span aria-hidden="true">←</span> Back to the App
+            <span aria-hidden="true">←</span>
+            <span className="sm:hidden">App</span>
+            <span className="hidden sm:inline">Back to the App</span>
           </a>
         </nav>
       </header>
