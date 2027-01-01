@@ -85,19 +85,34 @@ const FOCUSABLE =
  * could freeze Silk/Google TV). Rects only, and only controls
  * within about a screen of the viewport are candidates. */
 let cacheAt = 0;
-let cacheEls: HTMLElement[] = [];
-function visibleFocusables(): HTMLElement[] {
+let cacheEntries: { el: HTMLElement; rect: RectLike }[] = [];
+/* Fire Stick pass (Jason, Jan 1, 2027): rects are cached WITH
+ * the elements for 800ms. Before, every arrow press re-measured
+ * every candidate (getBoundingClientRect forces layout on
+ * Silk), so holding the D-pad queued layout work faster than
+ * the TV could finish it — the clunk Jason felt. Scroll/resize
+ * invalidate; focusEl's own scroll invalidates too. */
+function visibleFocusableEntries(): { el: HTMLElement; rect: RectLike }[] {
   const now = performance.now();
-  if (now - cacheAt < 300 && cacheEls.length) return cacheEls;
+  if (now - cacheAt < 800 && cacheEntries.length) return cacheEntries;
   const vh = window.innerHeight || 800;
   const els = Array.from(document.querySelectorAll<HTMLElement>(FOCUSABLE));
-  cacheEls = els.filter((el) => {
-    if (el.closest('[hidden], [aria-hidden="true"]')) return false;
+  cacheEntries = [];
+  for (const el of els) {
+    if (el.closest('[hidden], [aria-hidden="true"]')) continue;
     const r = el.getBoundingClientRect();
-    return r.width > 0 && r.height > 0 && r.bottom > -vh && r.top < vh * 2;
-  });
+    if (r.width > 0 && r.height > 0 && r.bottom > -vh && r.top < vh * 2) {
+      cacheEntries.push({
+        el,
+        rect: { left: r.left, top: r.top, right: r.right, bottom: r.bottom, width: r.width, height: r.height },
+      });
+    }
+  }
   cacheAt = now;
-  return cacheEls;
+  return cacheEntries;
+}
+function visibleFocusables(): HTMLElement[] {
+  return visibleFocusableEntries().map((e) => e.el);
 }
 export function selectableFrom(target: EventTarget | null): HTMLElement | null {
   const el = target as HTMLElement | null;
@@ -214,18 +229,19 @@ export default function TvRemoteNav() {
           return;
         }
         const active = document.activeElement as HTMLElement | null;
-        const all = visibleFocusables();
-        if (!active || active === document.body || !all.includes(active)) {
+        const entries = visibleFocusableEntries();
+        const activeEntry = entries.find((e) => e.el === active);
+        if (!active || active === document.body || !activeEntry) {
           focusFirst();
           return;
         }
-        const others = all.filter((el) => el !== active);
+        const others = entries.filter((e) => e.el !== active);
         const idx = pickNextIndex(
-          active.getBoundingClientRect(),
-          others.map((el) => el.getBoundingClientRect()),
+          activeEntry.rect,
+          others.map((e) => e.rect),
           dir
         );
-        if (idx >= 0) focusEl(others[idx]);
+        if (idx >= 0) focusEl(others[idx].el);
         else if (dir === "down" || dir === "up") {
           /* Nothing that way is focusable (long reading text):
              scroll the page so the Word itself moves. */
@@ -307,18 +323,34 @@ export default function TvRemoteNav() {
      * ring + hand cursor), so it feels selectable and OK
      * presses exactly what the pointer is on. */
     let hovered: HTMLElement | null = null;
+    let hoverTimer: number | undefined;
     const onPointerOver = (e: PointerEvent) => {
       if (!tvRef.current) return;
       const el = selectableFrom(e.target);
       if (!el || el === hovered) return;
       hovered = el;
-      if (document.activeElement !== el) el.focus({ preventScroll: true });
+      /* Rest-to-focus (Fire Stick pass): the TV pointer sweeps
+       * across many controls; focusing each one churned focus
+       * events and previews. Focus lands when the pointer
+       * rests 90ms; a click still activates natively. */
+      window.clearTimeout(hoverTimer);
+      hoverTimer = window.setTimeout(() => {
+        if (hovered === el && document.activeElement !== el) {
+          el.focus({ preventScroll: true });
+        }
+      }, 90);
     };
+    const invalidate = () => { cacheAt = 0; };
     document.addEventListener("keydown", onKey, true);
     document.addEventListener("pointerover", onPointerOver, true);
+    window.addEventListener("scroll", invalidate, { passive: true, capture: true });
+    window.addEventListener("resize", invalidate);
     return () => {
       document.removeEventListener("keydown", onKey, true);
       document.removeEventListener("pointerover", onPointerOver, true);
+      window.removeEventListener("scroll", invalidate, { capture: true });
+      window.removeEventListener("resize", invalidate);
+      window.clearTimeout(hoverTimer);
       window.clearInterval(pathWatch);
       window.clearTimeout(hintTimer.current);
     };

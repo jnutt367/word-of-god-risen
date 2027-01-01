@@ -168,6 +168,11 @@ function TvCardItem({ card, removable }: { card: TvCard; removable?: boolean }) 
   const previewTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const startPreview = () => {
     if (!card.videoId || choice.open) return;
+    /* Fire Stick pass (Jason, Jan 1, 2027): no preview iframe
+     * in TV mode — each resting focus spun up a whole YouTube
+     * embed on a weak TV browser, which is exactly the
+     * clunkiness Jason felt. The gold ring is the feedback. */
+    if (document.documentElement.classList.contains("tv-mode")) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     if (previewTimer.current) clearTimeout(previewTimer.current);
     previewTimer.current = setTimeout(() => setPreview(true), 900);
@@ -211,6 +216,7 @@ function TvCardItem({ card, removable }: { card: TvCard; removable?: boolean }) 
             src={thumb}
             alt={card.thumbAlt ?? `${card.title} — film thumbnail`}
             loading="lazy"
+            decoding="async"
             onError={(e) => {
               const img = e.currentTarget;
               if (card.videoId && !img.src.endsWith("hqdefault.jpg")) {
@@ -385,7 +391,26 @@ export function TvWatchCards({ cards }: { cards: TvCard[] }) {
   );
 }
 
+/* Is this a TV browser (Fire Stick / Google TV)? TvRemoteNav
+ * sets html.tv-mode; watch it so the hero can stay light. */
+function useTvMode(): boolean {
+  const [tv, setTv] = useState(false);
+  useEffect(() => {
+    const check = () =>
+      setTv(document.documentElement.classList.contains("tv-mode"));
+    check();
+    const mo = new MutationObserver(check);
+    mo.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+    return () => mo.disconnect();
+  }, []);
+  return tv;
+}
+
 function TvHero({ cards }: { cards: TvCard[] }) {
+  const tvMode = useTvMode();
   const lib = useContext(TvLibraryContext);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -418,10 +443,14 @@ function TvHero({ cards }: { cards: TvCard[] }) {
     // Couch calm (Jason, Dec 31, 2026): nothing moves while a
     // family is deciding — reduced-motion viewers keep one
     // still hero, and a hidden tab never rotates unseen.
+    // Fire Stick pass (Jan 1, 2027): TV mode keeps one still
+    // hero too — rotation crossfades full-screen art on a weak
+    // GPU and moves the Play target under the remote.
+    if (tvMode) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = setInterval(() => { if (!document.hidden) setIndex((i) => (i + 1) % cards.length); }, 7000);
     return () => clearInterval(t);
-  }, [paused, playing, cards.length]);
+  }, [paused, playing, cards.length, tvMode]);
   const stopPlaying = useCallback(() => {
     setEnded(false);
     setEndDismissed(false);
@@ -506,10 +535,17 @@ function TvHero({ cards }: { cards: TvCard[] }) {
   const card = cards[index];
   return (
     <section data-tv-hero="true" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)} className={`relative h-[68svh] min-h-[520px] w-full overflow-hidden bg-vineyard-950 lg:absolute lg:inset-x-0 lg:top-0 lg:h-[100svh] lg:min-h-[560px] ${playing ? "z-[60]" : "z-0"}`}>
-      {cards.map((c, i) => (
+      {cards.map((c, i) => {
+        /* Only the showing hero (and, off TV, the next one for
+         * the crossfade) is in the DOM — a Fire Stick should not
+         * download and composite every hero's full-screen art. */
+        const next = (index + 1) % cards.length;
+        if (i !== index && (tvMode || i !== next)) return null;
+        return (
         // eslint-disable-next-line @next/next/no-img-element
-        <img key={c.title} src={c.heroThumb ?? c.thumb ?? `https://i.ytimg.com/vi/${c.videoId}/maxresdefault.jpg`} alt={i === index ? (c.thumbAlt ?? `${c.title} — featured film`) : ""} aria-hidden={i !== index} data-hero-art="clean-no-lettering" style={{ objectPosition: c.heroPos ?? "50% 50%" }} className={`absolute inset-0 h-full w-full object-cover brightness-[.9] saturate-[.95] transition-opacity duration-[1600ms] ease-in-out motion-reduce:transition-none ${i === index ? "opacity-100" : "opacity-0"}`} />
-      ))}
+        <img key={c.title} src={c.heroThumb ?? c.thumb ?? `https://i.ytimg.com/vi/${c.videoId}/maxresdefault.jpg`} alt={i === index ? (c.thumbAlt ?? `${c.title} — featured film`) : ""} aria-hidden={i !== index} data-hero-art="clean-no-lettering" loading={i === index ? "eager" : "lazy"} decoding="async" style={{ objectPosition: c.heroPos ?? "50% 50%" }} className={`absolute inset-0 h-full w-full object-cover brightness-[.9] saturate-[.95] transition-opacity duration-[1600ms] ease-in-out motion-reduce:transition-none ${i === index ? "opacity-100" : "opacity-0"}`} />
+        );
+      })}
       <div className="absolute inset-x-0 bottom-0 h-[38svh] bg-gradient-to-t from-[#04101f] via-[#04101f]/45 to-transparent" />
       <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/45 to-transparent" />
       {!playing && (
@@ -596,11 +632,19 @@ function TvShelfRow({ heading, cards, removable }: { heading: string; cards: TvC
   const rowRef = useRef<HTMLDivElement>(null);
   const [canLeft, setCanLeft] = useState(false);
   const [canRight, setCanRight] = useState(true);
+  const updateRaf = useRef(0);
   const update = () => {
-    const el = rowRef.current;
-    if (!el) return;
-    setCanLeft(el.scrollLeft > 8);
-    setCanRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 8);
+    /* rAF-throttled (Fire Stick pass): onScroll fires per
+     * frame; two setStates per event re-rendered the whole row
+     * while it was trying to scroll. */
+    if (updateRaf.current) return;
+    updateRaf.current = requestAnimationFrame(() => {
+      updateRaf.current = 0;
+      const el = rowRef.current;
+      if (!el) return;
+      setCanLeft(el.scrollLeft > 8);
+      setCanRight(el.scrollLeft + el.clientWidth < el.scrollWidth - 8);
+    });
   };
   useEffect(() => {
     update();
@@ -609,7 +653,9 @@ function TvShelfRow({ heading, cards, removable }: { heading: string; cards: TvC
   }, []);
   const page = (dir: 1 | -1) => {
     const el = rowRef.current;
-    if (el) el.scrollBy({ left: dir * el.clientWidth * 0.85, behavior: "smooth" });
+    /* Instant on TV: smooth shelf glides stutter on Silk. */
+    const tv = document.documentElement.classList.contains("tv-mode");
+    if (el) el.scrollBy({ left: dir * el.clientWidth * 0.85, behavior: tv ? "auto" : "smooth" });
   };
   // Arrows sit ABOVE the cards (z-50) and never scale/shift on
   // hover: the card underneath grows on hover, so any arrow
@@ -652,7 +698,7 @@ function TvShelfRow({ heading, cards, removable }: { heading: string; cards: TvC
             <div
               key={c.title}
               className="w-56 shrink-0 snap-start sm:w-72 lg:w-80"
-              onFocus={(e) => { if ((e.target as HTMLElement).closest(".tv-card-overlay-btn")) return; e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" }); }}
+              onFocus={(e) => { if ((e.target as HTMLElement).closest(".tv-card-overlay-btn")) return; const tv = document.documentElement.classList.contains("tv-mode"); e.currentTarget.scrollIntoView({ behavior: tv ? "auto" : "smooth", block: "nearest", inline: "nearest" }); }}
             >
               <TvCardItem card={c} removable={removable} />
             </div>
@@ -691,6 +737,14 @@ export default function TvHubShelves({
 }) {
   const fingerRef = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState("");
+  const [queryInput, setQueryInput] = useState("");
+  /* Debounced search (Fire Stick pass): each keystroke used to
+   * re-render every shelf; the input stays instant, the filter
+   * settles 200ms after typing stops. */
+  useEffect(() => {
+    const t = setTimeout(() => setQuery(queryInput), 200);
+    return () => clearTimeout(t);
+  }, [queryInput]);
   const [details, setDetails] = useState<TvCard | null>(null);
   const [detailsPlay, setDetailsPlay] = useState<{ card: TvCard; start?: number } | null>(null);
   useEffect(() => { if (detailsPlay?.card.videoId) { window.dispatchEvent(new CustomEvent("wogr:tv-playing", { detail: true })); return () => { window.dispatchEvent(new CustomEvent("wogr:tv-playing", { detail: false })); }; } }, [detailsPlay]);
@@ -721,6 +775,10 @@ export default function TvHubShelves({
     // plain native arrow everywhere else (Jason, Dec 27).
     const CLICKABLE = 'a[href], button:not([disabled]), [role="button"], input, select, textarea, label[for], summary, [data-tv-clickable]';
     const move = (e: MouseEvent) => {
+      /* Fire Stick pass: the TV pointer fires mousemove
+       * constantly; closest()+transform per event is pure cost
+       * there, and the gold ring already shows selection. */
+      if (document.documentElement.classList.contains("tv-mode")) return;
       const el = fingerRef.current;
       if (!el) return;
       const over = !!(e.target as Element | null)?.closest?.(CLICKABLE);
@@ -829,8 +887,8 @@ export default function TvHubShelves({
             <input
               id="tv-search"
               type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              value={queryInput}
+              onChange={(e) => setQueryInput(e.target.value)}
               placeholder="Book, chapter, or film — try Enoch, Luke, praise…"
               aria-label="Search Jesus TV by book, chapter, or film"
               className="min-h-[56px] w-full min-w-0 rounded-full bg-black/65 px-5 text-base text-cream-100 ring-1 ring-cream-100/35 placeholder:text-cream-100/55 focus:outline-none focus:ring-4 focus:ring-gold-300 sm:min-h-[60px] sm:px-6 sm:text-xl"
@@ -840,8 +898,8 @@ export default function TvHubShelves({
               className="min-h-[56px] shrink-0 cursor-pointer rounded-full bg-black/65 px-5 text-base font-semibold text-cream-100 ring-1 ring-cream-100/35 transition-colors motion-reduce:transition-none hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300 sm:min-h-[60px]">
               ⌨ Shortcuts
             </button>
-            {query && (
-              <button type="button" onClick={() => setQuery("")} className="min-h-[60px] shrink-0 cursor-pointer rounded-full bg-cream-100 px-6 text-lg font-bold text-vineyard-950 transition-colors hover:bg-gold-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
+            {queryInput && (
+              <button type="button" onClick={() => { setQueryInput(""); setQuery(""); }} className="min-h-[60px] shrink-0 cursor-pointer rounded-full bg-cream-100 px-6 text-lg font-bold text-vineyard-950 transition-colors hover:bg-gold-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
                 Clear
               </button>
             )}

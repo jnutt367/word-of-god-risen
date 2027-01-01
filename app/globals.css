@@ -678,12 +678,35 @@ html.tv-mode .video-choice-dialog {
   border: 0;
 }
 /* Lighten the load so weak TV browsers don't freeze: no
- * looping animation, blur, or heavy shadow work in TV mode. */
+ * looping animation, blur, or heavy shadow work in TV mode.
+ * Fire Stick responsiveness pass (Jason, Jan 1, 2027): also no
+ * transitions at all (every hover/focus repaint was animating
+ * on a weak GPU), no brightness filter on hover/focus (filter
+ * forces a full repaint of the card under the ring — the gold
+ * outline alone reads clearly across the room), instant
+ * scrolling everywhere, and bigger overlay targets for the
+ * remote pointer. */
 html.tv-mode *,
 html.tv-mode *::before,
 html.tv-mode *::after {
   animation: none !important;
   backdrop-filter: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+html.tv-mode :focus:not(.video-choice-dialog),
+html.tv-mode a[href]:hover,
+html.tv-mode button:not([disabled]):hover,
+html.tv-mode [role="button"]:hover,
+html.tv-mode summary:hover,
+html.tv-mode a[href]:active,
+html.tv-mode button:not([disabled]):active,
+html.tv-mode [role="button"]:active {
+  filter: none;
+}
+html.tv-mode .tv-card-overlay-btn {
+  min-height: 3.5rem;
+  min-width: 3.5rem;
 }
 
 /* Finger pointer (Jason Dec 27, refined): small elegant hand
