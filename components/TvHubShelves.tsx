@@ -274,7 +274,7 @@ function TvCardItem({ card, removable }: { card: TvCard; removable?: boolean }) 
     </>
   );
   const cls =
-    "relative flex h-full min-h-32 w-full cursor-pointer touch-manipulation flex-col overflow-hidden rounded-xl bg-vineyard-900/90 text-left shadow-lg shadow-black/40 transition-shadow duration-200 ease-out motion-reduce:transition-none hover:z-10 hover:shadow-2xl hover:shadow-black/60 hover:ring-2 hover:ring-gold-300/70 focus-visible:z-10 focus-visible:ring-offset-2 focus-visible:ring-offset-black focus-visible:shadow-2xl focus-visible:shadow-black/60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300";
+    "relative flex h-full min-h-32 w-full cursor-pointer touch-manipulation flex-col overflow-hidden rounded-xl bg-vineyard-900/90 text-left shadow-lg shadow-black/40 transition-shadow duration-200 ease-out motion-reduce:transition-none group-hover:z-10 group-hover:shadow-2xl group-hover:shadow-black/60 group-hover:ring-2 group-hover:ring-gold-300/70 focus-visible:z-10 focus-visible:ring-offset-2 focus-visible:ring-offset-black focus-visible:shadow-2xl focus-visible:shadow-black/60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300";
 
   const overlay = (
     <>
@@ -287,27 +287,27 @@ function TvCardItem({ card, removable }: { card: TvCard; removable?: boolean }) 
         <a href={card.readHref} data-tv-read-along="true"
           aria-label={`${card.readLabel ?? "Read along"} — ${card.title}`}
           onClick={(e) => e.stopPropagation()}
-          className="absolute bottom-3 left-3 z-20 flex min-h-[44px] cursor-pointer items-center rounded-full bg-black/65 px-4 text-base font-semibold text-cream-100 ring-1 ring-gold-300/40 transition-colors motion-reduce:transition-none hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
+          onMouseEnter={stopPreview} onFocus={(e)=>{e.stopPropagation();stopPreview();}} className="tv-card-overlay-btn absolute bottom-3 left-3 z-20 flex min-h-[44px] cursor-pointer items-center rounded-full bg-black/65 px-4 text-base font-semibold text-cream-100 ring-1 ring-gold-300/40 transition-colors motion-reduce:transition-none hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
           {card.readLabel ?? "Read along"} →
         </a>
       )}
       <button type="button" data-tv-favorite={fav ? "saved" : "save"} aria-pressed={fav}
         aria-label={fav ? `Remove from favorites — ${card.title}` : `Save to favorites — ${card.title}`}
         onClick={(e) => { e.preventDefault(); e.stopPropagation(); lib.toggleFav(card); }}
-        className="absolute right-3 top-3 z-20 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-black/65 text-xl text-gold-300 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
+        onMouseEnter={stopPreview} onFocus={(e)=>{e.stopPropagation();stopPreview();}} className="tv-card-overlay-btn absolute right-3 top-3 z-20 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-black/65 text-xl text-gold-300 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
         <span aria-hidden="true">{fav ? "♥" : "♡"}</span>
       </button>
       <button type="button" data-tv-details="true"
         aria-label={`Details — ${card.title}`}
         onClick={(e) => { e.preventDefault(); e.stopPropagation(); lib.openDetails(card); }}
-        className="absolute bottom-3 right-3 z-20 min-h-[40px] cursor-pointer rounded-full bg-black/65 px-4 text-sm font-bold text-cream-100 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
+        onMouseEnter={stopPreview} onFocus={(e)=>{e.stopPropagation();stopPreview();}} className="tv-card-overlay-btn absolute bottom-3 right-3 z-20 min-h-[40px] cursor-pointer rounded-full bg-black/65 px-4 text-sm font-bold text-cream-100 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
         Details
       </button>
       {removable && card.videoId && (
         <button type="button" data-tv-continue-remove="true"
           aria-label={`Remove from continue watching — ${card.title}`}
           onClick={(e) => { e.preventDefault(); e.stopPropagation(); lib.removeProgress(card.videoId!); }}
-          className="absolute left-3 top-3 z-20 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-black/65 text-lg font-bold text-cream-100 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
+          onMouseEnter={stopPreview} onFocus={(e)=>{e.stopPropagation();stopPreview();}} className="tv-card-overlay-btn absolute left-3 top-3 z-20 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-black/65 text-lg font-bold text-cream-100 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
           <span aria-hidden="true">✕</span>
         </button>
       )}
@@ -315,7 +315,7 @@ function TvCardItem({ card, removable }: { card: TvCard; removable?: boolean }) 
   );
   if (card.videoId) {
     return (
-      <span className="relative block h-full" onMouseEnter={startPreview} onMouseLeave={stopPreview} onFocus={startPreview} onBlur={stopPreview}>
+      <span className="group relative block h-full" onMouseEnter={startPreview} onMouseLeave={stopPreview} onFocus={(e)=>{ if((e.target as HTMLElement).closest(".tv-card-overlay-btn")) { stopPreview(); return; } startPreview(); }} onBlur={stopPreview}>
         <button
           type="button"
           onClick={choice.openChoice}
@@ -348,7 +348,7 @@ function TvCardItem({ card, removable }: { card: TvCard; removable?: boolean }) 
   }
   if (card.externalHref) {
     return (
-      <span className="relative block h-full">
+      <span className="group relative block h-full">
         <a href={card.externalHref} target="_blank" rel="noopener noreferrer" className={cls}>
           {inner}
         </a>
@@ -357,7 +357,7 @@ function TvCardItem({ card, removable }: { card: TvCard; removable?: boolean }) 
     );
   }
   return (
-    <span className="relative block h-full">
+    <span className="group relative block h-full">
       <Link href={card.href ?? "/"} className={cls}>
         {inner}
       </Link>
@@ -647,7 +647,7 @@ function TvShelfRow({ heading, cards, removable }: { heading: string; cards: TvC
             <div
               key={c.title}
               className="w-56 shrink-0 snap-start sm:w-72 lg:w-80"
-              onFocus={(e) => e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" })}
+              onFocus={(e) => { if ((e.target as HTMLElement).closest(".tv-card-overlay-btn")) return; e.currentTarget.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" }); }}
             >
               <TvCardItem card={c} removable={removable} />
             </div>

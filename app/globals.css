@@ -713,6 +713,22 @@ html.tv-mode .tv-shelf-arrow:active,
   filter: none;
 }
 
+/* Card overlay buttons — heart, Details, Read-along, remove
+   (Jason, Jan 1, 2027): same dance as shelf arrows. TV hover
+   rule position:relative outranked .absolute, flipping heart
+   into flow. Overlays stay absolute and steady always. */
+html.tv-mode .tv-card-overlay-btn:hover,
+html.tv-mode .tv-card-overlay-btn:focus,
+html.tv-mode .tv-card-overlay-btn:active,
+.tv-card-overlay-btn:hover,
+.tv-card-overlay-btn:focus,
+.tv-card-overlay-btn:active {
+  position: absolute !important;
+  z-index: 20 !important;
+  transform: none !important;
+  filter: none;
+}
+
 /* Jesus TV mobile calm (Jason, Jan 1, 2027): the back-to-app
    pill and controls were covering the film on phones. On small
    screens the pill fades to half strength after a few seconds;
