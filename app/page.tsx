@@ -26,6 +26,7 @@ import AllThingsNewSection, { AllThingsNewBanner } from "@/components/AllThingsN
 import VineDressing from "@/components/VineDressing";
 import BibleMonthCarousel from "@/components/BibleMonthCarousel";
 import PraiseWorshipCarousel from "@/components/PraiseWorshipCarousel";
+import NewYearWeekend from "@/components/NewYearWeekend";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -49,6 +50,9 @@ export default function Home() {
           returns by restoring its render here. See
           components/ChristmasBanner.tsx. */}
       <AllThingsNewBanner />
+      {/* New Year weekend card (Jason, Jan 1, 2027): Psalm 118:24
+          through Sunday Jan 3, then ages off by itself. */}
+      <NewYearWeekend place="app" />
 
       {/* Hero */}
       {/* The hero's full stage (Jason, Nov 2, 2026): on desktop

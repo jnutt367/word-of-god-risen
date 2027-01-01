@@ -7,15 +7,16 @@ import { verseTvFilms } from "@/lib/verse-tv";
 import VineDressing from "@/components/VineDressing";
 import TvAnonymousCount from "@/components/TvAnonymousCount";
 import VerseAmenButton from "@/components/VerseAmenButton";
+import NewYearWeekend from "@/components/NewYearWeekend";
 
 /* Today's verse is chosen by the calendar (Eastern, the
    family's today), so the hub renders per request. */
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "TruVINE TV Hub",
+  title: "Jesus TV",
   description:
-    "TruVINE and Word of God Risen on the big screen — films, chapters to read and hear, and praise, made for the Fire Stick and Google TV remote.",
+    "Jesus TV — Bible films, chapters to read and hear, and praise, free on your TV, phone, or computer. No ads, no account, no pressure.",
   alternates: { canonical: "/tv" },
 };
 
@@ -111,24 +112,24 @@ const CHAPTERS: TvCard[] = [
    (Genesis itself is scrapped/private, remake in canon). */
 const OVERVIEWS: TvCard[] = [
   { videoId: "TzSyPBMJzHw", thumb: "/images/tv-genesis-canon-clean-hero-2026-12-28b.jpg", thumbAlt: "Genesis overview film art — Adam and Eve in the garden beneath the tree, THE beginning", title: "Genesis — THE Beginning", note: "Widescreen overview · Adam, Noah, Abraham, Joseph" },
-  { videoId: "ss25lnDTJ4w", thumb: "/images/tv-exodus.jpg", title: "Exodus — Overview", note: "Widescreen intro · audit for rebuild" },
-  { videoId: "4vfVQcsGNcQ", thumb: "/images/tv-leviticus.jpg", title: "Leviticus — Overview", note: "Widescreen intro · audit for rebuild" },
-  { videoId: "fltORYK_p2w", thumb: "/images/tv-numbers.jpg", title: "Numbers — Overview", note: "Widescreen intro · audit for rebuild" },
-  { videoId: "YBff3QHEt78", thumb: "/images/tv-deuteronomy.jpg", title: "Deuteronomy — Overview", note: "Widescreen intro · audit for rebuild" },
-  { videoId: "ZQFSLZv5Wls", thumb: "/images/tv-joshua.jpg", title: "Joshua — Overview", note: "Widescreen intro · audit for rebuild" },
-  { videoId: "kOYy8iCfIJ4", thumb: "/images/tv-judges.jpg", title: "Judges — Overview", note: "Widescreen intro · audit for rebuild" },
-  { videoId: "0h1eoBeR4Jk", thumb: "/images/tv-ruth.jpg", title: "Ruth — Overview", note: "Widescreen intro · audit for rebuild" },
-  { videoId: "_UubBkTvWxA", thumb: "/images/hero-matthew-wise-men.jpg", title: "Matthew — Overview", note: "Widescreen intro · audit for rebuild" },
-  { videoId: "QvfQA7chtJA", thumb: "/images/cover-mark-storm-v2.jpg", title: "Mark — Overview", note: "Widescreen intro · audit for rebuild" },
-  { videoId: "--URs_Ua24w", thumb: "/images/hero-luke-manger.jpg", title: "Luke — Overview", note: "Widescreen intro · audit for rebuild" },
-  { videoId: "qdNbQKl_B8Q", thumb: "/images/hero-john-word.jpg", title: "John — Overview", note: "Widescreen intro · audit for rebuild" },
-  { videoId: "QCF-t91FnQE", thumb: "/images/cover-parables.jpg", title: "Parables — Why Jesus Spoke in Parables", note: "Widescreen intro · audit for rebuild" },
-  { videoId: "moyHe6xPBrY", thumb: "/images/cover-enoch-seven-male-2026-12-28.jpg", title: "1 Enoch — Reading Introduction", note: "Widescreen intro · audit for rebuild" },
-  { videoId: "8wQ72lt6so4", thumb: "/images/tv-acts.jpg", title: "Acts — Overview", note: "Widescreen intro · audit for rebuild" },
-  { videoId: "egkl73aftq4", thumb: "/images/hero-romans-surrender.jpg", title: "Romans — Overview", note: "Widescreen intro · audit for rebuild" },
-  { videoId: "xIfwzTDCMZs", thumb: "/images/tv-corinthians-1.jpg", title: "1 Corinthians — Overview", note: "Widescreen intro · audit for rebuild" },
-  { videoId: "7HpSEJkWI7Q", thumb: "/images/tv-corinthians-2.jpg", title: "2 Corinthians — Overview", note: "Widescreen intro · audit for rebuild" },
-  { videoId: "9_RMky-_Uzk", thumb: "/images/tv-galatians.jpg", title: "Galatians — Overview", note: "Widescreen intro · audit for rebuild" },
+  { videoId: "ss25lnDTJ4w", thumb: "/images/tv-exodus.jpg", title: "Exodus — Overview", note: "Widescreen overview" },
+  { videoId: "4vfVQcsGNcQ", thumb: "/images/tv-leviticus.jpg", title: "Leviticus — Overview", note: "Widescreen overview" },
+  { videoId: "fltORYK_p2w", thumb: "/images/tv-numbers.jpg", title: "Numbers — Overview", note: "Widescreen overview" },
+  { videoId: "YBff3QHEt78", thumb: "/images/tv-deuteronomy.jpg", title: "Deuteronomy — Overview", note: "Widescreen overview" },
+  { videoId: "ZQFSLZv5Wls", thumb: "/images/tv-joshua.jpg", title: "Joshua — Overview", note: "Widescreen overview" },
+  { videoId: "kOYy8iCfIJ4", thumb: "/images/tv-judges.jpg", title: "Judges — Overview", note: "Widescreen overview" },
+  { videoId: "0h1eoBeR4Jk", thumb: "/images/tv-ruth.jpg", title: "Ruth — Overview", note: "Widescreen overview" },
+  { videoId: "_UubBkTvWxA", thumb: "/images/hero-matthew-wise-men.jpg", title: "Matthew — Overview", note: "Widescreen overview" },
+  { videoId: "QvfQA7chtJA", thumb: "/images/cover-mark-storm-v2.jpg", title: "Mark — Overview", note: "Widescreen overview" },
+  { videoId: "--URs_Ua24w", thumb: "/images/hero-luke-manger.jpg", title: "Luke — Overview", note: "Widescreen overview" },
+  { videoId: "qdNbQKl_B8Q", thumb: "/images/hero-john-word.jpg", title: "John — Overview", note: "Widescreen overview" },
+  { videoId: "QCF-t91FnQE", thumb: "/images/cover-parables.jpg", title: "Parables — Why Jesus Spoke in Parables", note: "Widescreen overview" },
+  { videoId: "moyHe6xPBrY", thumb: "/images/cover-enoch-seven-male-2026-12-28.jpg", title: "1 Enoch — Reading Introduction", note: "Widescreen overview" },
+  { videoId: "8wQ72lt6so4", thumb: "/images/tv-acts.jpg", title: "Acts — Overview", note: "Widescreen overview" },
+  { videoId: "egkl73aftq4", thumb: "/images/hero-romans-surrender.jpg", title: "Romans — Overview", note: "Widescreen overview" },
+  { videoId: "xIfwzTDCMZs", thumb: "/images/tv-corinthians-1.jpg", title: "1 Corinthians — Overview", note: "Widescreen overview" },
+  { videoId: "7HpSEJkWI7Q", thumb: "/images/tv-corinthians-2.jpg", title: "2 Corinthians — Overview", note: "Widescreen overview" },
+  { videoId: "9_RMky-_Uzk", thumb: "/images/tv-galatians.jpg", title: "Galatians — Overview", note: "Widescreen overview" },
 ];
 
 const PRAISE: TvCard[] = [
@@ -332,6 +333,28 @@ function VerseOfDayTv() {
   );
 }
 
+/* Welcome for new visitors (Jason, Jan 1, 2027): the top of
+   Jesus TV says plainly what this room is — free, no ads, no
+   account, no pressure — under the New Year word his Facebook
+   family is already watching: Psalm 118:24. */
+function WelcomeTv() {
+  return (
+    <section aria-label="Welcome to Jesus TV" data-tv-welcome="jesus-tv"
+      className="pointer-events-auto relative mb-10 overflow-hidden rounded-3xl border border-gold-500/35 bg-gradient-to-br from-[#2a1e05]/90 via-black/70 to-[#04101f]/90 px-6 py-8 text-center shadow-[0_10px_36px_rgba(0,0,0,0.35)] sm:px-10 sm:py-10">
+      <h1 className="font-display text-3xl tracking-tight text-cream-100 sm:text-4xl">Welcome to Jesus TV</h1>
+      <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-cream-100/90 sm:text-lg">
+        Bible films, chapters read aloud, and praise — free for everybody.
+        No ads, no account, no pressure. Pick a film below, or start here:
+      </p>
+      <nav aria-label="Start here" className="mx-auto mt-6 flex max-w-2xl flex-wrap justify-center gap-3">
+        <Link href="/book/genesis/0" className={verseDoorClass}>Start at Genesis 1</Link>
+        <Link href="/verse-of-the-day" className={verseDoorClass}>Verse of the Day</Link>
+        <a href="https://word-of-god-risen.vercel.app/" className={verseDoorClass}>Open the free Bible app</a>
+      </nav>
+    </section>
+  );
+}
+
 export default function TvHubPage() {
   const verseDate = parseDateKey(todayKeyEastern()) ?? new Date();
   const { verse: todaysVerse } = dailyVerse(verseDate);
@@ -359,7 +382,7 @@ export default function TvHubPage() {
           className="ml-1 h-12 w-auto shrink-0 overflow-visible object-contain p-1.5"
         />
         <p className="text-lg font-bold uppercase tracking-[0.28em] text-cream-100">
-          TruVINE <span className="text-gold-300">TV</span>
+          Jesus <span className="text-gold-300">TV</span>
         </p>
         {/* Clear way back to the app (Jason, Jan 1, 2027):
             "Needs to be a clear way to get back from Jesus TV
@@ -384,6 +407,7 @@ export default function TvHubPage() {
       </header>
       <VineDressing />
       <TvHubShelves
+        welcomeSection={<><NewYearWeekend place="tv" /><WelcomeTv /></>}
         verseSection={<VerseOfDayTv />}
         verseFilms={decorateAll(verseTvFilms(todaysVerse))}
         journeys={JOURNEYS}
@@ -404,19 +428,19 @@ export default function TvHubPage() {
              (and directly under Continue/Verse when a device has
              no favorites yet) — nobody has to go looking for it.
              Genesis overview leads the shelf, 19 titles. */
-          { heading: "Book Overviews — Widescreen Intros", cards: decorateAll(OVERVIEWS) },
-          { heading: "1 Enoch — The Series in Order, Chapters 1–5", cards: decorateAll(ENOCH_SERIES) },
           { heading: "All Things New — Revelation 21:5", cards: decorateAll(ALL_NEW) },
+          { heading: "1 Enoch — The Series in Order, Chapters 1–5", cards: decorateAll(ENOCH_SERIES) },
+          { heading: "Book Overviews — Start Any Book", cards: decorateAll(OVERVIEWS) },
           { heading: "Films", cards: decorateAll(FILMS) },
-          { heading: "Christmas at the Farm", cards: decorateAll(CHRISTMAS) },
           { heading: "Chapters — Read & Hear", cards: decorateAll(CHAPTERS) },
           { heading: "Praise & Family", cards: decorateAll(PRAISE) },
+          { heading: "Christmas at the Farm", cards: decorateAll(CHRISTMAS) },
         ]}
       />
       <footer className="relative z-40 mx-4 mt-14 border-t border-cream-100/10 pt-6 text-base leading-relaxed text-sage-300 sm:mx-10">
         <p>
-          <em className="block pb-2">It&rsquo;s not because of what we did — it&rsquo;s because of what He does.</em><strong className="text-cream-100">Bookmark word-of-god-risen.vercel.app/tv</strong>{" "}
-          on your Fire Stick or Google TV browser — one tap opens the hub.
+          <em className="block pb-2">It&rsquo;s not because of what we did — it&rsquo;s because of what He does.</em><strong className="text-cream-100">Bookmark jesustv.vercel.app</strong>{" "}
+          on your TV, phone, or computer — one tap opens Jesus TV.
           Remote arrows move the gold ring, OK plays, Back returns. In a film, Space pauses, ← → seek, M mutes, F fills the screen — press ? any time for every shortcut.
         </p>
         {/* The same clear door at the foot of the hub, for the

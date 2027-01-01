@@ -269,7 +269,7 @@ function TvCardItem({ card, removable }: { card: TvCard; removable?: boolean }) 
     </>
   );
   const cls =
-    "relative flex h-full min-h-32 w-full cursor-pointer touch-manipulation flex-col overflow-hidden rounded-xl bg-vineyard-900/90 text-left shadow-lg shadow-black/40 transition duration-200 ease-out motion-reduce:transition-none hover:z-10 motion-safe:hover:scale-[1.05] hover:shadow-2xl hover:shadow-black/60 focus-visible:z-10 motion-safe:focus-visible:scale-[1.05] focus-visible:ring-offset-2 focus-visible:ring-offset-black focus-visible:shadow-2xl focus-visible:shadow-black/60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300";
+    "relative flex h-full min-h-32 w-full cursor-pointer touch-manipulation flex-col overflow-hidden rounded-xl bg-vineyard-900/90 text-left shadow-lg shadow-black/40 transition-shadow duration-200 ease-out motion-reduce:transition-none hover:z-10 hover:shadow-2xl hover:shadow-black/60 hover:ring-2 hover:ring-gold-300/70 focus-visible:z-10 focus-visible:ring-offset-2 focus-visible:ring-offset-black focus-visible:shadow-2xl focus-visible:shadow-black/60 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300";
 
   const overlay = (
     <>
@@ -310,13 +310,9 @@ function TvCardItem({ card, removable }: { card: TvCard; removable?: boolean }) 
   );
   if (card.videoId) {
     return (
-      <span className="relative block h-full">
+      <span className="relative block h-full" onMouseEnter={startPreview} onMouseLeave={stopPreview} onFocus={startPreview} onBlur={stopPreview}>
         <button
           type="button"
-          onMouseEnter={startPreview}
-          onMouseLeave={stopPreview}
-          onFocus={startPreview}
-          onBlur={stopPreview}
           onClick={choice.openChoice}
           aria-haspopup="dialog"
           aria-label={`${resumable && prog ? `Resume at ${formatClock(prog.position)}` : "Play here in the app"} — ${card.title}`}
@@ -497,8 +493,8 @@ function TvHero({ cards }: { cards: TvCard[] }) {
       <div key={card.title} className="absolute inset-x-0 top-24 z-10 p-5 transition-opacity duration-700 sm:px-10 lg:top-[16svh] lg:px-16">
         <p className="text-xs font-bold uppercase tracking-[0.22em] text-gold-300 sm:text-sm sm:tracking-[0.25em]">Featured film · Watch on your TV</p>
         <h2 className="mt-3 max-w-2xl font-display text-4xl text-balance leading-[1.05] tracking-tight text-cream-100 drop-shadow-lg sm:text-6xl">{card.title}</h2>
-        <p className="mt-3 max-w-xl text-base leading-relaxed text-cream-100/90 sm:text-lg">Plays right here in the hero — watch on your TV, no searching YouTube.</p>
-        {!card.videoId && card.href && <a href={card.href} data-tv-landing-focus="true" aria-label={`Open — ${card.title}`} className="mt-6 inline-block cursor-pointer rounded-full bg-cream-100 px-9 py-4 text-xl font-bold tracking-tight text-vineyard-950 shadow-xl shadow-black/50 transition duration-200 hover:scale-105 hover:bg-gold-300 focus-visible:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">▶ Open</a>}
+        <p className="mt-3 max-w-xl text-base leading-relaxed text-cream-100/90 sm:text-lg">Watch right here, free. No ads, no account, no pressure — just the Word.</p>
+        {!card.videoId && card.href && <a href={card.href} data-tv-landing-focus="true" aria-label={`Open — ${card.title}`} className="mt-6 inline-block cursor-pointer rounded-full bg-cream-100 px-9 py-4 text-xl font-bold tracking-tight text-vineyard-950 shadow-xl shadow-black/50 transition-colors duration-200 hover:bg-gold-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">▶ Open</a>}
         {card.videoId && (() => {
           const prog = lib.progress[card.videoId!];
           const resumable = isResumable(prog);
@@ -506,7 +502,7 @@ function TvHero({ cards }: { cards: TvCard[] }) {
           const start = (from?: number) => { beatWatch(card.videoId!); beatTvPlay(card.videoId!); setEnded(false); setEndDismissed(false); setCountdown(null); setStartAt(from); setPlaying(card); };
           return (
             <span className="mt-6 flex flex-wrap items-center gap-3">
-              <button ref={playRef} type="button" data-tv-landing-focus="true" data-tv-hero-play="true" onClick={() => start(resumable ? prog?.position : undefined)} aria-label={`${resumable && prog ? `Resume at ${formatClock(prog.position)}` : "Play here in the hero"} — ${card.title}`} className="cursor-pointer rounded-full bg-cream-100 px-9 py-4 text-xl font-bold tracking-tight text-vineyard-950 shadow-xl shadow-black/50 transition duration-200 hover:scale-105 hover:bg-gold-300 focus-visible:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">{resumable && prog ? `▶ Resume ${formatClock(prog.position)}` : "▶ Play"}</button>
+              <button ref={playRef} type="button" data-tv-landing-focus="true" data-tv-hero-play="true" onClick={() => start(resumable ? prog?.position : undefined)} aria-label={`${resumable && prog ? `Resume at ${formatClock(prog.position)}` : "Play"} — ${card.title}`} className="cursor-pointer rounded-full bg-cream-100 px-9 py-4 text-xl font-bold tracking-tight text-vineyard-950 shadow-xl shadow-black/50 transition-colors duration-200 hover:bg-gold-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">{resumable && prog ? `▶ Resume ${formatClock(prog.position)}` : "▶ Play"}</button>
               {resumable && <button type="button" data-tv-hero-restart="true" onClick={() => start(undefined)} className="min-h-[56px] cursor-pointer rounded-full bg-black/55 px-6 text-lg font-semibold text-cream-100 ring-1 ring-cream-100/35 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">Play from beginning</button>}
               {card.readHref && <a href={card.readHref} data-tv-hero-read="true" aria-label={`${card.readLabel ?? "Read the chapter"} — ${card.title}`} className="inline-flex min-h-[56px] cursor-pointer items-center rounded-full bg-black/55 px-6 text-lg font-semibold text-cream-100 ring-1 ring-cream-100/35 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">{card.readLabel ?? "Read the chapter"}</a>}
               <button type="button" data-tv-details="true" aria-label={`Details — ${card.title}`} onClick={() => lib.openDetails(card)} className="min-h-[56px] cursor-pointer rounded-full bg-black/55 px-6 text-lg font-semibold text-cream-100 ring-1 ring-cream-100/35 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">Details</button>
@@ -536,7 +532,7 @@ function TvHero({ cards }: { cards: TvCard[] }) {
             <p className="min-w-0 truncate pt-1.5 font-display text-base font-bold tracking-tight text-cream-100 drop-shadow-lg sm:pt-2 sm:text-2xl">{playing.title}</p>
             <span className="flex shrink-0 items-center gap-2">
               <a href={`https://www.youtube.com/watch?v=${playing.videoId}`} target="_blank" rel="noopener noreferrer" onClick={() => beatWatch(playing.videoId!)} className="pointer-events-auto flex min-h-[44px] cursor-pointer touch-manipulation items-center rounded-full bg-black/60 px-3.5 text-sm font-semibold text-cream-100 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300 sm:min-h-[48px] sm:px-5 sm:text-base"><span className="hidden sm:inline">Open in YouTube&nbsp;</span><span className="sm:hidden">YouTube&nbsp;</span><span aria-hidden="true">↗</span></a>
-              <button ref={closeRef} type="button" onClick={stopPlaying} aria-label={`Close film and return to the hero — ${playing.title}`} className="pointer-events-auto min-h-[44px] cursor-pointer touch-manipulation rounded-full bg-cream-100 px-4 text-sm font-bold text-vineyard-950 shadow-xl shadow-black/50 transition duration-200 hover:bg-gold-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300 sm:min-h-[48px] sm:px-6 sm:text-base">✕ Close</button>
+              <button ref={closeRef} type="button" onClick={stopPlaying} aria-label={`Close film — ${playing.title}`} className="pointer-events-auto min-h-[44px] cursor-pointer touch-manipulation rounded-full bg-cream-100 px-4 text-sm font-bold text-vineyard-950 shadow-xl shadow-black/50 transition duration-200 hover:bg-gold-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300 sm:min-h-[48px] sm:px-6 sm:text-base">✕ Close</button>
             </span>
           </div>
           {ended && !endDismissed && playing.next?.videoId && (
@@ -556,12 +552,12 @@ function TvHero({ cards }: { cards: TvCard[] }) {
                     </p>
                   )}
                   <div className="mt-6 flex flex-wrap items-center gap-3">
-                    <button ref={nextRef} type="button" data-tv-end-card-next="true" onClick={playNext} aria-label={`Play next here in the app — ${playing.next.title}`} className="min-h-[56px] cursor-pointer rounded-full bg-cream-100 px-8 text-xl font-bold text-vineyard-950 shadow-xl shadow-black/50 transition duration-200 hover:scale-105 hover:bg-gold-300 focus-visible:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">▶ Watch now</button>
+                    <button ref={nextRef} type="button" data-tv-end-card-next="true" onClick={playNext} aria-label={`Play next here in the app — ${playing.next.title}`} className="min-h-[56px] cursor-pointer rounded-full bg-cream-100 px-8 text-xl font-bold text-vineyard-950 shadow-xl shadow-black/50 transition-colors duration-200 hover:bg-gold-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">▶ Watch now</button>
                     {countdown !== null && (
                       <button type="button" data-tv-end-card-cancel="true" onClick={() => setCountdown(null)} className="min-h-[56px] cursor-pointer rounded-full bg-black/50 px-6 text-lg font-semibold text-cream-100 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">Cancel countdown</button>
                     )}
                     <button type="button" data-tv-end-card-keep-watching="true" onClick={() => { setEndDismissed(true); setCountdown(null); }} className="min-h-[56px] cursor-pointer rounded-full bg-black/50 px-6 text-lg font-semibold text-cream-100 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">Not now</button>
-                    <button type="button" onClick={stopPlaying} className="min-h-[56px] cursor-pointer rounded-full bg-black/50 px-6 text-lg font-semibold text-cream-100 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">Back to TruVINE TV</button>
+                    <button type="button" onClick={stopPlaying} className="min-h-[56px] cursor-pointer rounded-full bg-black/50 px-6 text-lg font-semibold text-cream-100 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">Back to Jesus TV</button>
                   </div>
                 </div>
               </div>
@@ -648,12 +644,16 @@ function TvShelfRow({ heading, cards, removable }: { heading: string; cards: TvC
 export default function TvHubShelves({
   shelves,
   hero,
+  welcomeSection,
   verseSection,
   verseFilms,
   journeys,
 }: {
   shelves: { heading: string; cards: TvCard[] }[];
   hero?: TvCard[];
+  /** Welcome for new visitors (Jason, Jan 1, 2027): rendered
+   *  first in the shelves column, before Search. */
+  welcomeSection?: ReactNode;
   /** Series orders (videoIds) for Continue the Journey (Jason,
    *  Dec 31, 2026): a finished film greets the family with the
    *  next one waiting, remembered on this device only. */
@@ -788,9 +788,10 @@ export default function TvHubShelves({
       {hero && <TvHero cards={hero.map((c) => withNext(c))} />}
       {/* pointer-events-none wrapper: see hero Play lesson above. */}
       <div data-shelves-over-hero-lower-third="true" className="pointer-events-none relative z-40 px-4 pt-10 sm:px-10 lg:px-16 lg:pt-[60svh]">
+        {welcomeSection}
         <section data-tv-search="true" className="pointer-events-auto relative">
           <label htmlFor="tv-search" className="font-display text-2xl tracking-tight text-cream-100 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] sm:text-4xl">
-            Search TruVINE TV
+            Search Jesus TV
           </label>
           <div className="mt-4 flex max-w-2xl items-center gap-3">
             <input
@@ -799,7 +800,7 @@ export default function TvHubShelves({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Book, chapter, or film — try Enoch, Luke, praise…"
-              aria-label="Search TruVINE TV by book, chapter, or film"
+              aria-label="Search Jesus TV by book, chapter, or film"
               className="min-h-[56px] w-full min-w-0 rounded-full bg-black/65 px-5 text-base text-cream-100 ring-1 ring-cream-100/35 placeholder:text-cream-100/55 focus:outline-none focus:ring-4 focus:ring-gold-300 sm:min-h-[60px] sm:px-6 sm:text-xl"
             />
             <button type="button" data-tv-shortcuts-button="true" onClick={() => setShowShortcuts(true)}
@@ -893,7 +894,7 @@ export default function TvHubShelves({
             )}
             <div className="p-6 sm:p-8">
               <p className="text-sm font-bold uppercase tracking-[0.25em] text-gold-300">
-                {details.passage ?? (details.title.includes(" — ") ? details.title.split(" — ").slice(1).join(" — ") : "TruVINE TV")}
+                {details.passage ?? (details.title.includes(" — ") ? details.title.split(" — ").slice(1).join(" — ") : "Jesus TV")}
                 {details.duration ? ` · ${details.duration}` : ""}
                 {detailsResumable && detailsProg ? ` · ${formatClock(detailsProg.position)} of ${formatClock(detailsProg.duration)} watched` : ""}
               </p>
@@ -906,7 +907,7 @@ export default function TvHubShelves({
               )}
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 {details.videoId && (
-                  <button type="button" data-tv-details-play="true" onClick={() => { setDetailsPlay({ card: details, start: detailsResumable ? detailsProg?.position : undefined }); setDetails(null); }} className="min-h-[56px] cursor-pointer rounded-full bg-cream-100 px-8 text-xl font-bold text-vineyard-950 shadow-xl transition duration-200 hover:scale-105 hover:bg-gold-300 focus-visible:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
+                  <button type="button" data-tv-details-play="true" onClick={() => { setDetailsPlay({ card: details, start: detailsResumable ? detailsProg?.position : undefined }); setDetails(null); }} className="min-h-[56px] cursor-pointer rounded-full bg-cream-100 px-8 text-xl font-bold text-vineyard-950 shadow-xl transition-colors duration-200 hover:bg-gold-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
                     {detailsResumable && detailsProg ? `▶ Resume ${formatClock(detailsProg.position)}` : "▶ Play here"}
                   </button>
                 )}
@@ -921,7 +922,7 @@ export default function TvHubShelves({
                   </a>
                 )}
                 {!details.videoId && details.href && (
-                  <Link href={details.href} className="flex min-h-[56px] items-center rounded-full bg-cream-100 px-8 text-xl font-bold text-vineyard-950 shadow-xl transition duration-200 hover:scale-105 hover:bg-gold-300 focus-visible:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
+                  <Link href={details.href} className="flex min-h-[56px] items-center rounded-full bg-cream-100 px-8 text-xl font-bold text-vineyard-950 shadow-xl transition-colors duration-200 hover:bg-gold-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
                     ▶ Open chapter
                   </Link>
                 )}

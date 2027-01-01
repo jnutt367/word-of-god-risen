@@ -17,7 +17,7 @@ export default function SiteFooter() {
               Home
             </Link>
             <Link href="/tv" className="inline-block py-2 text-sage-300 hover:text-gold-300">
-              TV Hub
+              Jesus TV
             </Link>
             <Link href="/search" className="inline-block py-2 text-sage-300 hover:text-gold-300">
               Search

@@ -242,6 +242,11 @@ export default function SiteHeader() {
     return () => document.removeEventListener("mousedown", onDown);
   }, [farmOpen]);
 
+  // Jesus TV is its own room with its own header (Jason, Jan 1,
+  // 2027): one name at the top — Jesus TV — not the app header
+  // stacked over it. The back-to-app door lives on the TV page.
+  if (pathname === "/tv") return null;
+
   return (
     <header
       data-header-enter
