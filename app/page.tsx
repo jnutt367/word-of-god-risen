@@ -50,9 +50,6 @@ export default function Home() {
           returns by restoring its render here. See
           components/ChristmasBanner.tsx. */}
       <AllThingsNewBanner />
-      {/* New Year weekend card (Jason, Jan 1, 2027): Psalm 118:24
-          through Sunday Jan 3, then ages off by itself. */}
-      <NewYearWeekend place="app" />
 
       {/* Hero */}
       {/* The hero's full stage (Jason, Nov 2, 2026): on desktop
@@ -219,6 +216,12 @@ export default function Home() {
           </p>
         </div>
       </section>
+
+      {/* New Year weekend card (Jason, Jan 1, 2027): below the
+          hero on the app — the hero leads, then Psalm 118:24
+          with reading first (the app is the reading house),
+          through Sunday Jan 3, then ages off by itself. */}
+      <NewYearWeekend place="app" />
 
       {/* All Things New (Jason, Dec 28, 2026): Christmas films
           rest on their own shelf at /christmas, findable all

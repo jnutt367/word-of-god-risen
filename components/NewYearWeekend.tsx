@@ -61,7 +61,10 @@ export default function NewYearWeekend({
           aria-label="New Year doors"
           className="mx-auto mt-5 flex max-w-2xl flex-wrap justify-center gap-3"
         >
-          <Link href="/book/psalms/117" className={doorClass}>
+          <Link
+            href="/book/psalms/117"
+            className={`${doorClass} border-gold-400 bg-gold-500 font-bold text-vineyard-950 hover:bg-gold-400`}
+          >
             Read Psalm 118
           </Link>
           <Link href="/tv" className={doorClass}>
