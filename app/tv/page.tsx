@@ -94,7 +94,11 @@ const CHAPTERS: TvCard[] = [
   { href: "/book/luke/1", thumb: "/images/hero-luke-manger.jpg", title: "Luke 2", note: "The birth of Jesus" },
   { href: "/book/enoch-1/0", thumb: "/images/cover-enoch-seven-male-2026-12-28.jpg", title: "1 Enoch 1", note: "The blessing of Enoch" },
   { href: "/book/enoch-1/1", thumb: "/images/hero-behold-earth-fixed-2026-12-28.jpg", title: "1 Enoch 2–4", note: "Behold the earth" },
-  { href: "/", thumb: "/images/cover-enoch-seven-male-2026-12-28.jpg", title: "Every Book & Chapter", note: "Read free, listen to Teddy, whole Bible" },
+  /* Absolute app address, never "/" (Jason, Jan 1, 2027): on
+     jesustv.vercel.app and truvinetv.vercel.app the root
+     redirects back to /tv, so a relative home link loops a
+     family right back into Jesus TV instead of the app. */
+  { href: "https://truvine.vercel.app/", thumb: "/images/cover-enoch-seven-male-2026-12-28.jpg", title: "Every Book & Chapter", note: "Read free, listen to Teddy, whole Bible" },
 ];
 
 /* Every widescreen book intro/overview still standing (Jason,
@@ -353,6 +357,23 @@ export default function TvHubPage() {
         <p className="text-lg font-bold uppercase tracking-[0.28em] text-cream-100">
           TruVINE <span className="text-gold-300">TV</span>
         </p>
+        {/* Clear way back to the app (Jason, Jan 1, 2027):
+            "Needs to be a clear way to get back from Jesus TV
+            to the app." Absolute address on purpose — on the
+            jesustv/truvinetv hosts "/" redirects back to /tv.
+            Big couch/phone target, gold focus ring for the
+            remote, calm under reduced motion. The header bar
+            itself stays pointer-events-none; only this door
+            takes taps. */}
+        <nav aria-label="Back to the app" className="pointer-events-auto ml-auto">
+          <a
+            href="https://truvine.vercel.app/"
+            aria-label="Back to the Word of God Risen app — read and hear the whole Bible free"
+            className="flex min-h-14 items-center gap-2 rounded-full border border-gold-500/60 bg-black/55 px-5 py-3 text-base font-semibold text-gold-200 backdrop-blur-sm transition-colors motion-reduce:transition-none hover:bg-gold-500/25 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300 sm:px-7 sm:text-lg"
+          >
+            <span aria-hidden="true">←</span> Back to the App
+          </a>
+        </nav>
       </header>
       <VineDressing />
       <TvHubShelves
@@ -391,6 +412,19 @@ export default function TvHubPage() {
           on your Fire Stick or Google TV browser — one tap opens the hub.
           Remote arrows move the gold ring, OK plays, Back returns. In a film, Space pauses, ← → seek, M mutes, F fills the screen — press ? any time for every shortcut.
         </p>
+        {/* The same clear door at the foot of the hub, for the
+            family who scrolled the shelves and wants the app
+            (Jason, Jan 1, 2027). Absolute address, see header. */}
+        <nav aria-label="Back to the app from the foot of Jesus TV" className="mt-6">
+          <a
+            href="https://truvine.vercel.app/"
+            aria-label="Back to the Word of God Risen app — read and hear the whole Bible free"
+            className="inline-flex min-h-14 items-center gap-2 rounded-full border border-gold-500/60 bg-black/45 px-7 py-3 text-lg font-semibold text-gold-200 transition-colors motion-reduce:transition-none hover:bg-gold-500/25 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300"
+          >
+            <span aria-hidden="true">←</span> Back to the Word of God Risen App
+          </a>
+          <p className="mt-3">Read and hear the whole Bible free in the app — every book, every chapter, Teddy reading aloud.</p>
+        </nav>
         <TvAnonymousCount />
       </footer>
     </main>
