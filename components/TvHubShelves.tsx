@@ -789,6 +789,15 @@ export default function TvHubShelves({
       {/* pointer-events-none wrapper: see hero Play lesson above. */}
       <div data-shelves-over-hero-lower-third="true" className="pointer-events-none relative z-40 px-4 pt-10 sm:px-10 lg:px-16 lg:pt-[60svh]">
         {welcomeSection}
+        {/* Videos at the top (Jason, Jan 1, 2027): New This Week
+            sits directly under the welcome, before Search, so a
+            new visitor sees fresh films first. Hidden while
+            searching so results stay clean. */}
+        {!q && newCards.length > 0 && (
+          <div data-tv-new-this-week="true">
+            <TvShelfRow heading="New This Week" cards={newCards.map((c) => withNext(c))} />
+          </div>
+        )}
         <section data-tv-search="true" className="pointer-events-auto relative">
           <label htmlFor="tv-search" className="font-display text-2xl tracking-tight text-cream-100 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] sm:text-4xl">
             Search Jesus TV
@@ -829,11 +838,6 @@ export default function TvHubShelves({
             {journeyCard && (
               <div data-tv-continue-journey="true">
                 <TvShelfRow heading="Continue the Journey" cards={[withNext(journeyCard)]} />
-              </div>
-            )}
-            {newCards.length > 0 && (
-              <div data-tv-new-this-week="true">
-                <TvShelfRow heading="New This Week" cards={newCards.map((c) => withNext(c))} />
               </div>
             )}
             {verseSection}
