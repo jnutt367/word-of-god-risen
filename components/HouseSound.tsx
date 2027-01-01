@@ -254,6 +254,8 @@ export default function HouseSound() {
   const [tvDuck, setTvDuck] = useState(false);
   useEffect(() => { const on = (e: Event) => setTvDuck(!!(e as CustomEvent).detail); window.addEventListener("wogr:tv-playing", on); return () => window.removeEventListener("wogr:tv-playing", on); }, []);
   const ducked = busDuck || domDuck || tvDuck;
+  const tvSilenceRef = useRef(false);
+  useEffect(() => { tvSilenceRef.current = tvDuck; }, [tvDuck]);
 
   const bedRef = useRef<HTMLAudioElement | null>(null);
   const acRef = useRef<AudioContext | null>(null);
@@ -374,14 +376,18 @@ export default function HouseSound() {
     const layerGain = layerGainRef.current;
     const wanted = wantedRef.current;
     const vol = volumeRef.current;
-    const bedT = !wanted
+    /* One sound only (Jason, Jan 1, 2027): a Jesus TV film
+       shuts House Sound fully off, not merely ducked. It
+       returns by itself when the film closes/pauses signal
+       clears, if the listener had it on. */
+    const bedT = !wanted || tvSilenceRef.current
       ? 0
       : (duckedRef.current ? BED_DUCKED : BED_FULL) * vol;
-    const layT = !wanted || !pulseRef.current
+    const layT = !wanted || !pulseRef.current || tvSilenceRef.current
       ? 0
       : (duckedRef.current ? LAYER_DUCKED : LAYER_FULL) * vol;
     if (bed && !bed.paused) {
-      bed.volume += (bedT - bed.volume) * Math.min(1, 0.1 * 2.5);
+      bed.volume = tvSilenceRef.current ? 0 : bed.volume + (bedT - bed.volume) * Math.min(1, 0.1 * 2.5);
     }
     if (layerGain && ac) {
       layerGain.gain.setTargetAtTime(layT, ac.currentTime, 0.25);

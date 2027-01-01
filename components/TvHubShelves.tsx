@@ -177,6 +177,11 @@ function TvCardItem({ card, removable }: { card: TvCard; removable?: boolean }) 
     setPreview(false);
   };
   useEffect(() => () => { if (previewTimer.current) clearTimeout(previewTimer.current); }, []);
+  useEffect(() => {
+    const stop = () => { if (previewTimer.current) clearTimeout(previewTimer.current); setPreview(false); };
+    window.addEventListener("wogr:one-sound", stop);
+    return () => window.removeEventListener("wogr:one-sound", stop);
+  }, []);
   // Shelf films duck House Sound like hero/details films do
   // (the modal path never raised wogr:tv-playing).
   useEffect(() => {

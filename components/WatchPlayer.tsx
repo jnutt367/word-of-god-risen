@@ -156,6 +156,24 @@ export default function WatchPlayer({
     progressRef.current = onProgress;
   }, [onProgress]);
   const playerRef = useRef<YtPlayer | null>(null);
+  const soundIdRef = useRef(`watch-${Math.random().toString(36).slice(2)}`);
+  /* One sound only (Jason, Jan 1, 2027): starting a film
+     silences every other player/media on the page — hero,
+     shelf modal, details, previews, House Sound. */
+  const claimSound = useCallback(() => {
+    window.dispatchEvent(new CustomEvent("wogr:one-sound", { detail: soundIdRef.current }));
+    document.querySelectorAll("audio,video").forEach((el) => { try { (el as HTMLMediaElement).pause(); } catch {} });
+  }, []);
+  useEffect(() => {
+    const onOne = (e: Event) => {
+      if ((e as CustomEvent).detail !== soundIdRef.current) {
+        try { playerRef.current?.pauseVideo?.(); } catch {}
+        setPlaying(false);
+      }
+    };
+    window.addEventListener("wogr:one-sound", onOne);
+    return () => window.removeEventListener("wogr:one-sound", onOne);
+  }, []);
   const [position, setPosition] = useState(startSeconds ?? 0);
   const [duration, setDuration] = useState(0);
   const [playing, setPlaying] = useState(autoplay);
@@ -297,9 +315,9 @@ export default function WatchPlayer({
     if (state === 1 || (state === undefined && playing)) {
       player.pauseVideo?.(); setPlaying(false); showFeedback("⏸ Paused");
     } else {
-      player.playVideo?.(); setPlaying(true); showFeedback("▶ Playing");
+      claimSound(); player.playVideo?.(); setPlaying(true); showFeedback("▶ Playing");
     }
-  }, [playing, showFeedback]);
+  }, [playing, showFeedback, claimSound]);
 
   const chooseRate = useCallback((r: number) => {
     try { playerRef.current?.setPlaybackRate?.(r); } catch { /* embed may refuse */ }
@@ -475,7 +493,7 @@ export default function WatchPlayer({
                 "accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen"
               );
               iframe.setAttribute("allowfullscreen", "true");
-              if (autoplay) e.target.playVideo?.();
+              if (autoplay) { claimSound(); e.target.playVideo?.(); }
             } catch {
               /* a title is a kindness, never a reason to break */
             }
@@ -487,6 +505,7 @@ export default function WatchPlayer({
               if (e.data === w.YT.PlayerState.ENDED) { setPlaying(false); setEnded(true); }
             }
             if (e.data === w.YT.PlayerState.PLAYING) {
+              claimSound();
               beatWatch(videoId);
               reportProgress();
               if (!progressTimer) {
@@ -520,7 +539,7 @@ export default function WatchPlayer({
     // The start point is read once, when the player for this
     // video is created; later values are progress, not orders.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [videoId, title, autoplay, seekControls]);
+  }, [videoId, title, autoplay, seekControls, claimSound]);
 
   if (!seekControls) {
     return <div ref={hostRef} className="block h-full min-h-px w-full" />;
