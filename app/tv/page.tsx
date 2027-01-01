@@ -94,11 +94,15 @@ const CHAPTERS: TvCard[] = [
   { href: "/book/luke/1", thumb: "/images/hero-luke-manger.jpg", title: "Luke 2", note: "The birth of Jesus" },
   { href: "/book/enoch-1/0", thumb: "/images/cover-enoch-seven-male-2026-12-28.jpg", title: "1 Enoch 1", note: "The blessing of Enoch" },
   { href: "/book/enoch-1/1", thumb: "/images/hero-behold-earth-fixed-2026-12-28.jpg", title: "1 Enoch 2–4", note: "Behold the earth" },
-  /* Absolute app address, never "/" (Jason, Jan 1, 2027): on
-     jesustv.vercel.app and truvinetv.vercel.app the root
-     redirects back to /tv, so a relative home link loops a
-     family right back into Jesus TV instead of the app. */
-  { href: "https://truvine.vercel.app/", thumb: "/images/cover-enoch-seven-male-2026-12-28.jpg", title: "Every Book & Chapter", note: "Read free, listen to Teddy, whole Bible" },
+  /* Absolute canonical app address (Jason, Jan 1, 2027): his
+     saved reading / pick-up-where-you-left-off lives on the
+     word-of-god-risen.vercel.app origin (browser storage is
+     per-origin), so the door must land there — not on
+     truvine.vercel.app, which looks like the app but has none
+     of his saved place. Never relative "/": on the jesustv /
+     truvinetv hosts the root redirects back to /tv and loops.
+     The word-of-god-risen root has no such redirect. */
+  { href: "https://word-of-god-risen.vercel.app/", thumb: "/images/cover-enoch-seven-male-2026-12-28.jpg", title: "Every Book & Chapter", note: "Read free, listen to Teddy, whole Bible" },
 ];
 
 /* Every widescreen book intro/overview still standing (Jason,
@@ -359,15 +363,16 @@ export default function TvHubPage() {
         </p>
         {/* Clear way back to the app (Jason, Jan 1, 2027):
             "Needs to be a clear way to get back from Jesus TV
-            to the app." Absolute address on purpose — on the
-            jesustv/truvinetv hosts "/" redirects back to /tv.
+            to the app." Canonical word-of-god-risen address on
+            purpose: saved reading lives on that origin, and on
+            the jesustv/truvinetv hosts "/" redirects back to /tv.
             Big couch/phone target, gold focus ring for the
             remote, calm under reduced motion. The header bar
             itself stays pointer-events-none; only this door
             takes taps. */}
         <nav aria-label="Back to the app" className="pointer-events-auto ml-auto">
           <a
-            href="https://truvine.vercel.app/"
+            href="https://word-of-god-risen.vercel.app/"
             aria-label="Back to the Word of God Risen app — read and hear the whole Bible free"
             className="tv-back-app-pill flex min-h-11 items-center gap-1.5 rounded-full border border-gold-500/60 bg-black/55 px-4 py-2 text-sm font-semibold text-gold-200 backdrop-blur-sm transition motion-reduce:transition-none hover:bg-gold-500/25 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300 sm:min-h-14 sm:gap-2 sm:px-7 sm:py-3 sm:text-lg"
           >
@@ -419,7 +424,7 @@ export default function TvHubPage() {
             (Jason, Jan 1, 2027). Absolute address, see header. */}
         <nav aria-label="Back to the app from the foot of Jesus TV" className="mt-6">
           <a
-            href="https://truvine.vercel.app/"
+            href="https://word-of-god-risen.vercel.app/"
             aria-label="Back to the Word of God Risen app — read and hear the whole Bible free"
             className="inline-flex min-h-14 items-center gap-2 rounded-full border border-gold-500/60 bg-black/45 px-7 py-3 text-lg font-semibold text-gold-200 transition-colors motion-reduce:transition-none hover:bg-gold-500/25 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300"
           >
