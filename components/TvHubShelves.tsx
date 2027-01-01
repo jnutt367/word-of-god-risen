@@ -56,6 +56,10 @@ export type TvCard = {
    *  Genesis hero plays the film, reading stays one tap away). */
   readHref?: string;
   readLabel?: string;
+  /** Top fold is watch only (Jason, Jan 1, 2027): hero, New Year
+   *  card, welcome, and New This Week carry no read buttons —
+   *  reading doors rest lower, quiet, on the shelves below. */
+  hideReadDoor?: boolean;
   /** Real publish date (ISO, yyyy-mm-dd) for the New This Week
    *  shelf (Jason, Dec 31, 2026): films age off by date after
    *  seven days, never by hand. */
@@ -181,6 +185,7 @@ function TvCardItem({ card, removable }: { card: TvCard; removable?: boolean }) 
     return () => { window.dispatchEvent(new CustomEvent("wogr:tv-playing", { detail: false })); };
   }, [choice.open]);
   const lib = useContext(TvLibraryContext);
+  const showRead = !!(card.readHref && card.videoId && !card.hideReadDoor);
   const prog = card.videoId ? lib.progress[card.videoId] : undefined;
   const resumable = isResumable(prog);
   const fav = lib.isFavorite(card);
@@ -253,7 +258,7 @@ function TvCardItem({ card, removable }: { card: TvCard; removable?: boolean }) 
           />
         </span>
       )}
-      <span className={`block flex-1 p-5 ${card.readHref && card.videoId ? "pb-16" : ""}`}>
+      <span className={`block flex-1 p-5 ${showRead ? "pb-16" : ""}`}>
         <span className="block text-[11px] font-bold uppercase tracking-[0.22em] text-gold-300">
           {resumable && prog ? `▶ Resume at ${formatClock(prog.position)}` : card.videoId ? "▶ Play here" : card.externalHref ? "▶ Watch" : "Read & hear"}
         </span>
@@ -278,7 +283,7 @@ function TvCardItem({ card, removable }: { card: TvCard; removable?: boolean }) 
           New
         </span>
       )}
-      {card.readHref && card.videoId && (
+      {showRead && (
         <a href={card.readHref} data-tv-read-along="true"
           aria-label={`${card.readLabel ?? "Read along"} — ${card.title}`}
           onClick={(e) => e.stopPropagation()}
@@ -333,8 +338,8 @@ function TvCardItem({ card, removable }: { card: TvCard; removable?: boolean }) 
             onEnded={(vid) => lib.finishProgress(vid)}
             onPlay={beatTvPlay}
             chapters={card.chapters}
-            readHref={card.readHref}
-            readLabel={card.readLabel}
+            readHref={showRead ? card.readHref : undefined}
+            readLabel={showRead ? card.readLabel : undefined}
             endCard={toEndCard(card.next)}
           />
         )}
@@ -361,6 +366,19 @@ function TvCardItem({ card, removable }: { card: TvCard; removable?: boolean }) 
   );
 }
 
+
+/** Watch cards inside a top-fold card (Jason, Jan 1, 2027): the
+ *  New Year card carries films to press play on, right inside
+ *  the celebration — no read buttons up top. */
+export function TvWatchCards({ cards }: { cards: TvCard[] }) {
+  return (
+    <div data-tv-watch-cards="true" className="pointer-events-auto mx-auto mt-6 grid max-w-5xl gap-4 text-left sm:grid-cols-2 lg:grid-cols-3">
+      {cards.map((c) => (
+        <TvCardItem key={cardKey(c)} card={{ ...c, hideReadDoor: true }} />
+      ))}
+    </div>
+  );
+}
 
 function TvHero({ cards }: { cards: TvCard[] }) {
   const lib = useContext(TvLibraryContext);
@@ -504,7 +522,7 @@ function TvHero({ cards }: { cards: TvCard[] }) {
             <span className="mt-6 flex flex-wrap items-center gap-3">
               <button ref={playRef} type="button" data-tv-landing-focus="true" data-tv-hero-play="true" onClick={() => start(resumable ? prog?.position : undefined)} aria-label={`${resumable && prog ? `Resume at ${formatClock(prog.position)}` : "Play"} — ${card.title}`} className="cursor-pointer rounded-full bg-cream-100 px-9 py-4 text-xl font-bold tracking-tight text-vineyard-950 shadow-xl shadow-black/50 transition-colors duration-200 hover:bg-gold-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">{resumable && prog ? `▶ Resume ${formatClock(prog.position)}` : "▶ Play"}</button>
               {resumable && <button type="button" data-tv-hero-restart="true" onClick={() => start(undefined)} className="min-h-[56px] cursor-pointer rounded-full bg-black/55 px-6 text-lg font-semibold text-cream-100 ring-1 ring-cream-100/35 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">Play from beginning</button>}
-              {card.readHref && <a href={card.readHref} data-tv-hero-read="true" aria-label={`${card.readLabel ?? "Read the chapter"} — ${card.title}`} className="inline-flex min-h-[56px] cursor-pointer items-center rounded-full bg-black/55 px-6 text-lg font-semibold text-cream-100 ring-1 ring-cream-100/35 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">{card.readLabel ?? "Read the chapter"}</a>}
+              {card.readHref && !card.hideReadDoor && <a href={card.readHref} data-tv-hero-read="true" aria-label={`${card.readLabel ?? "Read the chapter"} — ${card.title}`} className="inline-flex min-h-[56px] cursor-pointer items-center rounded-full bg-black/55 px-6 text-lg font-semibold text-cream-100 ring-1 ring-cream-100/35 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">{card.readLabel ?? "Read the chapter"}</a>}
               <button type="button" data-tv-details="true" aria-label={`Details — ${card.title}`} onClick={() => lib.openDetails(card)} className="min-h-[56px] cursor-pointer rounded-full bg-black/55 px-6 text-lg font-semibold text-cream-100 ring-1 ring-cream-100/35 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">Details</button>
               <button type="button" data-tv-favorite={fav ? "saved" : "save"} aria-pressed={fav} aria-label={fav ? `Remove from favorites — ${card.title}` : `Save to favorites — ${card.title}`} onClick={() => lib.toggleFav(card)} className="flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-black/55 text-2xl text-gold-300 ring-1 ring-cream-100/35 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300"><span aria-hidden="true">{fav ? "♥" : "♡"}</span></button>
               {resumable && prog && (
@@ -795,7 +813,7 @@ export default function TvHubShelves({
             searching so results stay clean. */}
         {!q && newCards.length > 0 && (
           <div data-tv-new-this-week="true">
-            <TvShelfRow heading="New This Week" cards={newCards.map((c) => withNext(c))} />
+            <TvShelfRow heading="New This Week" cards={newCards.map((c) => ({ ...withNext(c), hideReadDoor: true }))} />
           </div>
         )}
         <section data-tv-search="true" className="pointer-events-auto relative">
@@ -920,7 +938,7 @@ export default function TvHubShelves({
                     Play from beginning
                   </button>
                 )}
-                {details.readHref && (
+                {details.readHref && !details.hideReadDoor && (
                   <a href={details.readHref} data-tv-read-along="true" aria-label={`${details.readLabel ?? "Read along"} — ${details.title}`} className="flex min-h-[56px] items-center rounded-full bg-black/50 px-6 text-lg font-semibold text-cream-100 ring-1 ring-gold-300/40 transition-colors motion-reduce:transition-none hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
                     {details.readLabel ?? "Read along"} →
                   </a>
@@ -953,8 +971,8 @@ export default function TvHubShelves({
           onEnded={(vid) => lib.finishProgress(vid)}
           onPlay={beatTvPlay}
           chapters={detailsPlay.card.chapters}
-          readHref={detailsPlay.card.readHref}
-          readLabel={detailsPlay.card.readLabel}
+          readHref={detailsPlay.card.hideReadDoor ? undefined : detailsPlay.card.readHref}
+          readLabel={detailsPlay.card.hideReadDoor ? undefined : detailsPlay.card.readLabel}
           endCard={toEndCard(detailsPlay.card.next)}
         />
       )}

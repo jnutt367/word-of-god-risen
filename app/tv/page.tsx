@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import TvHubShelves, { type TvCard } from "@/components/TvHubShelves";
+import TvHubShelves, { TvWatchCards, type TvCard } from "@/components/TvHubShelves";
 import { dailyVerse, parseDateKey, plainDate, todayKeyEastern } from "@/lib/daily-verses";
 import { verseTvFilms } from "@/lib/verse-tv";
 import VineDressing from "@/components/VineDressing";
@@ -337,20 +337,24 @@ function VerseOfDayTv() {
    Jesus TV says plainly what this room is — free, no ads, no
    account, no pressure — under the New Year word his Facebook
    family is already watching: Psalm 118:24. */
+/* Films inside the New Year card (Jason, Jan 1, 2027): the top
+   fold says watch, not read — a new beginning, a blessing, and
+   praise, each one press-play right inside the celebration. */
+const NEW_YEAR_FILMS: TvCard[] = decorateAll([
+  { videoId: "TzSyPBMJzHw", thumb: "/images/tv-genesis-canon-clean-hero-2026-12-28b.jpg", thumbAlt: "Genesis overview film art — Adam and Eve in the garden beneath the tree, THE beginning", title: "THE Beginning — Genesis Overview", note: "Start the year at the beginning · Widescreen film", hideReadDoor: true },
+  { videoId: "P90z8Am3uYY", thumb: "/images/cover-enoch-seven-male-2026-12-28.jpg", thumbAlt: "The Blessing of Enoch film art — Enoch with the seven angels in white with blue light, 1 Enoch 1", title: "The Blessing of Enoch — 1 Enoch 1", note: "A blessing for the year ahead · Widescreen film", next: ENOCH_SECOND, hideReadDoor: true },
+  { videoId: "x2JBB-ytKiw", vertical: true, thumb: "/images/tv-awesome-god-clean.jpg", thumbAlt: "Our God Is an Awesome God praise film art", title: "Our God Is an Awesome God — Praise", note: "Rejoice and be glad in it · Praise & worship", hideReadDoor: true },
+]);
+
 function WelcomeTv() {
   return (
     <section aria-label="Welcome to Jesus TV" data-tv-welcome="jesus-tv"
       className="pointer-events-auto relative mb-10 overflow-hidden rounded-3xl border border-gold-500/35 bg-gradient-to-br from-[#2a1e05]/90 via-black/70 to-[#04101f]/90 px-6 py-8 text-center shadow-[0_10px_36px_rgba(0,0,0,0.35)] sm:px-10 sm:py-10">
       <h1 className="font-display text-3xl tracking-tight text-cream-100 sm:text-4xl">Welcome to Jesus TV</h1>
       <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-cream-100/90 sm:text-lg">
-        Bible films, chapters read aloud, and praise — free for everybody.
-        No ads, no account, no pressure. Pick a film below, or start here:
+        Bible films and praise — free for everybody.
+        No ads, no account, no pressure. Pick a film and press play:
       </p>
-      <nav aria-label="Start here" className="mx-auto mt-6 flex max-w-2xl flex-wrap justify-center gap-3">
-        <Link href="/book/genesis/0" className={verseDoorClass}>Start at Genesis 1</Link>
-        <Link href="/verse-of-the-day" className={verseDoorClass}>Verse of the Day</Link>
-        <a href="https://word-of-god-risen.vercel.app/" className={verseDoorClass}>Open the free Bible app</a>
-      </nav>
     </section>
   );
 }
@@ -407,19 +411,21 @@ export default function TvHubPage() {
       </header>
       <VineDressing />
       <TvHubShelves
-        welcomeSection={<><NewYearWeekend place="tv" /><WelcomeTv /></>}
+        welcomeSection={<><NewYearWeekend place="tv" watchCards={<TvWatchCards cards={NEW_YEAR_FILMS} />} /><WelcomeTv /></>}
         verseSection={<VerseOfDayTv />}
         verseFilms={decorateAll(verseTvFilms(todaysVerse))}
         journeys={JOURNEYS}
         hero={decorateAll([
+          /* Top fold watch only (Jason, Jan 1, 2027): no read
+             button beside hero Play; read doors rest lower. */
           {...FILMS[1],heroThumb:"/images/cover-enoch-seven-male-2026-12-28.jpg",heroPos:"50% 32%"},
           {...FILMS[0],heroThumb:"/images/hero-behold-earth-fixed-2026-12-28.jpg",heroPos:"35% 42%"},
           /* Genesis hero plays the actual film now (Jason, Dec 29,
              2026): THE Beginning widescreen in the hero, with the
              Genesis 1 read door kept right beside Play. */
-          {videoId:"TzSyPBMJzHw",thumb:"/images/tv-genesis-canon-clean-hero-2026-12-28b.jpg",thumbAlt:"Genesis overview film art — Adam and Eve in the garden beneath the tree, THE beginning",title:"THE Beginning — Genesis Overview",note:"Widescreen film · Adam, Noah, Abraham, Joseph",readHref:"/book/genesis/0",readLabel:"Read Genesis 1",heroThumb:"/images/tv-genesis-canon-clean-hero-2026-12-28b.jpg",heroPos:"40% 38%"},
-          {...ALL_NEW[2],heroThumb:"/images/cover-revelation-city.jpg",heroPos:"50% 45%"},
-        ])}
+          {videoId:"TzSyPBMJzHw",thumb:"/images/tv-genesis-canon-clean-hero-2026-12-28b.jpg",thumbAlt:"Genesis overview film art — Adam and Eve in the garden beneath the tree, THE beginning",title:"THE Beginning — Genesis Overview",note:"Widescreen film · Adam, Noah, Abraham, Joseph",heroThumb:"/images/tv-genesis-canon-clean-hero-2026-12-28b.jpg",heroPos:"40% 38%"},
+          {...ENOCH5_WIDE,heroThumb:"/images/hero-behold-earth-fixed-2026-12-28.jpg",heroPos:"50% 40%"},
+        ]).map((c) => ({ ...c, hideReadDoor: true }))}
         shelves={[
           /* Book Overviews right underneath Favorites (Jason,
              Dec 29, 2026): TvHubShelves renders Verse, Continue

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import type { ReactNode } from "react";
 
 /* New Year decoration, this weekend only (Jason, Jan 1, 2027):
    "This is the day the Lord has made" — the word his Facebook
@@ -23,13 +23,18 @@ function todayKeyEastern(): string {
   return `${get("year")}-${get("month")}-${get("day")}`;
 }
 
-export default function NewYearWeekend({ place }: { place: "tv" | "app" }) {
-  const [show, setShow] = useState(false);
-  useEffect(() => {
-    const today = todayKeyEastern();
-    setShow(today >= FIRST_DAY && today <= LAST_DAY);
-  }, []);
-  if (!show) return null;
+export default function NewYearWeekend({
+  place,
+  watchCards,
+}: {
+  place: "tv" | "app";
+  /** Films to press play on, inside the card (Jason, Jan 1,
+   *  2027): on Jesus TV the top fold is watch only — the New
+   *  Year card carries watch cards, never read buttons. */
+  watchCards?: ReactNode;
+}) {
+  const today = todayKeyEastern();
+  if (today < FIRST_DAY || today > LAST_DAY) return null;
 
   const doorClass =
     "flex min-h-12 items-center justify-center rounded-full border border-gold-500/45 bg-black/45 px-5 py-2.5 text-center text-base font-semibold text-gold-200 transition-colors motion-reduce:transition-none hover:bg-gold-500/20 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300";
@@ -49,23 +54,21 @@ export default function NewYearWeekend({ place }: { place: "tv" | "app" }) {
         &ldquo;This is the day that Yahweh has made. We will rejoice and be glad in it!&rdquo;
       </p>
       <p className="mt-3 font-scripture text-lg font-bold text-gold-300">Psalm 118:24</p>
-      <nav
-        aria-label="New Year doors"
-        className="mx-auto mt-5 flex max-w-2xl flex-wrap justify-center gap-3"
-      >
-        <Link href="/book/psalms/117" className={doorClass}>
-          Read Psalm 118
-        </Link>
-        {place === "app" ? (
+      {place === "tv" ? (
+        <div data-new-year-watch="true">{watchCards}</div>
+      ) : (
+        <nav
+          aria-label="New Year doors"
+          className="mx-auto mt-5 flex max-w-2xl flex-wrap justify-center gap-3"
+        >
+          <Link href="/book/psalms/117" className={doorClass}>
+            Read Psalm 118
+          </Link>
           <Link href="/tv" className={doorClass}>
             Watch on Jesus TV
           </Link>
-        ) : (
-          <Link href="/book/genesis/0" className={doorClass}>
-            Start the year at Genesis 1
-          </Link>
-        )}
-      </nav>
+        </nav>
+      )}
     </section>
   );
 }
