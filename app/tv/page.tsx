@@ -54,6 +54,26 @@ const ENOCH_SERIES: TvCard[] = [
   ENOCH5_WIDE,
 ];
 
+/* Reference videos (Jason, Jan 2, 2027): trusted outside teaching
+   kept plainly labeled as reference, never presented as a TruVINE
+   film, and seated beside the Enoch series it helps explain.
+   Dr. Michael Heiser's Reversing Hermon seminar is embeddable
+   (verified by YouTube oEmbed Jan 2, 2027); its own chapter list
+   puts "The Sin of the Watchers" — the 1 Enoch 6 reading — at
+   16:49. */
+const REFERENCE_VIDEOS: TvCard[] = [
+  {
+    videoId: "zy079Y6nTeU",
+    thumb: "https://i.ytimg.com/vi/zy079Y6nTeU/hqdefault.jpg",
+    thumbAlt: "Reference video thumbnail — Dr. Michael Heiser, Reversing Hermon seminar on the Watchers",
+    title: "Reference Video — Reversing Hermon with Dr. Michael Heiser",
+    note: "Reference video · Not a TruVINE film · 1 Enoch 6 reading begins at 16:49",
+    passage: "1 Enoch 6–16 · The Watchers",
+    readHref: "/book/enoch-1/5",
+    readLabel: "Read 1 Enoch 6",
+  },
+];
+
 /* Canon library seating (Jason, Jan 1, 2027): Jesus TV carries
    as many canon options as YouTube — named shelves, no dead
    duplicates, no generic archive door. Each film stands once
@@ -305,6 +325,16 @@ const PUBLISHED_AT: Record<string, string> = {
 };
 
 const FILM_CHAPTERS: Record<string, { label: string; seconds: number }[]> = {
+  // Reference video — chapters from the video's own description,
+  // verified Jan 2, 2027. The 1 Enoch 6 reading begins in
+  // "The Sin of the Watchers" at 16:49 (1009 seconds).
+  zy079Y6nTeU: [
+    { label: "Introduction & overview of the book", seconds: 0 },
+    { label: "Overview of First Enoch", seconds: 478 },
+    { label: "The Sin of the Watchers — 1 Enoch 6 reading", seconds: 1009 },
+    { label: "The Mesopotamian Apkallu context", seconds: 1641 },
+    { label: "New Testament connections", seconds: 2700 },
+  ],
   // Genesis wide — publish caption file, Dec 29, 2026.
   TzSyPBMJzHw: [
     { label: "The beginning", seconds: 0 },
@@ -548,6 +578,7 @@ export default function TvHubPage() {
              film on Jesus TV leads the shelves under New This Week,
              whole series in order, each film standing once. */
           { heading: "1 Enoch — The Series in Order, Chapters 1–5", cards: decorateAll(ENOCH_SERIES) },
+          { heading: "Reference Videos — Teaching Beside the Films", cards: decorateAll(REFERENCE_VIDEOS) },
           { heading: "Mark 1 — The Film & Clips", cards: decorateAll(FILMS) },
           { heading: "Christmas at the Farm — The Whole Story", cards: decorateAll(CHRISTMAS) },
           { heading: "Parables — Jesus Told Stories", cards: decorateAll(PARABLES) },
