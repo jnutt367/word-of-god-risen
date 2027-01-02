@@ -54,37 +54,48 @@ const ENOCH_SERIES: TvCard[] = [
   ENOCH5_WIDE,
 ];
 
+/* Canon library seating (Jason, Jan 1, 2027): Jesus TV carries
+   as many canon options as YouTube — named shelves, no dead
+   duplicates, no generic archive door. Each film stands once
+   on the main shelves; hero/New Year/New This Week above are
+   featured doors into the same library. */
 const FILMS: TvCard[] = [
-  ENOCH_SECOND,
-  { videoId: "P90z8Am3uYY", thumb: "/images/cover-enoch-seven-male-2026-12-28.jpg", thumbAlt: "The Blessing of Enoch film art — Enoch with the seven angels in white with blue light, no lettering, 1 Enoch 1", title: "The Blessing of Enoch — 1 Enoch 1", note: "Remastered widescreen · Watch on your TV", next: ENOCH_SECOND },
   { videoId: "z9pwCVw7Rf0", thumb: "/images/tv-mark1-clean.jpg", thumbAlt: "Jesus baptized in the Jordan, the Spirit descending like a dove, clean art with no lettering", title: "The Gospel of Mark — Chapter 1", note: "Animated film · Teddy reads the whole chapter" },
-  { videoId: "4HTvhhFH_IU", vertical: true, thumb: "/images/tv-angels-news-clean.jpg", thumbAlt: "Gabriel in white with blue light before Zacharias in the temple, clean art with no lettering", title: "The Angel's News — Luke 1", note: "Gabriel comes to Zacharias and Mary" },
-  { videoId: "-YRpfnbjWOU", thumb: "/images/hero-matthew-wise-men.jpg", title: "The Wise Men — Matthew 2", note: "Widescreen · the young child in Bethlehem" },
-  { videoId: "rgfks9mX0aw", thumb: "/images/hero-john-word.jpg", title: "The Word Became Flesh — John 1", note: "In the beginning was the Word · Widescreen" },
-  { videoId: "LM-1LI_6loE", thumb: "/images/hero-romans-surrender.jpg", title: "A Living Sacrifice — Romans 12:1", note: "Widescreen · Jason's surrender prayer" },
-  { href: "/shorts", thumb: "/images/cover-enoch-seven-male-2026-12-28.jpg", title: "All TruVINE Shorts", note: "Every film clip, searchable by word or verse" },
-];
-
-/* All Things New front shelf (Jason, Dec 28, 2026): New Year
-   leads the hub; Christmas films rest on their own shelf below,
-   findable all year, nothing deleted or unlisted. */
-/* Living Sacrifice removed from this first shelf and the hero
-   Dec 28, 2026 (Jason: outdated, off-style art, not Teddy).
-   The film itself is not deleted or unlisted. */
-const ALL_NEW: TvCard[] = [
-  { href: "/book/genesis/0", thumb: "/images/tv-genesis-begin-again-treated-2026-12-28.jpg", thumbAlt: "Canon Adam and Eve in the Garden of Eden at sunrise holding ivory-gold fruit, Genesis chapter 1", title: "Begin Again — Genesis 1", note: "All Things New · Start the whole Bible read aloud, free" },
-  { videoId: "P90z8Am3uYY", thumb: "/images/cover-enoch-seven-male-2026-12-28.jpg", thumbAlt: "The Blessing of Enoch film art — Enoch with the seven angels in white with blue light, 1 Enoch 1", title: "The Blessing of Enoch — 1 Enoch 1", note: "All Things New · Blessing for the year ahead", next: ENOCH_SECOND },
-  { href: "/verse-of-the-day", thumb: "/images/cover-revelation-city.jpg", thumbAlt: "John kneeling with open hands before the new Jerusalem shining with God's glory, Revelation 21", title: "Verse of the Day — Revelation 21:5", note: "Behold, I make all things new · A new verse every morning" },
-  { ...ENOCH_SECOND, note: "All Things New · Wonder at God's world in the new year" },
+  { videoId: "h4o3LHT0YWU", vertical: true, thumbAlt: "The Baptism of Jesus film art, Mark 1:9–11", title: "The Baptism of Jesus — Mark 1:9–11", note: "Mark 1 film clip · Short" },
+  { videoId: "1L4wwXMXBm0", vertical: true, thumbAlt: "Jesus calls his first disciples film art, Mark 1:16–18", title: "Jesus Calls His First Disciples — Mark 1:16–18", note: "Mark 1 film clip · Short" },
+  { videoId: "l7bk9mzjboc", vertical: true, thumbAlt: "Jesus teaches with authority film art, Mark 1:27", title: "With Authority — Mark 1:27", note: "Mark 1 film clip · Short" },
+  { videoId: "Jo2qZIZoaxU", vertical: true, thumbAlt: "The whole city gathered at the door film art, Mark 1:33", title: "The Whole City at the Door — Mark 1:33", note: "Mark 1 film clip · Short" },
+  { videoId: "cCTtwhthMgU", vertical: true, thumbAlt: "Jesus heals a leper film art, Mark 1:40–42", title: "Jesus Heals a Leper — Mark 1:40–42", note: "Mark 1 film clip · Short" },
+  { videoId: "-oRYl9jBWKg", vertical: true, thumbAlt: "One Chapter Is Enough welcome film art, Mark 1", title: "One Chapter Is Enough — Mark 1", note: "Welcome door · Start with one chapter" },
+  { videoId: "MM4Re8olRzY", vertical: true, thumbAlt: "One Chapter Is Enough Taiwan prayer film art", title: "One Chapter Is Enough — A Prayer for Taiwan", note: "Welcome door · Prayer Short" },
 ];
 
 const CHRISTMAS: TvCard[] = [
   { videoId: "WCWv1YzgdLA", vertical: true, thumb: "/images/hero-luke-manger.jpg", thumbAlt: "Baby Jesus in the pale limestone manger with Mary and Joseph, Isaiah 9:6", title: "The Promise — Isaiah 9:6", note: "Christmas at the Farm · For unto us a child is born" },
   { videoId: "4HTvhhFH_IU", vertical: true, thumb: "/images/tv-angels-news-clean.jpg", thumbAlt: "Gabriel in white with blue light before Zacharias in the temple, clean art with no lettering", title: "The Angel's News — Luke 1", note: "Christmas at the Farm · Gabriel comes to Zacharias and Mary" },
-  { href: "/book/luke/1", thumb: "/images/hero-luke-manger.jpg", thumbAlt: "Baby Jesus in the pale limestone manger with Mary and Joseph, Luke 2", title: "The Birth of Jesus — Luke 2", note: "Christmas at the Farm · Read and hear the chapter" },
-  { videoId: "-YRpfnbjWOU", thumb: "/images/hero-matthew-wise-men.jpg", thumbAlt: "The wise men following the star to the young child in Bethlehem, Matthew 2", title: "The Wise Men — Matthew 2", note: "Christmas at the Farm · Widescreen" },
-  { videoId: "rgfks9mX0aw", thumb: "/images/hero-john-word.jpg", thumbAlt: "The Word became flesh, Mary and Joseph beside baby Jesus in the manger, John 1", title: "The Word Became Flesh — John 1", note: "Christmas at the Farm · Widescreen" },
-  { href: "/christmas", thumb: "/images/hero-luke-manger.jpg", thumbAlt: "Christmas at the Farm shelf art, baby Jesus in the manger", title: "Christmas at the Farm — All Films", note: "The Christmas shelf in the app, all year" },
+  { videoId: "pSuDvdbAeMc", vertical: true, thumb: "/images/christmas/luke2-birth-of-jesus-thumb.jpg", thumbAlt: "The Birth of Jesus film art — the angel's good news of great joy over the shepherds' field, Luke 2:1–20", title: "The Birth of Jesus — Luke 2:1–20", note: "Christmas at the Farm · The manger · Short" },
+  { videoId: "jiwu2uPb6BI", vertical: true, thumb: "/images/christmas/luke2-simeon-and-anna-thumb.jpg", thumbAlt: "Simeon and Anna film art — Simeon in the temple, his eyes have seen God's salvation, Luke 2:21–40", title: "Simeon and Anna — Luke 2:21–40", note: "Christmas at the Farm · Short" },
+  { videoId: "gzz-9M0-rgw", vertical: true, thumb: "/images/christmas/matthew2-wise-men-thumb.jpg", thumbAlt: "The Wise Men film art — wise men from the east follow his star to worship the young child, Matthew 2:1–12", title: "Herod Was Troubled — Matthew 2 (Short)", note: "Christmas at the Farm · Remastered Short" },
+  { videoId: "-YRpfnbjWOU", thumb: "/images/hero-matthew-wise-men.jpg", thumbAlt: "The wise men following the star to the young child in Bethlehem, Matthew 2", title: "The Wise Men — Matthew 2 (Widescreen)", note: "Christmas at the Farm · Widescreen" },
+  { videoId: "HiPCpvntsQA", vertical: true, thumb: "/images/christmas/john1-word-became-flesh-thumb.jpg", thumbAlt: "Light in the Darkness film art, John 1:1–14", title: "Light in the Darkness — John 1 (Short)", note: "Christmas at the Farm · Remastered Short" },
+  { videoId: "rgfks9mX0aw", thumb: "/images/hero-john-word.jpg", thumbAlt: "The Word became flesh, Mary and Joseph beside baby Jesus in the manger, John 1", title: "The Word Became Flesh — John 1 (Widescreen)", note: "Christmas at the Farm · Widescreen" },
+  { videoId: "yK-4gZZj1Sw", vertical: true, thumb: "/images/christmas/surrender-living-sacrifice-thumb.jpg", thumbAlt: "A Living Sacrifice film art, Romans 12:1", title: "A Living Sacrifice — Romans 12:1 (Short)", note: "Christmas to the New Year · Short" },
+  { videoId: "LM-1LI_6loE", thumb: "/images/hero-romans-surrender.jpg", thumbAlt: "A Living Sacrifice widescreen film art, Romans 12:1", title: "A Living Sacrifice — Romans 12:1 (Widescreen)", note: "Christmas to the New Year · Widescreen" },
+  { videoId: "rCadDxbIVAE", vertical: true, thumb: "/images/christmas/singapore-blessing-thumb.jpg", thumbAlt: "A Blessing for Singapore film art — Marina Bay and the Supertrees lit for Christmas at sunset, Numbers 6:24–26", title: "Merry Christmas, Singapore! — Numbers 6:24–26 (Short)", note: "Christmas blessing · Short" },
+  { videoId: "1uesj2kNyh8", thumbAlt: "Merry Christmas, Singapore widescreen film art, Numbers 6:24–26", title: "Merry Christmas, Singapore! — Numbers 6:24–26 (Widescreen)", note: "Christmas blessing · Widescreen" },
+];
+
+const PARABLES: TvCard[] = [
+  { videoId: "QCF-t91FnQE", thumb: "/images/cover-parables.jpg", thumbAlt: "Parables overview film art — Jesus teaching the crowds", title: "Parables — Why Jesus Spoke in Parables", note: "Widescreen overview · Start here" },
+  { videoId: "2GF8AFwXDp0", vertical: true, thumb: "/images/parable-sower-card.jpg", thumbAlt: "The Sower parable film art, Matthew 13:3–9", title: "The Sower — Matthew 13:3–9", note: "Why some seed never grows · Short" },
+  { videoId: "-2vOTb-puBw", vertical: true, thumb: "/images/parable-true-vine-card.jpg", thumbAlt: "I Am the True Vine parable film art, John 15:1–8", title: "I Am the True Vine — John 15:1–8", note: "Apart from the vine, the branch withers · Short" },
+  { videoId: "2WrO7EEckM8", vertical: true, thumb: "/images/parable-wheat-and-tares-card.jpg", thumbAlt: "The Wheat and the Tares parable film art, Matthew 13:24–30", title: "The Wheat and the Tares — Matthew 13:24–30", note: "The enemy planted weeds · Short" },
+  { videoId: "uLQlOIS864I", vertical: true, thumb: "/images/parable-mustard-seed-card.jpg", thumbAlt: "The Mustard Seed parable film art, Matthew 13:31–32", title: "The Mustard Seed — Matthew 13:31–32", note: "The smallest seed · Short" },
+  { videoId: "HH3SRIZO9ww", vertical: true, thumb: "/images/parable-leaven-card.jpg", thumbAlt: "The Leaven parable film art, Matthew 13:33", title: "The Leaven — Matthew 13:33", note: "A little leaven changes everything · Short" },
+  { videoId: "9od-dL2sgWY", vertical: true, thumb: "/images/parable-hidden-treasure-card.jpg", thumbAlt: "The Hidden Treasure parable film art, Matthew 13:44", title: "The Hidden Treasure — Matthew 13:44", note: "Worth selling everything · Short" },
+  { videoId: "bxtra5KWcmI", vertical: true, thumb: "/images/parable-pearl-of-great-price-card.jpg", thumbAlt: "The Pearl of Great Price parable film art, Matthew 13:45–46", title: "The Pearl of Great Price — Matthew 13:45–46", note: "He sold everything for one pearl · Short" },
+  { videoId: "SvzeYQRektk", vertical: true, thumb: "/images/parable-good-samaritan-card.jpg", thumbAlt: "The Good Samaritan parable film art, Luke 10:30–37", title: "The Good Samaritan — Luke 10:30–37", note: "His enemy stopped to save him · Short" },
+  { videoId: "7CkIfYz21lw", vertical: true, thumb: "/images/parable-prodigal-son-card.jpg", thumbAlt: "The Prodigal Son parable film art, Luke 15:11–32", title: "The Prodigal Son — Luke 15:11–32", note: "The father ran to meet him · Short" },
 ];
 
 const CHAPTERS: TvCard[] = [
@@ -123,13 +134,47 @@ const OVERVIEWS: TvCard[] = [
   { videoId: "QvfQA7chtJA", thumb: "/images/cover-mark-storm-v2.jpg", title: "Mark — Overview", note: "Widescreen overview" },
   { videoId: "--URs_Ua24w", thumb: "/images/hero-luke-manger.jpg", title: "Luke — Overview", note: "Widescreen overview" },
   { videoId: "qdNbQKl_B8Q", thumb: "/images/hero-john-word.jpg", title: "John — Overview", note: "Widescreen overview" },
-  { videoId: "QCF-t91FnQE", thumb: "/images/cover-parables.jpg", title: "Parables — Why Jesus Spoke in Parables", note: "Widescreen overview" },
   { videoId: "moyHe6xPBrY", thumb: "/images/cover-enoch-seven-male-2026-12-28.jpg", title: "1 Enoch — Reading Introduction", note: "Widescreen overview" },
   { videoId: "8wQ72lt6so4", thumb: "/images/tv-acts.jpg", title: "Acts — Overview", note: "Widescreen overview" },
   { videoId: "egkl73aftq4", thumb: "/images/hero-romans-surrender.jpg", title: "Romans — Overview", note: "Widescreen overview" },
   { videoId: "xIfwzTDCMZs", thumb: "/images/tv-corinthians-1.jpg", title: "1 Corinthians — Overview", note: "Widescreen overview" },
   { videoId: "7HpSEJkWI7Q", thumb: "/images/tv-corinthians-2.jpg", title: "2 Corinthians — Overview", note: "Widescreen overview" },
   { videoId: "9_RMky-_Uzk", thumb: "/images/tv-galatians.jpg", title: "Galatians — Overview", note: "Widescreen overview" },
+];
+
+/* Global Bible Month journey in day order (Day 28 shelved,
+   correctly absent). Up Next chains day to day. */
+const BIBLE_MONTH: TvCard[] = [
+  { videoId: "8HU2j8BNS-Q", vertical: true, thumbAlt: "Global Bible Month Day 1 — Run Like That film art, 1 Corinthians 9:24", title: "Day 1 — Run Like That", note: "Global Bible Month · 1 Corinthians 9:24 · Short" },
+  { videoId: "rBf6RS0zTkE", vertical: true, thumbAlt: "Global Bible Month Day 1 — Follow Me film art, Mark 1:14–18", title: "Day 1 — Follow Me", note: "Global Bible Month · Mark 1:14–18 · Short" },
+  { videoId: "1u9emv-xPqI", vertical: true, thumbAlt: "Global Bible Month Day 2 — Not the Righteous, but Sinners film art, Mark 2:15–17", title: "Day 2 — Not the Righteous, but Sinners", note: "Global Bible Month · Mark 2:15–17 · Short" },
+  { videoId: "fqsojvm1Axk", vertical: true, thumbAlt: "Global Bible Month Day 3 — My Brother, My Sister, My Mother film art, Mark 3:33–35", title: "Day 3 — My Brother, My Sister, My Mother", note: "Global Bible Month · Mark 3:33–35 · Short" },
+  { videoId: "2v8VP221s8E", vertical: true, thumbAlt: "Global Bible Month Day 4 — It Grows by Itself film art, Mark 4:26–29", title: "Day 4 — It Grows by Itself", note: "Global Bible Month · Mark 4:26–29 · Short" },
+  { videoId: "sUAY9Z6fvOE", vertical: true, thumbAlt: "Global Bible Month Day 5 — Tell Them What the Lord Has Done film art, Mark 5:19", title: "Day 5 — Tell Them What the Lord Has Done", note: "Global Bible Month · Mark 5:19 · Short" },
+  { videoId: "RqHiCNlbxeE", vertical: true, thumbAlt: "Global Bible Month Day 6 — They All Ate and Were Filled film art, Mark 6:42", title: "Day 6 — They All Ate and Were Filled", note: "Global Bible Month · Mark 6:42 · Short" },
+  { videoId: "98Uw2biCECE", vertical: true, thumbAlt: "Global Bible Month Day 7 — He Has Done All Things Well film art, Mark 7:37", title: "Day 7 — He Has Done All Things Well", note: "Global Bible Month · Mark 7:37 · Short" },
+  { videoId: "lPpuObQFH1U", vertical: true, thumbAlt: "Global Bible Month Day 8 — You Are the Christ film art, Mark 8:29", title: "Day 8 — You Are the Christ", note: "Global Bible Month · Mark 8:29 · Short" },
+  { videoId: "okKk95jr2I8", vertical: true, thumbAlt: "Global Bible Month Day 9 — Listen to Him film art, Mark 9:7", title: "Day 9 — Listen to Him", note: "Global Bible Month · Mark 9:7 · Short" },
+  { videoId: "Vsie10QVSsI", vertical: true, thumbAlt: "Global Bible Month Day 10 — Your Faith Has Made You Well film art, Mark 10:52", title: "Day 10 — Your Faith Has Made You Well", note: "Global Bible Month · Mark 10:52 · Short" },
+  { videoId: "ePjfQ3mJilI", vertical: true, thumbAlt: "Global Bible Month Day 11 — Have Faith in God film art, Mark 11:22", title: "Day 11 — Have Faith in God", note: "Global Bible Month · Mark 11:22 · Short" },
+  { videoId: "2XEMaV6m8AU", vertical: true, thumbAlt: "Global Bible Month Day 12 — Love the Lord Your God film art, Mark 12:28", title: "Day 12 — Love the Lord Your God", note: "Global Bible Month · Mark 12:28 · Short" },
+  { videoId: "uaaJAAjNxPo", vertical: true, thumbAlt: "Global Bible Month Day 13 — Watch! film art, Mark 13:33", title: "Day 13 — Watch!", note: "Global Bible Month · Mark 13:33 · Short" },
+  { videoId: "DJ5OKn1yPQo", vertical: true, thumbAlt: "Global Bible Month Day 14 — This Is My Body film art, Mark 14:22", title: "Day 14 — This Is My Body", note: "Global Bible Month · Mark 14:22 · Short" },
+  { videoId: "VYikIt80Cus", vertical: true, thumbAlt: "Global Bible Month Day 15 — Truly This Man Was the Son of God film art, Mark 15:39", title: "Day 15 — Truly This Man Was the Son of God", note: "Global Bible Month · Mark 15:39 · Short" },
+  { videoId: "Uz1tL3aYcnE", vertical: true, thumbAlt: "Global Bible Month Day 16 — He Has Risen! He Is Not Here film art, Mark 16:5–7", title: "Day 16 — He Has Risen! He Is Not Here", note: "Global Bible Month · Mark 16:5–7 · Short" },
+  { videoId: "w7JAqE4fe9Y", vertical: true, thumbAlt: "Global Bible Month Day 17 — Taken Up Into Heaven film art, Acts 1:9–11", title: "Day 17 — Taken Up Into Heaven", note: "Global Bible Month · Acts 1:9–11 · Short" },
+  { videoId: "M6HSE93LxbY", vertical: true, thumbAlt: "Global Bible Month Day 18 — What Shall We Do? film art, Acts 2:37–39", title: "Day 18 — What Shall We Do?", note: "Global Bible Month · Acts 2:37–39 · Short" },
+  { videoId: "HDetqtn1um4", vertical: true, thumbAlt: "Global Bible Month Day 19 — Rise Up and Walk film art, Acts 3:6–8", title: "Day 19 — Rise Up and Walk", note: "Global Bible Month · Acts 3:6–8 · Short" },
+  { videoId: "mqqCg3zjxYs", vertical: true, thumbAlt: "Global Bible Month Day 20 — One Heart and Soul film art, Acts 4:32–33", title: "Day 20 — One Heart and Soul", note: "Global Bible Month · Acts 4:32–33 · Short" },
+  { videoId: "RA6v1dT-RxU", vertical: true, thumbAlt: "Global Bible Month Day 21 — They Lied to the Holy Spirit film art, Acts 5:1–11", title: "Day 21 — They Lied to the Holy Spirit", note: "Global Bible Month · Acts 5:1–11 · Short" },
+  { videoId: "3v336XEwJqg", vertical: true, thumbAlt: "Global Bible Month Day 22 — His Face Was Like the Face of an Angel film art, Acts 6:15", title: "Day 22 — His Face Was Like the Face of an Angel", note: "Global Bible Month · Acts 6:15 · Short" },
+  { videoId: "o5TvvKVZHYA", vertical: true, thumbAlt: "Global Bible Month Day 23 — Lord Jesus, Receive My Spirit film art, Acts 7:59", title: "Day 23 — Lord Jesus, Receive My Spirit", note: "Global Bible Month · Acts 7:59 · Short" },
+  { videoId: "4kbsWOnn95M", vertical: true, thumbAlt: "Global Bible Month Day 24 — There Was Great Joy in That City film art, Acts 8:8", title: "Day 24 — There Was Great Joy in That City", note: "Global Bible Month · Acts 8:8 · Short" },
+  { videoId: "31jtvqx2y7E", vertical: true, thumbAlt: "Global Bible Month Day 25 — Saul, Saul, Why Do You Persecute Me? film art, Acts 9:4", title: "Day 25 — Saul, Saul, Why Do You Persecute Me?", note: "Global Bible Month · Acts 9:4 · Short" },
+  { videoId: "s6zZesIBXZ8", vertical: true, thumbAlt: "Global Bible Month Day 26 — The Holy Spirit Fell film art, Acts 10:44", title: "Day 26 — The Holy Spirit Fell", note: "Global Bible Month · Acts 10:44 · Short" },
+  { videoId: "PqWH0FvtUBw", vertical: true, thumbAlt: "Global Bible Month Day 27 — Repentance to Life film art, Acts 11:18", title: "Day 27 — Repentance to Life", note: "Global Bible Month · Acts 11:18 · Short" },
+  { videoId: "j3G8znIoXGE", vertical: true, thumbAlt: "Global Bible Month Day 29 — We Turn to the Gentiles film art, Acts 13:46", title: "Day 29 — We Turn to the Gentiles", note: "Global Bible Month · Acts 13:46 · Short" },
+  { videoId: "whimb5jY7uM", vertical: true, thumbAlt: "Global Bible Month Day 30 — Stand Upright on Your Feet film art, Acts 14:10", title: "Day 30 — Stand Upright on Your Feet", note: "Global Bible Month · Acts 14:10 · Short" },
 ];
 
 const PRAISE: TvCard[] = [
@@ -186,6 +231,58 @@ const READ_DOORS: Record<string, { readHref: string; readLabel: string }> = {
   xIfwzTDCMZs: { readHref: "/book/corinthians-1/0", readLabel: "Read 1 Corinthians 1" },
   "7HpSEJkWI7Q": { readHref: "/book/corinthians-2/0", readLabel: "Read 2 Corinthians 1" },
   "9_RMky-_Uzk": { readHref: "/book/galatians/0", readLabel: "Read Galatians 1" },
+  "pSuDvdbAeMc": { readHref: "/book/luke/1", readLabel: "Read Luke 2" },
+  "jiwu2uPb6BI": { readHref: "/book/luke/1", readLabel: "Read Luke 2" },
+  "gzz-9M0-rgw": { readHref: "/book/matthew/1", readLabel: "Read Matthew 2" },
+  "HiPCpvntsQA": { readHref: "/book/john/0", readLabel: "Read John 1" },
+  "yK-4gZZj1Sw": { readHref: "/book/romans/11", readLabel: "Read Romans 12" },
+  "rCadDxbIVAE": { readHref: "/book/numbers/5", readLabel: "Read Numbers 6" },
+  "1uesj2kNyh8": { readHref: "/book/numbers/5", readLabel: "Read Numbers 6" },
+  "2GF8AFwXDp0": { readHref: "/book/matthew/12", readLabel: "Read Matthew 13" },
+  "-2vOTb-puBw": { readHref: "/book/john/14", readLabel: "Read John 15" },
+  "2WrO7EEckM8": { readHref: "/book/matthew/12", readLabel: "Read Matthew 13" },
+  "uLQlOIS864I": { readHref: "/book/matthew/12", readLabel: "Read Matthew 13" },
+  "HH3SRIZO9ww": { readHref: "/book/matthew/12", readLabel: "Read Matthew 13" },
+  "9od-dL2sgWY": { readHref: "/book/matthew/12", readLabel: "Read Matthew 13" },
+  "bxtra5KWcmI": { readHref: "/book/matthew/12", readLabel: "Read Matthew 13" },
+  "SvzeYQRektk": { readHref: "/book/luke/9", readLabel: "Read Luke 10" },
+  "7CkIfYz21lw": { readHref: "/book/luke/14", readLabel: "Read Luke 15" },
+  "h4o3LHT0YWU": { readHref: "/book/mark/0", readLabel: "Read Mark 1" },
+  "1L4wwXMXBm0": { readHref: "/book/mark/0", readLabel: "Read Mark 1" },
+  "l7bk9mzjboc": { readHref: "/book/mark/0", readLabel: "Read Mark 1" },
+  "Jo2qZIZoaxU": { readHref: "/book/mark/0", readLabel: "Read Mark 1" },
+  "cCTtwhthMgU": { readHref: "/book/mark/0", readLabel: "Read Mark 1" },
+  "-oRYl9jBWKg": { readHref: "/book/mark/0", readLabel: "Read Mark 1" },
+  "8HU2j8BNS-Q": { readHref: "/book/corinthians-1/8", readLabel: "Read 1 Corinthians 9" },
+  "rBf6RS0zTkE": { readHref: "/book/mark/0", readLabel: "Read Mark 1" },
+  "1u9emv-xPqI": { readHref: "/book/mark/1", readLabel: "Read Mark 2" },
+  "fqsojvm1Axk": { readHref: "/book/mark/2", readLabel: "Read Mark 3" },
+  "2v8VP221s8E": { readHref: "/book/mark/3", readLabel: "Read Mark 4" },
+  "sUAY9Z6fvOE": { readHref: "/book/mark/4", readLabel: "Read Mark 5" },
+  "RqHiCNlbxeE": { readHref: "/book/mark/5", readLabel: "Read Mark 6" },
+  "98Uw2biCECE": { readHref: "/book/mark/6", readLabel: "Read Mark 7" },
+  "lPpuObQFH1U": { readHref: "/book/mark/7", readLabel: "Read Mark 8" },
+  "okKk95jr2I8": { readHref: "/book/mark/8", readLabel: "Read Mark 9" },
+  "Vsie10QVSsI": { readHref: "/book/mark/9", readLabel: "Read Mark 10" },
+  "ePjfQ3mJilI": { readHref: "/book/mark/10", readLabel: "Read Mark 11" },
+  "2XEMaV6m8AU": { readHref: "/book/mark/11", readLabel: "Read Mark 12" },
+  "uaaJAAjNxPo": { readHref: "/book/mark/12", readLabel: "Read Mark 13" },
+  "DJ5OKn1yPQo": { readHref: "/book/mark/13", readLabel: "Read Mark 14" },
+  "VYikIt80Cus": { readHref: "/book/mark/14", readLabel: "Read Mark 15" },
+  "Uz1tL3aYcnE": { readHref: "/book/mark/15", readLabel: "Read Mark 16" },
+  "w7JAqE4fe9Y": { readHref: "/book/acts/0", readLabel: "Read Acts 1" },
+  "M6HSE93LxbY": { readHref: "/book/acts/1", readLabel: "Read Acts 2" },
+  "HDetqtn1um4": { readHref: "/book/acts/2", readLabel: "Read Acts 3" },
+  "mqqCg3zjxYs": { readHref: "/book/acts/3", readLabel: "Read Acts 4" },
+  "RA6v1dT-RxU": { readHref: "/book/acts/4", readLabel: "Read Acts 5" },
+  "3v336XEwJqg": { readHref: "/book/acts/5", readLabel: "Read Acts 6" },
+  "o5TvvKVZHYA": { readHref: "/book/acts/6", readLabel: "Read Acts 7" },
+  "4kbsWOnn95M": { readHref: "/book/acts/7", readLabel: "Read Acts 8" },
+  "31jtvqx2y7E": { readHref: "/book/acts/8", readLabel: "Read Acts 9" },
+  "s6zZesIBXZ8": { readHref: "/book/acts/9", readLabel: "Read Acts 10" },
+  "PqWH0FvtUBw": { readHref: "/book/acts/10", readLabel: "Read Acts 11" },
+  "j3G8znIoXGE": { readHref: "/book/acts/12", readLabel: "Read Acts 13" },
+  "whimb5jY7uM": { readHref: "/book/acts/13", readLabel: "Read Acts 14" },
 };
 /* The worship-verse film id carries an underscore in the shelf
    data above; keep its door under the exact id too. */
@@ -254,6 +351,10 @@ const JOURNEYS: string[][] = [
   ["P90z8Am3uYY", "LaYx3uxGcbM", "pfoiQEuBM4g"],
   ["WQrqI5WZEPE", "7p2AXL_VmMg", "d6UGR9GvecM", "BH1bDHFxbiI"],
   OVERVIEWS.map((c) => c.videoId).filter((v): v is string => !!v),
+  CHRISTMAS.map((c) => c.videoId).filter((v): v is string => !!v),
+  PARABLES.map((c) => c.videoId).filter((v): v is string => !!v),
+  BIBLE_MONTH.map((c) => c.videoId).filter((v): v is string => !!v),
+  FILMS.map((c) => c.videoId).filter((v): v is string => !!v),
 ];
 
 const verseDoorClass =
@@ -427,20 +528,14 @@ export default function TvHubPage() {
           {...ENOCH5_WIDE,heroThumb:"/images/hero-behold-earth-fixed-2026-12-28.jpg",heroPos:"50% 40%"},
         ]).map((c) => ({ ...c, hideReadDoor: true }))}
         shelves={[
-          /* Book Overviews right underneath Favorites (Jason,
-             Dec 29, 2026): TvHubShelves renders Verse, Continue
-             Watching, then Your Favorites before these shelves,
-             so Overviews first here sits directly under Favorites
-             (and directly under Continue/Verse when a device has
-             no favorites yet) — nobody has to go looking for it.
-             Genesis overview leads the shelf, 19 titles. */
-          { heading: "All Things New — Revelation 21:5", cards: decorateAll(ALL_NEW) },
           { heading: "1 Enoch — The Series in Order, Chapters 1–5", cards: decorateAll(ENOCH_SERIES) },
+          { heading: "Mark 1 — The Film & Clips", cards: decorateAll(FILMS) },
+          { heading: "Christmas at the Farm — The Whole Story", cards: decorateAll(CHRISTMAS) },
+          { heading: "Parables — Jesus Told Stories", cards: decorateAll(PARABLES) },
+          { heading: "Global Bible Month — A Journey Through Mark & Acts", cards: decorateAll(BIBLE_MONTH) },
           { heading: "Book Overviews — Start Any Book", cards: decorateAll(OVERVIEWS) },
-          { heading: "Films", cards: decorateAll(FILMS) },
-          { heading: "Chapters — Read & Hear", cards: decorateAll(CHAPTERS) },
           { heading: "Praise & Family", cards: decorateAll(PRAISE) },
-          { heading: "Christmas at the Farm", cards: decorateAll(CHRISTMAS) },
+          { heading: "Chapters — Read & Hear", cards: decorateAll(CHAPTERS) },
         ]}
       />
       <footer className="relative z-40 mx-4 mt-14 border-t border-cream-100/10 pt-6 text-base leading-relaxed text-sage-300 sm:mx-10">
