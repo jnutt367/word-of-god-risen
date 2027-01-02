@@ -348,6 +348,11 @@ const decorateAll = (cards: TvCard[]) => cards.map(decorate);
 
 /* Continue the Journey series orders (Jason, Dec 31, 2026). */
 const JOURNEYS: string[][] = [
+  /* Welcome end card (Jason, Jan 1, 2027): the hero welcome
+     film ends by offering Genesis — "Start at the beginning"
+     made real. Up Next: THE Beginning — Genesis Overview,
+     then the overview journey carries on from there. */
+  ["r_OKisnT_Rg", "TzSyPBMJzHw"],
   ["P90z8Am3uYY", "LaYx3uxGcbM", "pfoiQEuBM4g"],
   ["WQrqI5WZEPE", "7p2AXL_VmMg", "d6UGR9GvecM", "BH1bDHFxbiI"],
   OVERVIEWS.map((c) => c.videoId).filter((v): v is string => !!v),
@@ -522,7 +527,7 @@ export default function TvHubPage() {
              Short discovery door. It autoplays muted with
              captions; the speaker prompt turns Teddy's voice
              on from the beginning (Jason, Jan 1, 2027). */
-          {videoId:"r_OKisnT_Rg",heroAutoplayMuted:true,thumb:"https://i.ytimg.com/vi/r_OKisnT_Rg/maxresdefault.jpg",thumbAlt:"A family on their couch watching Genesis on their television — welcome home to Jesus TV",title:"Welcome Home, Family — Jesus TV",note:"A home for the Word of God on your TV",heroThumb:"https://i.ytimg.com/vi/r_OKisnT_Rg/maxresdefault.jpg",heroPos:"50% 42%"},
+          {videoId:"r_OKisnT_Rg",heroAutoplayMuted:true,endCardOnEndedOnly:true,thumb:"https://i.ytimg.com/vi/r_OKisnT_Rg/maxresdefault.jpg",thumbAlt:"A family on their couch watching Genesis on their television — welcome home to Jesus TV",title:"Welcome Home, Family — Jesus TV",note:"A home for the Word of God on your TV",heroThumb:"https://i.ytimg.com/vi/r_OKisnT_Rg/maxresdefault.jpg",heroPos:"50% 42%"},
           /* Top fold watch only (Jason, Jan 1, 2027): no read
              button beside hero Play; read doors rest lower. */
           {...FILMS[1],heroThumb:"/images/cover-enoch-seven-male-2026-12-28.jpg",heroPos:"50% 32%"},

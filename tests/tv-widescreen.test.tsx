@@ -9,6 +9,9 @@ import { act } from "react";
 (globalThis as Record<string, unknown>).IntersectionObserver = class {
   observe() {} unobserve() {} disconnect() {}
 };
+(globalThis as Record<string, unknown>).MutationObserver = class {
+  observe() {} disconnect() {} takeRecords() { return []; }
+};
 
 
 // Fake YouTube IFrame API so tests can fire ENDED (end card).

@@ -78,6 +78,7 @@ export function VideoChoiceModal({
   vertical = false,
   onWatchHere,
   endCard,
+  endCardOnEndedOnly = false,
   startSeconds,
   onProgress,
   onEnded,
@@ -114,6 +115,11 @@ export function VideoChoiceModal({
      *  whole series (Jason, Dec 31, 2026). */
     next?: VideoChoiceModalEndCard;
   };
+  /** Short welcome film (Jason, Jan 1, 2027): Up Next waits
+   *  for ENDED instead of covering the closing words at 20s
+   *  remaining. Applies to the first film only; chained films
+   *  keep the normal final-stretch cover. */
+  endCardOnEndedOnly?: boolean;
   /** Resume point + progress reporting (TruVINE TV continue
    *  watching, Jason Dec 28, 2026). */
   startSeconds?: number;
@@ -304,7 +310,7 @@ export function VideoChoiceModal({
               watch here can be counted — its PLAYING fire stands
               behind the tap's beat as a backstop. Full-screen rides
               the player's own controls. */}
-          <WatchPlayer seekControls chapters={current.videoId === videoId ? chapters : undefined} key={current.videoId} videoId={current.videoId} title={current.title} startSeconds={current.videoId === videoId ? startSeconds : undefined} onProgress={onProgress ? (pos, dur) => onProgress(current.videoId, pos, dur) : undefined} onNearEnd={(remaining) => { if (upNext && current.videoId !== upNext.videoId && !ended) { setEnded(true); setCountdown(Math.max(1, Math.ceil(remaining))); } }} onEnded={() => { onEnded?.(current.videoId); if (upNext && current.videoId !== upNext.videoId) { if (ended && countdown !== null) return; setEndDismissed(false); if (!ended) setCountdown(10); setEnded(true); } }} />
+          <WatchPlayer seekControls chapters={current.videoId === videoId ? chapters : undefined} key={current.videoId} videoId={current.videoId} title={current.title} startSeconds={current.videoId === videoId ? startSeconds : undefined} onProgress={onProgress ? (pos, dur) => onProgress(current.videoId, pos, dur) : undefined} onNearEnd={(remaining) => { if (upNext && current.videoId !== upNext.videoId && !ended && !(endCardOnEndedOnly && current.videoId === videoId)) { setEnded(true); setCountdown(Math.max(1, Math.ceil(remaining))); } }} onEnded={() => { onEnded?.(current.videoId); if (upNext && current.videoId !== upNext.videoId) { if (ended && countdown !== null) return; setEndDismissed(false); if (!ended) setCountdown(10); setEnded(true); } }} />
           {ended && !endDismissed && upNext && current.videoId !== upNext.videoId && (
             <div data-tv-end-card="next-in-series" className="absolute inset-0 z-20 flex items-center justify-center bg-black/75 p-4">
               <div className="w-full max-w-md overflow-hidden rounded-xl bg-vineyard-900 shadow-2xl ring-1 ring-gold-300/40">

@@ -75,6 +75,11 @@ export type TvCard = {
    *  motion + an honest speaker door is the welcome. Reduced
    *  motion / data-saver visitors keep the still hero. */
   heroAutoplayMuted?: boolean;
+  /** Short welcome film (Jason, Jan 1, 2027): the Up Next end
+   *  card waits until the film truly ends instead of rising
+   *  20s early and covering Teddy's closing words. The card
+   *  then counts down into Genesis, cancellable as always. */
+  endCardOnEndedOnly?: boolean;
 };
 
 /** New This Week window: published within the last seven days. */
@@ -355,6 +360,7 @@ function TvCardItem({ card, removable }: { card: TvCard; removable?: boolean }) 
             readHref={showRead ? card.readHref : undefined}
             readLabel={showRead ? card.readLabel : undefined}
             community
+            endCardOnEndedOnly={card.endCardOnEndedOnly}
             endCard={toEndCard(card.next)}
           />
         )}
@@ -515,7 +521,7 @@ function TvHero({ cards }: { cards: TvCard[] }) {
     if (ended && !endDismissed) nextRef.current?.focus({ preventScroll: true });
   }, [ended, endDismissed]);
   const handleNearEnd = (remaining: number) => {
-    if (!playing?.next?.videoId || ended) return;
+    if (!playing?.next?.videoId || ended || playing.endCardOnEndedOnly) return;
     setEnded(true);
     setCountdown(Math.max(1, Math.ceil(remaining)));
   };
@@ -1072,6 +1078,7 @@ export default function TvHubShelves({
           readHref={detailsPlay.card.hideReadDoor ? undefined : detailsPlay.card.readHref}
           readLabel={detailsPlay.card.hideReadDoor ? undefined : detailsPlay.card.readLabel}
           community
+          endCardOnEndedOnly={detailsPlay.card.endCardOnEndedOnly}
           endCard={toEndCard(detailsPlay.card.next)}
         />
       )}
