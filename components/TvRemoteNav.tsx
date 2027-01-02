@@ -27,7 +27,7 @@ export interface RectLike {
 /* Fire TV (AFT* model codes, Silk), Android/Google TV, and the
  * common smart-TV browsers. */
 export function isTvUserAgent(ua: string): boolean {
-  return /AFT[A-Z0-9]|Fire ?TV|Silk\/|Android TV|Google TV|SmartTV|SMART-TV|HbbTV|Tizen|Web0S|webOS|BRAVIA|CrKey|Chromecast|NetCast|Viera|PhilipsTV/i.test(
+  return /AFT[A-Z0-9]|Fire ?TV|Silk|Android TV|Google TV|SmartTV|SMART-TV|HbbTV|Tizen|Web0S|webOS|BRAVIA|CrKey|Chromecast|NetCast|Viera|PhilipsTV/i.test(
     ua
   );
 }
@@ -220,7 +220,19 @@ export default function TvRemoteNav() {
       if (focusNow) window.setTimeout(focusFirst, 350);
     };
 
-    if (forced === "1" || isTvUserAgent(navigator.userAgent)) enable(true);
+    /* Some Silk builds report a plain Android UA with no TV
+     * tokens. A large screen, Android, and NO touch points is
+     * a TV stick, not a tablet — treat it as TV too, or the
+     * ring never appears and Silk's cursor just scrolls the
+     * page (Jason, Jan 1, 2027: "mine still has the cursor
+     * that scrolls up and down instead of flipping card to
+     * card"). */
+    const androidNoTouchTv =
+      /Android/i.test(navigator.userAgent) &&
+      navigator.maxTouchPoints === 0 &&
+      window.innerWidth >= 1280;
+    if (forced === "1" || isTvUserAgent(navigator.userAgent) || androidNoTouchTv)
+      enable(true);
 
     let lastPath = window.location.pathname;
     const pathWatch = window.setInterval(() => {
@@ -243,7 +255,13 @@ export default function TvRemoteNav() {
               (target as HTMLInputElement).type
             )));
 
-      const dir = ARROWS[e.key];
+      /* Some TV browsers send only keyCode/which, no e.key. */
+      const dir =
+        ARROWS[e.key] ??
+        ({ 37: "left", 38: "up", 39: "right", 40: "down" } as Record<
+          number,
+          Direction
+        >)[e.keyCode || e.which];
       if (dir) {
         /* Text fields keep Left/Right (caret); a one-line search
          * field still lets Up/Down carry the ring away, so the
@@ -422,16 +440,53 @@ export default function TvRemoteNav() {
       }
     };
 
-    /* No cursor, no pointer selection (Jason, Jan 1, 2027):
-     * the pointer never steals the gold ring. A click still
-     * activates natively if a TV browser sends one, but the
-     * ring only ever moves by D-pad. */
+    /* Silk cursor mode (Jason, Jan 1, 2027): in Silk's default
+     * cursor navigation the D-pad moves Silk's own cursor and
+     * the page may never receive arrow keydowns — the cursor
+     * just scrolls the page up and down. The page cannot hide
+     * Silk's browser-chrome cursor or switch Silk to spatial
+     * navigation (that arrowhead toggle lives in Silk's own
+     * bar), but it CAN make the gold ring follow the cursor:
+     * as the cursor crosses onto a card, the ring flips to
+     * that card, so selection moves card to card and OK plays
+     * the ringed film. Scroll-induced mousemove (same client
+     * coords, page moved under a still cursor) is ignored so
+     * D-pad spatial navigation is never fought. */
+    let lastX = -1;
+    let lastY = -1;
+    let cursorRaf = 0;
+    const onCursorMove = (e: MouseEvent) => {
+      if (!tvRef.current) return;
+      if (e.clientX === lastX && e.clientY === lastY) return;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      if (cursorRaf) return;
+      cursorRaf = window.requestAnimationFrame(() => {
+        cursorRaf = 0;
+        if (!tvRef.current) return;
+        if (document.querySelector('[role="dialog"][aria-modal="true"]'))
+          return;
+        const el = selectableFrom(
+          document.elementFromPoint(lastX, lastY)
+        );
+        if (
+          el &&
+          el !== document.activeElement &&
+          !el.classList.contains("tv-shelf-arrow")
+        ) {
+          el.focus({ preventScroll: true });
+        }
+      });
+    };
     const invalidate = () => { cacheAt = 0; };
     document.addEventListener("keydown", onKey, true);
+    window.addEventListener("mousemove", onCursorMove, { passive: true });
     window.addEventListener("scroll", invalidate, { passive: true, capture: true });
     window.addEventListener("resize", invalidate);
     return () => {
       document.removeEventListener("keydown", onKey, true);
+      window.removeEventListener("mousemove", onCursorMove);
+      if (cursorRaf) window.cancelAnimationFrame(cursorRaf);
       window.removeEventListener("scroll", invalidate, { capture: true });
       window.removeEventListener("resize", invalidate);
       window.clearInterval(pathWatch);
