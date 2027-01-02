@@ -544,13 +544,16 @@ export default function TvHubPage() {
            Month — stand directly underneath New This Week.
            Each film still stands once, never repeated below. */
         topShelves={[
+          /* Enoch kept high (Jason, Jan 2, 2027): the most-played
+             film on Jesus TV leads the shelves under New This Week,
+             whole series in order, each film standing once. */
+          { heading: "1 Enoch — The Series in Order, Chapters 1–5", cards: decorateAll(ENOCH_SERIES) },
           { heading: "Mark 1 — The Film & Clips", cards: decorateAll(FILMS) },
           { heading: "Christmas at the Farm — The Whole Story", cards: decorateAll(CHRISTMAS) },
           { heading: "Parables — Jesus Told Stories", cards: decorateAll(PARABLES) },
           { heading: "Global Bible Month — A Journey Through Mark & Acts", cards: decorateAll(BIBLE_MONTH) },
         ]}
         shelves={[
-          { heading: "1 Enoch — The Series in Order, Chapters 1–5", cards: decorateAll(ENOCH_SERIES) },
           { heading: "Book Overviews — Start Any Book", cards: decorateAll(OVERVIEWS) },
           { heading: "Praise & Family", cards: decorateAll(PRAISE) },
           { heading: "Chapters — Read & Hear", cards: decorateAll(CHAPTERS) },
