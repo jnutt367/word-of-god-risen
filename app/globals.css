@@ -607,29 +607,32 @@ html.tv-mode {
   font-size: 20px;
   scroll-behavior: auto;
 }
-/* Intuitive pointer (Jason, Dec 26): selectable things show a
- * hand cursor and light up under the pointer exactly like
- * D-pad focus — hover, focus and press all read as "this one". */
-html.tv-mode a[href],
-html.tv-mode button:not([disabled]),
-html.tv-mode [role="button"],
-html.tv-mode summary,
-html.tv-mode input,
-html.tv-mode select {
-  cursor: pointer;
-  transition: outline-color 90ms linear, background-color 90ms linear, filter 90ms linear;
+/* No cursor (Jason, Jan 1, 2027, noticing YouTube): in TV
+ * mode there is no pointer at all — the gold focus ring IS
+ * the pointer, moved by the D-pad arrows. Hover never lights
+ * a second selection, and the native cursor is hidden
+ * everywhere on the page. */
+html.tv-mode,
+html.tv-mode *,
+html.tv-mode *::before,
+html.tv-mode *::after {
+  cursor: none !important;
 }
-html.tv-mode :focus:not(.video-choice-dialog),
-html.tv-mode a[href]:hover,
-html.tv-mode button:not([disabled]):hover,
-html.tv-mode [role="button"]:hover,
-html.tv-mode summary:hover {
+html.tv-mode :focus:not(.video-choice-dialog) {
   outline: 4px solid var(--color-gold-400) !important;
   outline-offset: 3px;
   border-radius: 12px;
-  filter: brightness(1.12);
+  box-shadow: 0 0 0 8px rgba(228, 185, 92, 0.28);
   position: relative;
   z-index: 5;
+}
+/* Shelf paging arrows are pointer furniture; the D-pad moves
+ * the ring card to card and the shelf follows focus. */
+html.tv-mode .tv-shelf-arrow {
+  display: none !important;
+}
+html.tv-mode .tv-finger-dot {
+  display: none !important;
 }
 html.tv-mode a[href]:active,
 html.tv-mode button:not([disabled]):active,
@@ -695,10 +698,6 @@ html.tv-mode *::after {
   scroll-behavior: auto !important;
 }
 html.tv-mode :focus:not(.video-choice-dialog),
-html.tv-mode a[href]:hover,
-html.tv-mode button:not([disabled]):hover,
-html.tv-mode [role="button"]:hover,
-html.tv-mode summary:hover,
 html.tv-mode a[href]:active,
 html.tv-mode button:not([disabled]):active,
 html.tv-mode [role="button"]:active {

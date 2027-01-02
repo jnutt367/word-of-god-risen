@@ -1,8 +1,9 @@
 "use client";
 
-/* TV remote navigation (Jason, Dec 26, 2026): on a Fire Stick
- * (Silk) or Google TV browser the little pointer cursor is clunky
- * to aim at small targets. This makes the D-pad the pointer:
+/* TV remote navigation (Jason, Dec 26, 2026; no-cursor ruling
+ * Jan 1, 2027, noticing YouTube): on a Fire Stick (Silk) or
+ * Google TV browser there is NO cursor — the D-pad is the
+ * pointer and the gold focus ring is the only selection:
  * arrow keys hop a big gold focus ring between controls
  * (spatially — right goes right, down goes down), OK/Enter
  * selects, Back returns. TV browsers are detected by user agent;
@@ -124,7 +125,12 @@ function focusEl(el: HTMLElement) {
   const r = el.getBoundingClientRect();
   /* Instant, minimal scroll only when off-screen — smooth
    * centering on every press is what made the TV feel frozen. */
-  if (r.top < 80 || r.bottom > window.innerHeight - 40) {
+  if (
+    r.top < 80 ||
+    r.bottom > window.innerHeight - 40 ||
+    r.left < 40 ||
+    r.right > window.innerWidth - 40
+  ) {
     el.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "auto" });
     cacheAt = 0;
   }
@@ -153,6 +159,32 @@ export function landingFocusEl(all: HTMLElement[]): HTMLElement | null {
 function focusFirst() {
   const el = landingFocusEl(visibleFocusables());
   if (el) focusEl(el);
+}
+
+/* Card overlays (Details / heart / Read-along) sit INSIDE the
+ * card, so pure spatial math can never reach them from the
+ * card itself. YouTube-style: Down from a card steps onto its
+ * Details word, Left/Right walk the card's own overlays, Up
+ * returns to the card, and Down again leaves for the next
+ * shelf. Shelf paging arrows never enter the D-pad path. */
+function cardOverlaysOf(el: HTMLElement): HTMLElement[] {
+  const wrap = el.parentElement;
+  if (!wrap) return [];
+  return Array.from(
+    wrap.querySelectorAll<HTMLElement>(":scope > .tv-card-overlay-btn")
+  );
+}
+function cardMainOf(el: HTMLElement): HTMLElement | null {
+  const wrap = el.parentElement;
+  if (!wrap) return null;
+  return (
+    Array.from(wrap.children).find(
+      (c): c is HTMLElement =>
+        c instanceof HTMLElement &&
+        !c.classList.contains("tv-card-overlay-btn") &&
+        c.matches(FOCUSABLE)
+    ) ?? null
+  );
 }
 
 const ARROWS: Record<string, Direction> = {
@@ -213,7 +245,17 @@ export default function TvRemoteNav() {
 
       const dir = ARROWS[e.key];
       if (dir) {
-        if (typing) return; // let text fields keep their arrows
+        /* Text fields keep Left/Right (caret); a one-line search
+         * field still lets Up/Down carry the ring away, so the
+         * remote is never trapped in Search. */
+        if (typing) {
+          const oneLine =
+            target?.tagName === "INPUT" &&
+            ["search", "text", "email", "url", "tel"].includes(
+              (target as HTMLInputElement).type
+            );
+          if (!oneLine || dir === "left" || dir === "right") return;
+        }
         /* Inside an open film, Left/Right seek 10s (YouTube-style,
          * Jason Dec 31, 2026) — the player owns those two keys;
          * Up/Down still move the gold ring between controls. */
@@ -235,7 +277,49 @@ export default function TvRemoteNav() {
           focusFirst();
           return;
         }
-        const others = entries.filter((e) => e.el !== active);
+        /* Card overlay steps (see cardOverlaysOf): Down from a
+         * card onto its Details, Up from an overlay back to the
+         * card, Left/Right across the card's own overlays. */
+        const isOverlay = active.classList.contains("tv-card-overlay-btn");
+        if (isOverlay && dir === "up") {
+          const main = cardMainOf(active);
+          if (main) { focusEl(main); return; }
+        }
+        if (!isOverlay && dir === "down") {
+          const overlays = cardOverlaysOf(active);
+          const details = overlays.find((o) =>
+            o.hasAttribute("data-tv-details")
+          );
+          if (details) { focusEl(details); return; }
+        }
+        if (isOverlay && (dir === "left" || dir === "right")) {
+          const sibs = cardOverlaysOf(active).filter((o) => o !== active);
+          const ax = activeEntry.rect.left + activeEntry.rect.width / 2;
+          const ay = activeEntry.rect.top + activeEntry.rect.height / 2;
+          const side = sibs
+            .map((o) => ({ o, r: o.getBoundingClientRect() }))
+            .filter(({ r }) =>
+              dir === "left"
+                ? r.left + r.width / 2 < ax - 10
+                : r.left + r.width / 2 > ax + 10
+            )
+            .sort(
+              (a, b) =>
+                Math.abs(a.r.top + a.r.height / 2 - ay) -
+                Math.abs(b.r.top + b.r.height / 2 - ay)
+            );
+          if (side.length) { focusEl(side[0].o); return; }
+        }
+        /* Spatial candidates exclude card overlays and shelf
+         * arrows: Left/Right walk card to card along the shelf,
+         * Up/Down walk shelf to shelf, never landing on a
+         * paging arrow or another card's heart. */
+        const others = entries.filter(
+          (e) =>
+            e.el !== active &&
+            !e.el.classList.contains("tv-card-overlay-btn") &&
+            !e.el.classList.contains("tv-shelf-arrow")
+        );
         const idx = pickNextIndex(
           activeEntry.rect,
           others.map((e) => e.rect),
@@ -255,16 +339,24 @@ export default function TvRemoteNav() {
 
       if (!tvRef.current) return;
 
-      if (e.key === "Enter" || e.key === " ") {
+      if (["Enter", " ", "Select", "OK"].includes(e.key)) {
         const active = document.activeElement as HTMLElement | null;
         /* Links and buttons activate natively; plain focusable
          * elements (role=button / tabindex) need the click. */
+        const nativeTag = [
+          "A",
+          "BUTTON",
+          "INPUT",
+          "SELECT",
+          "TEXTAREA",
+          "SUMMARY",
+        ].includes(active?.tagName ?? "");
         if (
           active &&
           active !== document.body &&
-          !["A", "BUTTON", "INPUT", "SELECT", "TEXTAREA", "SUMMARY"].includes(
-            active.tagName
-          )
+          (e.key === "Select" ||
+            e.key === "OK" ||
+            (e.key !== " " && !nativeTag))
         ) {
           e.preventDefault();
           active.click();
@@ -272,13 +364,25 @@ export default function TvRemoteNav() {
         return;
       }
 
-      if (["BrowserBack", "GoBack", "XF86Back"].includes(e.key)) {
+      if (["BrowserBack", "GoBack", "XF86Back", "Back"].includes(e.key)) {
         e.preventDefault();
         window.history.back();
         return;
       }
       if (e.key === "Escape") {
-        (document.activeElement as HTMLElement | null)?.blur?.();
+        /* An open dialog (film / Details / shortcuts) owns
+         * Escape and closes itself, returning focus. Typing
+         * blurs out of the field. Anywhere else Escape is the
+         * remote's Back: one level up. */
+        if (document.querySelector('[role="dialog"][aria-modal="true"]'))
+          return;
+        e.preventDefault();
+        if (typing) {
+          (document.activeElement as HTMLElement | null)?.blur?.();
+          focusFirst();
+        } else {
+          window.history.back();
+        }
         return;
       }
       if (e.key === "PageDown" || e.key === "PageUp") {
@@ -318,39 +422,18 @@ export default function TvRemoteNav() {
       }
     };
 
-    /* Pointer and D-pad share ONE selection: hovering a
-     * selectable control with the TV pointer focuses it (gold
-     * ring + hand cursor), so it feels selectable and OK
-     * presses exactly what the pointer is on. */
-    let hovered: HTMLElement | null = null;
-    let hoverTimer: number | undefined;
-    const onPointerOver = (e: PointerEvent) => {
-      if (!tvRef.current) return;
-      const el = selectableFrom(e.target);
-      if (!el || el === hovered) return;
-      hovered = el;
-      /* Rest-to-focus (Fire Stick pass): the TV pointer sweeps
-       * across many controls; focusing each one churned focus
-       * events and previews. Focus lands when the pointer
-       * rests 90ms; a click still activates natively. */
-      window.clearTimeout(hoverTimer);
-      hoverTimer = window.setTimeout(() => {
-        if (hovered === el && document.activeElement !== el) {
-          el.focus({ preventScroll: true });
-        }
-      }, 90);
-    };
+    /* No cursor, no pointer selection (Jason, Jan 1, 2027):
+     * the pointer never steals the gold ring. A click still
+     * activates natively if a TV browser sends one, but the
+     * ring only ever moves by D-pad. */
     const invalidate = () => { cacheAt = 0; };
     document.addEventListener("keydown", onKey, true);
-    document.addEventListener("pointerover", onPointerOver, true);
     window.addEventListener("scroll", invalidate, { passive: true, capture: true });
     window.addEventListener("resize", invalidate);
     return () => {
       document.removeEventListener("keydown", onKey, true);
-      document.removeEventListener("pointerover", onPointerOver, true);
       window.removeEventListener("scroll", invalidate, { capture: true });
       window.removeEventListener("resize", invalidate);
-      window.clearTimeout(hoverTimer);
       window.clearInterval(pathWatch);
       window.clearTimeout(hintTimer.current);
     };
@@ -362,7 +445,7 @@ export default function TvRemoteNav() {
       role="status"
       className="fixed bottom-6 left-1/2 z-[90] -translate-x-1/2 rounded-full border border-gold-400/60 bg-vineyard-900/95 px-6 py-3 text-lg font-semibold text-cream-100 shadow-2xl"
     >
-      📺 Remote: arrows move · OK selects · in a film ← → seek 10s · Back returns
+      📺 Remote: arrows move the gold ring · OK selects · in a film ← → seek 10s · Back returns
     </div>
   );
 }
