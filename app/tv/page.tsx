@@ -527,12 +527,19 @@ export default function TvHubPage() {
           {videoId:"TzSyPBMJzHw",thumb:"/images/tv-genesis-canon-clean-hero-2026-12-28b.jpg",thumbAlt:"Genesis overview film art — Adam and Eve in the garden beneath the tree, THE beginning",title:"THE Beginning — Genesis Overview",note:"Widescreen film · Adam, Noah, Abraham, Joseph",heroThumb:"/images/tv-genesis-canon-clean-hero-2026-12-28b.jpg",heroPos:"40% 38%"},
           {...ENOCH5_WIDE,heroThumb:"/images/hero-behold-earth-fixed-2026-12-28.jpg",heroPos:"50% 40%"},
         ]).map((c) => ({ ...c, hideReadDoor: true }))}
-        shelves={[
-          { heading: "1 Enoch — The Series in Order, Chapters 1–5", cards: decorateAll(ENOCH_SERIES) },
+        /* The new stuff up top (Jason, Jan 1, 2027): the
+           shelves seated in the canon library pass — Mark 1
+           clips, Christmas complete, Parables, Global Bible
+           Month — stand directly underneath New This Week.
+           Each film still stands once, never repeated below. */
+        topShelves={[
           { heading: "Mark 1 — The Film & Clips", cards: decorateAll(FILMS) },
           { heading: "Christmas at the Farm — The Whole Story", cards: decorateAll(CHRISTMAS) },
           { heading: "Parables — Jesus Told Stories", cards: decorateAll(PARABLES) },
           { heading: "Global Bible Month — A Journey Through Mark & Acts", cards: decorateAll(BIBLE_MONTH) },
+        ]}
+        shelves={[
+          { heading: "1 Enoch — The Series in Order, Chapters 1–5", cards: decorateAll(ENOCH_SERIES) },
           { heading: "Book Overviews — Start Any Book", cards: decorateAll(OVERVIEWS) },
           { heading: "Praise & Family", cards: decorateAll(PRAISE) },
           { heading: "Chapters — Read & Hear", cards: decorateAll(CHAPTERS) },

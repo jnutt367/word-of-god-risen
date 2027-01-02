@@ -699,6 +699,7 @@ function TvShelfRow({ heading, cards, removable }: { heading: string; cards: TvC
 
 export default function TvHubShelves({
   shelves,
+  topShelves,
   hero,
   welcomeSection,
   verseSection,
@@ -706,6 +707,12 @@ export default function TvHubShelves({
   journeys,
 }: {
   shelves: { heading: string; cards: TvCard[] }[];
+  /** Newly seated shelves (Jason, Jan 1, 2027): "move the new
+   *  stuff up to the top underneath New This Week" — rendered
+   *  directly under New This Week, before Search, so the fresh
+   *  library is what a visitor meets first. Each film still
+   *  stands once; these shelves are not repeated below. */
+  topShelves?: { heading: string; cards: TvCard[] }[];
   hero?: TvCard[];
   /** Welcome for new visitors (Jason, Jan 1, 2027): rendered
    *  first in the shelves column, before Search. */
@@ -783,11 +790,11 @@ export default function TvHubShelves({
 
   const allCards = useMemo(() => {
     const seen = new Map<string, TvCard>();
-    for (const c of [...(hero ?? []), ...(verseFilms ?? []), ...shelves.flatMap((sh) => sh.cards)]) {
+    for (const c of [...(hero ?? []), ...(verseFilms ?? []), ...(topShelves ?? []).flatMap((sh) => sh.cards), ...shelves.flatMap((sh) => sh.cards)]) {
       if (!seen.has(cardKey(c))) seen.set(cardKey(c), c);
     }
     return [...seen.values()];
-  }, [hero, shelves, verseFilms]);
+  }, [hero, shelves, topShelves, verseFilms]);
   const byKey = useMemo(() => new Map(allCards.map((c) => [cardKey(c), c])), [allCards]);
   const continueCards = Object.values(lib.progress)
     .filter(isResumable)
@@ -843,6 +850,17 @@ export default function TvHubShelves({
         {!q && newCards.length > 0 && (
           <div data-tv-new-this-week="true">
             <TvShelfRow heading="New This Week" cards={newCards.map((c) => ({ ...withNext(c), hideReadDoor: true }))} />
+          </div>
+        )}
+        {/* The new stuff up top (Jason, Jan 1, 2027): the
+            newly seated canon shelves sit directly underneath
+            New This Week, before Search. Hidden while searching
+            so results stay clean, same as New This Week. */}
+        {!q && topShelves && topShelves.length > 0 && (
+          <div data-tv-top-shelves="true">
+            {topShelves.map((shelf) => (
+              <TvShelfRow key={shelf.heading} heading={shelf.heading} cards={shelf.cards.map((c) => withNext(c))} />
+            ))}
           </div>
         )}
         <section data-tv-search="true" className="pointer-events-auto relative">
