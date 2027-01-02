@@ -11,6 +11,7 @@ import {
 import { setVideoOpen } from "@/lib/video-open";
 import { useVideoChoice, VideoChoiceModal } from "./VideoChoice";
 import WatchPlayer, { type FilmChapter } from "./WatchPlayer";
+import TvCommunity from "./TvCommunity";
 
 /**
  * TruVINE TV hub shelves (Jason, Dec 27, 2026): a film card plays
@@ -1018,6 +1019,7 @@ export default function TvHubShelves({
                   Back
                 </button>
               </div>
+              {details.videoId && <TvCommunity videoId={details.videoId} title={details.title} />}
             </div>
           </div>
         </div>

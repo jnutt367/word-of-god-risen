@@ -1,0 +1,77 @@
+"use client";
+import { useEffect, useState } from "react";
+type Comment = { id: string; name: string; text: string; at: string };
+/* Amen heart icon only (Jason, Jan 1, 2027): no word on the button,
+   visible count beside it — family said Amen. Comments held for
+   Jason's review; prayer requests private, never published. */
+export default function TvCommunity({ videoId, title }: { videoId: string; title: string }) {
+  const [amens, setAmens] = useState<number | null>(null);
+  const [comments, setComments] = useState<Comment[]>([]);
+  const [left, setLeft] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [name, setName] = useState("");
+  const [text, setText] = useState("");
+  const [prayer, setPrayer] = useState(false);
+  const [note, setNote] = useState("");
+  const key = `wogr:tv-amen:${videoId}`;
+  useEffect(() => {
+    try { setLeft(localStorage.getItem(key) === "1"); } catch {}
+    let live = true;
+    fetch(`/api/tv-community?video=${encodeURIComponent(videoId)}`, { cache: "no-store" })
+      .then(r => r.json()).then(d => { if (!live) return; setAmens(typeof d.amens === "number" ? d.amens : 0); setComments(Array.isArray(d.comments) ? d.comments : []); })
+      .catch(() => { if (live) setAmens(0); });
+    return () => { live = false; };
+  }, [videoId, key]);
+  async function amen() {
+    if (left || busy) return; setBusy(true);
+    try {
+      const r = await fetch("/api/tv-community", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "amen", video: videoId }) });
+      const d = await r.json(); if (!r.ok) throw new Error();
+      setAmens(typeof d.amens === "number" ? d.amens : (amens ?? 0) + 1); setLeft(true);
+      try { localStorage.setItem(key, "1"); } catch {}
+      setNote("Amen received, family. You are not alone.");
+    } catch { setNote("That did not go through — try once more, family."); }
+    setBusy(false);
+  }
+  async function submit(e: React.FormEvent) {
+    e.preventDefault(); if (busy || text.trim().length < 2) return; setBusy(true); setNote("");
+    try {
+      const r = await fetch("/api/tv-community", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "comment", video: videoId, name, text, prayer, website: "" }) });
+      const d = await r.json(); if (!r.ok) throw new Error(d.error || "");
+      setText(""); setNote(prayer ? "Prayer request received privately for Jason, family." : "Thank you, family. Your comment is held for Jason's review before it appears.");
+    } catch (err) { setNote(err instanceof Error && err.message ? err.message : "That did not go through — try once more, family."); }
+    setBusy(false);
+  }
+  return (
+    <section aria-label={`Fellowship — ${title}`} className="mt-7 border-t border-cream-100/15 pt-6">
+      <div className="flex flex-wrap items-center gap-3">
+        <button type="button" onClick={amen} disabled={busy} aria-pressed={left} aria-label={left ? `Amen left — ${title}` : `Leave an Amen — ${title}`} data-tv-amen-heart="true"
+          className="flex h-14 min-w-14 cursor-pointer items-center justify-center gap-2 rounded-full bg-black/50 px-4 text-2xl text-gold-300 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300 disabled:opacity-70">
+          <span aria-hidden="true">{left ? "♥" : "♡"}</span>
+          <span className="text-lg font-bold" aria-hidden="true">{amens ?? "…"}</span>
+        </button>
+        <p className="text-base text-cream-100/85">{amens === 1 ? "1 family member said Amen" : `${amens ?? 0} family said Amen`}</p>
+      </div>
+      {note && <p role="status" className="mt-3 text-base text-gold-200">{note}</p>}
+      <h4 className="mt-7 text-xl font-bold text-cream-100">Comments</h4>
+      {comments.length === 0 ? <p className="mt-2 text-base text-cream-100/75">Be the first to fellowship here, family.</p> : (
+        <ul className="mt-3 space-y-3">{comments.map(c => (
+          <li key={c.id} className="rounded-xl bg-black/30 p-4 ring-1 ring-cream-100/10">
+            <p className="font-semibold text-gold-200">{c.name}</p><p className="mt-1 leading-relaxed text-cream-100/90">{c.text}</p>
+          </li>))}</ul>
+      )}
+      <form onSubmit={submit} className="mt-5 space-y-3">
+        <label className="block text-base font-semibold text-cream-100">Your name <span className="font-normal text-cream-100/60">(optional)</span>
+          <input value={name} onChange={e=>setName(e.target.value)} maxLength={40} autoComplete="name" className="mt-1 min-h-[52px] w-full rounded-xl bg-black/40 px-4 text-lg text-cream-100 ring-1 ring-cream-100/25 focus:outline-none focus:ring-4 focus:ring-gold-300" /></label>
+        <label className="block text-base font-semibold text-cream-100">{prayer ? "Private prayer request" : "Your comment"}
+          <textarea value={text} onChange={e=>setText(e.target.value)} maxLength={500} rows={3} required className="mt-1 w-full rounded-xl bg-black/40 px-4 py-3 text-lg text-cream-100 ring-1 ring-cream-100/25 focus:outline-none focus:ring-4 focus:ring-gold-300" /></label>
+        <label className="flex min-h-[48px] cursor-pointer items-center gap-3 text-base text-cream-100/90">
+          <input type="checkbox" checked={prayer} onChange={e=>setPrayer(e.target.checked)} className="h-6 w-6 accent-amber-300" />
+          Private prayer request for Jason (never published)</label>
+        <button type="submit" disabled={busy || text.trim().length < 2} className="min-h-[56px] cursor-pointer rounded-full bg-cream-100 px-7 text-lg font-bold text-vineyard-950 transition-colors hover:bg-gold-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300 disabled:opacity-60">
+          {prayer ? "Send privately" : "Leave comment"}</button>
+        {!prayer && <p className="text-sm text-cream-100/60">Comments appear after Jason reviews them. No links, please.</p>}
+      </form>
+    </section>
+  );
+}
