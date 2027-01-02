@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Record the 20 Names — Jason's Voice for Teddy</title>
+<meta name="description" content="A simple, accessible voice recorder for Jason to record the twenty Enoch chapter 6 chief names in his own voice.">
+<style>
+  :root{
+    --bg:#101820; --panel:#1a2634; --panel2:#223349; --text:#ffffff; --muted:#d7e3f2;
+    --gold:#f2c14e; --gold-dark:#7a5410; --green:#2e9e5b; --red:#d64545; --blue:#2f7fd0;
+    --focus:#ffffff;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    line-height:1.45; padding:20px 16px 48px;
+  }
+  main{max-width:760px;margin:0 auto}
+  h1{font-size:2rem;line-height:1.15;margin:0 0 10px}
+  .lede{font-size:1.2rem;color:var(--muted);margin:0 0 22px}
+  .card{background:var(--panel);border:2px solid #35506e;border-radius:20px;padding:20px;margin:0 0 20px}
+  .card h2{margin:0 0 12px;font-size:1.45rem}
+  ol.steps{font-size:1.15rem;margin:0;padding-left:1.5em}
+  ol.steps li{margin:0 0 10px}
+  .status{
+    font-size:1.25rem;font-weight:700;background:var(--panel2);border-radius:14px;
+    padding:16px;margin:0 0 16px;min-height:64px;display:flex;align-items:center;
+  }
+  .timer{font-size:2.2rem;font-weight:800;font-variant-numeric:tabular-nums;margin:0 0 16px}
+  .meterWrap{height:22px;background:#0a0f16;border:2px solid #35506e;border-radius:999px;overflow:hidden;margin:0 0 20px}
+  .meter{height:100%;width:0%;background:var(--green);transition:width .08s linear}
+  button,.downloadBtn{
+    display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+    min-height:76px;padding:16px 20px;margin:0 0 14px;border-radius:18px;border:3px solid transparent;
+    font-size:1.35rem;font-weight:800;text-align:center;text-decoration:none;cursor:pointer;
+    color:#fff;background:var(--blue);
+  }
+  button:focus-visible,.downloadBtn:focus-visible,audio:focus-visible{outline:4px solid var(--focus);outline-offset:3px}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  #recordBtn{background:var(--red);font-size:1.55rem;min-height:88px}
+  #recordBtn.recording{background:#8f1d1d;border-color:#ffb3b3}
+  #stopBtn{background:#33475e}
+  #shareBtn{background:var(--green)}
+  .downloadBtn{background:var(--gold);color:#1d1503}
+  .hidden{display:none !important}
+  audio{width:100%;min-height:56px;margin:4px 0 16px}
+  .names{list-style:none;margin:0;padding:0;counter-reset:name}
+  .names li{
+    counter-increment:name;display:flex;align-items:baseline;gap:14px;
+    font-size:1.7rem;font-weight:750;padding:13px 8px;border-bottom:1px solid #35506e;
+  }
+  .names li:last-child{border-bottom:0}
+  .names li::before{
+    content:counter(name);flex:0 0 2.1em;text-align:center;font-size:1rem;font-weight:800;
+    color:#1d1503;background:var(--gold);border-radius:999px;padding:4px 0;
+  }
+  .note{font-size:1.1rem;color:var(--muted)}
+  .note strong{color:#fff}
+  .warn{border-color:var(--gold)}
+  .stickyBar{
+    position:sticky;bottom:0;z-index:20;background:rgba(16,24,32,.97);
+    border-top:3px solid var(--gold);padding:14px 0 6px;margin-top:18px;
+  }
+  .stickyBar button{margin-bottom:8px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .fileLabel{
+    display:flex;align-items:center;justify-content:center;width:100%;min-height:76px;
+    padding:16px 20px;margin:0 0 14px;border-radius:18px;background:var(--green);
+    font-size:1.25rem;font-weight:800;text-align:center;cursor:pointer;color:#fff;
+  }
+  .fileLabel input{position:absolute;opacity:0;width:1px;height:1px}
+  @media (prefers-reduced-motion:reduce){.meter{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Record the 20 names, Jason</h1>
+  <p class="lede">This records your actual voice, buddy — not dictation. Read each name slowly, with a little pause between names, the grave and plain way you want Teddy to say them. Then send me the audio file right in our Muse chat, and I can hear your real articulation and copy it into Teddy's voice.</p>
+
+  <section class="card" aria-labelledby="howHeading">
+    <h2 id="howHeading">How to do it</h2>
+    <ol class="steps">
+      <li>Tap the big red <strong>Start recording</strong> button.</li>
+      <li>If your phone asks, tap <strong>Allow</strong> for the microphone.</li>
+      <li>Read the 20 names below, slowly, one at a time.</li>
+      <li>Tap <strong>Stop recording</strong>.</li>
+      <li>Listen back. If it sounds right, tap <strong>Download the audio file</strong> — or <strong>Share the audio file</strong> if your phone offers it.</li>
+      <li>Come back to our Muse chat, tap the <strong>+</strong> button, choose the file, and send it to me.</li>
+    </ol>
+  </section>
+
+  <section class="card" aria-labelledby="recHeading">
+    <h2 id="recHeading">Your recorder</h2>
+    <p class="status" id="status" role="status" aria-live="polite">Ready when you are, Jason. Tap Start recording.</p>
+    <p class="timer" id="timer" aria-hidden="true">0:00</p>
+    <div class="meterWrap" aria-hidden="true"><div class="meter" id="meter"></div></div>
+
+
+    <div id="playbackWrap" class="hidden">
+      <h2>Listen back</h2>
+      <audio id="player" controls preload="metadata"></audio>
+      <a id="downloadBtn" class="downloadBtn" href="#" download="enoch6-names-jason-voice.webm">⬇ Download the audio file</a>
+      <button id="shareBtn" type="button" class="hidden">Share the audio file</button>
+      <p class="note">After downloading, attach that file in our Muse chat with the <strong>+</strong> button and send it. That is the file I can truly hear.</p>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="namesHeading">
+    <h2 id="namesHeading">The 20 names, in order</h2>
+    <ol class="names">
+      <li>Semjaza</li>
+      <li>Araklba</li>
+      <li>Rameel</li>
+      <li>Kokablel</li>
+      <li>Tamlel</li>
+      <li>Ramlel</li>
+      <li>Danel</li>
+      <li>Ezeqeel</li>
+      <li>Baraqijal</li>
+      <li>Azazel</li>
+      <li>Armaros</li>
+      <li>Batarel</li>
+      <li>Ananel</li>
+      <li>Zaqiel</li>
+      <li>Samsapeel</li>
+      <li>Satarel</li>
+      <li>Tummiel</li>
+      <li>Turel</li>
+      <li>Jomjael</li>
+      <li>Sariel</li>
+    </ol>
+  </section>
+
+  <div class="stickyBar" aria-label="Recording controls">
+    <button id="recordBtn" type="button">● Start recording</button>
+    <button id="stopBtn" type="button" disabled>■ Stop recording</button>
+  </div>
+
+  <section class="card warn" aria-labelledby="troubleHeading">
+    <h2 id="troubleHeading">If the microphone will not start</h2>
+    <p class="note">Tap the green button below and your phone may open its own recorder. If it asks you to choose an app, choose <strong>Voice Recorder</strong> or <strong>Recorder</strong>. Record the names, tap Done or Save, and the file will appear here ready to send. You can also attach that audio file in our Muse chat with the <strong>+</strong> button.</p>
+    <label class="fileLabel">🎙 Use my phone recorder instead
+      <input id="phoneFile" type="file" accept="audio/*" capture>
+    </label>
+  </section>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var recordBtn=document.getElementById("recordBtn");
+  var stopBtn=document.getElementById("stopBtn");
+  var shareBtn=document.getElementById("shareBtn");
+  var downloadBtn=document.getElementById("downloadBtn");
+  var playbackWrap=document.getElementById("playbackWrap");
+  var player=document.getElementById("player");
+  var statusEl=document.getElementById("status");
+  var timerEl=document.getElementById("timer");
+  var meterEl=document.getElementById("meter");
+  var phoneFile=document.getElementById("phoneFile");
+
+  var recorder=null, stream=null, chunks=[], blob=null, blobUrl=null;
+  var startedAt=0, timerId=null, audioCtx=null, analyser=null, rafId=null;
+  var mimeType="", extension="webm";
+
+  function setStatus(msg){ statusEl.textContent=msg; }
+  function fmt(ms){
+    var s=Math.floor(ms/1000), m=Math.floor(s/60), r=s%60;
+    return m+":"+(r<10?"0":"")+r;
+  }
+  function pickMime(){
+    var candidates=[
+      ["audio/mp4","m4a"],
+      ["audio/webm;codecs=opus","webm"],
+      ["audio/webm","webm"],
+      ["audio/ogg;codecs=opus","ogg"],
+      ["audio/ogg","ogg"]
+    ];
+    if(window.MediaRecorder && MediaRecorder.isTypeSupported){
+      for(var i=0;i<candidates.length;i++){
+        if(MediaRecorder.isTypeSupported(candidates[i][0])){
+          return {mime:candidates[i][0], ext:candidates[i][1]};
+        }
+      }
+    }
+    return {mime:"", ext:"webm"};
+  }
+  function startMeter(){
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC || !stream) return;
+      audioCtx=new AC();
+      var src=audioCtx.createMediaStreamSource(stream);
+      analyser=audioCtx.createAnalyser();
+      analyser.fftSize=512;
+      src.connect(analyser);
+      var data=new Uint8Array(analyser.frequencyBinCount);
+      var tick=function(){
+        if(!analyser) return;
+        analyser.getByteTimeDomainData(data);
+        var peak=0;
+        for(var i=0;i<data.length;i++){
+          var v=Math.abs(data[i]-128)/128;
+          if(v>peak) peak=v;
+        }
+        meterEl.style.width=Math.min(100, Math.round(peak*140))+"%";
+        rafId=requestAnimationFrame(tick);
+      };
+      tick();
+    }catch(e){ /* meter is optional */ }
+  }
+  function stopMeter(){
+    if(rafId) cancelAnimationFrame(rafId);
+    rafId=null; analyser=null;
+    meterEl.style.width="0%";
+    if(audioCtx){ audioCtx.close().catch(function(){}); audioCtx=null; }
+  }
+  function cleanupStream(){
+    if(stream){ stream.getTracks().forEach(function(t){ t.stop(); }); stream=null; }
+  }
+
+  recordBtn.addEventListener("click", function(){
+    if(recorder && recorder.state==="recording") return;
+    if(!window.isSecureContext){
+      setStatus("This copy of the page is not on a secure link, Jason, so the phone blocks the microphone. Use the secure recorder link Judah sent, or the green phone-recorder button below.");
+      return;
+    }
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder){
+      setStatus("This browser cannot record here, Jason. Use the green phone-recorder button below, or attach a Voice Recorder file in our chat.");
+      return;
+    }
+    setStatus("Asking for the microphone… tap Allow if your phone asks.");
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
+      stream=s; chunks=[];
+      var picked=pickMime(); mimeType=picked.mime; extension=picked.ext;
+      try{
+        recorder = mimeType ? new MediaRecorder(stream,{mimeType:mimeType}) : new MediaRecorder(stream);
+      }catch(e){
+        recorder = new MediaRecorder(stream);
+      }
+      mimeType = recorder.mimeType || mimeType || "audio/webm";
+      if(mimeType.indexOf("mp4")>-1) extension="m4a";
+      else if(mimeType.indexOf("ogg")>-1) extension="ogg";
+      else extension="webm";
+
+      recorder.addEventListener("dataavailable", function(ev){
+        if(ev.data && ev.data.size>0) chunks.push(ev.data);
+      });
+      recorder.addEventListener("stop", function(){
+        blob=new Blob(chunks,{type:mimeType});
+        if(blobUrl) URL.revokeObjectURL(blobUrl);
+        blobUrl=URL.createObjectURL(blob);
+        player.src=blobUrl;
+        downloadBtn.href=blobUrl;
+        downloadBtn.setAttribute("download","enoch6-names-jason-voice."+extension);
+        playbackWrap.classList.remove("hidden");
+        shareBtn.classList.add("hidden");
+        if(navigator.share && window.File){
+          try{
+            var testFile=new File([blob],"enoch6-names-jason-voice."+extension,{type:mimeType});
+            if(!navigator.canShare || navigator.canShare({files:[testFile]})){
+              shareBtn.classList.remove("hidden");
+            }
+          }catch(e){}
+        }
+        recordBtn.disabled=false;
+        recordBtn.classList.remove("recording");
+        recordBtn.textContent="● Record again";
+        stopBtn.disabled=true;
+        setStatus("Done, Jason. Listen back below. If it sounds right, download the audio file and attach it in our Muse chat.");
+        cleanupStream(); stopMeter();
+        if(timerId){ clearInterval(timerId); timerId=null; }
+        downloadBtn.focus();
+      });
+
+      recorder.start(250);
+      startedAt=Date.now();
+      timerEl.textContent="0:00";
+      timerId=setInterval(function(){ timerEl.textContent=fmt(Date.now()-startedAt); },250);
+      recordBtn.disabled=true;
+      recordBtn.classList.add("recording");
+      recordBtn.textContent="● Recording… read the names";
+      stopBtn.disabled=false;
+      playbackWrap.classList.add("hidden");
+      setStatus("Recording now, Jason. Read the 20 names slowly, with a pause between each one.");
+      startMeter();
+      stopBtn.focus();
+    }).catch(function(err){
+      cleanupStream();
+      if(err && (err.name==="NotAllowedError" || err.name==="SecurityError")){
+        setStatus("The microphone was not allowed, Jason. Tap Start recording again and choose Allow. If no Allow box appears, use the green phone-recorder button below.");
+      }else if(err && err.name==="NotFoundError"){
+        setStatus("No microphone was found on this device, Jason. Try your phone's Voice Recorder app and attach the file in our chat.");
+      }else{
+        setStatus("The microphone could not start here, Jason. Open this page in Chrome, or use your phone's Voice Recorder app and attach the file in our chat.");
+      }
+    });
+  });
+
+  stopBtn.addEventListener("click", function(){
+    if(recorder && recorder.state!=="inactive"){
+      setStatus("Stopping… one moment.");
+      recorder.stop();
+    }
+  });
+
+  phoneFile.addEventListener("change", function(){
+    var f=phoneFile.files && phoneFile.files[0];
+    if(!f) return;
+    blob=f; mimeType=f.type||"audio/*";
+    extension=(f.name.split(".").pop()||"m4a").toLowerCase();
+    if(blobUrl) URL.revokeObjectURL(blobUrl);
+    blobUrl=URL.createObjectURL(blob);
+    player.src=blobUrl;
+    downloadBtn.href=blobUrl;
+    downloadBtn.setAttribute("download","enoch6-names-jason-voice."+extension);
+    playbackWrap.classList.remove("hidden");
+    shareBtn.classList.add("hidden");
+    if(navigator.share && window.File){
+      try{
+        var sf=new File([blob],"enoch6-names-jason-voice."+extension,{type:mimeType});
+        if(!navigator.canShare || navigator.canShare({files:[sf]})) shareBtn.classList.remove("hidden");
+      }catch(e){}
+    }
+    setStatus("Got it, Jason. Your phone recording is ready above. Listen back, then download it and attach it in our Muse chat.");
+    playbackWrap.scrollIntoView({behavior:"smooth",block:"center"});
+  });
+
+  shareBtn.addEventListener("click", function(){
+    if(!blob) return;
+    var file=new File([blob],"enoch6-names-jason-voice."+extension,{type:mimeType});
+    navigator.share({
+      files:[file],
+      title:"Enoch 6 names — Jason's voice",
+      text:"Jason reading the 20 Enoch chapter 6 chief names for Teddy."
+    }).catch(function(){ /* user cancelled share; download still stands */ });
+  });
+})();
+</script>
+</body>
+</html>
