@@ -68,6 +68,13 @@ export type TvCard = {
   /** Chapter markers from the film's own captions/description
    *  (Jason, Dec 31, 2026) — never invented timestamps. */
   chapters?: FilmChapter[];
+  /** Welcome hero only (Jason, Jan 1, 2027): the film autoplays
+   *  MUTED behind the hero title with captions, and a speaker
+   *  prompt invites one tap/select to hear Teddy from the
+   *  beginning. Browsers block autoplay WITH sound, so muted
+   *  motion + an honest speaker door is the welcome. Reduced
+   *  motion / data-saver visitors keep the still hero. */
+  heroAutoplayMuted?: boolean;
 };
 
 /** New This Week window: published within the last seven days. */
@@ -430,6 +437,12 @@ function TvHero({ cards }: { cards: TvCard[] }) {
    * no countdown, respecting that choice. */
   const [endDismissed, setEndDismissed] = useState(false);
   const [countdown, setCountdown] = useState<number | null>(null);
+  const [calmHero, setCalmHero] = useState(false);
+  useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const saver = !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    setCalmHero(reduced || saver);
+  }, []);
   const nextRef = useRef<HTMLButtonElement | null>(null);
   const playRef = useRef<HTMLButtonElement | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
@@ -445,9 +458,16 @@ function TvHero({ cards }: { cards: TvCard[] }) {
     // GPU and moves the Play target under the remote.
     if (tvMode) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    /* The muted welcome plays its whole 51.7s before the hero
+       rotates on (Jason, Jan 1, 2027) — never cut Teddy off
+       at seven seconds. */
+    if (cards[index]?.heroAutoplayMuted && !calmHero) {
+      const t = setTimeout(() => { if (!document.hidden) setIndex((i) => (i + 1) % cards.length); }, 53000);
+      return () => clearTimeout(t);
+    }
     const t = setInterval(() => { if (!document.hidden) setIndex((i) => (i + 1) % cards.length); }, 7000);
     return () => clearInterval(t);
-  }, [paused, playing, cards.length, tvMode]);
+  }, [paused, playing, cards, index, tvMode, calmHero]);
   const stopPlaying = useCallback(() => {
     setEnded(false);
     setEndDismissed(false);
@@ -530,6 +550,7 @@ function TvHero({ cards }: { cards: TvCard[] }) {
     return () => clearTimeout(t);
   }, [countdown, ended, playNext]);
   const card = cards[index];
+  const autoplayMuted = !!card.heroAutoplayMuted && !!card.videoId && !playing && !calmHero;
   return (
     <section data-tv-hero="true" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)} className={`relative h-[68svh] min-h-[520px] w-full overflow-hidden bg-vineyard-950 lg:absolute lg:inset-x-0 lg:top-0 lg:h-[100svh] lg:min-h-[560px] ${playing ? "z-[60]" : "z-0"}`}>
       {cards.map((c, i) => {
@@ -543,6 +564,24 @@ function TvHero({ cards }: { cards: TvCard[] }) {
         <img key={c.title} src={c.heroThumb ?? c.thumb ?? `https://i.ytimg.com/vi/${c.videoId}/maxresdefault.jpg`} alt={i === index ? (c.thumbAlt ?? `${c.title} — featured film`) : ""} aria-hidden={i !== index} data-hero-art="clean-no-lettering" loading={i === index ? "eager" : "lazy"} decoding="async" style={{ objectPosition: c.heroPos ?? "50% 50%" }} className={`absolute inset-0 h-full w-full object-cover brightness-[.9] saturate-[.95] transition-opacity duration-[1600ms] ease-in-out motion-reduce:transition-none ${i === index ? "opacity-100" : "opacity-0"}`} />
         );
       })}
+      {autoplayMuted && (
+        /* Muted welcome motion (Jason, Jan 1, 2027): captions
+           carry Teddy's words until the speaker is chosen.
+           Pointer-events none and out of the tab order — the
+           speaker prompt, Play, Details, and heart are the
+           doors. No watch beat fires for muted motion; the
+           count stays honest until a person chooses sound. */
+        <iframe
+          key={`hero-autoplay-${card.videoId}`}
+          data-tv-hero-autoplay="muted"
+          title=""
+          aria-hidden="true"
+          tabIndex={-1}
+          src={`https://www.youtube-nocookie.com/embed/${card.videoId}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&loop=1&playlist=${card.videoId}&cc_load_policy=1&cc_lang_pref=en&iv_load_policy=3&disablekb=1&fs=0`}
+          allow="autoplay; encrypted-media"
+          className="pointer-events-none absolute left-1/2 top-1/2 aspect-video w-[max(100%,120.9svh)] max-w-none -translate-x-1/2 -translate-y-1/2 border-0 lg:w-[max(100%,177.78svh)]"
+        />
+      )}
       <div className="absolute inset-x-0 bottom-0 h-[38svh] bg-gradient-to-t from-[#04101f] via-[#04101f]/45 to-transparent" />
       <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/45 to-transparent" />
       {!playing && (
@@ -556,9 +595,14 @@ function TvHero({ cards }: { cards: TvCard[] }) {
           const start = (from?: number) => { beatWatch(card.videoId!); beatTvPlay(card.videoId!); setEnded(false); setEndDismissed(false); setCountdown(null); setStartAt(from); setPlaying(card); };
           return (
             <span className="mt-6 flex flex-wrap items-center gap-3">
-              <button ref={playRef} type="button" data-tv-landing-focus="true" data-tv-hero-play="true" onClick={() => start(resumable ? prog?.position : undefined)} aria-label={`${resumable && prog ? `Resume at ${formatClock(prog.position)}` : "Play"} — ${card.title}`} className="cursor-pointer rounded-full bg-cream-100 px-9 py-4 text-xl font-bold tracking-tight text-vineyard-950 shadow-xl shadow-black/50 transition-colors duration-200 hover:bg-gold-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">▶ Play</button>
+              <button ref={playRef} type="button" {...(autoplayMuted ? {} : { "data-tv-landing-focus": "true" })} data-tv-hero-play="true" onClick={() => start(resumable ? prog?.position : undefined)} aria-label={`${resumable && prog ? `Resume at ${formatClock(prog.position)}` : "Play"} — ${card.title}`} className="cursor-pointer rounded-full bg-cream-100 px-9 py-4 text-xl font-bold tracking-tight text-vineyard-950 shadow-xl shadow-black/50 transition-colors duration-200 hover:bg-gold-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">▶ Play</button>
               <button type="button" data-tv-details="true" aria-label={`Details — ${card.title}`} onClick={() => lib.openDetails(card)} className="flex min-h-[56px] cursor-pointer items-center bg-transparent px-3 text-lg font-semibold text-cream-100/90 underline decoration-cream-100/50 underline-offset-4 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)] transition-colors hover:text-gold-300 hover:decoration-gold-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">Details</button>
               <button type="button" data-tv-favorite={fav ? "saved" : "save"} aria-pressed={fav} aria-label={fav ? `Remove from favorites — ${card.title}` : `Save to favorites — ${card.title}`} onClick={() => lib.toggleFav(card)} className="flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-black/55 text-2xl text-gold-300 ring-1 ring-cream-100/35 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300"><span aria-hidden="true">{fav ? "♥" : "♡"}</span></button>
+              {autoplayMuted && (
+                <button type="button" data-tv-landing-focus="true" data-tv-hero-speaker="true" onClick={() => start(undefined)} aria-label={`Turn the sound on — hear ${card.title} from the beginning`} className="flex min-h-[56px] cursor-pointer touch-manipulation items-center gap-2 rounded-full bg-gold-300 px-6 text-lg font-bold text-vineyard-950 shadow-xl shadow-black/50 ring-1 ring-cream-100/40 transition-colors hover:bg-cream-100 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
+                  <span aria-hidden="true">🔊</span> Tap for sound
+                </button>
+              )}
             </span>
           );
         })()}
