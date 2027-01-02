@@ -47,18 +47,19 @@ async function main() {
     <TvHubShelves
       journeys={[["r_OKisnT_Rg", "TzSyPBMJzHw"]]}
       hero={[
-        { videoId: "r_OKisnT_Rg", heroAutoplayMuted: true, endCardOnEndedOnly: true, thumb: "/x.jpg", title: "Welcome Home, Family — Jesus TV", note: "A home for the Word of God on your TV" },
+        { videoId: "r_OKisnT_Rg", endCardOnEndedOnly: true, thumb: "/x.jpg", title: "Welcome Home, Family — Jesus TV", note: "A home for the Word of God on your TV" },
         { videoId: "TzSyPBMJzHw", thumb: "/g.jpg", heroThumb: "/g.jpg", title: "THE Beginning — Genesis Overview", note: "Widescreen film · Adam, Noah, Abraham, Joseph" },
       ]}
       shelves={[{ heading: "Films", cards: [{ videoId: "TzSyPBMJzHw", title: "THE Beginning — Genesis Overview", note: "Widescreen" }] }]}
     />
   ));
-  const speaker = host.querySelector('button[data-tv-hero-speaker="true"]') as HTMLButtonElement | null;
-  check("speaker prompt stands", !!speaker);
+  const play = host.querySelector('button[data-tv-hero-play="true"]') as HTMLButtonElement | null;
+  check("still hero Play stands, no autoplay speaker pill",
+    !!play && !host.querySelector('button[data-tv-hero-speaker="true"]'));
   // Final stretch: 14s remaining of the 51.7s welcome — the
   // end card must stay down while Teddy finishes.
   pos = 38; dur = 52;
-  await act(async () => speaker?.click());
+  await act(async () => play?.click());
   await act(async () => { await new Promise((r) => setTimeout(r, 650)); });
   check("no end card over Teddy's closing words (14s left)",
     !host.querySelector('[data-tv-end-card="next-in-series"]'));

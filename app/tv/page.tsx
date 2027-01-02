@@ -553,11 +553,10 @@ export default function TvHubPage() {
         journeys={JOURNEYS}
         hero={decorateAll([
           /* Welcome hero crowned Jan 1, 2027: public wide
-             seated first for newcomers, attached to the public
-             Short discovery door. It autoplays muted with
-             captions; the speaker prompt turns Teddy's voice
-             on from the beginning (Jason, Jan 1, 2027). */
-          {videoId:"r_OKisnT_Rg",heroAutoplayMuted:true,endCardOnEndedOnly:true,thumb:"https://i.ytimg.com/vi/r_OKisnT_Rg/maxresdefault.jpg",thumbAlt:"A family on their couch watching Genesis on their television — welcome home to Jesus TV",title:"Welcome Home, Family — Jesus TV",note:"A home for the Word of God on your TV",heroThumb:"https://i.ytimg.com/vi/r_OKisnT_Rg/maxresdefault.jpg",heroPos:"50% 42%"},
+             seated first for newcomers. Still landing hero —
+             no autoplay over the art (Jason, Jan 2, 2027):
+             visitors see the hero itself, then choose Play. */
+          {videoId:"r_OKisnT_Rg",endCardOnEndedOnly:true,thumb:"https://i.ytimg.com/vi/r_OKisnT_Rg/maxresdefault.jpg",thumbAlt:"A family on their couch watching Genesis on their television — welcome home to Jesus TV",title:"Welcome Home, Family — Jesus TV",note:"A home for the Word of God on your TV",heroThumb:"https://i.ytimg.com/vi/r_OKisnT_Rg/maxresdefault.jpg",heroPos:"50% 42%"},
           /* Top fold watch only (Jason, Jan 1, 2027): no read
              button beside hero Play; read doors rest lower. */
           {...FILMS[1],heroThumb:"/images/cover-enoch-seven-male-2026-12-28.jpg",heroPos:"50% 32%"},
