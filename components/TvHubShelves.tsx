@@ -724,9 +724,8 @@ export default function TvHubShelves({
   /** Welcome for new visitors (Jason, Jan 1, 2027): rendered
    *  first in the shelves column, before Search. */
   welcomeSection?: ReactNode;
-  /** Series orders (videoIds) for Continue the Journey (Jason,
-   *  Dec 31, 2026): a finished film greets the family with the
-   *  next one waiting, remembered on this device only. */
+  /** Series orders (videoIds) for Up Next wiring (Jason,
+   *  Dec 31, 2026): a finished film offers the next one. */
   journeys?: string[][];
   /** Verse of the Day (Jason, Dec 29, 2026): a classy quiet
    *  section under Search, before the shelves — families meet
@@ -811,26 +810,6 @@ export default function TvHubShelves({
   const favoriteCards = lib.favorites
     .map((f) => byKey.get(f.key) ?? { videoId: f.videoId, href: f.href, title: f.title, note: f.note ?? "", thumb: f.thumb, vertical: f.vertical })
     .filter((c) => c.videoId || c.href);
-  /* Continue the Journey (Jason, Dec 31, 2026): the most recent
-   * finished series film on this device offers its next film at
-   * the very top, one tap. Nothing watched yet means the row
-   * simply does not appear — no empty or guilt-tripping state. */
-  const journeyCard = (() => {
-    if (!journeys) return undefined;
-    const finished = Object.values(lib.watched)
-      .filter((w) => w.finished)
-      .sort((a, b) => b.updatedAt - a.updatedAt);
-    for (const w of finished) {
-      for (const seq of journeys) {
-        const i = seq.indexOf(w.videoId);
-        if (i >= 0 && i < seq.length - 1) {
-          const next = byKey.get(seq[i + 1]);
-          if (next && !lib.watched[seq[i + 1]]?.finished) return next;
-        }
-      }
-    }
-    return undefined;
-  })();
   /* New This Week (Jason, Dec 31, 2026): real publish dates,
    * seven-day window, ages off by date on its own. */
   const newCards = allCards
@@ -917,17 +896,18 @@ export default function TvHubShelves({
           results.length > 0 && <TvShelfRow heading="Search results" cards={results.map((c) => withNext(c))} />
         ) : (
           <>
-            {journeyCard && (
-              <div data-tv-continue-journey="true">
-                <TvShelfRow heading="Continue the Journey" cards={[withNext(journeyCard)]} />
+            {/* Continue Watching where Continue the Journey was,
+                above the scripture card (Jason, Jan 1, 2027):
+                one resume shelf, no duplicate Journey aisle.
+                Series orders still wire Up Next via withNext. */}
+            {continueCards.length > 0 && (
+              <div data-tv-continue-watching="true">
+                <TvShelfRow heading="Continue Watching" cards={continueCards.map((c) => withNext(c))} removable />
               </div>
             )}
             {verseSection}
             {verseFilms && verseFilms.length > 0 && (
               <TvShelfRow heading="Watch With Today's Verse" cards={verseFilms.map((c) => withNext(c))} />
-            )}
-            {continueCards.length > 0 && (
-              <TvShelfRow heading="Continue Watching" cards={continueCards.map((c) => withNext(c))} removable />
             )}
             {favoriteCards.length > 0 && (
               <TvShelfRow heading="Your Favorites" cards={favoriteCards.map((c) => withNext(c))} />
