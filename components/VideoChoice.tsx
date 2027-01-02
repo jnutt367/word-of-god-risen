@@ -12,6 +12,7 @@ import { createPortal } from "react-dom";
 import { beatWatch } from "@/lib/heartbeat";
 import { setVideoOpen } from "@/lib/video-open";
 import WatchPlayer, { type FilmChapter } from "./WatchPlayer";
+import TvCommunity from "./TvCommunity";
 
 /**
  * The video door — how every video in this app opens.
@@ -84,6 +85,7 @@ export function VideoChoiceModal({
   chapters,
   readHref,
   readLabel,
+  community = false,
 }: {
   onClose: (returnFocus?: boolean) => void;
   videoId: string;
@@ -125,6 +127,10 @@ export function VideoChoiceModal({
    *  button into the exact chapter in the app. */
   readHref?: string;
   readLabel?: string;
+  /** Jesus TV fellowship under the player (Jason, Jan 1, 2027):
+   *  vine heart + count and an "Add a comment…" box right under
+   *  the film, YouTube-mobile easy. Only Jesus TV doors pass it. */
+  community?: boolean;
 }) {
   const [current, setCurrent] = useState({ videoId, title, youtubeUrl, vertical });
   const [ended, setEnded] = useState(false);
@@ -328,13 +334,19 @@ export function VideoChoiceModal({
             </div>
           )}
         </div>
+        {community && (
+          <>
+            <p className="mt-3 px-1 font-display text-lg font-bold leading-snug tracking-tight text-cream-100">{current.title}</p>
+            <TvCommunity key={current.videoId} compact videoId={current.videoId} title={current.title} />
+          </>
+        )}
         <p className="mt-2 px-1 text-sm text-sage-300">
           📺 On a Fire Stick or TV: tap “Open in YouTube,” then
           YouTube&rsquo;s cast icon, and choose your TV — your phone
           becomes the remote.
         </p>
         <div className="mt-3 flex items-center justify-between gap-4 px-1 pb-1">
-          <p className="min-w-0 truncate text-sm text-sage-300">{current.title}</p>
+          {!community && <p className="min-w-0 truncate text-sm text-sage-300">{current.title}</p>}
           <span className="flex shrink-0 flex-wrap items-center gap-2">
             {readHref && current.videoId === videoId && (
               <a href={readHref} data-tv-read-along="true" aria-label={`${readLabel ?? "Read along"} — ${current.title}`}
