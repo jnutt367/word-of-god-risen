@@ -274,11 +274,6 @@ function TvCardItem({ card, removable }: { card: TvCard; removable?: boolean }) 
         <span className="block text-[11px] font-bold uppercase tracking-[0.22em] text-gold-300">
           {resumable && prog ? `▶ Resume at ${formatClock(prog.position)}` : card.videoId ? "▶ Play here" : card.externalHref ? "▶ Watch" : "Read & hear"}
         </span>
-        {resumable && prog && (
-          <span aria-hidden="true" data-tv-progress-bar="true" className="mt-2 block h-1.5 overflow-hidden rounded-full bg-cream-100/20">
-            <span className="block h-full rounded-full bg-gold-300" style={{ width: `${progressPercent(prog)}%` }} />
-          </span>
-        )}
         <span className="mt-1.5 line-clamp-2 block text-base leading-relaxed text-sage-300">
           {card.note}
         </span>
@@ -352,6 +347,7 @@ function TvCardItem({ card, removable }: { card: TvCard; removable?: boolean }) 
             chapters={card.chapters}
             readHref={showRead ? card.readHref : undefined}
             readLabel={showRead ? card.readLabel : undefined}
+            community
             endCard={toEndCard(card.next)}
           />
         )}
@@ -551,9 +547,7 @@ function TvHero({ cards }: { cards: TvCard[] }) {
       <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/45 to-transparent" />
       {!playing && (
       <div key={card.title} className="absolute inset-x-0 top-24 z-10 p-5 transition-opacity duration-700 sm:px-10 lg:top-[16svh] lg:px-16">
-        <p className="text-xs font-bold uppercase tracking-[0.22em] text-gold-300 sm:text-sm sm:tracking-[0.25em]">Featured film · Watch on your TV</p>
-        <h2 className="mt-3 max-w-2xl font-display text-4xl text-balance leading-[1.05] tracking-tight text-cream-100 drop-shadow-lg sm:text-6xl">{card.title}</h2>
-        <p className="mt-3 max-w-xl text-base leading-relaxed text-cream-100/90 sm:text-lg">Watch right here, free. No ads, no account, no pressure — just the Word.</p>
+        <h2 className="max-w-2xl font-display text-4xl text-balance leading-[1.05] tracking-tight text-cream-100 drop-shadow-lg sm:text-6xl">{card.title}</h2>
         {!card.videoId && card.href && <a href={card.href} data-tv-landing-focus="true" aria-label={`Open — ${card.title}`} className="mt-6 inline-block cursor-pointer rounded-full bg-cream-100 px-9 py-4 text-xl font-bold tracking-tight text-vineyard-950 shadow-xl shadow-black/50 transition-colors duration-200 hover:bg-gold-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">▶ Open</a>}
         {card.videoId && (() => {
           const prog = lib.progress[card.videoId!];
@@ -562,20 +556,12 @@ function TvHero({ cards }: { cards: TvCard[] }) {
           const start = (from?: number) => { beatWatch(card.videoId!); beatTvPlay(card.videoId!); setEnded(false); setEndDismissed(false); setCountdown(null); setStartAt(from); setPlaying(card); };
           return (
             <span className="mt-6 flex flex-wrap items-center gap-3">
-              <button ref={playRef} type="button" data-tv-landing-focus="true" data-tv-hero-play="true" onClick={() => start(resumable ? prog?.position : undefined)} aria-label={`${resumable && prog ? `Resume at ${formatClock(prog.position)}` : "Play"} — ${card.title}`} className="cursor-pointer rounded-full bg-cream-100 px-9 py-4 text-xl font-bold tracking-tight text-vineyard-950 shadow-xl shadow-black/50 transition-colors duration-200 hover:bg-gold-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">{resumable && prog ? `▶ Resume ${formatClock(prog.position)}` : "▶ Play"}</button>
-              {resumable && <button type="button" data-tv-hero-restart="true" onClick={() => start(undefined)} className="min-h-[56px] cursor-pointer rounded-full bg-black/55 px-6 text-lg font-semibold text-cream-100 ring-1 ring-cream-100/35 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">Play from beginning</button>}
-              {card.readHref && !card.hideReadDoor && <a href={card.readHref} data-tv-hero-read="true" aria-label={`${card.readLabel ?? "Read the chapter"} — ${card.title}`} className="inline-flex min-h-[56px] cursor-pointer items-center rounded-full bg-black/55 px-6 text-lg font-semibold text-cream-100 ring-1 ring-cream-100/35 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">{card.readLabel ?? "Read the chapter"}</a>}
+              <button ref={playRef} type="button" data-tv-landing-focus="true" data-tv-hero-play="true" onClick={() => start(resumable ? prog?.position : undefined)} aria-label={`${resumable && prog ? `Resume at ${formatClock(prog.position)}` : "Play"} — ${card.title}`} className="cursor-pointer rounded-full bg-cream-100 px-9 py-4 text-xl font-bold tracking-tight text-vineyard-950 shadow-xl shadow-black/50 transition-colors duration-200 hover:bg-gold-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">▶ Play</button>
               <button type="button" data-tv-details="true" aria-label={`Details — ${card.title}`} onClick={() => lib.openDetails(card)} className="flex min-h-[56px] cursor-pointer items-center bg-transparent px-3 text-lg font-semibold text-cream-100/90 underline decoration-cream-100/50 underline-offset-4 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)] transition-colors hover:text-gold-300 hover:decoration-gold-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">Details</button>
               <button type="button" data-tv-favorite={fav ? "saved" : "save"} aria-pressed={fav} aria-label={fav ? `Remove from favorites — ${card.title}` : `Save to favorites — ${card.title}`} onClick={() => lib.toggleFav(card)} className="flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-black/55 text-2xl text-gold-300 ring-1 ring-cream-100/35 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300"><span aria-hidden="true">{fav ? "♥" : "♡"}</span></button>
-              {resumable && prog && (
-                <span aria-hidden="true" data-tv-progress-bar="true" className="block h-1.5 w-64 overflow-hidden rounded-full bg-cream-100/25">
-                  <span className="block h-full rounded-full bg-gold-300" style={{ width: `${progressPercent(prog)}%` }} />
-                </span>
-              )}
             </span>
           );
         })()}
-        <div className="mt-6 flex gap-2" aria-hidden="true">{cards.map((c,i)=><span key={c.title} className={`h-1.5 rounded-full transition-all ${i===index?"w-10 bg-gold-300":"w-4 bg-cream-100/40"}`} />)}</div>
       </div>
       )}
       {playing?.videoId && (
@@ -1023,6 +1009,7 @@ export default function TvHubShelves({
           chapters={detailsPlay.card.chapters}
           readHref={detailsPlay.card.hideReadDoor ? undefined : detailsPlay.card.readHref}
           readLabel={detailsPlay.card.hideReadDoor ? undefined : detailsPlay.card.readLabel}
+          community
           endCard={toEndCard(detailsPlay.card.next)}
         />
       )}
