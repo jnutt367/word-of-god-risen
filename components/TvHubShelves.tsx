@@ -312,7 +312,7 @@ function TvCardItem({ card, removable }: { card: TvCard; removable?: boolean }) 
       <button type="button" data-tv-details="true"
         aria-label={`Details — ${card.title}`}
         onClick={(e) => { e.preventDefault(); e.stopPropagation(); lib.openDetails(card); }}
-        onMouseEnter={stopPreview} onFocus={(e)=>{e.stopPropagation();stopPreview();}} className="tv-card-overlay-btn absolute bottom-3 right-3 z-20 min-h-[40px] cursor-pointer rounded-full bg-black/65 px-4 text-sm font-bold text-cream-100 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
+        onMouseEnter={stopPreview} onFocus={(e)=>{e.stopPropagation();stopPreview();}} className="tv-card-overlay-btn absolute bottom-2 right-3 z-20 flex min-h-[44px] cursor-pointer items-center bg-transparent px-2 text-sm font-semibold text-cream-100/90 underline decoration-cream-100/50 underline-offset-4 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)] transition-colors hover:text-gold-300 hover:decoration-gold-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
         Details
       </button>
       {removable && card.videoId && (
@@ -565,7 +565,7 @@ function TvHero({ cards }: { cards: TvCard[] }) {
               <button ref={playRef} type="button" data-tv-landing-focus="true" data-tv-hero-play="true" onClick={() => start(resumable ? prog?.position : undefined)} aria-label={`${resumable && prog ? `Resume at ${formatClock(prog.position)}` : "Play"} — ${card.title}`} className="cursor-pointer rounded-full bg-cream-100 px-9 py-4 text-xl font-bold tracking-tight text-vineyard-950 shadow-xl shadow-black/50 transition-colors duration-200 hover:bg-gold-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">{resumable && prog ? `▶ Resume ${formatClock(prog.position)}` : "▶ Play"}</button>
               {resumable && <button type="button" data-tv-hero-restart="true" onClick={() => start(undefined)} className="min-h-[56px] cursor-pointer rounded-full bg-black/55 px-6 text-lg font-semibold text-cream-100 ring-1 ring-cream-100/35 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">Play from beginning</button>}
               {card.readHref && !card.hideReadDoor && <a href={card.readHref} data-tv-hero-read="true" aria-label={`${card.readLabel ?? "Read the chapter"} — ${card.title}`} className="inline-flex min-h-[56px] cursor-pointer items-center rounded-full bg-black/55 px-6 text-lg font-semibold text-cream-100 ring-1 ring-cream-100/35 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">{card.readLabel ?? "Read the chapter"}</a>}
-              <button type="button" data-tv-details="true" aria-label={`Details — ${card.title}`} onClick={() => lib.openDetails(card)} className="min-h-[56px] cursor-pointer rounded-full bg-black/55 px-6 text-lg font-semibold text-cream-100 ring-1 ring-cream-100/35 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">Details</button>
+              <button type="button" data-tv-details="true" aria-label={`Details — ${card.title}`} onClick={() => lib.openDetails(card)} className="flex min-h-[56px] cursor-pointer items-center bg-transparent px-3 text-lg font-semibold text-cream-100/90 underline decoration-cream-100/50 underline-offset-4 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)] transition-colors hover:text-gold-300 hover:decoration-gold-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">Details</button>
               <button type="button" data-tv-favorite={fav ? "saved" : "save"} aria-pressed={fav} aria-label={fav ? `Remove from favorites — ${card.title}` : `Save to favorites — ${card.title}`} onClick={() => lib.toggleFav(card)} className="flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-black/55 text-2xl text-gold-300 ring-1 ring-cream-100/35 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300"><span aria-hidden="true">{fav ? "♥" : "♡"}</span></button>
               {resumable && prog && (
                 <span aria-hidden="true" data-tv-progress-bar="true" className="block h-1.5 w-64 overflow-hidden rounded-full bg-cream-100/25">
@@ -600,7 +600,7 @@ function TvHero({ cards }: { cards: TvCard[] }) {
               <div className="w-full max-w-2xl overflow-hidden rounded-2xl bg-vineyard-900 shadow-2xl shadow-black/70 ring-1 ring-gold-300/40">
                 {(playing.next.heroThumb ?? playing.next.thumb) && (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={playing.next.heroThumb ?? playing.next.thumb} alt={playing.next.thumbAlt ?? `${playing.next.title} — next film art`} className="aspect-video w-full object-cover" />
+                  <img src={playing.next.heroThumb ?? playing.next.thumb} alt={playing.next.thumbAlt ?? `${playing.next.title} — next film art`} className="aspect-[21/9] max-h-[34dvh] w-full object-cover" />
                 )}
                 <div className="p-6 sm:p-8">
                   <p className="text-sm font-bold uppercase tracking-[0.25em] text-gold-300">Up Next</p>
@@ -956,7 +956,7 @@ export default function TvHubShelves({
           >
             {(details.heroThumb ?? details.thumb) && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={details.heroThumb ?? details.thumb} alt={details.thumbAlt ?? `${details.title} — film art`} className="aspect-video w-full object-cover" />
+              <img src={details.heroThumb ?? details.thumb} alt={details.thumbAlt ?? `${details.title} — film art`} className="aspect-[21/9] max-h-[34dvh] w-full object-cover" />
             )}
             <div className="p-6 sm:p-8">
               <p className="text-sm font-bold uppercase tracking-[0.25em] text-gold-300">
@@ -995,6 +995,11 @@ export default function TvHubShelves({
                 <button type="button" data-tv-favorite={lib.isFavorite(details) ? "saved" : "save"} aria-pressed={lib.isFavorite(details)} onClick={() => lib.toggleFav(details)} className="min-h-[56px] cursor-pointer rounded-full bg-black/50 px-6 text-lg font-semibold text-gold-300 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
                   {lib.isFavorite(details) ? "♥ In favorites" : "♡ Save to favorites"}
                 </button>
+                {details.videoId && (
+                  <a href="#tv-fellowship" data-tv-comments-door="true" onClick={(e)=>{e.preventDefault();document.getElementById("tv-fellowship")?.scrollIntoView({behavior:"smooth",block:"start"});}} className="flex min-h-[56px] cursor-pointer items-center bg-transparent px-3 text-lg font-semibold text-gold-200 underline decoration-gold-300/60 underline-offset-4 transition-colors hover:text-gold-300 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
+                    Amen &amp; comments ↓
+                  </a>
+                )}
                 <button type="button" onClick={() => setDetails(null)} className="min-h-[56px] cursor-pointer rounded-full bg-black/50 px-6 text-lg font-semibold text-cream-100 ring-1 ring-cream-100/30 transition-colors hover:bg-gold-300 hover:text-vineyard-950 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-gold-300">
                   Back
                 </button>
